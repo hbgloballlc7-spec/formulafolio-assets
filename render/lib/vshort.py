@@ -14,6 +14,7 @@ W, H, FPS = 1080, 1920, 30
 PH = 1160
 
 def credit_for(key):
+    if key.startswith('v_'): return "AI-generated video"
     if key.startswith('ai_'): return "AI-generated photo · labels by The Formula Folio"
     if key.startswith('spec_') or key == 'patentart': return "Photo: Unsplash · card by The Formula Folio"
     return "Photo: Unsplash"
@@ -63,14 +64,22 @@ def vis_stat(c, t, t0, y, a, v):
 
 VIS = {'bars': vis_bars, 'chips': vis_chips, 'stamp': vis_stamp, 'rank': vis_rank, 'stat': vis_stat}
 
-def frame(t, header, beats, total):
+HOOK_T = 1.8
+
+def frame(t, header, beats, total, hook=None):
     c = Canvas(W, H)
     ph.panel(c.im, (0, 0, W, PH), t, [(b['t'], b['photo'], tuple(b.get('focus', (0.5, 0.5)))) for b in beats], total)
-    ph.vignette_top(c.im, (0, 0, W, 520), 0.88); ph.vignette_bottom(c.im, (0, PH - 380, W, PH), 0.35); c.redraw()
+    ph.vignette_top(c.im, (0, 0, W, 560), 0.92); ph.vignette_bottom(c.im, (0, PH - 380, W, PH), 0.35); c.redraw()
     c.text((W / 2, 64), "THE FORMULA FOLIO", sans(36, "SemiBold"), (236, 238, 234), 0.95, "ma")
     hs = 104
     while bod(hs, "700-normal").getlength(header) > 1000 and hs > 64: hs -= 2
     c.text((W / 2, 118), header, bod(hs, "700-normal"), (252, 252, 248), 1.0, "ma")
+    if hook and t < HOOK_T:
+        ha = 1.0 if t < HOOK_T - 0.35 else clamp((HOOK_T - t) / 0.35)
+        hf = bod(118 if len(hook) < 22 else 96, "700-normal"); lines = wrap(hook, hf, 960)
+        y0 = 640 - len(lines) * 70
+        band = Image.new('RGBA', (W, len(lines) * 140 + 70), (16, 19, 21, int(150 * ha))); c.im.paste(band, (0, y0 - 35), band); c.redraw()
+        for i, ln in enumerate(lines): c.text((W / 2, y0 + i * 140), ln, hf, (252, 252, 248), ha, "ma")
     cur = [b for b in beats if b['t'] <= t + 0.01]; cur = cur[-1] if cur else beats[0]
     c.text((W - 24, PH - 36), credit_for(cur['photo']), sans(20), (240, 240, 236), 0.85, "ra")
     c.rect((0, PH, W, H), fill=PAPER); c.line([(80, PH + 2), (W - 80, PH + 2)], RULE, 3)
@@ -84,14 +93,34 @@ def frame(t, header, beats, total):
     c.text((W / 2, H - 48), "Education, not medical advice · AI narration", sans(24), MUTED, 1, "ma")
     return c.im
 
-def end_frame(t, dur, key='drop'):
+def end_frame(t, dur, key='v_drop'):
     c = Canvas(W, H, (21, 25, 27))
-    c.im.paste(ImageEnhance.Brightness(ph.cover(key, W, H, clamp(t / dur), (0.5, 0.45))).enhance(0.4), (0, 0)); c.redraw()
+    c.im.paste(ImageEnhance.Brightness(ph.cover(key, W, H, clamp(t / dur), (0.5, 0.5), tl=t)).enhance(0.4), (0, 0)); c.redraw()
     a = prog(t, 0.1, 0.5)
     c.text((W / 2, 760), "The Formula Folio", bod(104), (242, 242, 238), a, "ma")
     wrapc(c, W / 2, 920, "We read the formula so you don’t overpay.", bod(56, "400-italic"), (230, 170, 98), a, 900)
     c.text((W / 2, 1120), "Follow for the next label", sans(38, "SemiBold"), (126, 200, 190), prog(t, 0.6), "ma")
     return c.im
+
+def cover_image(spec, out):
+    """Reel/Short cover: full-bleed photo, brand + product big, the hook in the middle. All text sits inside the
+    centre 1080x1350 so Instagram's 4:5/3:4 grid crop never cuts it; no paper panel."""
+    key = spec.get('cover_photo') or spec['beats'][0]['photo']; foc = tuple(spec.get('cover_focus', spec['beats'][0].get('focus', (0.5, 0.5))))
+    c = Canvas(W, H, (21, 25, 27)); c.im.paste(ImageEnhance.Brightness(ph.cover(key, W, H, 0.0, foc, tl=2.0)).enhance(0.62), (0, 0))
+    ph.vignette_top(c.im, (0, 0, W, 900), 0.75); ph.vignette_bottom(c.im, (0, 1000, W, H), 0.85); c.redraw()
+    c.text((W / 2, 330), "THE FORMULA FOLIO", sans(40, "SemiBold"), (236, 238, 234), 1, "ma")
+    hdr = spec['header']; hs = 112
+    while bod(hs, "700-normal").getlength(hdr) > 980 and hs > 64: hs -= 2
+    c.text((W / 2, 390), hdr, bod(hs, "700-normal"), (252, 252, 248), 1, "ma")
+    hook = spec.get('cover_text') or spec.get('hook') or spec['beats'][0].get('text', '')
+    hf = bod(132 if len(hook) < 18 else (112 if len(hook) < 30 else 94), "700-normal"); lines = wrap(hook, hf, 960)
+    y = 1000 - len(lines) * int(hf.size * 1.15) // 2
+    for ln in lines: c.text((W / 2, y), ln, hf, (252, 252, 248), 1, "ma"); y += int(hf.size * 1.15)
+    c.rect((W / 2 - 70, y + 30, W / 2 + 70, y + 36), fill=(230, 170, 98))
+    sub = spec.get('cover_sub', '')
+    if sub: c.text((W / 2, y + 70), sub.upper(), sans(38, "SemiBold"), (244, 214, 170), 1, "ma")
+    c.im.save(out, quality=92)
+    return out
 
 # ---------- captions ----------
 CAP_HDR = """[Script Info]
@@ -147,8 +176,8 @@ def render(spec, voice, starts, out, end_dur=2.6, cues=None):
         f.write(CAP_HDR + ''.join(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{x}\n" for a, b, x in cues))
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", f"{work}/v.mp4"], stdin=subprocess.PIPE)
-    for i in range(round(dur * FPS)): p.stdin.write(frame(i / FPS, spec['header'], beats, dur).tobytes())
-    for i in range(round(end_dur * FPS)): p.stdin.write(end_frame(i / FPS, end_dur, spec.get('end_photo', 'drop')).tobytes())
+    for i in range(round(dur * FPS)): p.stdin.write(frame(i / FPS, spec['header'], beats, dur, spec.get('hook')).tobytes())
+    for i in range(round(end_dur * FPS)): p.stdin.write(end_frame(i / FPS, end_dur, spec.get('end_photo', 'v_drop')).tobytes())
     p.stdin.close(); assert p.wait() == 0
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{work}/v.mp4', '-i', voice, '-filter_complex',
                     f"[1:a]apad=pad_dur={end_dur},loudnorm=I=-14:TP=-1.5:LRA=11[a];[0:v]ass={work}/cap.ass:fontsdir={FONTS}[v]",
@@ -162,5 +191,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--spec', required=True); ap.add_argument('--voice', required=True)
     ap.add_argument('--starts', required=True, help='JSON list of sentence start times'); ap.add_argument('--out', required=True)
-    a = ap.parse_args()
-    print(render(json.load(open(a.spec)), a.voice, json.load(open(a.starts)), a.out))
+    ap.add_argument('--cover', help='also write the cover JPG here')
+    a = ap.parse_args(); spec = json.load(open(a.spec))
+    if a.cover: print(cover_image(spec, a.cover))
+    print(render(spec, a.voice, json.load(open(a.starts)), a.out))
