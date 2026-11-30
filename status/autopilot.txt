@@ -1,0 +1,37 @@
+Formula Folio daily autopilot: install report (Nov 29 2026, 11:4x PM CT)
+
+CRON (user hb, crontab -l)
+  SHELL=/bin/bash
+  TZ=America/Chicago
+  CRON_TZ=America/Chicago
+  PATH=/home/hb/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  HOME=/home/hb
+  0 6 * * * /usr/bin/flock -n /tmp/folio-autopilot.lock bash -c 'cd /srv/folio/app && /home/hb/.local/bin/claude -p "Run today'"'"'s Formula Folio autopilot cycle exactly as /srv/folio/kit-repo/directives/AUTOPILOT.md says. Work autonomously." --dangerously-skip-permissions >> /srv/folio/logs/autopilot.log 2>&1'
+  (The server clock is already America/Chicago, so the run is at 6:00 AM CT, DST included.)
+  flock -n means a second run is skipped, not queued, while one is still going.
+
+LOG ROTATION
+  User-level logrotate (no sudo on this box): /home/hb/.config/logrotate/autopilot.conf
+  Weekly, keep 8, compress, copytruncate. State file: /home/hb/.config/logrotate/state.
+  Cron: 30 5 * * 0 /usr/sbin/logrotate -s /home/hb/.config/logrotate/state /home/hb/.config/logrotate/autopilot.conf
+  (Sundays 5:30 AM CT, before that day's cycle.) Dry run: OK.
+
+TEST CYCLE (run now, with the exact cron command in a clean cron-like env, exit 0)
+  - Wrote status/plan.md and status/log.md (plus weekly.md and needs-marcus.md items), pushed in commit 4793431. Branch in sync with origin.
+  - Measured P1/P2 (40 views combined, 0 followers), researched 5 topics, produced nothing new (13-day buffer to Dec 13; wallet $0.28).
+  - Changed code: every upload description now ends with the Weekly Edit newsletter link
+    (folio/bot.py final_text + config.yaml brand.newsletter_line). 14 tests passed, the bot restarted.
+    The app commit caf6128 is local only, because the /srv/folio/app repo has no remote.
+
+BLOCKING / NEEDS MARCUS (details in status/needs-marcus.md)
+  1. Claude Code sign-in: the refresh token expires Wed Dec 16 2026 ~6:28 AM CT. After that, daily runs fail.
+     Fix: `claude setup-token` as hb, then add CLAUDE_CODE_OAUTH_TOKEN=... to the crontab (or /login again).
+  2. HeyGen wallet $0.28: no new Shorts after Dec 13 without a top-up (recommended $25). There is no spend without approval.
+  3. TikTok is not connected in Upload-Post (his sign-in).
+
+NOTES
+  - Each cycle starts with `git pull` of kit-repo, and directives/*.md (newest wins) steer an unattended
+    --dangerously-skip-permissions run. Anyone who can push to hbgloballlc7-spec/formulafolio-assets can direct it,
+    so keep that repo's write access limited to Marcus.
+  - The cycle can edit and restart production services on its own (as the test did with bot.py).
+  - To pause: crontab -e and comment out the 0 6 line.
