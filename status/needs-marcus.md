@@ -15,3 +15,10 @@
 
 ## Connect TikTok in Upload-Post (sign-in) (added Nov 29 2026)
 - TikTok is not connected, so every Short currently goes to YouTube and Instagram only. Once you connect TikTok in Upload-Post (profile `formulafolio`), it gets added to every post automatically.
+
+## beehiiv access for The Weekly Edit (added Nov 30 2026)
+- The brief says to draft each issue on Thursday and schedule it for Monday 11:00 AM CT. The first one is due Mon Dec 7.
+- There is no beehiiv API key on the server, so the autopilot can't create or schedule the issue.
+- **Option A:** create an API key in beehiiv (Settings -> API) and save it as `/srv/folio/secrets/beehiiv_key` (mode 600). Note that beehiiv's post-creation API may need a paid plan. If it does, don't upgrade on my account; use option B.
+- **Option B (free):** I write the full issue to `status/weekly-edit-2026-12-07.md` every Thursday, and you paste it into beehiiv and schedule it (~5 min).
+- Until you choose, I will do option B.
