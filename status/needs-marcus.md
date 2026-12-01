@@ -6,12 +6,9 @@
 - **Fix (one-time, ~2 min):** SSH in as hb and run `claude setup-token`, which creates a long-lived (1-year) token. Then add `CLAUDE_CODE_OAUTH_TOKEN=<token>` to hb's crontab, above the autopilot line. Or just run `claude` and `/login` again before Dec 16.
 - Claude can't do this: sign-ins belong to you.
 
-## HeyGen narration wallet top-up: now optional (added Nov 29 2026, updated Dec 1 2026)
-- The wallet has **$0.28** left (~$0.43 per Short). It is **no longer blocking**. Since Dec 1, daily Shorts are narrated free with a
-  local open-source voice (Kokoro, Apache-2.0, runs on hb-server). It passed QA, and Shorts are now scheduled through Dec 19. See the next item.
-- A top-up would bring back **Deanne** on Shorts, so every Short has the same voice. It would also pay for long video 3 narration (~$8-10).
-  My recommendation now: **$15** only if you prefer Deanne after hearing the sample. Otherwise wait for the Dec 6 data.
-- Nothing gets bought until you approve it.
+## HeyGen wallet (updated Dec 1 2026, reset)
+- Thanks for the $25 top-up. Every Short is Deanne again. HeyGen retired its old video endpoint today, so narration now uses HeyGen's text-to-speech (same Deanne voice_id), at **under $0.01 per Short** instead of ~$0.43. The wallet is $25.20, which covers months of Shorts.
+- **Please listen to one Short** (e.g. `/srv/folio/work/shorts/FF_Short_g1203_lamer.mp4`, Dec 3). The pitch measures the same as the old Deanne narrations, but a machine can't judge warmth.
 
 ## Connect TikTok in Upload-Post (sign-in) (added Nov 29 2026)
 - TikTok is not connected, so every Short currently goes to YouTube and Instagram only. Once you connect TikTok in Upload-Post (profile `formulafolio`), it gets added to every post automatically.
@@ -23,11 +20,9 @@
 - **Option B (free):** I write the full issue to `status/weekly-edit-2026-12-07.md` every Thursday, and you paste it into beehiiv and schedule it (~5 min).
 - Until you choose, I will do option B.
 
-## Listen to the new free Shorts voice, ~30 s (added Dec 1 2026)
-- Sample: `/srv/folio/out/voice-sample-kokoro-snail.wav` on hb-server (the Dec 14 snail Short). The full render is `/srv/folio/work/shorts/FF_Short_g1214_snail.mp4`.
-- Machine QA passed: speech-to-text match 0.95-0.99, loudness on target, 25-30 s long. A machine can't judge warmth or prosody, though.
-- If it's below the brand bar, say so and I'll set `growth.voice: heygen` (that needs the top-up above). Otherwise I keep using it.
-  Four Shorts use it so far (Dec 14, 15, 18, 19). Their descriptions say "Narration is an AI voice (open-source Kokoro TTS)".
+## Dec 15 launch Short "Up to 30% vs the 22% average" (TNXA-Shot): check the numbers (added Dec 1 2026)
+- I re-rendered every other queued Short with the new cold open, but left this one as-is. I couldn't confirm the 30% / 22% / 59-people figures today, and one retailer (Bluemercury) lists the claim as "up to 20%".
+- If the long video 2 research still holds, it posts Dec 15 as before. If not, tap Skip on it, and I'll cut a different video 2 moment for that slot.
 
 ## Pin the first comment on YouTube (optional, 10 s per video; added Dec 1 2026)
 - From Dec 1, every YouTube upload gets a first comment from the channel: a question plus the Weekly Edit link.
