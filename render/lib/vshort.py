@@ -64,9 +64,27 @@ def vis_stat(c, t, t0, y, a, v):
 
 VIS = {'bars': vis_bars, 'chips': vis_chips, 'stamp': vis_stamp, 'rank': vis_rank, 'stat': vis_stat}
 
-HOOK_T = 1.8
+HOOK_T = 2.0
+
+def cold_open(t, beats, hook):
+    """First HOOK_T seconds: full-bleed motion + giant hook. No logo, no header, no panel (reads as content, not an ad)."""
+    b0 = beats[0]; c = Canvas(W, H, (16, 19, 21))
+    fr = ph.cover(b0['photo'], W, H, clamp(t / 6), tuple(b0.get('focus', (0.5, 0.5))), z0=1.08, z1=1.16, tl=t)
+    c.im.paste(ImageEnhance.Brightness(fr).enhance(0.62), (0, 0))
+    band = Image.new('L', (1, 900), 0); band.putdata([int(150 * (1 - abs(i - 450) / 450) ** 0.6) for i in range(900)])
+    c.im.paste(Image.new('RGB', (W, 900), (10, 12, 14)), (0, 450), band.resize((W, 900)))
+    ph.vignette_bottom(c.im, (0, 1300, W, H), 0.6); c.redraw()
+    hf = bod(150 if len(hook) < 16 else (128 if len(hook) < 24 else 108), "700-normal"); lines = wrap(hook, hf, 980)
+    lh = int(hf.size * 1.12); y = 900 - len(lines) * lh // 2
+    sc = prog(t, 0, 0.18)
+    for ln in lines:
+        c.text((W / 2 + 4, y + 5), ln, hf, (0, 0, 0), 0.55 * sc, "ma")
+        c.text((W / 2, y), ln, hf, (255, 255, 252), sc, "ma"); y += lh
+    c.rect((W / 2 - 90, y + 40, W / 2 + 90, y + 48), fill=(230, 170, 98), a=sc)
+    return c.im
 
 def frame(t, header, beats, total, hook=None):
+    if hook and t < HOOK_T: return cold_open(t, beats, hook)
     c = Canvas(W, H)
     ph.panel(c.im, (0, 0, W, PH), t, [(b['t'], b['photo'], tuple(b.get('focus', (0.5, 0.5)))) for b in beats], total)
     ph.vignette_top(c.im, (0, 0, W, 560), 0.92); ph.vignette_bottom(c.im, (0, PH - 380, W, PH), 0.35); c.redraw()
@@ -74,12 +92,6 @@ def frame(t, header, beats, total, hook=None):
     hs = 104
     while bod(hs, "700-normal").getlength(header) > 1000 and hs > 64: hs -= 2
     c.text((W / 2, 118), header, bod(hs, "700-normal"), (252, 252, 248), 1.0, "ma")
-    if hook and t < HOOK_T:
-        ha = 1.0 if t < HOOK_T - 0.35 else clamp((HOOK_T - t) / 0.35)
-        hf = bod(118 if len(hook) < 22 else 96, "700-normal"); lines = wrap(hook, hf, 960)
-        y0 = 640 - len(lines) * 70
-        band = Image.new('RGBA', (W, len(lines) * 140 + 70), (16, 19, 21, int(150 * ha))); c.im.paste(band, (0, y0 - 35), band); c.redraw()
-        for i, ln in enumerate(lines): c.text((W / 2, y0 + i * 140), ln, hf, (252, 252, 248), ha, "ma")
     cur = [b for b in beats if b['t'] <= t + 0.01]; cur = cur[-1] if cur else beats[0]
     c.text((W - 24, PH - 36), credit_for(cur['photo']), sans(20), (240, 240, 236), 0.85, "ra")
     c.rect((0, PH, W, H), fill=PAPER); c.line([(80, PH + 2), (W - 80, PH + 2)], RULE, 3)
