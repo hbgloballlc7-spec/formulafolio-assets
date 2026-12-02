@@ -4,7 +4,7 @@ Full-bleed real photography on top (slow Ken Burns, cross-fades per beat), the p
 header, one big serif statement per beat in the paper panel below, optional data visual, burned captions, and a
 branded end card. Photos whose key starts with ai_ or spec_ are credited as AI/illustration.
 """
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 from PIL import Image, ImageDraw, ImageEnhance
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from base import *
@@ -149,8 +149,66 @@ Style: Cap,Inter Display,70,&H00ECF0EE,&H00ECF0EE,&H001B1915,&H001B1915,-1,0,0,0
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
-def word_cues(voice):
-    """Caption chunks (<=~16 chars) from faster-whisper word timestamps."""
+class _W:
+    def __init__(self, start, end, word): self.start, self.end, self.word = start, end, word
+
+def _n(tok): return re.sub(r"[^\w$%']", "", tok.lower())
+
+def snap_words(words, script):
+    """Speech-to-text mishears brand names ("skin pseudocals" for SkinCeuticals, "it" for "at"). Where the heard words
+    differ from the script and neither side has a digit, show the script's words over the same time span. Numbers keep
+    the heard form ($315, 15%), which reads better on screen than the spelled-out script."""
+    import difflib
+    toks = [t for t in re.findall(r"\S+", " ".join(script)) if _n(t)]
+    a, b = [_n(t) for t in toks], [_n(w.word) for w in words]
+    out = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == 'replace' and not re.search(r"\d", " ".join(a[i1:i2] + b[j1:j2])) and i2 - i1 <= 4 and j2 - j1 <= 6 and abs((i2 - i1) - (j2 - j1)) <= 2:
+            t0, t1 = words[j1].start, words[j2 - 1].end
+            k = i2 - i1
+            for n, tok in enumerate(toks[i1:i2]):
+                tail = words[j2 - 1].word.strip()[-1:] if n == k - 1 and words[j2 - 1].word.strip()[-1:] in ',.?!:' else ''
+                tok = tok.rstrip(',.?!:;') + tail if n == k - 1 else tok.rstrip(',.?!:;')
+                out.append(_W(t0 + (t1 - t0) * n / k, t0 + (t1 - t0) * (n + 1) / k, ' ' + tok.strip('"')))
+        elif op == 'replace' and i2 - i1 != j2 - j1:      # number + misheard name ("ten SkinCeuticals" / "10 skin pseudocals")
+            NUM = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+                      "seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand "
+                      "and a point percent dollars dollar".split())
+            isn = lambda t: bool(re.search(r"\d", t)) or t in NUM
+            ia, ib, ja, jb = i1, i2, j1, j2
+            while ia < ib and isn(a[ia]): ia += 1
+            while ib > ia and isn(a[ib - 1]): ib -= 1
+            while ja < jb and (re.search(r"\d", b[ja]) or not re.search(r"[a-z]", b[ja])): ja += 1
+            while jb > ja and (re.search(r"\d", b[jb - 1]) or not re.search(r"[a-z]", b[jb - 1])): jb -= 1
+            mid_ok = ia < ib and ja < jb and (ia > i1 or ib < i2) and (ja > j1 or jb < j2) \
+                and not re.search(r"\d", " ".join(a[ia:ib] + b[ja:jb])) and abs((ib - ia) - (jb - ja)) <= 2 and ib - ia <= 4
+            if not mid_ok:
+                out.extend(words[j1:j2]); continue
+            out.extend(words[j1:ja])
+            t0, t1, k = words[ja].start, words[jb - 1].end, ib - ia
+            for n, tok in enumerate(toks[ia:ib]):
+                out.append(_W(t0 + (t1 - t0) * n / k, t0 + (t1 - t0) * (n + 1) / k, ' ' + tok.rstrip(',.?!:;').strip('"')
+                              + (words[jb - 1].word.strip()[-1:] if n == k - 1 and words[jb - 1].word.strip()[-1:] in ',.?!:' else '')))
+            out.extend(words[jb:j2])
+        elif op == 'replace' and i2 - i1 == j2 - j1:      # same length with a number inside: word by word, digits kept
+            for tok, an, w in zip(toks[i1:i2], a[i1:i2], words[j1:j2]):
+                if re.search(r"\d", an + _n(w.word)) or not re.search(r"[a-z]", an):
+                    out.append(w); continue
+                p = w.word.strip()[-1:] if w.word.strip()[-1:] in ',.?!:' else ''
+                out.append(_W(w.start, w.end, ' ' + tok.rstrip(',.?!:;').strip('"') + p))
+        elif op == 'equal':                               # same word: take the script's capitalisation (Drunk Elephant)
+            for tok, w in zip(toks[i1:i2], words[j1:j2]):
+                core = tok.strip('".,?!:;')
+                hw = w.word.strip()
+                if core and core.lower() != core and core.lower() == hw.strip('".,?!:;').lower() and core != hw.strip('".,?!:;'):
+                    w = _W(w.start, w.end, w.word.replace(hw.strip('".,?!:;'), core, 1))
+                out.append(w)
+        else:
+            out.extend(words[j1:j2])
+    return out
+
+def word_cues(voice, script=None):
+    """Caption chunks (<=~16 chars) from faster-whisper word timestamps (snapped to the script when given)."""
     from faster_whisper import WhisperModel
     m = WhisperModel("small", device="cpu", compute_type="int8")
     import numpy as np
@@ -158,6 +216,7 @@ def word_cues(voice):
     audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
     segs, _ = m.transcribe(audio, word_timestamps=True, language="en")
     words = [w for s in segs for w in s.words]
+    if script: words = snap_words(words, script)
     cues = []; cur = [];
     for w in words:
         cur.append(w)
@@ -175,14 +234,14 @@ def word_cues(voice):
 
 def ts(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
 
-def render(spec, voice, starts, out, end_dur=2.6, cues=None):
+def render(spec, voice, starts, out, end_dur=2.6, cues=None, script=None):
     """spec: {header, beats:[{s: sentence_index | t: seconds, photo, focus, kicker, text, color, vis}]}"""
     dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', voice]).decode())
     beats = []
     for b in spec['beats']:
         b = dict(b); b['t'] = b['t'] if 't' in b else starts[b['s']]; beats.append(b)
     beats.sort(key=lambda b: b['t']); beats[0]['t'] = 0.0
-    if cues is None: cues = word_cues(voice)
+    if cues is None: cues = word_cues(voice, script)
     work = out + '.work'; os.makedirs(work, exist_ok=True)
     with open(f'{work}/cap.ass', 'w') as f:
         f.write(CAP_HDR + ''.join(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{x}\n" for a, b, x in cues))
@@ -204,6 +263,7 @@ if __name__ == '__main__':
     ap.add_argument('--spec', required=True); ap.add_argument('--voice', required=True)
     ap.add_argument('--starts', required=True, help='JSON list of sentence start times'); ap.add_argument('--out', required=True)
     ap.add_argument('--cover', help='also write the cover JPG here')
+    ap.add_argument('--script', help='JSON list of the narration sentences: captions snap to its spelling')
     a = ap.parse_args(); spec = json.load(open(a.spec))
     if a.cover: print(cover_image(spec, a.cover))
-    print(render(spec, a.voice, json.load(open(a.starts)), a.out))
+    print(render(spec, a.voice, json.load(open(a.starts)), a.out, script=json.load(open(a.script)) if a.script else None))
