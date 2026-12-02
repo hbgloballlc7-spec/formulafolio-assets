@@ -1,13 +1,22 @@
 # Formula Folio living plan
-_Last updated: Tue Dec 1 2026, ~7:00 AM CT (autopilot)_
+_Last updated: Wed Dec 2 2026, ~6:30 AM CT (autopilot). The Dec 1 reset (kit-repo/directives/2026-12-01-reset.md) overrides older parts of this plan._
 
 ## Where we are
-- Live: P1 + P2 (YouTube + old Reels) and the two refreshed Reels. 0 followers, 0 comments on every platform.
-  The P1 refresh Reel is the first sign the hook change works: 11 views, 12.5% viewed, 72.7% skip (old P1 Reel: 7.4% viewed, 75% skip).
-- Today: first daily Short, "Hypoallergenic", 12:15 PM CT (YouTube + Instagram).
-- Queue: Shorts rendered, QA-passed and scheduled through **Sat Dec 19** (5/week cadence). Dec 20 is the next open day.
-  Long video 1 posts Mon Dec 7, long video 2 Mon Dec 14, with launch Shorts Dec 8-10 and Dec 15-17.
-- **Narration is no longer the bottleneck:** the free local voice passed QA (see "Voice" below). The HeyGen wallet still has $0.28.
+- Live since the reset: "Hypoallergenic" (Dec 1) on YouTube, Instagram and TikTok. TikTok gave it 80 views (6% viewed),
+  Instagram 9 views (71% swipe-away, 18% viewed), YouTube 0 so far. Followers: 0 on every platform. No viewer comments yet.
+- The two old Reels (P1/P2 v4) were deleted Dec 1 and are no longer tracked. The refreshed Reels DgYCDatht9e (P2) and DgYxvWnqmoF (P1) stay.
+- Bar this month: swipe-away < 50%, average viewed > 60%. Nothing has beaten it yet. The opening still loses most people.
+- Queue: daily 12:15 PM CT Shorts rendered, QA-passed and scheduled **through Sun Dec 20** (18 days ahead). Second
+  YouTube Short at 7:15 PM CT = cuts of long videos 1/2, 10 in the queue. Long video 1 posts Mon Dec 7, long video 2 Mon Dec 14.
+- TikTok: connected (API check Dec 2). Exactly **one TikTok a day, on the 12:15 Short** (first 7 days: Dec 1-7; kept at 1/day after that
+  until the data says otherwise). The bot's backfill now moves the TikTok slot back to the 12:15 Short if an evening cut took it.
+- Voice: Deanne (HeyGen v3 TTS) for everything, under $0.01 per Short. Wallet $25.20. Kokoro is the emergency fallback only.
+
+## Captions (fixed Dec 2)
+Burned captions came from speech-to-text, so brand names were misspelled on screen ("skin pseudocals" for SkinCeuticals,
+"Lancombe Genefique", "protein is" for Protini, "Clean it Sephora"). The renderer now snaps caption words to the script
+wherever speech-to-text misheard a non-number word (numbers keep their digit form: $315, 15%). The 9 queued Shorts with
+real mishearings were re-rendered from cached narration ($0).
 
 ## Monetization rules (checked Dec 1 2026)
 - From **Feb 1 2027**, new YPP applicants need 1,000 subs + **8,000** watch hours (365 days) or **20M** Shorts views (90 days).
@@ -19,44 +28,37 @@ _Last updated: Tue Dec 1 2026, ~7:00 AM CT (autopilot)_
 - What follows: full YPP before Feb 1 is out of reach. Target the 500-sub tier first. Long-form watch hours are the YPP
   lever; Shorts are for discovery. The Weekly Edit is the earliest money path, so **a list subscriber is worth more than a Short view right now**.
 
-## Voice (Nov 30 review, section 2), tested Dec 1
-- Local TTS: **Kokoro v1.0** (Apache-2.0, open source, runs offline on hb-server CPU in ~25 s per Short). Voice `af_heart` at 1.1x.
-  No account, no spend.
-- QA: speech-to-text matched the script at 0.95-0.99 (HeyGen Shorts: 0.88-1.0). Loudness -15.0 LUFS (target -14, +-1.5). Lengths 25-30 s.
-  No dropped or garbled words in the transcript.
-- Trade-off: it is **not Deanne**. The voice changes between the Dec 1-13 Shorts (Deanne) and the Dec 14+ Shorts (Kokoro),
-  but it never changes inside one video. The disclosure line on those posts names the right voice:
-  "Narration is an AI voice (open-source Kokoro TTS)...". A machine check can't judge warmth or prosody, so Marcus should
-  listen to one sample (needs-marcus.md). If he rejects it, set `growth.voice: heygen` in config.yaml.
-- Verdict: passes our QA bar, logged as **voice: local** (config `growth.voice: local`). Long videos stay on Deanne/HeyGen (unchanged).
+## Mix (reset rules)
+- At least 60% of 12:15 slots are dupes ("Luxury vs $10") or famous-product deconstructions ("What's really in ..."). Famous
+  product names go in the title, hook and first frame.
+- About 30% expansions (series parts, new demographics: deeper skin tones, men 35+, 40+, sensitive skin, budget) and about 10%
+  experiments ("Stop paying for this word", viral claim checks).
+- A Short that beats the bar gets a part 2 within 48 h. A format below the bar for 5 posts gets dropped (scorecard.md tracks this).
+- Sun Dec 6: first weekly ranking (by % viewed first, then views), split by platform, TikTok separately.
 
-## Hooks and format (Dec 1-7 test)
-- Hook text in frame 1: already true. The renderer draws it at full opacity from t=0, and I checked frame 0 of the Dec 1 Short.
-- Open loop: the Dec 1-6 and Dec 11-13 Shorts now end on an on-screen "Next on the Folio: <next topic>" card. They were re-rendered
-  from the paid narration at no cost. Dec 7 and Dec 8 keep the generic end card, because launch Shorts and the long video sit between them and the next daily Short.
-  New local-voice scripts say the open loop out loud ("Next: three glass-skin claims to ignore.").
-  I use "Next" rather than "Tomorrow" whenever a platform's next daily Short isn't the next day.
-- New scripts open on the claim or the number, not on a sentence that repeats the hook.
-- First comment: every YouTube upload from today's 12:15 post on gets a channel comment with one question and the Weekly Edit link
-  (Upload-Post `youtube_first_comment`). **Pinning has no API**, so it stays a manual Studio step (optional, needs-marcus).
-- Sun Dec 6: rank by % viewed first, views second. No second daily Short (retention is ~7-12% against a 70% bar).
+## Next topics (researched Dec 2)
+- **Ectoin** claim check: one beauty index ranks it the top 2026 TikTok skincare tag (~186B hashtag views; one site's count,
+  verify before scripting). Angle: what the published studies tested (mostly barrier and hydration endpoints) vs the claims.
+- **Copper peptides**: new launches keep using them (Renue copper peptide cream, Nov 2026). Angle: famous product vs The Ordinary copper peptide price per ml.
+- **3-step winter routine** (creators are trimming routines to 3 steps before cold weather; New Engen). Extends P2.
+- **PDRN part 2** only if today's PDRN Short beats the bar (Neora added a PDRN mask to its holiday set, Nov 2026).
+- **FDA adverse-event dashboard** for cosmetics (launched 2026): "you can look up your moisturizer". Verify on fda.gov.
+- Sources: newengen.com/insights/tiktok-skincare-trends, cosmetify.com/tiktok-beauty-index, drugstorenews.com (weekly launches),
+  kelleydrye.com (MoCRA, May 2026). MoCRA: no new November/December 2026 action found.
 
-## Dec 14-20 (voice: local)
-| Day | Slot | Short | Format |
-|---|---|---|---|
-| Mon Dec 14 | 12:15 YT+IG | g1214_snail "Does Snail Mucin Work? What 10 Studies Show" (rewritten: opens on "Ten clinical studies") | viral ingredient |
-| Tue Dec 15 | 7:15 PM YT | g1215_glassskin "Almost 95% of Viral Glass-Skin Videos Had a Misleading Claim" (EADV 2026, study cited only) | myth vs fact (claims audit, experiment) |
-| Fri Dec 18 | 12:15 YT+IG | g1218_winterbarrier "Winter Skin Barrier in 3 Steps: What the Label Needs" (extends P2) | label word |
-| Sat Dec 19 | 12:15 YT+IG | g1219_whitecast "Why Mineral Sunscreen Looks Ashy on Deeper Skin" (demographic expansion) | label word |
-| Sun Dec 20 | 12:15 YT+IG | **open**: PDRN part 2 if Dec 2 beats the median, otherwise the Vaseline melasma label decode (see below) | |
-Dec 16-17: the 5/week cadence skips them (launch Shorts at 12:15).
+## Same-day price checks (guardrail)
+The cycle on each date verifies the on-screen prices before 12:15 PM CT. If a regular (non-sale) price is off by more than
+~10%, reschedule or skip the Short (`folio.approve`) and log it.
+- Thu Dec 3 `g1203_lamer`: La Mer 1 oz $200 (Sephora), NIVEA Creme 13.5 oz $9.99 (Target).
+- Fri Dec 4 `g1204_bader`: Augustinus Bader The Rich Cream 50 ml $315 (Dermstore).
+- Sat Dec 5 `g1205_goodgenes`: Good Genes $85, The Ordinary Lactic Acid $12.20.
+- Mon Dec 7 long video 1 + Tue Dec 8 / Wed Dec 9 cuts: SkinCeuticals C E Ferulic $185, Timeless $28; $46 vs $7 a month.
+- Tue Dec 8 `g1208_b5gel` ($95 vs $9.90), Wed Dec 9 `g1209_protini`, Fri Dec 11 `g1211_niacinamide` ($53 vs $6),
+  Sat Dec 12 `g1212_cfirma` ($79), Mon Dec 14 `g1214_marula` ($72 vs $11), Tue Dec 15 `g1215_retinol` ($102 vs $9.90),
+  Wed Dec 16 `g1216_bumbum` ($48), Fri Dec 18 `g1218_framboos` ($90 vs $13.50), Sat Dec 19 `g1219_dewdrops` ($36).
+- Sun Dec 20 `g1220_clean`: no prices (ingredient-list counts: Sephora 50+, Whole Foods 240+, Credo 2,700+; checked Dec 2).
 
-## Mix rule (from the brief)
-About 60% proven winners, 30% expansions, 10% bold experiments. Until Dec 6 there is no winner data, so the
-queue rotates all 5 formats (price-per-ml duel, label word decoded, viral ingredient check, myth vs fact, is it worth it?).
-On Sun Dec 6 the weekly report picks the best format, and it takes 4 of 7 slots from Dec 6.
-
-## Research: this week (Nov 29), adapted ideas for the next scripts (after a top-up)
+## Research archive (Nov 29 - Dec 1)
 1. **Glass skin claims check** (experiment: claims-audit format). A study presented at EADV 2026 found 95% of the
    most-viewed glass-skin TikToks carried at least one potentially misleading claim. Angle: "3 claims to ignore in a glass-skin video".
    Cite the study, not the creators. Never show their footage. Sources: personalcareinsights.com, newbeauty.com coverage, plus the EADV abstract (verify before writing).
@@ -66,15 +68,6 @@ On Sun Dec 6 the weekly report picks the best format, and it takes 4 of 7 slots 
 5. **Skin flooding vs. skin cycling** (myth vs fact, 2026 trends that are still searched).
 6. `g1214_snail` (snail mucin): narrated with the local voice Dec 1, scheduled Dec 14.
 7. Later demographics (30% expansion): deeper skin tones and SPF white cast, men 35+, 40+ retinoids, sensitive skin, budget seekers.
-
-## Same-day price checks (guardrail: prices checked the day they post)
-The cycle on each date verifies the on-screen prices before 12:15 PM CT. If a price is off by more than ~10% at the
-regular (non-sale) price, reschedule or skip the Short (`folio.approve`) and log it.
-- Fri Dec 4 `g1204_lamer_nivea`: La Mer ~$200, Nivea ~$10.
-- Sat Dec 5 `g1205_bader`: Augustinus Bader Rich Cream ~$300.
-- Tue Dec 8 / Wed Dec 9 `ff-v1-s1`, `ff-v1-s2`: SkinCeuticals C E Ferulic $185, Timeless $28.
-- Fri Dec 11 `g1211_goodgenes`: Sunday Riley Good Genes 30 ml $85, The Ordinary Lactic Acid 30 ml $9.20.
-- Mon Dec 7 long video 1 (same C E Ferulic / Timeless prices).
 
 ## Research: Mon Nov 30 additions
 - **Cyber Week "is the sale real?"** (price-per-ml format, seasonal, today is Cyber Monday). Brand-site sales such as Drunk Elephant's sitewide 30% off: show the per-ml price at list vs sale vs the drugstore equivalent. Short shelf life: only useful through ~Dec 7, and only if a top-up arrives.

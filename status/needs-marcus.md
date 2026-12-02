@@ -10,9 +10,6 @@
 - Thanks for the $25 top-up. Every Short is Deanne again. HeyGen retired its old video endpoint today, so narration now uses HeyGen's text-to-speech (same Deanne voice_id), at **under $0.01 per Short** instead of ~$0.43. The wallet is $25.20, which covers months of Shorts.
 - **Please listen to one Short** (e.g. `/srv/folio/work/shorts/FF_Short_g1203_lamer.mp4`, Dec 3). The pitch measures the same as the old Deanne narrations, but a machine can't judge warmth.
 
-## Connect TikTok in Upload-Post (sign-in) (added Nov 29 2026)
-- TikTok is not connected, so every Short currently goes to YouTube and Instagram only. Once you connect TikTok in Upload-Post (profile `formulafolio`), it gets added to every post automatically.
-
 ## beehiiv access for The Weekly Edit (added Nov 30 2026)
 - The brief says to draft each issue on Thursday and schedule it for Monday 11:00 AM CT. Issue #1 (Mon Dec 7) is already scheduled in beehiiv (Claude, Nov 30). Option B starts with the Dec 14 issue: I write it to status/weekly-edit-2026-12-14.md on Thu Dec 10.
 - There is no beehiiv API key on the server, so the autopilot can't create or schedule the issue.

@@ -32,8 +32,8 @@ Upload-Post **`cover_image`**: binary JPEG, max 8 MB, Instagram section of the u
 Both were re-rendered from the existing narration (no new spend). Each has a hook, 7 of 11 (P1) and 9 of 13 (P2) beats are v_ clips, and each has a cover. Both passed QA.
 P2 keeps Marcus's earlier approval of the "Clinically proven" narration flag, because it is the same audio he approved.
 <!-- refresh-urls -->
-- P2 refresh (`ff-p2r`), Instagram only, 2026-11-30 12:15 CT: **https://www.instagram.com/reel/DgYCDatht9e/** - replaces the old Reel https://www.instagram.com/reel/DgLJr9zOMU7/ (Claude removes the old one by hand)
-- P1 refresh (`ff-p1r`), Instagram only, 2026-11-30 19:15 CT: **https://www.instagram.com/reel/DgYxvWnqmoF/** - replaces the old Reel https://www.instagram.com/reel/DgQTRXLBRV-/ (Claude removes the old one by hand)
+- P2 refresh (`ff-p2r`), Instagram only, 2026-11-30 12:15 CT: **https://www.instagram.com/reel/DgYCDatht9e/** - replaces the old Reel https://www.instagram.com/reel/DgLJr9zOMU7/ (removed Dec 1 2026; no longer tracked)
+- P1 refresh (`ff-p1r`), Instagram only, 2026-11-30 19:15 CT: **https://www.instagram.com/reel/DgYxvWnqmoF/** - replaces the old Reel https://www.instagram.com/reel/DgQTRXLBRV-/ (removed Dec 1 2026; no longer tracked)
 <!-- /refresh-urls -->
 The new Instagram URLs fill in here automatically after the 9 PM CT stats run on Nov 30. Then Claude removes the two old Reels by hand.
 
