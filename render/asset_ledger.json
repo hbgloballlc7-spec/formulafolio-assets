@@ -2,17 +2,6 @@
  "rule": "no image, clip or layout variant repeats within 14 days on any platform",
  "entries": [
   {
-   "short": "v3_pdrn",
-   "date": "2026-12-13",
-   "status": "preview",
-   "layout": "A",
-   "variant": "A1",
-   "assets": [
-    "products/medicube-pdrnserum/packshot.png",
-    "products/rejuran-turnoverampoule/packshot.png"
-   ]
-  },
-  {
    "short": "v3_bader_receipt",
    "date": "2026-12-04",
    "status": "scheduled",
@@ -21,17 +10,6 @@
    "assets": [
     "products/augustinusbader-richcream/packshot.png",
     "products/theordinary-squalane/packshot.png"
-   ]
-  },
-  {
-   "short": "v3_protini_ordinary",
-   "date": "2026-12-05",
-   "status": "preview",
-   "layout": "C",
-   "variant": "C1",
-   "assets": [
-    "products/drunkelephant-protini/packshot.png",
-    "products/theordinary-multipeptide-ha/packshot.png"
    ]
   },
   {
@@ -56,6 +34,28 @@
     "products/lamer-cremedelamer/listing.png",
     "products/lamer-cremedelamer/packshot.png",
     "products/nivea-creme/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_protini_ordinary",
+   "date": "2026-12-05",
+   "status": "scheduled",
+   "layout": "C",
+   "variant": "C1",
+   "assets": [
+    "products/drunkelephant-protini/packshot.png",
+    "products/theordinary-multipeptide-ha/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_pdrn",
+   "date": "2026-12-13",
+   "status": "scheduled",
+   "layout": "A",
+   "variant": "A2",
+   "assets": [
+    "products/medicube-pdrnserum/packshot.png",
+    "products/rejuran-turnoverampoule/packshot.png"
    ]
   }
  ]

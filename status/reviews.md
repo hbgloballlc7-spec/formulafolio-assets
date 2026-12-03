@@ -292,3 +292,12 @@ Separate `claude -p` reviewer run per render (directive 2026-12-03 §4). Checkli
 - fix: At 12 s the ingredient panel is mostly an empty dark box under one row. Start it with all four La Mer rows ghosted at low opacity, or size the panel to its content, so it doesn't look unfinished.
 - fix: The ingredient table stays on one composition from 12 s to 20 s. Add one cut in the middle, such as a quick push-in on the real Nivea jar's back label when 'Nivea, after water' is spoken at about 16 s, so the real product stays the star in that stretch.
 - fix: The 22 s frame works. To strengthen the payoff, add a small line under 'ALGAE EXTRACT' saying it is La Mer's 'Miracle Broth'. That way the final question is about a named, real ingredient and doesn't read as a dupe-video cliché.
+
+## 2026-12-03 15:13 CT · v3_protini_ordinary · layout C (prev layout B (v3_bader_receipt, 2026-12-04)) · **9/10 PASS**
+- File: `v3_protini_ordinary.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:0 8:1 9:1 10:1
+- #7: The main captions on the cover measure about 64 px or more. Several secondary lines look smaller on the sheet, roughly 45–55 px at 1080 width: the 'Protini Polypeptide Cream / $72 · 50 ml' subheads (8–12 s), 'Multi-Peptide + HA Serum / $19.90 · 30 ml' (14 s), 'Peptides work in tiny amounts' (18 s), the ingredient names on 'They share 2' (16 s), and 'Tell me below / CREAM VS SERUM' (24 s). I couldn't measure the full-size frames, so I can't confirm 64 px, which scores 0. The legal footer was not counted.
+- fix: Make every non-footer line at least 64 px, especially the product subheads, 'Peptides work in tiny amounts' and the end CTA, or cut words so they fit at that size.
+- fix: Change the 8–12 s x-ray section so it isn't just a small jar above a scrolling list: zoom into the Protini label for the INCI scroll, or flash peptide rows #10/#17/#18 as they're named.
+- fix: Make the 16 s 'They share 2' frame easier to read: label the columns 'PROTINI' and 'ORDINARY' above the #18/#6 and #17/#7 rank numbers.
+- fix: End on one clear question instead of two: drop 'CREAM VS SERUM' and leave 'Is Protini worth 2× per ml?' with 'Tell me below'.
+- fix: Show the price-per-ml numbers on the 22 s frame ($1.44/ml vs $0.66/ml) so the 2× claim can be checked on screen.
