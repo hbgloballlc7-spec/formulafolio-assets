@@ -1,13 +1,14 @@
 # Formula Folio living plan
-_Last updated: Wed Dec 2 2026, ~6:30 AM CT (autopilot). The Dec 1 reset (kit-repo/directives/2026-12-01-reset.md) overrides older parts of this plan._
+_Last updated: Thu Dec 3 2026, ~6:20 AM CT (autopilot). The Dec 1 reset (kit-repo/directives/2026-12-01-reset.md) overrides older parts of this plan._
 
 ## Where we are
-- Live since the reset: "Hypoallergenic" (Dec 1) on YouTube, Instagram and TikTok. TikTok gave it 80 views (6% viewed),
-  Instagram 9 views (71% swipe-away, 18% viewed), YouTube 0 so far. Followers: 0 on every platform. No viewer comments yet.
-- The two old Reels (P1/P2 v4) were deleted Dec 1 and are no longer tracked. The refreshed Reels DgYCDatht9e (P2) and DgYxvWnqmoF (P1) stay.
+- Live since the reset: "Hypoallergenic" (Dec 1) and "PDRN salmon DNA" (Dec 2) on YouTube, Instagram and TikTok, plus the
+  "reverses 10 years" cut (Dec 2, 7:15 PM YouTube). TikTok is our only real reach: 95 and 92 views (10% and 14% viewed).
+  Instagram: 14 and 4 views (67% / 100% swipe-away). YouTube: 4, 0 and 2 views. Followers: 0 everywhere. No viewer comments yet.
+- PDRN beat Hypoallergenic on TikTok % viewed (14% vs 10%) but is nowhere near the bar, so no PDRN part 2 yet.
 - Bar this month: swipe-away < 50%, average viewed > 60%. Nothing has beaten it yet. The opening still loses most people.
 - Queue: daily 12:15 PM CT Shorts rendered, QA-passed and scheduled **through Sun Dec 20** (18 days ahead). Second
-  YouTube Short at 7:15 PM CT = cuts of long videos 1/2, 10 in the queue. Long video 1 posts Mon Dec 7, long video 2 Mon Dec 14.
+  YouTube Short at 7:15 PM CT = cuts of long videos 1/2, 11 in the queue (Dec 3: added "Tested on which skin tones?" Sun Dec 6 and "'Up to' = best case" Fri Dec 11; open 7:15 slots left: Dec 12-14, 18-19). Long video 1 posts Mon Dec 7, long video 2 Mon Dec 14.
 - TikTok: connected (API check Dec 2). Exactly **one TikTok a day, on the 12:15 Short** (first 7 days: Dec 1-7; kept at 1/day after that
   until the data says otherwise). The bot's backfill now moves the TikTok slot back to the 12:15 Short if an evening cut took it.
 - Voice: Deanne (HeyGen v3 TTS) for everything, under $0.01 per Short. Wallet $25.20. Kokoro is the emergency fallback only.
@@ -49,7 +50,7 @@ real mishearings were re-rendered from cached narration ($0).
 ## Same-day price checks (guardrail)
 The cycle on each date verifies the on-screen prices before 12:15 PM CT. If a regular (non-sale) price is off by more than
 ~10%, reschedule or skip the Short (`folio.approve`) and log it.
-- Thu Dec 3 `g1203_lamer`: La Mer 1 oz $200 (Sephora), NIVEA Creme 13.5 oz $9.99 (Target).
+- Thu Dec 3 `g1203_lamer`: La Mer 1 oz $200 (Sephora), NIVEA Creme 13.5 oz $9.99 (Target). **Checked Dec 3: OK** (La Mer 1 oz $200 list at Macy's and Target, Target sale $149; Sephora page blocks automated reads. Nivea $9.99 at Target.)
 - Fri Dec 4 `g1204_bader`: Augustinus Bader The Rich Cream 50 ml $315 (Dermstore).
 - Sat Dec 5 `g1205_goodgenes`: Good Genes $85, The Ordinary Lactic Acid $12.20.
 - Mon Dec 7 long video 1 + Tue Dec 8 / Wed Dec 9 cuts: SkinCeuticals C E Ferulic $185, Timeless $28; $46 vs $7 a month.
@@ -57,6 +58,15 @@ The cycle on each date verifies the on-screen prices before 12:15 PM CT. If a re
   Sat Dec 12 `g1212_cfirma` ($79), Mon Dec 14 `g1214_marula` ($72 vs $11), Tue Dec 15 `g1215_retinol` ($102 vs $9.90),
   Wed Dec 16 `g1216_bumbum` ($48), Fri Dec 18 `g1218_framboos` ($90 vs $13.50), Sat Dec 19 `g1219_dewdrops` ($36).
 - Sun Dec 20 `g1220_clean`: no prices (ingredient-list counts: Sephora 50+, Whole Foods 240+, Credo 2,700+; checked Dec 2).
+
+## Research: Thu Dec 3
+- **Bemotrizinol, the first new US sunscreen filter since the late 1990s** (regulatory + SPF format, expands P2/winter-SPF idea).
+  FDA final order OTC000039 (June 10 2026) adds bemotrizinol up to 6% to the OTC sunscreen monograph; effective Aug 9 2026;
+  DSM-Firmenich has 18 months' exclusivity. Angle: "Why US sunscreens lagged Europe for 20 years, and what changed." Before scripting,
+  find which US products actually carry it now (none confirmed today). Sources: fda.gov press release "FDA expands sunscreen options
+  for first time in 20 years"; Federal Register 2026-11578; Venable LLP summary (June 2026).
+- MoCRA: the final mandatory-recall guidance (Oct 22 2026) is still the latest FDA action. Fragrance-allergen and GMP rules are still not issued. Nothing Short-worthy this week.
+- TikTok trend roundups for early December still lead with barrier-first 3-step routines, PDRN, ectoin and K-beauty. Nothing new beats the topics already queued.
 
 ## Research archive (Nov 29 - Dec 1)
 1. **Glass skin claims check** (experiment: claims-audit format). A study presented at EADV 2026 found 95% of the
