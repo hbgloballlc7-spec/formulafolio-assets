@@ -23,6 +23,9 @@ How to make a V3 Short (one per day, nearest day first, no two layouts in a row,
 _Last updated: Thu Dec 3 2026, ~6:20 AM CT (autopilot). The Dec 1 reset (kit-repo/directives/2026-12-01-reset.md) overrides older parts of this plan._
 
 
+## Remakes live: note it in growth.md
+- Hypoallergenic remake posts Sun Dec 6 12:15; PDRN remake Sat Dec 13 12:15. After each posts, add a line to status/growth.md ("remake live: <urls>") so Claude can delete the old V2 posts by hand.
+
 ## Next V3 to build: Mon Dec 7, layout E tier list (skip the day if it isn't 9/10 + #6 + #10 by the morning)
 - Test (stated on screen): the vitamin C + vitamin E + ferulic trio, per dollar.
 - Captured: SkinCeuticals C E Ferulic, Dermstore $185 / 30 ml ($6.17/ml), INCI: Ascorbic Acid #3, Tocopherol #7, Ferulic #10

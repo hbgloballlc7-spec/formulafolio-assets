@@ -2,18 +2,6 @@
  "rule": "no image, clip or layout variant repeats within 14 days on any platform",
  "entries": [
   {
-   "short": "v3_hypoallergenic",
-   "date": "2026-12-06",
-   "status": "preview",
-   "layout": "D",
-   "variant": "D1",
-   "assets": [
-    "products/cerave-moisturizingcream/packshot.png",
-    "products/clinique-ddml/packshot.png",
-    "products/vanicream-moisturizingcream/packshot.png"
-   ]
-  },
-  {
    "short": "v3_pdrn",
    "date": "2026-12-13",
    "status": "preview",
@@ -44,6 +32,30 @@
    "assets": [
     "products/drunkelephant-protini/packshot.png",
     "products/theordinary-multipeptide-ha/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_hypoallergenic",
+   "date": "2026-12-06",
+   "status": "scheduled",
+   "layout": "D",
+   "variant": "D1",
+   "assets": [
+    "products/cerave-moisturizingcream/packshot.png",
+    "products/clinique-ddml/packshot.png",
+    "products/vanicream-moisturizingcream/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_lamer_nivea",
+   "date": "2026-12-08",
+   "status": "scheduled",
+   "layout": "A",
+   "variant": "A1",
+   "assets": [
+    "products/lamer-cremedelamer/listing.png",
+    "products/lamer-cremedelamer/packshot.png",
+    "products/nivea-creme/packshot.png"
    ]
   }
  ]
