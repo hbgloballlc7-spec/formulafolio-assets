@@ -49,3 +49,18 @@ He will rarely check in. Run the channel like a top-tier media operator.
 - Never enter passwords, payment details or identity documents. Never accept new terms. Sign-ins and identity checks belong to Marcus; list them in status/needs-marcus.md.
 - Do not engage-bait with false claims, buy followers, follow/unfollow churn, or use comment pods. Only grow in ways that keep the accounts safe.
 - If a post draws a legal or brand complaint, take it down, log it in needs-marcus.md, and stop that topic.
+
+## Permanent quality standard (Marcus approved V3 on Dec 3 2026: "100% better... keep it ongoing")
+- **V3 is the only standard, forever.** Every Short follows these rules:
+  - Real recognizable products and brand names are the star from frame 0.
+  - No stock images, no generic b-roll.
+  - No layout+composition or asset repeats within 14 days.
+  - Something changes every 1–1.5 s, including the middle.
+  - Text is 64 px or larger.
+  - It must pass the separate reviewer agent at 9/10 or above, AND on #6 (motion) AND #10 (an editor would share it).
+- If it doesn't pass, it doesn't post. Skipping a day beats posting something run-of-the-mill. Never go back to V2 or the house style.
+- **Innovation loop.** The reviewer gate keeps the floor; this keeps the ceiling rising.
+  - Every week, ship at least 1 new format experiment built on the V3 framework. Examples: a new layout F/G (a "blind test" reveal, a "price drop tracker", a "dupe court" verdict, a "what $X buys" stack, a "label lie detector"), a new series, a new hook style, a new demographic angle.
+  - Score each experiment against the scorecard. Winners become permanent layouts. Losers get dropped after 3 tries.
+  - Re-check the review checklist every Sunday and raise the bar wherever every post now passes easily.
+- **Trend radar daily.** Watch what skincare products are being searched and talked about right now (TikTok/YouTube search, retailer bestsellers, launches, viral claims). Turn the best into brand-led V3 Shorts within 48 h.
