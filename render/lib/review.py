@@ -43,7 +43,7 @@ Checklist:
 
 Reply with ONLY one JSON object, no prose before or after:
 {{"scores": {{"1": 0|1, ..., "10": 0|1}}, "total": N, "notes": {{"<item>": "<why, for every 0>"}},
- "fixes": ["<concrete change that would raise the score>", ...], "verdict": "pass" if total >= 9 else "block"}}"""
+ "fixes": ["<concrete change that would raise the score>", ...], "verdict": "pass" if total >= 9 and items 6 and 10 are both 1, else "block"}}"""
 
 NAMES = {'A': 'VS Duel', 'B': 'Receipt', 'C': 'Ingredient X-ray', 'D': 'Fine-print zoom', 'E': 'Tier list'}
 
@@ -61,7 +61,8 @@ def run(key, video, spec, sheet, prev, ledger, extra=None, timeout=900):
     res['scores'] = {k: int(v) for k, v in res['scores'].items() if str(k).isdigit() and 1 <= int(k) <= 10}
     if len(res['scores']) != 10: raise RuntimeError(f"reviewer scored {len(res['scores'])} items, want 10")
     res['total'] = sum(res['scores'].values())
-    res['verdict'] = 'pass' if res['total'] >= 9 else 'block'
+    # go directive (2026-12-03-v3-go.md): 9/10 AND #6 (motion) AND #10 (editor would share) must pass
+    res['verdict'] = 'pass' if res['total'] >= 9 and res['scores'].get('6') == 1 and res['scores'].get('10') == 1 else 'block'
     return res
 
 
