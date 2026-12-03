@@ -585,37 +585,31 @@ def layout_C(spec, tl):
     tl.fx(S(7) - 0.05, 'whoosh'); tl.fx(end - 0.2, 'ding', 0.6)
 
     def ilist(im, t, P_, t0, t1, side_x, title_col):
-        """the real INCI list on dark, the real product large + darkened behind it; a scan line rides to the row being
-        spoken, that row scales up, earlier rows dim; the product pushes in a step on every row (framing changes)."""
+        """the real product at full size on top (pushing in a step per row); the real INCI list on a solid panel below,
+        a 5-row window that scrolls as rows are spoken, the current row big, read rows in cream."""
         items = P_['ingredients'][:P_['hit'] + 2]; n = P_['hit']; hit_t = P_['hit_t']
         times = []
         for k in range(len(items)):
             if k < n - 1: times.append(t0 + 0.2 + (hit_t - 0.5 - t0 - 0.2) * k / max(1, n - 2))
             elif k == n - 1: times.append(hit_t)
             else: times.append(hit_t + 0.6 + 0.3 * (k - n))
-        shown = [k for k in range(len(items)) if t >= times[k]]; cur = shown[-1] if shown else -1
-        step = len(shown); px = 830 if side_x < 500 else 250
-        h = fh(P_['slug'], 620, 1300) * (1 + 0.035 * step + 0.02 * math.sin(t * 2))
-        place(im, P_['slug'], px + (12 * step if side_x < 500 else -12 * step), 860, h, a=0.28, shadow=False)
-        text(im, P_['brand'].upper(), W / 2, 120, fit(P_['brand'].upper(), 96, 1000), WHITE)
-        text(im, P_.get('tag', P_['price']), W / 2, 220, 64, AMBER, 'sans:Bold')
-        rowh = min(100, (CAP_TOP - 360) // len(items)); y0 = 360 + rowh / 2
-        if cur >= 0:                                   # scan line glides to the current row
-            yc = y0 + cur * rowh; yp = y0 + max(0, cur - 1) * rowh; yl = yp + (yc - yp) * ease(clamp((t - times[cur]) / 0.25))
-            ImageDraw.Draw(im).rectangle((40, yl + rowh / 2 - 4, W - 40, yl + rowh / 2 + 2), fill=AMBER + (200,))
-        for k in shown:
-            y = y0 + k * rowh; is_hit = k == n - 1; is_cur = k == cur
+        shown = [k for k in range(len(items)) if t >= times[k]]; cur = shown[-1] if shown else -1; step = len(shown)
+        place(im, P_['slug'], W / 2 + (1 if step % 2 else -1) * 30, 560, fh(P_['slug'], 700, 540) * (1 + 0.03 * step))
+        text(im, P_['brand'].upper(), W / 2, 80, fit(P_['brand'].upper(), 84, 1000), WHITE)
+        text(im, P_.get('tag', P_['price']), W / 2, 165, fit(P_.get('tag', P_['price']), 64, 1000, 'sans:Bold'), AMBER, 'sans:Bold')
+        py0, py1, RH = 880, 1470, 112
+        ImageDraw.Draw(im).rounded_rectangle((30, py0, W - 30, py1), radius=28, fill=(28, 31, 34, 250))
+        win = shown[-5:]
+        for j, k in enumerate(win):
+            y = py0 + 60 + j * RH; is_hit = k == n - 1; is_cur = k == cur
             nm = P_.get('short', {}).get(str(k + 1), items[k])
-            a = 1.0 if (is_cur or is_hit) else 0.42
-            sc = 1 + 0.18 * (1 - P(t, times[k], 0.3)) if is_cur else 1
-            col = OX if is_hit else (WHITE if is_cur else (220, 216, 206))
-            if is_hit:
-                ImageDraw.Draw(im).rounded_rectangle((60, y - rowh / 2 + 4, W - 60, y + rowh / 2 - 4), radius=16, fill=(246, 224, 192, 245))
-            text(im, f"{k + 1}", 150, y, 72 if is_hit else 64, col if is_hit else AMBER, 'bod:700-normal', a=a, anchor='r', scale=sc)
-            text(im, nm, 190, y, fit(nm, 72 if is_hit else 64, 820, 'bod:700-normal'), INK if is_hit else col, 'bod:700-normal', a=a, anchor='l', scale=sc)
-            if is_hit:
-                ring(im, (110, y - 44, 165, y + 44), t, times[k] + 0.25, OX, 9)
-                stamp(im, f"#{n}", 900, y - 120, 130, t, times[k] + 0.4, OX, rot=-8)
+            sc = 1 + 0.12 * (1 - P(t, times[k], 0.3)) if is_cur else 1
+            if is_hit: ImageDraw.Draw(im).rounded_rectangle((50, y - 50, W - 50, y + 50), radius=16, fill=(246, 224, 192, 255))
+            elif is_cur: ImageDraw.Draw(im).rectangle((50, y + 44, 50 + (W - 100) * ease(clamp((t - times[k]) / 0.3)), y + 49), fill=AMBER + (255,))
+            col = OX if is_hit else ((255, 255, 252) if is_cur else (214, 208, 196))
+            text(im, f"{k + 1}", 140, y, 72, OX if is_hit else AMBER, 'bod:700-normal', anchor='r', scale=sc)
+            text(im, nm, 180, y, fit(nm, 72, 700 if is_hit else 860, 'bod:700-normal'), INK if is_hit else col, 'bod:700-normal', anchor='l', scale=sc)
+            if is_hit: stamp(im, f"#{n}", 960, y, 84, t, times[k] + 0.3, OX, rot=-6)
 
     t_o = tl.word(r'^the$|^ordinary', 1.2, 2.4, before=S(1)); tl.fx(t_o, 'slam', 0.8); tl.fx(t_o + 1.1, 'whoosh', 0.7); tl.fx(1.15, 'slam', 0.7)
     t_sh = S(5); t_pm = S(6) + 0.9
@@ -635,15 +629,15 @@ def layout_C(spec, tl):
         if t < S(1):                                         # ---- cold open / back to both: prices from frame 0
             im = bg(t, True); z = 1 + 0.05 * t; po = 0
             pl = 0.1 * (1 - P(t, 1.0, 0.3)) if t >= 1.0 else 0
-            place(im, L['slug'], 290, 830, fh(L['slug'], 440, 520) * z * (1 + pl))
-            place(im, R['slug'], 810, 840, fh(R['slug'], 380, 600) * z, rot=-3)
+            place(im, L['slug'], 290, 790, fh(L['slug'], 420, 460) * z * (1 + pl))
+            place(im, R['slug'], 810, 800, fh(R['slug'], 360, 540) * z, rot=-3)
             text(im, L['brand'].upper(), W / 2, 200, fit(L['brand'].upper(), 130, 1000), WHITE, scale=1 + 0.06 * (1 - P(t, 0, 0.3)), a=1 - 0.3 * po)
             sticker(im, L['price'], 280, 350, 84, t, -1, OX, rot=-6)
             text(im, R['brand'].upper(), W / 2, 1290, fit(R['brand'].upper(), 130, 1000), WHITE, scale=(1 + 0.1 * (1 - P(t, t_o, 0.3))) if t >= t_o else 1)
             sticker(im, R['price'], 800, 1430, 84 if t < t_o else 96, t, -1 if t < t_o else t_o, TEAL, rot=6)
             if t >= 0.35: ImageDraw.Draw(im).ellipse((620 - 70, 980 - 70, 620 + 70, 980 + 70), fill=INK + (255,), outline=AMBER + (255,), width=5)
             slam(im, 'vs', 620, 970, 106, AMBER, t, 0.35, 'bod:600-italic')
-            if t > t_o + 0.9: stamp(im, 'PEPTIDES?', W / 2, 1160, 76, t, t_o + 0.9, AMBER, rot=-4)
+            if t > t_o + 0.9: stamp(im, 'PEPTIDES?', W / 2, 1120, 72, t, t_o + 0.9, AMBER, rot=-3)
             footer(im, spec['credit'], True); return im
         if t < S(2):                                         # ---- x-ray sweep
             t0 = S(1); im = bg(t, True)
@@ -660,11 +654,6 @@ def layout_C(spec, tl):
             footer(im, spec['credit'], False); return im
         if t < t_sh:                                         # ---- right list, Protini's #10 stays pinned as proof
             im = bg(t, True); ilist(im, t, R, S(4), S(4) + 1.2, 1000, INK)
-            pa = P(t, S(4) + 0.1, 0.3); y = 1290                    # Protini's first-peptide row stays on screen as proof
-            ImageDraw.Draw(im).rounded_rectangle((40, y - 120, W - 40, y + 110), radius=22, fill=(246, 224, 192, int(255 * pa)), outline=OX + (int(255 * pa),), width=5)
-            text(im, f"PROTINI'S 1ST PEPTIDE: #{L['hit']}", W / 2, y - 50, fit(f"PROTINI'S 1ST PEPTIDE: #{L['hit']}", 68, 960, 'sans:Bold'), OX, 'sans:Bold', a=pa)
-            nm = L.get('short', {}).get(str(L['hit']), L['ingredients'][L['hit'] - 1])
-            text(im, nm, W / 2, y + 45, 68, INK, 'sans:Bold', a=pa)
             footer(im, spec['credit'], False); return im
         if t < t_pm:                                         # ---- shared peptides, linked
             t0 = t_sh; im = bg(t, True)

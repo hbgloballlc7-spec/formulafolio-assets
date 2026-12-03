@@ -2,9 +2,32 @@
  "rule": "no image, clip or layout variant repeats within 14 days on any platform",
  "entries": [
   {
+   "short": "v3_hypoallergenic",
+   "date": "2026-12-06",
+   "status": "preview",
+   "layout": "D",
+   "variant": "D1",
+   "assets": [
+    "products/cerave-moisturizingcream/packshot.png",
+    "products/clinique-ddml/packshot.png",
+    "products/vanicream-moisturizingcream/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_pdrn",
+   "date": "2026-12-13",
+   "status": "preview",
+   "layout": "A",
+   "variant": "A1",
+   "assets": [
+    "products/medicube-pdrnserum/packshot.png",
+    "products/rejuran-turnoverampoule/packshot.png"
+   ]
+  },
+  {
    "short": "v3_bader_receipt",
    "date": "2026-12-04",
-   "status": "preview",
+   "status": "scheduled",
    "layout": "B",
    "variant": "B1",
    "assets": [
@@ -21,29 +44,6 @@
    "assets": [
     "products/drunkelephant-protini/packshot.png",
     "products/theordinary-multipeptide-ha/packshot.png"
-   ]
-  },
-  {
-   "short": "v3_hypoallergenic",
-   "date": "2026-12-06",
-   "status": "preview",
-   "layout": "D",
-   "variant": "D1",
-   "assets": [
-    "products/cerave-moisturizingcream/packshot.png",
-    "products/clinique-ddml/packshot.png",
-    "products/vanicream-moisturizingcream/packshot.png"
-   ]
-  },
-  {
-   "short": "v3_pdrn",
-   "date": "2026-12-07",
-   "status": "preview",
-   "layout": "A",
-   "variant": "A1",
-   "assets": [
-    "products/medicube-pdrnserum/packshot.png",
-    "products/rejuran-turnoverampoule/packshot.png"
    ]
   }
  ]
