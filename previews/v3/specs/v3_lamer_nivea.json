@@ -1,0 +1,89 @@
+{
+ "layout": "A",
+ "title": "La Mer $200 vs Nivea $10: Same 3 Ingredients After the First",
+ "sents": [
+  "La Mer, two hundred dollars. Nivea, ten.",
+  "One ounce of Crème de la Mer: two hundred.",
+  "Thirteen and a half ounces of Nivea: nine ninety-nine.",
+  "Two hundred an ounce, versus seventy-four cents.",
+  "Now flip the jars.",
+  "La Mer, after algae extract: mineral oil, petrolatum, glycerin.",
+  "Nivea, after water: mineral oil, petrolatum, glycerin.",
+  "Same three, same order.",
+  "The extra money buys the algae.",
+  "Worth two hundred to you?"
+ ],
+ "credit": "Product images: Bluemercury · NIVEA USA, captured Dec 3 2026",
+ "left": {
+  "slug": "lamer-cremedelamer",
+  "brand": "LA MER",
+  "name": "Crème de la Mer",
+  "size": "1 oz",
+  "price": "$200",
+  "price_full": "$200",
+  "per": 200.0,
+  "per_fmt": "${:,.2f}/oz",
+  "proof": [
+   1530,
+   690,
+   2130,
+   840
+  ],
+  "credit_hero": "Image + price: Bluemercury, captured Dec 3 2026"
+ },
+ "right": {
+  "slug": "nivea-creme",
+  "brand": "NIVEA",
+  "name": "Nivea Creme",
+  "size": "13.5 oz",
+  "price": "$10",
+  "price_full": "$9.99",
+  "per": 0.74,
+  "per_fmt": "${:,.2f}/oz",
+  "credit_hero": "Image: NIVEA USA, captured Dec 3 2026 · Price: Target, Dec 3 2026",
+  "note": "13.5 oz vs 1 oz"
+ },
+ "ratio": "270× THE PRICE",
+ "rows": [
+  [
+   "Algae extract",
+   "Water"
+  ],
+  [
+   "Mineral oil",
+   "Mineral oil"
+  ],
+  [
+   "Petrolatum",
+   "Petrolatum"
+  ],
+  [
+   "Glycerin",
+   "Glycerin"
+  ]
+ ],
+ "same_stamp": "SAME 3 · SAME ORDER",
+ "buys_kicker": "THE EXTRA $190 BUYS",
+ "buys": "ALGAE EXTRACT",
+ "question": "Worth $200 | to you?",
+ "caps": [
+  "La Mer, $200. Nivea, $10.",
+  "1 oz of Crème de la Mer: $200.",
+  "13.5 oz of Nivea: $9.99.",
+  "$200 an ounce, vs 74 cents.",
+  "Now flip the jars.",
+  "La Mer, after algae extract: mineral oil, petrolatum, glycerin.",
+  "Nivea, after water: mineral oil, petrolatum, glycerin.",
+  "Same three, same order.",
+  "The extra money buys the algae.",
+  "Worth $200 to you?"
+ ],
+ "keep": [
+  "Crème de la Mer",
+  "La Mer",
+  "mineral oil",
+  "algae extract"
+ ],
+ "cold_stamp": "SAME BASE?",
+ "review_notes": "The NIVEA Creme jar really prints NIVEA several times around its rim; the packshot is NIVEA USA's own product photo, not a cutout error. Both images are the retailers'/brand's real product photos captured Dec 3 2026. The small footer lines are legal credits (product image source, education disclaimer), not content text."
+}

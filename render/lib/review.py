@@ -1,0 +1,90 @@
+"""V3 creative review gate (directive 2026-12-03 §4): a separate `claude -p` run with no memory of making the
+Short scores the contact sheet (0.3 s, 1 s, then every 2 s) + the script against the 10-point checklist.
+Anything below 9/10 is blocked. Scores are appended to status/reviews.md.
+
+  python review.py --key K --video V --spec S --sheet contact.jpg --prev-layout B [--ledger-ok yes|no: detail]
+exit 0 = pass (>= 9), 1 = blocked, 2 = reviewer error."""
+import argparse, datetime, json, os, re, subprocess, sys
+
+KIT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+REPO = os.path.dirname(KIT)
+REVIEWS = os.path.join(REPO, 'status', 'reviews.md')
+CLAUDE = os.environ.get('CLAUDE_BIN', '/home/hb/.local/bin/claude')
+
+CHECKLIST = """1. A real recognizable product is in the first frame.
+2. Brand names appear in the first frame and the first spoken words.
+3. No stock-looking imagery.
+4. Layout differs from the previous post.
+5. No asset reused within 14 days.
+6. Something changes every <=1.5 s.
+7. Text is legible on a phone (min 64 px on a 1080x1920 frame).
+8. Captions are spelled correctly.
+9. A clear payoff and a question at the end.
+10. Would a beauty editor share this?"""
+
+PROMPT = """You are an independent creative reviewer for The Formula Folio, a luxury-editorial skincare Shorts channel.
+You did not make this video. Be strict: the owner rejected earlier Shorts as generic and stock-looking, and he wants
+the real product to be the star.
+
+Open the contact sheet image with the Read tool: {sheet}
+It shows frames of a 1080x1920 vertical Short at 0.3 s, 1 s, then every 2 s (time labels above each frame); burned
+captions are visible in the frames. {extra_frames}
+
+Layout of this Short: {layout} ({layout_name}). Layout of the previous post: {prev}.
+Asset ledger check (machine): {ledger}
+Facts about the real products you should not mark down: {notes}
+Narration script (the first sentence is the first spoken line):
+{script}
+
+Score each checklist item 1 (clearly met) or 0 (not met / can't tell). For item 6, judge from the 2 s spacing:
+consecutive frames should differ in composition or content, not just a slow zoom; the ledger line settles item 5.
+Checklist:
+{checklist}
+
+Reply with ONLY one JSON object, no prose before or after:
+{{"scores": {{"1": 0|1, ..., "10": 0|1}}, "total": N, "notes": {{"<item>": "<why, for every 0>"}},
+ "fixes": ["<concrete change that would raise the score>", ...], "verdict": "pass" if total >= 9 else "block"}}"""
+
+NAMES = {'A': 'VS Duel', 'B': 'Receipt', 'C': 'Ingredient X-ray', 'D': 'Fine-print zoom', 'E': 'Tier list'}
+
+
+def run(key, video, spec, sheet, prev, ledger, extra=None, timeout=900):
+    script = '\n'.join(f"{i + 1}. {s}" for i, s in enumerate(spec['sents']))
+    prompt = PROMPT.format(sheet=sheet, extra_frames=f"Extra frames: {', '.join(extra)}." if extra else '',
+                           layout=spec['layout'], layout_name=NAMES.get(spec['layout'], ''), prev=prev, ledger=ledger,
+                           script=script, checklist=CHECKLIST, notes=spec.get('review_notes', 'none'))
+    r = subprocess.run([CLAUDE, '-p', prompt, '--allowedTools', 'Read', '--output-format', 'text'],
+                       capture_output=True, text=True, timeout=timeout, cwd='/tmp')
+    m = re.search(r'\{.*\}', r.stdout, re.S)
+    if not m: raise RuntimeError(f"reviewer gave no JSON: {r.stdout[-400:]} {r.stderr[-400:]}")
+    res = json.loads(m.group(0))
+    res['total'] = sum(int(v) for v in res['scores'].values())
+    res['verdict'] = 'pass' if res['total'] >= 9 else 'block'
+    return res
+
+
+def log(key, video, spec, res, prev):
+    now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M CT')
+    if not os.path.exists(REVIEWS):
+        open(REVIEWS, 'w').write("# V3 creative reviews\n\nSeparate `claude -p` reviewer run per render (directive 2026-12-03 §4). "
+                                 "Checklist items 1-10, 1 point each; below 9/10 is blocked.\n")
+    sc = ' '.join(f"{k}:{v}" for k, v in sorted(res['scores'].items(), key=lambda kv: int(kv[0])))
+    lines = [f"\n## {now} · {key} · layout {spec['layout']} (prev {prev}) · **{res['total']}/10 {res['verdict'].upper()}**",
+             f"- File: `{os.path.basename(video)}` · scores {sc}"]
+    for k, v in (res.get('notes') or {}).items(): lines.append(f"- #{k}: {v}")
+    for f in res.get('fixes') or []: lines.append(f"- fix: {f}")
+    open(REVIEWS, 'a').write('\n'.join(lines) + '\n')
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--key', required=True); ap.add_argument('--video', required=True); ap.add_argument('--spec', required=True)
+    ap.add_argument('--sheet', required=True); ap.add_argument('--prev-layout', default='unknown')
+    ap.add_argument('--ledger', default='ok'); ap.add_argument('--extra', nargs='*')
+    a = ap.parse_args(); spec = json.load(open(a.spec))
+    try:
+        res = run(a.key, a.video, spec, a.sheet, a.prev_layout, a.ledger, a.extra)
+    except Exception as e:
+        print('review error:', e); sys.exit(2)
+    print(json.dumps(res, indent=1), flush=True)
+    log(a.key, a.video, spec, res, a.prev_layout); sys.exit(0 if res['verdict'] == 'pass' else 1)

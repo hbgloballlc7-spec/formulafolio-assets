@@ -1,0 +1,22 @@
+{
+ "slug": "nivea-creme",
+ "url": "https://www.niveausa.com/products/nivea-creme-721400054670079",
+ "retailer": "NIVEA USA",
+ "captured": "2026-12-03",
+ "title": "NIVEA\u00ae Creme - Intensive Moisturizer For Body, Face & Hands | NIVEA\u00ae",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://assets.beiersdorf.com/-/media/images/8/a/6/7/229140-web_1010x1180_transparent_png.png?ctx=us&mw=2000&hash=6094fd036564228e82072aa59ae88c32",
+  "packshot_px": [
+   1010,
+   1180
+  ],
+  "ingredients": "ingredients.png"
+ },
+ "credit": "Product image: NIVEA USA, captured Dec 3 2026",
+ "price": "$9.99",
+ "size": "13.5 oz jar",
+ "price_source": "Target listing A-14778190 (Target blocks headless capture; price per web search + autopilot check Dec 3 2026)",
+ "price_checked": "2026-12-03"
+}
