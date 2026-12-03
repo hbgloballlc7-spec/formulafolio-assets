@@ -5,7 +5,7 @@
   "Augustinus Bader, three fifteen. The Ordinary, ten forty. Here's the receipt.",
   "Fifty milliliters: six thirty a milliliter.",
   "Water, an emollient, sunflower oil, squalane, glycerin.",
-  "Squalane, number four, sells alone for ten forty.",
+  "Squalane is number four. The Ordinary bottles it alone for ten forty.",
   "The star, TFC8, isn't one line on the label.",
   "The amino acids? Thirty and thirty-two, of thirty-six.",
   "TFC8, or the name: which are you paying for?"
@@ -29,7 +29,11 @@
   "slug": "theordinary-squalane",
   "brand": "THE ORDINARY",
   "price": "$10.40",
-  "chip": "THE ORDINARY · 30 ML"
+  "chip": "THE ORDINARY · 30 ML",
+  "gap": [
+   "SQUALANE · 30 ML · $10.40",
+   "CREAM: 36 INGREDIENTS · $315"
+  ]
  },
  "lines": [
   {
@@ -47,12 +51,6 @@
   },
   {
    "s": 2,
-   "dt": 0.02,
-   "rule": true,
-   "label": ""
-  },
-  {
-   "s": 2,
    "word": "water",
    "label": "WATER",
    "value": "#1"
@@ -60,7 +58,7 @@
   {
    "s": 2,
    "word": "emollient",
-   "label": "EMOLLIENT",
+   "label": "COCO-CAPRYL.",
    "value": "#2"
   },
   {
@@ -84,6 +82,13 @@
    "value": "#5"
   },
   {
+   "s": 3,
+   "word": "pure|alone|forty|1040",
+   "label": "PURE, PER ML",
+   "value": "$0.35",
+   "hl": true
+  },
+  {
    "s": 4,
    "word": "TFC",
    "label": "TFC8®",
@@ -99,14 +104,8 @@
   {
    "s": 5,
    "word": "^32|two",
-   "label": "PHENYLALANINE",
+   "label": "PHENYLALAN.",
    "value": "#32"
-  },
-  {
-   "s": 6,
-   "dt": 0.0,
-   "rule": true,
-   "label": ""
   },
   {
    "s": 6,
@@ -121,7 +120,7 @@
   "Augustinus Bader, $315. The Ordinary, $10.40. Here's the receipt.",
   "50 ml: $6.30 a ml.",
   "Water, an emollient, sunflower oil, squalane, glycerin.",
-  "Squalane, #4, sells alone for $10.40.",
+  "Squalane is #4. The Ordinary bottles it alone for $10.40.",
   "The star, TFC8, isn't one line on the label.",
   "The amino acids? #30 and #32, of 36.",
   "TFC8, or the name: which are you paying for?"
@@ -131,27 +130,35 @@
   "The Ordinary",
   "The star,",
   "TFC8,",
-  "sells alone"
+  "alone for"
  ],
  "review_notes": "Both images are the retailers' real product photos (Dermstore, The Ordinary) captured Dec 3 2026. The small footer lines are legal credits, not content text. TFC8 is a trademark, not an INCI name, so it has no line on the ingredient list; arginine (#30) and phenylalanine (#32) of 36 are from the Dermstore INCI list. The receipt total is the jar price.",
- "caption": "Augustinus Bader The Rich Cream is $315 for 50 ml ($6.30 a ml, Dermstore, Dec 3 2026). Its first five ingredients: water, coco-caprylate/caprate (an emollient), sunflower seed oil, squalane, glycerin. Squalane (#4) sells alone: The Ordinary 100% Plant-Derived Squalane, $10.40 for 30 ml. TFC8 is Bader's trademarked complex (the brand calls it amino acids, vitamins and synthesized molecules); it isn't a single INCI line. The amino acids arginine and phenylalanine sit at #30 and #32 of 36 (label order isn't potency, but it's a clue). TFC8 or the name: which are you paying for?\n\nSources:\n- Price + full ingredient list: https://www.dermstore.com/p/augustinus-bader-the-rich-cream-50ml/13315093/\n- TFC8 description: https://www.augustinusbader.com/us/en/the-rich-cream\n- The Ordinary squalane, $10.40 / 30 ml: https://theordinary.com/en-us/100-plant-derived-squalane-face-oil-100398.html\n#skincare #augustinusbader #theordinary #skincaretips",
+ "caption": "Augustinus Bader The Rich Cream is $315 for 50 ml ($6.30 a ml, Dermstore, Dec 3 2026). Its first five ingredients: water, coco-caprylate/caprate (an emollient), sunflower seed oil, squalane, glycerin. Squalane is No. 4 of 36; The Ordinary bottles it alone: The Ordinary 100% Plant-Derived Squalane, $10.40 for 30 ml ($0.35/ml vs $6.30/ml). TFC8 is Bader's trademarked complex (the brand calls it amino acids, vitamins and synthesized molecules); it isn't a single INCI line. The amino acids arginine and phenylalanine sit at No. 30 and No. 32 of 36 (label order isn't potency, but it's a clue). TFC8 or the name: which are you paying for?\n\nSources:\n- Price + full ingredient list: https://www.dermstore.com/p/augustinus-bader-the-rich-cream-50ml/13315093/\n- TFC8 description: https://www.augustinusbader.com/us/en/the-rich-cream\n- The Ordinary squalane, $10.40 / 30 ml: https://theordinary.com/en-us/100-plant-derived-squalane-face-oil-100398.html\n#skincare #augustinusbader #theordinary #skincaretips",
  "fact": "$315 / 50 ml · amino acids at #30 and #32 of 36",
  "researched": "2026-12-03",
- "label_ring": {
-  "s": 4,
-  "box": [
-   0.18,
-   0.7,
-   0.82,
-   0.78
-  ]
- },
- "chips": [
+ "chips": [],
+ "format": "receipt",
+ "cuts": [
   {
-   "s": 5,
-   "dt": 1.2,
-   "text": "POSITION ISN'T POTENCY"
+   "s": 3,
+   "dt": 0.05,
+   "len": 1.3,
+   "slug": "theordinary-squalane",
+   "label": "100% SQUALANE · $10.40",
+   "color": "teal"
+  },
+  {
+   "s": 4,
+   "dt": 0.1,
+   "len": 1.5,
+   "slug": "augustinusbader-richcream",
+   "macro": [
+    0.18,
+    0.7,
+    0.82,
+    0.78
+   ],
+   "label": "TFC8®: NOT ONE INCI LINE"
   }
- ],
- "format": "receipt"
+ ]
 }

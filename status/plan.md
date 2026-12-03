@@ -22,6 +22,17 @@ How to make a V3 Short (one per day, nearest day first, no two layouts in a row,
 # Formula Folio living plan
 _Last updated: Thu Dec 3 2026, ~6:20 AM CT (autopilot). The Dec 1 reset (kit-repo/directives/2026-12-01-reset.md) overrides older parts of this plan._
 
+
+## Next V3 to build: Mon Dec 7, layout E tier list (skip the day if it isn't 9/10 + #6 + #10 by the morning)
+- Test (stated on screen): the vitamin C + vitamin E + ferulic trio, per dollar.
+- Captured: SkinCeuticals C E Ferulic, Dermstore $185 / 30 ml ($6.17/ml), INCI: Ascorbic Acid #3, Tocopherol #7, Ferulic #10
+  (Dermstore calls it the "new patent-pending formula"). Drunk Elephant C-Firma Fresh, $79 / 28 ml ($2.82/ml), INCI: Ascorbic Acid #3,
+  Tocopherol #6, Ferulic Acid #12 (kit/products/skinceuticals-ceferulic, drunkelephant-cfirma).
+- Still needed: two or three more with a clean packshot and the INCI on the page. Timeless ($27.95 / 1 oz) has only
+  lifestyle/marketing tiles and no INCI on its page, so use a retailer listing or drop it. Candidates: Paula's Choice C15 Super
+  Booster, The Ordinary 100% L-Ascorbic Acid Powder (theordinary.com/en-us/100-l-ascorbic-acid-powder-vitamin-c-100390.html), Maelove Glow Maker.
+- Avoid "Skip" for a whole brand. Tier by the trio test only, and say so on screen ("by the trio test").
+
 ## Where we are
 - Live since the reset: "Hypoallergenic" (Dec 1) and "PDRN salmon DNA" (Dec 2) on YouTube, Instagram and TikTok, plus the
   "reverses 10 years" cut (Dec 2, 7:15 PM YouTube). TikTok is our only real reach: 95 and 92 views (10% and 14% viewed).
