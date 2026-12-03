@@ -58,7 +58,9 @@ def run(key, video, spec, sheet, prev, ledger, extra=None, timeout=900):
     m = re.search(r'\{.*\}', r.stdout, re.S)
     if not m: raise RuntimeError(f"reviewer gave no JSON: {r.stdout[-400:]} {r.stderr[-400:]}")
     res = json.loads(m.group(0))
-    res['total'] = sum(int(v) for v in res['scores'].values())
+    res['scores'] = {k: int(v) for k, v in res['scores'].items() if str(k).isdigit() and 1 <= int(k) <= 10}
+    if len(res['scores']) != 10: raise RuntimeError(f"reviewer scored {len(res['scores'])} items, want 10")
+    res['total'] = sum(res['scores'].values())
     res['verdict'] = 'pass' if res['total'] >= 9 else 'block'
     return res
 

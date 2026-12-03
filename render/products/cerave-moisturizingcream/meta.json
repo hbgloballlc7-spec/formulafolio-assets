@@ -1,0 +1,34 @@
+{
+ "slug": "cerave-moisturizingcream",
+ "url": "https://www.cerave.com/skincare/moisturizers/moisturizing-cream",
+ "retailer": "CeraVe",
+ "captured": "2026-12-03",
+ "title": "Moisturizing Cream | CeraVe",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v4/moisturizing-cream/cerave_moisturizing_cream_16oz_jar_front-700x700-v3.jpg?w=1400",
+  "packshot_px": [
+   700,
+   700
+  ],
+  "claim_view": "claim_view.png",
+  "claim_box": [
+   166,
+   1346,
+   1155,
+   1452
+  ],
+  "claim_text": "Developed with dermatologists, this moisturizing cream is gentle enough for the whole family (ages 3 years and up).",
+  "claim_view_mobile": "claim_view_mobile.png",
+  "claim_box_mobile": [
+   114,
+   1175,
+   1094,
+   1355
+  ]
+ },
+ "credit": "Product image: CeraVe, captured Dec 3 2026",
+ "cut": "grabcut",
+ "size": "16 oz"
+}

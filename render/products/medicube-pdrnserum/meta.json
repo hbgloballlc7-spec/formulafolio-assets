@@ -1,0 +1,22 @@
+{
+ "slug": "medicube-pdrnserum",
+ "url": "https://www.ulta.com/p/pdrn-pink-peptide-serum-pimprod2053536",
+ "retailer": "Ulta",
+ "captured": "2026-12-03",
+ "title": "medicube - PDRN Pink Peptide Serum | Ulta Beauty",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2645357?w=1080&h=1080&fmt=auto",
+  "packshot_px": [
+   1080,
+   1080
+  ],
+  "ingredients": "ingredients.png"
+ },
+ "credit": "Product image: Ulta, captured Dec 3 2026",
+ "price": "$21.00",
+ "size": "1.01 oz (30 ml)",
+ "price_source": "Ulta listing (this page)",
+ "price_checked": "2026-12-03"
+}

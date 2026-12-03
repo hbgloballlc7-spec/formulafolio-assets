@@ -76,12 +76,16 @@ def dismiss(page):
         page.keyboard.press('Escape'); page.wait_for_timeout(1500)
 
 
-def capture(slug, url, retailer, claims_text=None, ingr_text='Water|Aqua|Ingredients', expand=(), select=(), packshot_url=None):
+def capture(slug, url, retailer, claims_text=None, ingr_text='Water|Aqua|Ingredients', expand=(), select=(), packshot_url=None, mobile=False):
     out = os.path.join(PRODUCTS, slug); os.makedirs(out, exist_ok=True)
     files = {}
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--disable-blink-features=AutomationControlled'])
-        ctx = b.new_context(user_agent=UA, viewport={'width': 1300, 'height': 1400}, device_scale_factor=2, locale='en-US')
+        if mobile:      # phone layout: claim text wraps narrow, so a zoom can show it >= 64 px on a 1080 frame
+            ctx = b.new_context(user_agent=UA.replace('Windows NT 10.0; Win64; x64', 'iPhone; CPU iPhone OS 17_0 like Mac OS X'),
+                                viewport={'width': 390, 'height': 844}, device_scale_factor=3, is_mobile=True, has_touch=True, locale='en-US')
+        else:
+            ctx = b.new_context(user_agent=UA, viewport={'width': 1300, 'height': 1400}, device_scale_factor=2, locale='en-US')
         page = ctx.new_page()
         page.goto(url, wait_until='domcontentloaded', timeout=90000)
         page.wait_for_timeout(6000)
@@ -116,6 +120,31 @@ def capture(slug, url, retailer, claims_text=None, ingr_text='Water|Aqua|Ingredi
                 vis[0].scroll_into_view_if_needed(timeout=3000); vis[0].click(timeout=3000, force=True); page.wait_for_timeout(1500)
             except Exception as e: print('expand failed', label, e, file=sys.stderr)
         if claims_text and text_crop(page, claims_text, os.path.join(out, 'claims.png')): files['claims'] = 'claims.png'
+        if claims_text:                       # layout D: viewport screenshot with the claim centred + its box (2x px)
+            try:
+                loc = page.get_by_text(re.compile(claims_text, re.I))
+                vis = [loc.nth(i) for i in range(min(loc.count(), 12)) if loc.nth(i).is_visible()]
+                el = vis[0]
+                dismiss(page)
+                for fr in page.frames:                # consent dialogs often live in an iframe
+                    try: fr.evaluate("() => { for (const b of document.querySelectorAll('button, a')) if (/^\\s*accept( all)?\\s*$/i.test(b.innerText || '')) { b.click(); return 1; } }")
+                    except Exception: pass
+                page.wait_for_timeout(1200)
+                page.evaluate("""() => { for (const e of document.querySelectorAll('body *')) {   // leftover consent overlays
+                    const cs = getComputedStyle(e); if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+                    const r = e.getBoundingClientRect(); const t = (e.innerText || '').toLowerCase();
+                    if (r.width * r.height > 0.25 * innerWidth * innerHeight || /cookie|consent|privacy/.test(t)) e.remove(); } }""")
+                el.evaluate("e => e.scrollIntoView({block: 'center'})"); page.wait_for_timeout(1200)
+                bb = el.evaluate("""(e, pat) => {            // box of the exact phrase (falls back to the element)
+                    const re = new RegExp(pat, 'i'); const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+                    let n; while ((n = w.nextNode())) { const m = n.data.match(re);
+                      if (m) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+                               const b = r.getBoundingClientRect(); return [b.x, b.y, b.x + b.width, b.y + b.height]; } }
+                    const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect();
+                    return [b.x, b.y, b.x + b.width, b.y + b.height]; }""", claims_text)
+                page.screenshot(path=os.path.join(out, 'claim_view.png')); files['claim_view'] = 'claim_view.png'
+                files['claim_box'] = [round(v * (3 if mobile else 2)) for v in bb]; files['claim_text'] = el.inner_text()[:200]
+            except Exception as e: print('claim view failed', e, file=sys.stderr)
         if text_crop(page, ingr_text, os.path.join(out, 'ingredients.png')):
             files['ingredients'] = 'ingredients.png'
             try:
@@ -145,8 +174,9 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--slug', required=True); ap.add_argument('--url', required=True); ap.add_argument('--retailer', required=True)
     ap.add_argument('--claims-text'); ap.add_argument('--ingr-text', default='Water|Aqua')
+    ap.add_argument('--mobile', action='store_true', help='phone viewport (390 px, 3x) for legible claim zooms')
     ap.add_argument('--packshot-url', help='product image URL from this same page, when the page lazy-loads it')
     ap.add_argument('--select', action='append', default=[], help='exact text of a size/variant button to click first')
     ap.add_argument('--expand', action='append', default=[], help='text of a tab/accordion to click first (e.g. Ingredients)')
     a = ap.parse_args()
-    capture(a.slug, a.url, a.retailer, a.claims_text, a.ingr_text, a.expand, a.select, a.packshot_url)
+    capture(a.slug, a.url, a.retailer, a.claims_text, a.ingr_text, a.expand, a.select, a.packshot_url, a.mobile)

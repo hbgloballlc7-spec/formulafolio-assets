@@ -1,0 +1,39 @@
+{
+ "slug": "clinique-ddml",
+ "url": "https://www.clinique.com/products/dramatically-different-moisturizing-lotion",
+ "retailer": "Clinique",
+ "captured": "2026-12-03",
+ "title": "Dramatically Different\u2122 Moisturizing Lotion+ | Clinique",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "//www.clinique.com/cdn/shop/files/cl_sku_7T5R01_3000x3000_0.png?format=webp&v=1796321740&width=2400",
+  "packshot_px": [
+   2400,
+   2400
+  ],
+  "claims": "claims.png",
+  "claim_view": "claim_view.png",
+  "claim_box": [
+   1760,
+   1384,
+   2276,
+   1416
+  ],
+  "claim_text": "Our iconic formula is also dermatologist developed and tested.",
+  "ingredients": "ingredients.png",
+  "ingredients_txt": "ingredients.txt",
+  "claim_view_mobile": "claim_view_mobile.png",
+  "claim_box_mobile": [
+   48,
+   1209,
+   906,
+   1320
+  ]
+ },
+ "credit": "Product image: Clinique, captured Dec 3 2026",
+ "size": "4.2 fl oz",
+ "price": "$34 (regular; $23.80 sale on Dec 3)",
+ "price_source": "clinique.com",
+ "price_checked": "2026-12-03"
+}

@@ -1,0 +1,2 @@
+water balance for healthy skin.  \nSkin-Strengthening Formula  Helps strengthen skin’s own moisture barrier so more moisture stays in.  Formula  Silky lotion slips on easily, absorbs quickly."
+,"aggregateRating": { "@type": "AggregateRating", "ratingValue": 4.4, "reviewCount": 10338 },"variesBy": ["https://schema.org/size"],"hasVariant": [{

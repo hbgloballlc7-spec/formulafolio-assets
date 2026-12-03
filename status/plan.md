@@ -1,3 +1,24 @@
+# V3 (Dec 3 2026 directive) — read this first
+
+Every Short is now V3: the real product is the star. The old house-style/Unsplash pipeline is retired (config
+`shorts.renderer: v3`; the growth refill timer is off). The queue is held until the V3 go/no-go is posted in directives/.
+Full state: `status/v3.md`. Reviews: `status/reviews.md`.
+
+How to make a V3 Short (one per day, nearest day first, no two layouts in a row, A-E):
+1. Pick a brand-led topic naming >= 2 famous brands (La Mer, Drunk Elephant, Sol de Janeiro, Rhode, The Ordinary,
+   CeraVe, Medicube, SkinCeuticals, Augustinus Bader, Glow Recipe, Summer Fridays, Laneige, Paula's Choice, Clinique,
+   Kiehl's, Tatcha, Sunday Riley). Re-use the verified facts of the held V2 item for that day where it fits.
+2. Capture each product: `/srv/folio/pw-venv/bin/python /srv/folio/kit/lib/capture.py --slug <brand>-<product> --url <page>
+   --retailer <name> [--claims-text "..."] [--packshot-url <img on that page>]`. Use Bluemercury, Dermstore, Ulta, or the
+   brand site (Sephora/Macy's/CVS/Walgreens deny; Target/Walmart challenge: never bypass). Add price/size/price_source/
+   price_checked to meta.json. Check the cut-out on a dark background: set meta `cut: grabcut` for white-on-white packs,
+   and `alpha_cut: 200` for PNGs with a baked-in shadow. No promo tiles, film tie-ins, celebrity photos, or reseller watermarks.
+3. Write `/srv/folio/work/v3/<key>.json` (copy a sample: v3_lamer_nivea A, v3_bader_receipt B, v3_protini_ordinary C,
+   v3_hypoallergenic D). Keep it to 40-50 words, both brands in the first sentence, and a question at the end.
+4. `cd /srv/folio/app && ../venv/bin/python -m folio.v3 make <key> --day YYYY-MM-DD`. Below 9/10: apply the reviewer's
+   fixes and run it again (re-renders reuse the narration).
+5. After the go/no-go: `python -m folio.v3 release <key>`, then `/resume` once the nearest days are released.
+
 # Formula Folio living plan
 _Last updated: Thu Dec 3 2026, ~6:20 AM CT (autopilot). The Dec 1 reset (kit-repo/directives/2026-12-01-reset.md) overrides older parts of this plan._
 
