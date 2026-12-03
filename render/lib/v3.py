@@ -47,6 +47,8 @@ def pack(slug, maxh=1500):
     if tr: im = im.crop((int(im.width * tr[0]), int(im.height * tr[1]), int(im.width * (1 - tr[2])), int(im.height * (1 - tr[3]))))
     a = np.array(im)
     if a[..., 3].min() < 250:                      # already transparent
+        ac = meta(slug).get('alpha_cut')            # drop a baked-in soft shadow (semi-transparent grey)
+        if ac: a[..., 3] = np.where(a[..., 3] < ac, 0, 255).astype(np.uint8); im = Image.fromarray(a)
         out = im
     else:
         import cv2
@@ -163,7 +165,9 @@ def sticker(im, s, cx, cy, size, t, t0, bg=OX, fg=WHITE, rot=-7):
     """price tag that slams in: rounded pill, rotated"""
     if t < t0: return
     p = clamp((t - t0) / 0.24); sc = 1.8 - 0.8 * ease_back(p)
+    while size > 40 and bod(size, '700-normal').getlength(s) + size > 1000: size -= 2
     f = bod(size, '700-normal'); w = int(f.getlength(s)) + size; h = int(size * 1.45)
+    cx = min(max(cx, w / 2 + 30), W - w / 2 - 30)
     tag = Image.new('RGBA', (w + 20, h + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(tag)
     d.rounded_rectangle((10, 10, w + 10, h + 10), radius=h // 2, fill=bg + (255,))
     d.text((w / 2 + 10, h / 2 + 10), s, font=f, fill=fg + (255,), anchor='mm')
@@ -238,7 +242,8 @@ def footer(im, credit, dark=False):
 
 
 def brandbar(im, dark):
-    text(im, "THE FORMULA FOLIO", W / 2, 70, 30, (200, 196, 186) if dark else MUTED, 'sans:SemiBold')
+    """brand lives in the end card + footer; content frames stay clean (reviewer: small kicker text)"""
+    return
 
 
 # ------------------------------------------------------------------ timeline helpers
@@ -286,7 +291,8 @@ def layout_A(spec, tl):
             sticker(im, L['price'], W / 2, 410, 92, t, -1, OX)
             text(im, R['brand'], W / 2, 1270, fit(R['brand'], 190, 1000), WHITE, scale=(1 + 0.12 * (1 - P(t, tn, 0.3))) if t >= tn else 1)
             sticker(im, R['price'], W / 2, 1420, 92 if t < tn else 104, t, -1 if t < tn else tn, TEAL, rot=6)
-            slam(im, 'vs', W / 2, 830, 120, AMBER, t, 0.35, 'bod:600-italic')
+            if t >= 0.35: ImageDraw.Draw(im).ellipse((W / 2 - 78, 752, W / 2 + 78, 908), fill=INK + (255,), outline=AMBER + (255,), width=5)
+            slam(im, 'vs', W / 2, 822, 120, AMBER, t, 0.35, 'bod:600-italic')
             if t > tn + 0.9: stamp(im, spec.get('cold_stamp', 'SAME BASE?'), W / 2, 1110, 76, t, tn + 0.9, AMBER, rot=-5)
             footer(im, spec['credit'], True); return im
         if t < S(3):                                     # ---- hero, one product each
@@ -325,10 +331,10 @@ def layout_A(spec, tl):
             for k, (lv, rv) in enumerate(rows):
                 y = 600 + k * 190; num = f"#{k + 1}"
                 same = k > 0
-                if t >= min(lt[k], rt[k]) - 0.05: text(im, num, W / 2, y, 52, MUTED, 'sans:Bold', a=P(t, min(lt[k], rt[k])))
+                if t >= min(lt[k], rt[k]) - 0.05: text(im, num, W / 2, y, 64, MUTED, 'sans:Bold', a=P(t, min(lt[k], rt[k])))
                 for side, v, ts in ((-1, lv, lt[k]), (1, rv, rt[k])):
                     if t < ts: continue
-                    sz = fit(v, 68, 400, 'sans:Bold'); cx = W / 2 + side * 290
+                    sz = fit(v, 68, 380, 'sans:Bold'); cx = W / 2 + side * 300
                     x = cx + side * 300 * (1 - ease(clamp((t - ts) / 0.25)))
                     hl = same and t >= S(7)
                     if hl: d.rounded_rectangle((cx - 230, y - 58, cx + 230, y + 58), radius=20, fill=AMBER + (90,))
@@ -368,85 +374,115 @@ def _wrap_words(words, size, maxw, font='bod:700-normal'):
 
 # ============================================================ layout B: receipt
 def layout_B(spec, tl):
-    S = tl.s; end = tl.end; hero = spec['hero']
-    items = []                                      # (time, kind, label, value)
+    """Animated receipt on the left 62%, the real product big on the right the whole time. spec.lines:
+    [{s, word?|dt, label, value?, hl?, ring?, rule?, bold?}], spec.side {s, slug, brand, price, chip},
+    spec.label_ring {s, box:[x0,y0,x1,y1] as fractions of the packshot} rings a word printed on the real pack."""
+    S = tl.s; end = tl.end; hero = spec['hero']; side = spec.get('side'); cs = spec['cold_side']
+    items = []
     for it in spec['lines']:
         at = it.get('word') and tl.word(it['word'], S(it['s']), S(it['s']) + it.get('dt', 0.6), before=S(it['s'] + 1)) or (S(it['s']) + it.get('dt', 0.2))
         items.append(dict(it, at=at))
-    tl.fx(0.0, 'slam', 0.9)
+    t_o = tl.word(r'^ordinary', 0.5, 2.2, before=S(1)); t_r = tl.word(r'receipt', 0.5, S(1) - 0.5, before=S(1))
+    cold_end = min(t_r + 0.15, S(1))
+    lr = spec.get('label_ring'); qt = S(len(tl.S) - 1) + 1.0
+    tl.fx(0.0, 'slam', 0.9); tl.fx(0.8, 'pop', 0.7); tl.fx(1.6, 'whoosh', 0.5); tl.fx(t_o, 'slam', 0.8); tl.fx(cold_end, 'whoosh')
     for it in items: tl.fx(it['at'], 'print', 0.9)
     for it in items:
         if it.get('ring'): tl.fx(it['at'] + 0.35, 'pop', 0.7)
-    tl.fx(S(4) - 0.05, 'whoosh'); tl.fx(S(4) + 1.0, 'slam', 0.7)
-    tl.fx(S(len(tl.S) - 1) + 1.1, 'slam', 0.9); tl.fx(end - 0.2, 'ding', 0.6)
-    LH = 92; TOP = 470
-    side = spec.get('side')
-    cold_end = min(tl.word(r'receipt', 0.5, S(1)) + 0.5, S(1))
-    tl.fx(cold_end, 'whoosh')
+    if side: tl.fx(S(side['s']) - 0.05, 'whoosh'); tl.fx(S(side['s']) + 0.8, 'slam', 0.7)
+    if lr: tl.fx(S(lr['s']) + 0.2, 'whoosh', 0.6); tl.fx(S(lr['s']) + 0.7, 'pop', 0.8)
+    tl.fx(qt, 'slam', 0.9); tl.fx(qt + 1.6, 'slam', 0.8); tl.fx(1.15, 'whoosh', 0.8); tl.fx(end - 0.2, 'ding', 0.6)
+    LH = 92; TOP = 330; X0, X1 = 36, 690; RBOT = 1330
+
+    def hero_at(t):
+        """big product on the right; pushes in on the printed label during label_ring"""
+        cx, cy, h = 880, 860, 1040
+        if lr and S(lr['s']) <= t < S(lr['s'] + 1):
+            p = ease(clamp((t - S(lr['s'])) / 0.5)); fy = (lr['box'][1] + lr['box'][3]) / 2 - 0.5
+            h = 1040 + 560 * p; cy = 860 - fy * 1600 * p + 40 * p; cx = 880 + 20 * p
+        return cx, cy, h
 
     def f(t):
-        if t < cold_end:                            # ---- cold open: both real products fill the frame
-            im = bg(t, True); z = 1 + 0.04 * t; cs = spec['cold_side']
-            place(im, hero['slug'], 360, 920, 880 * z * (1 + 0.05 * (1 - P(t, 0, 0.3))))
-            place(im, cs['slug'], 820, 1010, 560 * z, rot=-4)
-            text(im, hero['brand'], W / 2, 170, fit(hero['brand'], 150, 1000), WHITE)
-            sticker(im, hero['price'], 360, 330, 104, t, -1, OX, rot=-6)
-            text(im, cs['brand'], 820, 600, 66, WHITE, 'sans:Bold')
-            sticker(im, cs['price'], 820, 700, 84, t, -1, TEAL, rot=6)
-            if t > cold_end - 1.0: rise(im, 'THE RECEIPT', W / 2, 1400, 110, AMBER, t, cold_end - 1.0)
+        if 1.15 <= t < min(t_o, cold_end):                 # ---- cut 2: tight on the Bader label
+            im = bg(t, True); lt_ = t - 1.15
+            place(im, hero['slug'], W / 2, 980 - 30 * lt_, 1500 * (1 + 0.06 * lt_), shadow=False)
+            sticker(im, hero['price'] + ' · 50 ML', W / 2, 260, 110, t, 1.15, OX, rot=-4)
+            footer(im, spec['credit'], True); return im
+        if t_o <= t < cold_end and t_o > 1.3:              # ---- cut 3: tight on The Ordinary
+            im = bg(t, True); lt_ = t - t_o
+            place(im, cs['slug'], W / 2, 900, fh(cs['slug'], 900, 1300) * (1 + 0.05 * lt_), shadow=False)
+            text(im, cs['brand'], W / 2, 170, fit(cs['brand'], 110, 1000), WHITE)
+            sticker(im, cs['price'] + ' · 30 ML', W / 2, 1380, 110, t, t_o, TEAL, rot=4)
+            footer(im, spec['credit'], True); return im
+        if t < cold_end:                                   # ---- cold open: both real products + prices
+            im = bg(t, True); z = 1 + 0.04 * t; po = ease(clamp((t - t_o) / 0.3))
+            punch = 1 + 0.08 * (1 - P(t, 0.8, 0.25)) * (t >= 0.8)
+            place(im, hero['slug'], 360 - 40 * po, 900, 1000 * z * punch * (1 - 0.12 * po))
+            place(im, cs['slug'], 810, 1010, fh(cs['slug'], 380, 560) * z * (1 + 0.25 * po), rot=-4)
+            if 1.6 <= t < 2.3:                               # specular sweep over the jar
+                x = 140 + 500 * (t - 1.6) / 0.7; ov = Image.new('RGBA', im.size, (0, 0, 0, 0))
+                ImageDraw.Draw(ov).polygon([(x, 380), (x + 60, 380), (x - 60, 1420), (x - 120, 1420)], fill=(255, 255, 255, 60)); im.alpha_composite(ov)
+            text(im, hero['brand'], W / 2, 170, fit(hero['brand'], 150, 1000), WHITE, a=1 - 0.3 * po)
+            sticker(im, hero['price'], 360, 320, 104 if t < 0.8 else 116, t, -1 if t < 0.8 else 0.8, OX, rot=-6)
+            text(im, cs['brand'], 810, 600, fit(cs['brand'], 72 if t < t_o else 80, 470, 'sans:Bold'), WHITE, 'sans:Bold')
+            sticker(im, cs['price'], 810, 700, 88, t, -1 if t < t_o else t_o, TEAL, rot=6)
             footer(im, spec['credit'], True); return im
         im = bg(t, True)
-        # header band: brand + small product
-        text(im, hero['brand'] + ' · ' + hero['short'], W / 2, 90, fit(hero['brand'] + ' · ' + hero['short'], 64, 1000), WHITE)
-        place(im, hero['slug'], 960, 300, 330 + 8 * math.sin(t * 2.2), shadow=False)
-        text(im, 'THE RECEIPT', 80, 250, 76, AMBER, 'sans:Bold', anchor='l', a=1)
-        text(im, spec['receipt_sub'], 80, 330, 32, (190, 186, 176), 'sans:Medium', anchor='l')
-        # receipt paper grows as lines print; scrolls once it would pass the caption zone
+        # the real product stays big on the right (or the cheaper one while it's priced)
+        sideon = side and S(side['s']) <= t < S(side['s'] + 1)
+        cx, cy, h = hero_at(t)
+        if sideon:
+            ts = S(side['s']); p = ease(clamp((t - ts) / 0.35))
+            place(im, hero['slug'], cx + 400 * p, cy, h, a=1 - p)
+            place(im, side['slug'], 880 + 300 * (1 - p), 900, fh(side['slug'], 380, 760))
+            text(im, side['brand'], 860, 440, fit(side['brand'], 64, 330, 'sans:Bold'), WHITE, 'sans:Bold', a=p)
+            sticker(im, side['price'], 880, 1300, 84, t, ts + 0.8, TEAL, rot=-5)
+            if t > ts + 1.3: sticker(im, side['chip'], W / 2, 1410, 64, t, ts + 1.3, AMBER_D, rot=2)
+        else:
+            place(im, hero['slug'], cx, cy, h)
+            if lr and S(lr['s']) <= t < S(lr['s'] + 1):
+                ph = _scaled(hero['slug'], int(h) // 4 * 4); bx = lr['box']
+                x0 = cx - ph.width / 2 + bx[0] * ph.width; x1 = cx - ph.width / 2 + bx[2] * ph.width
+                y0 = cy - ph.height / 2 + bx[1] * ph.height; y1 = cy - ph.height / 2 + bx[3] * ph.height
+                ring(im, (x0, y0, x1, y1), t, S(lr['s']) + 0.6, AMBER, 11)
+        ImageDraw.Draw(im).rectangle((0, 60, X1 + 20, 280), fill=INK + (255,))
+        text(im, hero['brand'], X0 + 4, 130, fit(hero['brand'], 80, X1 - X0, 'bod:700-normal'), WHITE, anchor='l')
+        text(im, 'THE RECEIPT', X0 + 4, 225, 64, AMBER, 'sans:Bold', anchor='l')
         shown = [it for it in items if t >= it['at']]
-        n = len(shown); paper_h = 40 + n * LH + 40
-        last = shown[-1]['at'] if shown else t; feed = ease(clamp((t - last) / 0.25))
-        cur_h = max(60, paper_h - LH * (1 - feed)) if shown else 60
-        max_h = CAP_TOP - 40 - TOP
-        scroll = max(0, cur_h - max_h)
-        x0, x1 = 70, W - 70
-        paper = Image.new('RGBA', (x1 - x0, int(min(cur_h, max_h)) + 30), (0, 0, 0, 0)); pd = ImageDraw.Draw(paper)
+        n = len(shown); last = shown[-1]['at'] if shown else t; feed = ease(clamp((t - last) / 0.25))
+        cur_h = max(60, 40 + n * LH + 40 - LH * (1 - feed)) if shown else 60
+        max_h = RBOT - TOP; scroll = max(0, cur_h - max_h)
+        paper = Image.new('RGBA', (X1 - X0, int(min(cur_h, max_h)) + 30), (0, 0, 0, 0)); pd = ImageDraw.Draw(paper)
         ph_ = paper.height - 30
         pd.rectangle((0, 0, paper.width, ph_), fill=PAPERW + (255,))
         for xx in range(0, paper.width, 30): pd.polygon([(xx, ph_), (xx + 15, ph_ + 18), (xx + 30, ph_)], fill=PAPERW + (255,))
         for k, it in enumerate(shown):
             y = 40 + k * LH + LH / 2 - scroll
             if y < -LH or y > ph_ + LH: continue
-            col = OX if it.get('hl') else INK
-            if it.get('rule'): pd.line((30, y, paper.width - 30, y), fill=RULE + (255,), width=4); continue
-            if it.get('hl_bg'): pd.rounded_rectangle((16, y - 42, paper.width - 16, y + 42), radius=14, fill=AMBER + (90,))
-            size = it.get('size', 64)
-            la = feed if k == n - 1 else 1.0
-            text(paper, it['label'], 34, y, size, col, 'sans:Bold' if it.get('bold') else 'sans:SemiBold', anchor='l', a=la)
-            if it.get('value'): text(paper, it['value'], paper.width - 34, y, size, col, 'sans:Bold', anchor='r', a=la)
+            la = feed if k == n - 1 else 1.0; col = OX if it.get('hl') else INK
+            if it.get('rule'): pd.line((24, y, paper.width - 24, y), fill=RULE + (255,), width=4); continue
+            if it.get('hl'): pd.rounded_rectangle((12, y - 42, paper.width - 12, y + 42), radius=14, fill=(246, 224, 192, 255))
+            size = it.get('size', 64); fnt = 'sans:Bold' if it.get('bold') else 'sans:SemiBold'
+            vw = sans(size, 'Bold').getlength(it.get('value', '')) + 40 if it.get('value') else 0
+            text(paper, it['label'], 26, y, fit(it['label'], size, paper.width - 52 - vw, fnt), col, fnt, anchor='l', a=la)
+            if it.get('value'): text(paper, it['value'], paper.width - 26, y, size, col, 'sans:Bold', anchor='r', a=la)
             if it.get('ring'):
                 lw = sans(size, 'SemiBold').getlength(it['label'])
-                ring(paper, (34, y - 36, 34 + lw, y + 36), t, it['at'] + 0.35, OX, 9)
-        _paste(im, paper, x0, TOP)
-        # printer slot
-        ImageDraw.Draw(im).rounded_rectangle((50, TOP - 26, W - 50, TOP + 8), radius=12, fill=(48, 50, 52, 255))
-        # side product (e.g. The Ordinary squalane) slides in during its sentence
-        if side and S(side['s']) <= t < S(side['s'] + 1):     # the cheaper real product slides up under the receipt
-            ts = S(side['s']); p = ease(clamp((t - ts) / 0.35)); y0 = 118; xo = 1100 * (1 - p)
-            ImageDraw.Draw(im).rounded_rectangle((50 + xo, y0, W - 50 + xo, y0 + 330), radius=28, fill=(40, 43, 46, 255))
-            place(im, side['slug'], 190 + xo, y0 + 165, fh(side['slug'], 200, 300), shadow=False)
-            text(im, side['brand'], 340 + xo, y0 + 80, 64, WHITE, 'sans:Bold', anchor='l')
-            text(im, side['what'], 340 + xo, y0 + 160, 50, (200, 196, 186), 'sans:SemiBold', anchor='l')
-            sticker(im, side['price'], 700 + xo, y0 + 255, 76, t, ts + 0.9, TEAL, rot=-5)
-        qt = S(len(tl.S) - 1) + 1.1
-        if t >= qt:                                  # final question card over the receipt
-            a = P(t, qt, 0.3)
-            ov = Image.new('RGBA', im.size, INK + (int(240 * a),)); im.alpha_composite(ov)
-            y = 330
-            for k, ln in enumerate(_wrap_words(spec['question'].split(), 116, 980)):
-                slam(im, ' '.join(ln), W / 2, y, 116, WHITE, t, qt + 0.12 * k); y += 140
-            place(im, hero['slug'], 330, 960, 620 * a); place(im, side['slug'] if side else hero['slug'], 760, 1050, 420 * a)
-            sticker(im, hero['price'], 330, 1300, 96, t, qt + 0.3, OX, rot=-5)
-            rise(im, 'Tell me below ↓', 760, 1340, 72, AMBER, t, qt + 0.8, 'sans:Bold')
+                ring(paper, (26, y - 36, 26 + lw, y + 36), t, it['at'] + 0.35, OX, 9)
+        _paste(im, paper, X0, TOP)
+        ImageDraw.Draw(im).rounded_rectangle((X0 - 14, TOP - 24, X1 + 14, TOP + 8), radius=12, fill=(48, 50, 52, 255))
+        for c in spec.get('chips', []):                     # e.g. "POSITION ≠ POTENCY" while a line is on screen
+            if S(c['s']) + c.get('dt', 1.0) <= t < S(c['s'] + 1): sticker(im, c['text'], W / 2, 1410, 64, t, S(c['s']) + c.get('dt', 1.0), AMBER_D, rot=-3)
+        if t >= qt:                                        # ---- question card: solid panel, both real products
+            a = P(t, qt, 0.25)
+            im.alpha_composite(Image.new('RGBA', im.size, INK + (int(255 * a),)))
+            y = 250
+            for k, ln in enumerate(_wrap_words(spec['question'].split(), 100, 980)):
+                slam(im, ' '.join(ln), W / 2, y, 100, WHITE, t, qt + 0.12 * k); y += 118
+            place(im, hero['slug'], 330, 1040, 560 * a); place(im, cs['slug'], 780, 1090, fh(cs['slug'], 360, 420) * a)
+            sticker(im, hero['price'], 330, 1390, 88, t, qt + 0.3, OX, rot=-4)
+            sticker(im, cs['price'], 780, 1390, 88, t, qt + 0.45, TEAL, rot=4)
+            if t >= qt + 1.6: stamp(im, spec.get('end_stamp', 'TFC8® = ?'), W / 2, 640, 100, t, qt + 1.6, AMBER, rot=-6)
         footer(im, spec['credit'], True); return im
     return f
 
@@ -461,15 +497,15 @@ def layout_C(spec, tl):
     tl.fx(S(4) - 0.05, 'whoosh')
     for k in range(R['hit'] - 1): tl.fx(S(4) + 0.3 + 0.45 * k, 'tick', 0.7)
     tl.fx(R['hit_t'] + 0.5, 'slam', 0.9); tl.fx(L['hit_t'] + 0.5, 'slam', 0.9)
-    tl.fx(S(5) - 0.05, 'whoosh'); tl.fx(S(5) + 0.4, 'pop'); tl.fx(S(5) + 0.9, 'pop')
-    tl.fx(S(6) - 0.05, 'whoosh'); tl.fx(S(7) - 0.05, 'whoosh'); tl.fx(end - 0.2, 'ding', 0.6)
+    tl.fx(S(5) - 0.05, 'whoosh'); tl.fx(S(5) + 0.2, 'pop'); tl.fx(S(5) + 0.6, 'pop')
+    tl.fx(S(7) - 0.05, 'whoosh'); tl.fx(end - 0.2, 'ding', 0.6)
 
     def ilist(im, t, P_, t0, t1, side_x, title_col):
         """numbered real ingredient list, rows reveal in sync, the first active highlighted + circled"""
         items = P_['ingredients'][:P_['hit'] + 2]; n = P_['hit']
         place(im, P_['slug'], 900 if side_x < 500 else 180, 330, 360, shadow=False)
-        text(im, P_['brand'].upper(), 80 if side_x < 500 else W - 80, 250, 60, title_col, 'sans:Bold', anchor='l' if side_x < 500 else 'r')
-        text(im, P_['name'], 80 if side_x < 500 else W - 80, 320, 40, MUTED, 'sans:Medium', anchor='l' if side_x < 500 else 'r')
+        text(im, P_['brand'].upper(), 80 if side_x < 500 else W - 80, 250, 68, title_col, 'sans:Bold', anchor='l' if side_x < 500 else 'r')
+        text(im, P_.get('tag', P_['price']), 80 if side_x < 500 else W - 80, 340, 64, OX if side_x < 500 else TEAL, 'sans:Bold', anchor='l' if side_x < 500 else 'r')
         rowh = min(96, (CAP_TOP - 520) // len(items)); y0 = 520 + rowh / 2
         hit_t = P_['hit_t']
         for k, ing in enumerate(items):
@@ -480,74 +516,89 @@ def layout_C(spec, tl):
             y = y0 + k * rowh; a = P(t, ts, 0.2); x = 120 + 60 * (1 - a)
             is_hit = k == n - 1; is_after = k >= n
             col = OX if is_hit else (INK if not is_after else (120, 116, 108))
-            text(im, f"{k + 1}", x + 40, y, 52, MUTED if not is_hit else OX, 'sans:Bold', a=a, anchor='r')
+            text(im, f"{k + 1}", x + 40, y, 64, MUTED if not is_hit else OX, 'sans:Bold', a=a, anchor='r')
             nm = P_.get('short', {}).get(str(k + 1), ing)
-            sz = fit(nm, 64 if not is_hit else 70, 860, 'sans:Bold' if is_hit else 'sans:SemiBold')
+            sz = fit(nm, 64 if not is_hit else 70, 780, 'sans:Bold' if is_hit else 'sans:SemiBold')
             if is_hit: marker(im, (x + 70, y - 44, x + 80 + sans(sz, 'Bold').getlength(nm), y + 44), t, ts, AMBER, 0.35, 140)
             text(im, nm, x + 70, y, sz, col, 'sans:Bold' if is_hit else 'sans:SemiBold', a=a, anchor='l')
             if is_hit:
-                ring(im, (x - 20, y - 50, x + 70, y + 50), t, ts + 0.25, OX, 10)
+                ring(im, (x - 10, y - 40, x + 60, y + 40), t, ts + 0.25, OX, 9)
                 stamp(im, f"#{n}", 860, y - 10, 120, t, ts + 0.5, OX, rot=-8)
 
+    t_o = tl.word(r'^the$|^ordinary', 1.2, 2.4, before=S(1)); tl.fx(t_o, 'slam', 0.8); tl.fx(t_o + 0.9, 'pop', 0.8); tl.fx(1.0, 'pop', 0.7)
+    t_sh = S(5); t_pm = S(6) + 0.9
+    tl.fx(t_pm - 0.05, 'whoosh'); tl.fx(t_pm + 0.1, 'tick'); tl.fx(t_pm + 0.35, 'tick'); tl.fx(S(7) + 0.6, 'slam', 0.7)
+
     def f(t):
-        if t < S(1):                                         # ---- cold open
-            im = bg(t, True); z = 1 + 0.05 * t
-            place(im, L['slug'], 300, 820, 620 * z, rot=0)
-            place(im, R['slug'], 800, 840, 640 * z, rot=-3)
-            text(im, L['brand'].upper(), W / 2, 200, fit(L['brand'].upper(), 130, 1000), WHITE, scale=1 + 0.06 * (1 - P(t, 0, 0.3)))
+        if t < S(1):                                         # ---- cold open: both + prices from frame 0, a beat every ~1 s
+            im = bg(t, True); z = 1 + 0.05 * t; po = ease(clamp((t - t_o) / 0.3))
+            pl = 0.1 * (1 - P(t, 1.0, 0.3)) if t >= 1.0 else 0
+            place(im, L['slug'], 300 - 30 * po, 820, fh(L['slug'], 520, 620) * z * (1 - 0.12 * po) * (1 + pl), a=1 - 0.3 * po)
+            place(im, R['slug'], 800 - 20 * po, 840, fh(R['slug'], 420, 640) * z * (1 + 0.2 * po), rot=-3)
+            text(im, L['brand'].upper(), W / 2, 200, fit(L['brand'].upper(), 130, 1000), WHITE, scale=1 + 0.06 * (1 - P(t, 0, 0.3)), a=1 - 0.3 * po)
             sticker(im, L['price'], 280, 350, 84, t, -1, OX, rot=-6)
-            text(im, R['brand'].upper(), W / 2, 1290, fit(R['brand'].upper(), 130, 1000), WHITE, scale=1 + 0.06 * (1 - P(t, 0, 0.3)))
-            sticker(im, R['price'], 800, 1430, 84, t, -1, TEAL, rot=6)
-            slam(im, 'vs', W / 2, 820, 120, AMBER, t, 0.35, 'bod:600-italic')
+            text(im, R['brand'].upper(), W / 2, 1290, fit(R['brand'].upper(), 130, 1000), WHITE, scale=(1 + 0.1 * (1 - P(t, t_o, 0.3))) if t >= t_o else 1)
+            sticker(im, R['price'], 800, 1430, 84 if t < t_o else 96, t, -1 if t < t_o else t_o, TEAL, rot=6)
+            if t >= 0.35: ImageDraw.Draw(im).ellipse((W / 2 - 78, 742, W / 2 + 78, 898), fill=INK + (255,), outline=AMBER + (255,), width=5)
+            slam(im, 'vs', W / 2, 812, 120, AMBER, t, 0.35, 'bod:600-italic')
+            if t > t_o + 0.9: stamp(im, 'PEPTIDES?', W / 2, 1110, 84, t, t_o + 0.9, AMBER, rot=-5)
             footer(im, spec['credit'], True); return im
         if t < S(2):                                         # ---- x-ray sweep
-            t0 = S(1); im = bg(t, True); brandbar(im, True)
-            place(im, L['slug'], 300, 780, 620); place(im, R['slug'], 790, 800, 640)
-            p = clamp((t - t0 - 0.2) / 1.2); x = -60 + (W + 120) * ease(p)
+            t0 = S(1); im = bg(t, True)
+            place(im, L['slug'], 300, 780, fh(L['slug'], 520, 620)); place(im, R['slug'], 790, 800, fh(R['slug'], 420, 640))
+            p = clamp((t - t0 - 0.1) / 1.0); x = -60 + (W + 120) * ease(p)
             ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-            if x > 0: d.rectangle((0, 300, x, 1300), fill=(20, 60, 70, 120))
-            d.rectangle((x - 6, 300, x + 6, 1300), fill=AMBER + (255,))
+            d.rectangle((x - 6, 300, x + 6, 1300), fill=AMBER + (255,)); d.rectangle((x - 40, 300, x + 40, 1300), fill=AMBER + (40,))
             im.alpha_composite(ov)
             slam(im, 'X-RAY THE LABELS', W / 2, 200, 100, AMBER, t, t0)
-            text(im, 'PEPTIDES?', W / 2, 1380, 110, WHITE, a=P(t, t0 + 0.6))
+            text(im, 'WHERE ARE THE PEPTIDES?', W / 2, 1380, fit('WHERE ARE THE PEPTIDES?', 84, 1000), WHITE, a=P(t, t0 + 0.6))
             footer(im, spec['credit'], True); return im
         if t < S(4):                                         # ---- left list
-            im = bg(t, False); brandbar(im, False); ilist(im, t, L, S(2), S(3), 0, INK)
+            im = bg(t, False); ilist(im, t, L, S(2), S(3), 0, INK)
             footer(im, spec['credit'], False); return im
-        if t < S(5):                                         # ---- right list
-            im = bg(t, False); brandbar(im, False); ilist(im, t, R, S(4), S(4) + 1.2, 1000, INK)
+        if t < t_sh:                                         # ---- right list, Protini's #10 stays pinned as proof
+            im = bg(t, False); ilist(im, t, R, S(4), S(4) + 1.2, 1000, INK)
+            pa = P(t, S(4) + 0.1, 0.3); y = 1330                    # Protini's first-peptide row stays on screen as proof
+            ImageDraw.Draw(im).rounded_rectangle((40, y - 70, W - 40, y + 70), radius=22, fill=(246, 224, 192, int(255 * pa)), outline=OX + (int(255 * pa),), width=5)
+            text(im, f"PROTINI #{L['hit']}", 80, y, 64, OX, 'sans:Bold', anchor='l', a=pa)
+            nm = L.get('short', {}).get(str(L['hit']), L['ingredients'][L['hit'] - 1])
+            text(im, nm, W - 80, y, fit(nm, 64, 440, 'sans:Bold'), INK, 'sans:Bold', anchor='r', a=pa)
             footer(im, spec['credit'], False); return im
-        if t < S(6):                                         # ---- shared peptides
-            t0 = S(5); im = bg(t, True); brandbar(im, True)
-            slam(im, 'SHARED', W / 2, 200, 120, AMBER, t, t0)
-            place(im, L['slug'], 230, 470, 300); place(im, R['slug'], 850, 470, 320)
+        if t < t_pm:                                         # ---- shared peptides, linked
+            t0 = t_sh; im = bg(t, True)
+            slam(im, 'THEY SHARE 2', W / 2, 190, 110, AMBER, t, t0)
+            place(im, L['slug'], 230, 480, fh(L['slug'], 320, 300)); place(im, R['slug'], 850, 480, fh(R['slug'], 300, 320))
+            text(im, f"1ST PEPTIDE: #{L['hit']} vs #{R['hit']}", W / 2, 700, 72, WHITE, 'sans:Bold')
             d = ImageDraw.Draw(im)
             for k, sh in enumerate(spec['shared']):
-                ts = t0 + 0.3 + 0.5 * k; y = 860 + k * 300
-                if t < ts - 0.2: continue
-                a = P(t, ts - 0.2, 0.25)
-                text(im, f"#{sh['l']}", 150, y, 96, OX, a=a); text(im, f"#{sh['r']}", 930, y, 96, TEAL, a=a)
-                p = ease(clamp((t - ts) / 0.4))
-                d.line((240, y, 240 + (600) * p, y), fill=AMBER + (255,), width=8)
-                text(im, sh['name'], W / 2, y - 80, fit(sh['name'], 68, 640, 'sans:Bold'), WHITE, 'sans:Bold', a=a)
+                ts = t0 + 0.1 + 0.4 * k; y = 940 + k * 260
+                if t < ts - 0.1: continue
+                a = P(t, ts - 0.1, 0.2)
+                text(im, f"#{sh['l']}", 130, y + 40, 96, OX, a=a); text(im, f"#{sh['r']}", 950, y + 40, 96, TEAL, a=a)
+                p = ease(clamp((t - ts) / 0.35)); d.line((230, y + 40, 230 + 620 * p, y + 40), fill=AMBER + (255,), width=8)
+                text(im, sh['name'], W / 2, y - 50, fit(sh['name'], 72, 1000, 'sans:Bold'), WHITE, 'sans:Bold', a=a)
             footer(im, spec['credit'], True); return im
-        if t < S(7):                                         # ---- cream vs serum, per ml
-            t0 = S(6); im = bg(t, False); brandbar(im, False)
+        if t < S(7):                                         # ---- per ml, full contrast
+            t0 = t_pm; im = bg(t, False)
+            slam(im, 'PER ML', W / 2, 200, 110, INK, t, t0)
             for k, P_ in enumerate((L, R)):
-                cx = 290 + k * 500; ts = t0 + 0.2 + 0.3 * k
-                place(im, P_['slug'], cx, 640 + 10 * math.sin(t * 2 + k), 640)
-                rise(im, P_['form'], cx, 1060, 96, INK, t, ts)
-                text(im, P_['per_fmt'].format(counter(t, ts, 1.0, 0, P_['per'])), cx, 1190, 80, OX if k == 0 else TEAL, 'sans:Bold', a=P(t, ts))
-            slam(im, 'NOT A STRAIGHT SWAP', W / 2, 220, 84, INK, t, t0 + 0.3)
+                cx = 290 + k * 500; ts = t0 + 0.1 + 0.25 * k
+                place(im, P_['slug'], cx, 640 + 10 * math.sin(t * 2 + k), fh(P_['slug'], 440, 600))
+                text(im, P_['form'], cx, 1040, 90, INK)
+                text(im, P_['per_fmt'].format(counter(t, ts, 0.35, 0, P_['per'])), cx, 1170, 96, OX if k == 0 else TEAL, 'sans:Bold', a=P(t, ts, 0.15))
+            sticker(im, spec.get('per_note', 'NOT A STRAIGHT SWAP'), W / 2, 1360, 72, t, t0 + 0.6, INK, rot=-3)
             footer(im, spec['credit'], False); return im
-        t0 = S(7); im = bg(t, True); brandbar(im, True)             # ---- question
-        place(im, L['slug'], 300, 1050, 500); place(im, R['slug'], 800, 1060, 500)
-        y = 300
+        t0 = S(7); im = bg(t, True)                                  # ---- payoff + question
+        for k, ln in enumerate(spec['payoff'].split('|')):
+            slam(im, ln.strip(), W / 2, 180 + k * 100, fit(ln.strip(), 84, 1000, 'sans:Bold'), AMBER, t, t0 + 0.12 * k, 'sans:Bold')
+        y = 470
         for k, ln in enumerate(_wrap_words(spec['question'].split(), 112, 980)):
-            slam(im, ' '.join(ln), W / 2, y, 112, WHITE, t, t0 + 0.15 * k); y += 132
+            slam(im, ' '.join(ln), W / 2, y, 112, WHITE, t, t0 + 0.3 + 0.15 * k); y += 132
+        place(im, L['slug'], 300, 1060, fh(L['slug'], 440, 460)); place(im, R['slug'], 800, 1070, fh(R['slug'], 360, 480))
         rise(im, 'Tell me below ↓', W / 2, 1400, 76, AMBER, t, t0 + 1.2, 'sans:Bold')
         footer(im, spec['credit'], True); return im
     return f
+
 
 # ============================================================ layout D: fine-print zoom
 def layout_D(spec, tl):
@@ -786,7 +837,7 @@ def render(spec, voice, out, tail=1.4, words=None):
         else: words = whisper_words(voice, spec['sents']); json.dump(words, open(wf, 'w'))
     S = spec.get('starts') or sentence_starts(words, spec['sents'], voice)
     json.dump(S, open(f'{work}/starts.json', 'w')); KEEP[:] = spec.get('keep', [])
-    end = dur + tail
+    tail = spec.get('tail', tail); end = dur + tail
     tl = TL(S, words, end)
     f = LAYOUTS[spec['layout']](spec, tl)
     with open(f'{work}/cap.ass', 'w') as fh:

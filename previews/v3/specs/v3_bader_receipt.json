@@ -1,0 +1,157 @@
+{
+ "layout": "B",
+ "title": "Augustinus Bader $315 vs The Ordinary $10.40: The Receipt",
+ "sents": [
+  "Augustinus Bader, three fifteen. The Ordinary, ten forty. Here's the receipt.",
+  "Fifty milliliters: six thirty a milliliter.",
+  "Water, an emollient, sunflower oil, squalane, glycerin.",
+  "Squalane, number four, sells alone for ten forty.",
+  "The star, TFC8, isn't one line on the label.",
+  "The amino acids? Thirty and thirty-two, of thirty-six.",
+  "TFC8, or the name: which are you paying for?"
+ ],
+ "credit": "Product images + prices: Dermstore · The Ordinary, captured Dec 3 2026",
+ "receipt_sub": "Dermstore listing · Dec 3 2026",
+ "hero": {
+  "slug": "augustinusbader-richcream",
+  "brand": "AUGUSTINUS BADER",
+  "name": "THE RICH CREAM · 50 ML",
+  "short": "RICH CREAM",
+  "price": "$315"
+ },
+ "cold_side": {
+  "slug": "theordinary-squalane",
+  "brand": "THE ORDINARY",
+  "price": "$10.40"
+ },
+ "side": {
+  "s": 3,
+  "slug": "theordinary-squalane",
+  "brand": "THE ORDINARY",
+  "price": "$10.40",
+  "chip": "THE ORDINARY · 30 ML"
+ },
+ "lines": [
+  {
+   "s": 1,
+   "dt": 0.05,
+   "label": "50 ML",
+   "value": "$315",
+   "bold": true
+  },
+  {
+   "s": 1,
+   "word": "630|six",
+   "label": "PER ML",
+   "value": "$6.30"
+  },
+  {
+   "s": 2,
+   "dt": 0.02,
+   "rule": true,
+   "label": ""
+  },
+  {
+   "s": 2,
+   "word": "water",
+   "label": "WATER",
+   "value": "#1"
+  },
+  {
+   "s": 2,
+   "word": "emollient",
+   "label": "EMOLLIENT",
+   "value": "#2"
+  },
+  {
+   "s": 2,
+   "word": "sunflower",
+   "label": "SUNFLOWER",
+   "value": "#3"
+  },
+  {
+   "s": 2,
+   "word": "squalane",
+   "label": "SQUALANE",
+   "value": "#4",
+   "ring": true,
+   "hl": true
+  },
+  {
+   "s": 2,
+   "word": "glycerin",
+   "label": "GLYCERIN",
+   "value": "#5"
+  },
+  {
+   "s": 4,
+   "word": "TFC",
+   "label": "TFC8®",
+   "value": "?",
+   "hl": true
+  },
+  {
+   "s": 5,
+   "word": "^30|thirty",
+   "label": "ARGININE",
+   "value": "#30"
+  },
+  {
+   "s": 5,
+   "word": "^32|two",
+   "label": "PHENYLALANINE",
+   "value": "#32"
+  },
+  {
+   "s": 6,
+   "dt": 0.0,
+   "rule": true,
+   "label": ""
+  },
+  {
+   "s": 6,
+   "dt": 0.05,
+   "label": "TOTAL",
+   "value": "$315",
+   "bold": true
+  }
+ ],
+ "question": "TFC8 or the name? | Which are you | paying for?",
+ "caps": [
+  "Augustinus Bader, $315. The Ordinary, $10.40. Here's the receipt.",
+  "50 ml: $6.30 a ml.",
+  "Water, an emollient, sunflower oil, squalane, glycerin.",
+  "Squalane, #4, sells alone for $10.40.",
+  "The star, TFC8, isn't one line on the label.",
+  "The amino acids? #30 and #32, of 36.",
+  "TFC8, or the name: which are you paying for?"
+ ],
+ "keep": [
+  "Augustinus Bader",
+  "The Ordinary",
+  "The star,",
+  "TFC8,",
+  "sells alone"
+ ],
+ "review_notes": "Both images are the retailers' real product photos (Dermstore, The Ordinary) captured Dec 3 2026. The small footer lines are legal credits, not content text. TFC8 is a trademark, not an INCI name, so it has no line on the ingredient list; arginine (#30) and phenylalanine (#32) of 36 are from the Dermstore INCI list. The receipt total is the jar price.",
+ "caption": "Augustinus Bader The Rich Cream is $315 for 50 ml ($6.30 a ml, Dermstore, Dec 3 2026). Its first five ingredients: water, coco-caprylate/caprate (an emollient), sunflower seed oil, squalane, glycerin. Squalane (#4) sells alone: The Ordinary 100% Plant-Derived Squalane, $10.40 for 30 ml. TFC8 is Bader's trademarked complex (the brand calls it amino acids, vitamins and synthesized molecules); it isn't a single INCI line. The amino acids arginine and phenylalanine sit at #30 and #32 of 36 (label order isn't potency, but it's a clue). TFC8 or the name: which are you paying for?\n\nSources:\n- Price + full ingredient list: https://www.dermstore.com/p/augustinus-bader-the-rich-cream-50ml/13315093/\n- TFC8 description: https://www.augustinusbader.com/us/en/the-rich-cream\n- The Ordinary squalane, $10.40 / 30 ml: https://theordinary.com/en-us/100-plant-derived-squalane-face-oil-100398.html\n#skincare #augustinusbader #theordinary #skincaretips",
+ "fact": "$315 / 50 ml · amino acids at #30 and #32 of 36",
+ "researched": "2026-12-03",
+ "label_ring": {
+  "s": 4,
+  "box": [
+   0.18,
+   0.7,
+   0.82,
+   0.78
+  ]
+ },
+ "chips": [
+  {
+   "s": 5,
+   "dt": 1.2,
+   "text": "POSITION ISN'T POTENCY"
+  }
+ ],
+ "format": "receipt"
+}

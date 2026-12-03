@@ -17,5 +17,6 @@
  "price": "$10.40",
  "size": "30 ml",
  "price_source": "theordinary.com (this page)",
- "price_checked": "2026-12-03"
+ "price_checked": "2026-12-03",
+ "alpha_cut": 200
 }
