@@ -1,0 +1,27 @@
+{
+ "rule": "no image, clip or layout variant repeats within 14 days on any platform",
+ "entries": [
+  {
+   "short": "v3_bader_receipt",
+   "date": "2026-12-04",
+   "status": "preview",
+   "layout": "B",
+   "variant": "B1",
+   "assets": [
+    "products/augustinusbader-richcream/packshot.png",
+    "products/theordinary-squalane/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_protini_ordinary",
+   "date": "2026-12-05",
+   "status": "preview",
+   "layout": "C",
+   "variant": "C1",
+   "assets": [
+    "products/drunkelephant-protini/packshot.png",
+    "products/theordinary-multipeptide-ha/packshot.png"
+   ]
+  }
+ ]
+}

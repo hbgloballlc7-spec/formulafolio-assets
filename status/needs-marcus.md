@@ -25,3 +25,9 @@
 - From Dec 1, every YouTube upload gets a first comment from the channel: a question plus the Weekly Edit link.
 - YouTube has no API for pinning. If you have a moment in YouTube Studio (Comments, then "..." and "Pin"), pin it on long video 1 (Dec 7) first.
   The brief asks for a pinned question on each long video, and I can't do this part myself.
+
+## V3 overhaul: four decisions (added Dec 3 2026)
+- **Long videos are held.** Per §0 ("hold every unposted item"), long video 1 (Mon Dec 7, 8:00 AM) and long video 2 (Mon Dec 14) are held along with the Shorts. If the V3 rules are meant for Shorts only, say "release the long videos" and I'll put Dec 7 back on schedule. Unchanged, it still needs your tap as before.
+- **Third-party logos.** The standing guardrail says "no third-party logos". V3 now shows real retailer/brand packshots with the brand on the label, as commentary/review, credited "Product image: <retailer>, captured <date>". I'm treating the Dec 3 directive as your decision on this. If a brand objects, the Short comes down the same day and gets logged here.
+- **Retailer blocking.** Sephora, Macy's, CVS and Walgreens refuse headless capture. Target and Walmart show a "press & hold, are you human" check, which I won't get around. I capture from Bluemercury, Dermstore, Ulta and the brand sites instead. When the price comes from a retailer I couldn't capture (NIVEA at Target), the on-screen credit names both sources. Note that Sephora's price can differ from the source I capture.
+- **"No layout variant repeats within 14 days."** If a "layout variant" is one of the 5 layouts, only 5 posts fit in any 14 days. I'm treating it as layout + composition (for example A1 dark duel, A2 mirrored/light duel), so the rule bites on exact repeats while daily posting stays possible. Tell me if you meant it literally.
