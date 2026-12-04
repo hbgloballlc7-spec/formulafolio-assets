@@ -20,21 +20,23 @@ How to make a V3 Short (one per day, nearest day first, no two layouts in a row,
 5. After the go/no-go: `python -m folio.v3 release <key>`, then `/resume` once the nearest days are released.
 
 # Formula Folio living plan
-_Last updated: Thu Dec 3 2026, ~6:20 AM CT (autopilot). The Dec 1 reset (kit-repo/directives/2026-12-01-reset.md) overrides older parts of this plan._
+_Last updated: Fri Dec 4 2026, ~7:00 AM CT (autopilot). The Dec 1 reset (kit-repo/directives/2026-12-01-reset.md) overrides older parts of this plan._
 
 
 ## Remakes live: note it in growth.md
 - Hypoallergenic remake posts Sun Dec 6 12:15; PDRN remake Sat Dec 13 12:15. After each posts, add a line to status/growth.md ("remake live: <urls>") so Claude can delete the old V2 posts by hand.
 
-## Next V3 to build: Mon Dec 7, layout E tier list (skip the day if it isn't 9/10 + #6 + #10 by the morning)
-- Test (stated on screen): the vitamin C + vitamin E + ferulic trio, per dollar.
-- Captured: SkinCeuticals C E Ferulic, Dermstore $185 / 30 ml ($6.17/ml), INCI: Ascorbic Acid #3, Tocopherol #7, Ferulic #10
-  (Dermstore calls it the "new patent-pending formula"). Drunk Elephant C-Firma Fresh, $79 / 28 ml ($2.82/ml), INCI: Ascorbic Acid #3,
-  Tocopherol #6, Ferulic Acid #12 (kit/products/skinceuticals-ceferulic, drunkelephant-cfirma).
-- Still needed: two or three more with a clean packshot and the INCI on the page. Timeless ($27.95 / 1 oz) has only
-  lifestyle/marketing tiles and no INCI on its page, so use a retailer listing or drop it. Candidates: Paula's Choice C15 Super
-  Booster, The Ordinary 100% L-Ascorbic Acid Powder (theordinary.com/en-us/100-l-ascorbic-acid-powder-vitamin-c-100390.html), Maelove Glow Maker.
-- Avoid "Skip" for a whole brand. Tier by the trio test only, and say so on screen ("by the trio test").
+## Next V3 to build: finish Wed Dec 9 (B2 receipt, Sol de Janeiro Bum Bum vs CeraVe), then Dec 10 C, Dec 11 D, Dec 12 E
+- Dec 7 E tier list is done and released (10/10). Products captured Dec 4: e.l.f. Bright Icon (elfcosmetics.com, $17 / 30 ml),
+  Paula's Choice C15 (Dermstore, $59 / 20 ml), Timeless via Vitacost ($27.95 / 30 ml, clean bottle; timelessha.com only has promo tiles),
+  C-Firma packshot cut by hand. Re-check all five prices the morning of Dec 7.
+- Dec 9 `v3_bumbum_receipt` is registered HELD at 9/10 (#10 fails). Spec: /srv/folio/work/v3/v3_bumbum_receipt.json. Open reviewer notes
+  in status/reviews.md (last entry): keep the jar inside a padded 0-456 px column (remove the push wobble/scale overshoot past 420 px),
+  keep the price pill clear of the receipt, fill the lower third, cut to CeraVe as "CeraVe lotion" is spoken (cue word timing),
+  CeraVe header/pill when it returns at 18 s, shade the jar base (contact shadow). If it can't pass by Dec 9 morning, skip the day.
+- Layout rotation after Dec 9: C (Dec 10), D (Dec 11), E (Dec 12). The tier list is now a strong template (layout E: hero cut ->
+  drop, reason pill, per-spec tier names); a second E needs a new composition variant (E2) under the 14-day rule.
+- Innovation loop: the week's new-format experiment is still open. Candidate: layout F "dupe court" (verdict stamp per claim).
 
 ## Where we are
 - Live since the reset: "Hypoallergenic" (Dec 1) and "PDRN salmon DNA" (Dec 2) on YouTube, Instagram and TikTok, plus the
@@ -88,11 +90,25 @@ The cycle on each date verifies the on-screen prices before 12:15 PM CT. If a re
 - Thu Dec 3 `g1203_lamer`: La Mer 1 oz $200 (Sephora), NIVEA Creme 13.5 oz $9.99 (Target). **Checked Dec 3: OK** (La Mer 1 oz $200 list at Macy's and Target, Target sale $149; Sephora page blocks automated reads. Nivea $9.99 at Target.)
 - Fri Dec 4 `g1204_bader`: Augustinus Bader The Rich Cream 50 ml $315 (Dermstore).
 - Sat Dec 5 `g1205_goodgenes`: Good Genes $85, The Ordinary Lactic Acid $12.20.
-- Mon Dec 7 long video 1 + Tue Dec 8 / Wed Dec 9 cuts: SkinCeuticals C E Ferulic $185, Timeless $28; $46 vs $7 a month.
+- Mon Dec 7 `v3_vitc_tier` + long video 1: SkinCeuticals C E Ferulic $185 (Dermstore), DE C-Firma $79 (brand), e.l.f. $17 (brand), Paula's Choice C15 $59 (Dermstore), Timeless $27.95 (Vitacost/brand). All checked Dec 4.
+- Wed Dec 9 `v3_bumbum_receipt` (if it passes): Sol de Janeiro $48 / 240 ml (brand), CeraVe Daily Lotion 12 oz $17.99 (Ulta).
 - Tue Dec 8 `g1208_b5gel` ($95 vs $9.90), Wed Dec 9 `g1209_protini`, Fri Dec 11 `g1211_niacinamide` ($53 vs $6),
   Sat Dec 12 `g1212_cfirma` ($79), Mon Dec 14 `g1214_marula` ($72 vs $11), Tue Dec 15 `g1215_retinol` ($102 vs $9.90),
   Wed Dec 16 `g1216_bumbum` ($48), Fri Dec 18 `g1218_framboos` ($90 vs $13.50), Sat Dec 19 `g1219_dewdrops` ($36).
 - Sun Dec 20 `g1220_clean`: no prices (ingredient-list counts: Sephora 50+, Whole Foods 240+, Credo 2,700+; checked Dec 2).
+
+## Research: Fri Dec 4
+- Trend searches came back thin (no December-dated roundups). Steady evergreen signals: vitamin C dupes of C E Ferulic
+  (e.l.f. Bright Icon $17 and Drunk Elephant C-Firma print the same 15% C / 1% E / 0.5% ferulic on their pages; used for Dec 7),
+  Medicube overnight wrapping mask, Paula's Choice 2% BHA, The Ordinary niacinamide. Holiday sales are live everywhere
+  (Dermstore, Ulta "Big Holiday Beauty Sale", Timeless BF 50%): on-screen prices use regular list prices; captions say so.
+- New angle found: e.l.f.'s first-listed vitamin C is 3-O-ethyl ascorbic acid, not L-ascorbic acid, though the page says 15% vitamin C.
+  Possible D (fine print) Short: "15% vitamin C... which vitamin C?" Verify the form claims on each page first.
+- Sol de Janeiro Bum Bum Cream INCI (39 lines): Parfum No. 6, guaraná No. 12 (page: guaraná "visibly firms and tightens").
+
+## Same-day price checks: Fri Dec 4
+- `v3_bader_receipt` (12:15 today): Augustinus Bader The Rich Cream 50 ml $315 regular (Dermstore $315, sale $267.75; brand site $315).
+  The Ordinary squalane 30 ml $10.40 regular (sale $7.80). **OK to post.**
 
 ## Research: Thu Dec 3
 - **Bemotrizinol, the first new US sunscreen filter since the late 1990s** (regulatory + SPF format, expands P2/winter-SPF idea).

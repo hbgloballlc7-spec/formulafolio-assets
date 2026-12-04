@@ -301,3 +301,39 @@ Separate `claude -p` reviewer run per render (directive 2026-12-03 §4). Checkli
 - fix: Make the 16 s 'They share 2' frame easier to read: label the columns 'PROTINI' and 'ORDINARY' above the #18/#6 and #17/#7 rank numbers.
 - fix: End on one clear question instead of two: drop 'CREAM VS SERUM' and leave 'Is Protini worth 2× per ml?' with 'Tell me below'.
 - fix: Show the price-per-ml numbers on the 22 s frame ($1.44/ml vs $0.66/ml) so the 2× claim can be checked on screen.
+
+<!-- Dec 4 2026: the autopilot hard-reset kit-repo between render rounds and wiped the reviewer's appended entries for rounds below. They are reconstructed from that session's output (scores exact, notes condensed). The final v3_bumbum_receipt entry is verbatim. -->
+
+## 2026-12-04 06:14 CT · v3_vitc_tier · layout E (prev layout D (v3_hypoallergenic, 2026-12-06)) · **8/10 BLOCK** (reconstructed)
+- scores 1:1 2:1 3:1 4:1 5:1 6:1 7:0 8:1 9:1 10:0
+- #7: tier labels ~45-55 px; header clipped by the camera push; board slid off-frame at 14 s; $17 hidden behind the e.l.f. bottle at 2 s.
+- #10: the production mistakes above, plus a tilted C-Firma cut-out; DEPENDS never says what it depends on; SkinCeuticals in SKIP reads as a dunk; static end card.
+- Fixed in round 2: header in 2 lines drawn after the camera, vertical-only push, 64 px tier labels, e.l.f. beat regex no longer matched "Elephant", upright packs, a reason per item, end card lined up by price per ml.
+
+## 2026-12-04 06:19 CT · v3_vitc_tier · layout E · **9/10 BLOCK** (reconstructed)
+- scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:0
+- #10: board looked like a template (small packs, empty rows, hand-drawn circles); SkinCeuticals clipped at the left in the first frame; Drunk Elephant pack dimmed; reasons not visible on the board; DEPENDS overflowed its cell; end-card counter mid-tick at 22 s.
+
+## 2026-12-04 06:24 CT · v3_vitc_tier · layout E · **9/10 BLOCK** (reconstructed)
+- scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:0
+- #10: empty rows before anything landed; the cold-open stamp claimed all three share the formula, then line 3 said e.l.f. leads with a different C; SKIP for "the original" pre-answered the question; reason pill clipped mid-slam; e.l.f. had no price at 4 s.
+- Fixed in round 4: stamp "SAME 15 · 1 · 0.5 ON THE LABEL", tiers PAY FOR IT / DEPENDS / SPLURGE, rows reveal on first drop, pills slam from 110%, all three cold-open prices, end card lands on SkinCeuticals.
+
+## 2026-12-04 06:29 CT · v3_vitc_tier · layout E · **10/10 PASS** (reconstructed) → released Mon Dec 7 12:15
+- scores all 1. Optional polish noted: faint outlines for future rows, instant cut on the outgoing pill, "SMALL" vs "SMALLER 20 ML BOTTLE" wording, larger SkinCeuticals pack in SPLURGE, earlier cold-open prices, a 6.6× ratio on the end card.
+
+## 2026-12-04 ~06:35 CT · v3_bumbum_receipt · layout B · **7/10 BLOCK** (reconstructed)
+- scores: #5 0 (variant B1 also in v3_bader_receipt, Dec 4), #7 0, #10 0.
+- Layout B had hard-coded "· 50 ML" / "· 30 ML" tags from the Bader sample, so the tags were wrong; CERAVE label sat on the jar; rough jar edge. Fixed: generic size tags, mirrored B2 variant, dark pill behind the side brand, width-aware sizing.
+
+## 2026-12-04 06:42 / 06:46 CT · v3_bumbum_receipt · layout B (B2) · **9/10 BLOCK** ×2 (reconstructed)
+- #10 both times: the jar was cropped behind the receipt, then shrunk into the lower left; the CeraVe pump hit the headline; the ellipse ring struck through "No. 6"; a burned caption repeated the closing question; the lower third was empty.
+## 2026-12-04 06:50 CT · v3_bumbum_receipt · layout B (prev layout A (v3_lamer_nivea, 2026-12-08)) · **9/10 BLOCK** (verbatim; still held, continue Dec 5)
+- File: `v3_bumbum_receipt.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:0
+- #10: The receipt section (6–20 s) has layout problems a beauty editor would notice. (a) The jar does not have its own 0–456 px column. Its left edge is cut off by the frame edge at x=0 ('RAZILIAN BUM BUM CREA'), and it is only about a third of the frame wide, so the product is not the star for 14 seconds. (b) From 12–16 s the receipt runs over the '$48 · 240 ML' pill, which then reads '$48 · 240 MI'. (c) From 6–20 s roughly the bottom 40% of the frame (y≈1100–1700) is empty black, so the composition looks top-heavy and unfinished. (d) At 18–20 s the CeraVe bottle sits next to a receipt still headed 'SOL DE JANEIRO / THE RECEIPT' with no CeraVe price tag, and at 20 s the per-ml box covers the bottom of the bottle. (e) Picture and narration are out of step: at 2.0 s the caption says 'CeraVe lotion,' while the screen shows a Sol de Janeiro zoom with '$48 · 240 ML', and the CeraVe packshot only shows up at 4 s under 'Here's the receipt.' (f) The jar's orange base reads as a flat, cut-out blob with no shading, so the hero packshot looks pasted on.
+- fix: Make the left column a real 0–456 px column with at least 24 px padding, so the whole jar (lid edges included) stays inside the frame from 6–16 s. Check that x of the jar's left edge is at least 24.
+- fix: Keep the '$48 · 240 ML' pill inside the left column (max width about 410 px, or two lines: '$48' over '240 ML') so the receipt never covers it. Or put the receipt's left edge at x≥470 and give it a z-order below the pill.
+- fix: Fill the empty lower half from 6–20 s: scale the jar up to about 440 px and anchor the receipt and jar around y≈960. Or move the captions up to about y≈1350 and let the receipt grow to 72 px rows now that there's vertical room.
+- fix: Line up the picture with the narration. Cut to the CeraVe packshot with '$17.99 · 355 ML' at the moment 'CeraVe lotion' is spoken (about 1.5–2 s). Put the '$48 · 240 ML' jar zoom on 'Sol de Janeiro, forty-eight' and 'Two hundred forty mils', not on the CeraVe line.
+- fix: When CeraVe comes back at 18 s, change the receipt header to 'CERAVE' or show a second short CeraVe receipt ('FRAGRANCE — NONE', '$0.05 / ML'). Bring back its teal '$17.99 · 355 ML' pill, and move the per-ml comparison box so it doesn't cover the bottle.
+- fix: Re-cut the jar base, or add soft shading and a contact shadow to the orange tub, so the hero packshot looks photographed rather than pasted on.
