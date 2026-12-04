@@ -169,10 +169,10 @@ def rise(im, s, cx, cy, size, color, t, t0, font='bod:700-normal', anchor='c', d
     p = P(t, t0, d); text(im, s, cx, cy + 40 * (1 - p), size, color, font, a=p, anchor=anchor)
 
 
-def sticker(im, s, cx, cy, size, t, t0, bg=OX, fg=WHITE, rot=-7):
+def sticker(im, s, cx, cy, size, t, t0, bg=OX, fg=WHITE, rot=-7, s0=1.8):
     """price tag that slams in: rounded pill, rotated"""
     if t < t0: return
-    p = clamp((t - t0) / 0.24); sc = 1.8 - 0.8 * ease_back(p)
+    p = clamp((t - t0) / 0.24); sc = s0 - (s0 - 1) * ease_back(p)
     while size > 40 and bod(size, '700-normal').getlength(s) + size > 1000: size -= 2
     f = bod(size, '700-normal'); w = int(f.getlength(s)) + size; h = int(size * 1.45)
     cx = min(max(cx, w / 2 + 30), W - w / 2 - 30)
@@ -865,6 +865,7 @@ def layout_E(spec, tl):
         at = tl.word(it['word'], S(it['s'])) if it.get('word') else S(it['s']) + it.get('dt', 0.05)
         items.append(dict(it, at=at, drop=at + it.get('hero', 1.15)))
     cold = spec['cold']; TOP, TH = 330, 370
+    TL_ = [(lab, TIERS[k][1]) for k, lab in enumerate(spec.get('tiers', [x[0] for x in TIERS]))]
     cslugs = cold.get('slugs') or [i['slug'] for i in spec['items']]
     beats = [(tl.word(bt['word'], 0.0, 0.5 * k, before=S(1)), bt['slug']) for k, bt in enumerate(cold.get('beats', []))]
     t_sub = tl.word(cold['sub_word'], beats[-1][0] + 0.3 if beats else 0.1, before=S(1)) if cold.get('sub_word') else 0.1
@@ -878,18 +879,21 @@ def layout_E(spec, tl):
 
     LW = 370                                                       # tier label column: labels at 64 px
     def pos(it):
-        k = it['tier']; j = [x['slug'] for x in items if x['tier'] == k].index(it['slug'])
-        y0 = TOP + k * (TH + 20); return LW + 112 + j * 225, y0 + TH / 2
+        k = it['tier']; row = [x['slug'] for x in items if x['tier'] == k]; j = row.index(it['slug'])
+        y0 = TOP + k * (TH + 20); return LW + (W - 40 - LW) * (j + 0.5) / len(row), y0 + TH / 2
 
     def board(t, cur):
         im = bg(t, False); brandbar(im, False)
         ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-        for k, (lab, col) in enumerate(TIERS):
+        first = {k: min([i['drop'] for i in items if i['tier'] == k] or [1e9]) for k in range(len(TL_))}
+        for k, (lab, col) in enumerate(TL_):
+            if t < first[k]: continue
             y0 = TOP + k * (TH + 20); hot = cur is not None and cur['tier'] == k and t >= cur['drop']
             d.rounded_rectangle((40, y0, W - 40, y0 + TH), radius=24, fill=col + (70 if hot else 38,), outline=col + (255,), width=8 if hot else 4)
             d.rounded_rectangle((40, y0, LW, y0 + TH), radius=24, fill=col + (255,))
         im.alpha_composite(ov)
-        for k, (lab, col) in enumerate(TIERS):
+        for k, (lab, col) in enumerate(TL_):
+            if t < first[k]: continue
             y0 = TOP + k * (TH + 20); ws = lab.split()
             for j, word in enumerate(ws):
                 text(im, word, (40 + LW) / 2, y0 + TH / 2 + (j - (len(ws) - 1) / 2) * 76, fit(word, 64, LW - 70, 'sans:Bold'), WHITE, 'sans:Bold')
@@ -897,16 +901,16 @@ def layout_E(spec, tl):
             if t < it['drop']: continue
             cx, cy = pos(it); p = clamp((t - it['drop']) / 0.35); yy = cy - 700 * (1 - ease_back(p, 1.2))
             lift = 1 + 0.1 * P(t, it['drop'] + 0.35, 0.3) if it is cur else 1.0
-            ph = fh(it['slug'], 200, 255) * lift
-            place(im, it['slug'], cx, yy - 35, ph, a=min(1, p * 2), shadow=it is cur)
-            if p >= 1: text(im, it['price'], cx, cy + 142, 64, INK, 'sans:Bold', a=P(t, it['drop'] + 0.35, 0.2))
+            ph = fh(it['slug'], 210, 290) * lift
+            place(im, it['slug'], cx, yy - 40, ph, a=min(1, p * 2), shadow=it is cur)
+            if p >= 1: text(im, it['price'], cx, cy + 148, 64, INK, 'sans:Bold', a=P(t, it['drop'] + 0.35, 0.2))
         # camera: push toward the item that just landed
         if cur is not None and t >= cur['drop']:
             cx, cy = pos(cur); z = 1 + 0.045 * P(t, cur['drop'], 1.4)
             cw, ch = W / z, H / z; x0 = (W - cw) / 2; y0 = min(max(cy - ch / 2, 0), H - ch)
             im = im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BILINEAR)
         if cur is not None and t >= cur['drop'] + 0.6 and cur.get('why'):
-            sticker(im, cur['why'], W / 2, 190, 64, t, cur['drop'] + 0.6, bg=TIERS[cur['tier']][1], rot=-2)
+            sticker(im, cur['why'], W / 2, 190, 64, t, cur['drop'] + 0.6, bg=TL_[cur['tier']][1], rot=-2, s0=1.1)
         else:
             hd = spec['header'].split('|')
             for k, ln in enumerate(hd):
@@ -918,7 +922,7 @@ def layout_E(spec, tl):
         sl = it['slug']; place(im, sl, W / 2, 860, fh(sl, 760, 860) * (1.0 + 0.06 * lt_))
         text(im, it['brand'], W / 2, 200, fit(it['brand'], 140, 1000), WHITE)
         if it.get('note'): rise(im, it['note'], W / 2, 330, fit(it['note'], 64, 1000, 'sans:Bold'), AMBER, t, it['at'] + 0.1, 'sans:Bold')
-        sticker(im, it.get('tag') or it['price'], W / 2, 1360, 96, t, it['at'] + 0.4, bg=TIERS[it['tier']][1], rot=-5)
+        sticker(im, it.get('tag') or it['price'], W / 2, 1360, 96, t, it['at'] + 0.4, bg=TL_[it['tier']][1], rot=-5)
         footer(im, spec['credit'], True); return im
 
     def f(t):
@@ -938,6 +942,10 @@ def layout_E(spec, tl):
                 hx = (hk % cols + 0.5) * W / cols
                 hb = 700 + fh(hot, W / cols - 90, 600) * z * 1.15 / 2
                 if it: slam(im, it['price'], hx, min(hb + 70, 1240), 96, AMBER, t, beats[on][0], 'sans:Bold')
+            if t >= t_sub:
+                for k, s_ in enumerate(cslugs):
+                    it = next((i for i in items if i['slug'] == s_), None)
+                    if it: rise(im, it['price'], (k % cols + 0.5) * W / cols, 1110, 88, AMBER, t, t_sub + 0.1 * k, 'sans:Bold')
             stamp(im, cold['sub'], W / 2, 1300, 84, t, 0.0 if t < t_sub else t_sub, AMBER, rot=-4)
             footer(im, spec['credit'], True); return im
         if t < S(spec['q_s']):
@@ -952,8 +960,9 @@ def layout_E(spec, tl):
         for k, it in enumerate(its):
             ta = t0 + 0.1 * k; p = P(t, ta, 0.18)
             if p <= 0: continue
-            cx = (k + 0.5) * W / n; place(im, it['slug'], cx, 1000 + 160 * (1 - p), fh(it['slug'], W / n - 20, 380), a=p)
-            if 'per' in it: text(im, '${:.2f}'.format(it['per']), cx, 1250, 64, AMBER if k else WHITE, 'sans:Bold', a=p)
+            cx = (k + 0.5) * W / n; big = 1.2 if k == n - 1 else 1.0
+            place(im, it['slug'], cx, 1000 + 160 * (1 - p), fh(it['slug'], W / n - 20, 380) * big, a=p)
+            if 'per' in it: text(im, '${:.2f}'.format(it['per']), cx, 1250, 64, AMBER if k == n - 1 else WHITE, 'sans:Bold', a=min(1, p * 2))
         rise(im, 'PER ML · Tell me below ↓', W / 2, 1380, 72, AMBER, t, t0 + 0.1 * n + 0.2, 'sans:Bold')
         footer(im, spec['credit'], True); return im
     return f
