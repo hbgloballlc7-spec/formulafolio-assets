@@ -57,6 +57,31 @@
     "products/medicube-pdrnserum/packshot.png",
     "products/rejuran-turnoverampoule/packshot.png"
    ]
+  },
+  {
+   "short": "v3_bumbum_receipt",
+   "date": "2026-12-09",
+   "status": "preview",
+   "layout": "B",
+   "variant": "B2",
+   "assets": [
+    "products/cerave-dailylotion/packshot.png",
+    "products/soldejaneiro-bumbum/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_vitc_tier",
+   "date": "2026-12-07",
+   "status": "scheduled",
+   "layout": "E",
+   "variant": "E1",
+   "assets": [
+    "products/drunkelephant-cfirma/packshot.png",
+    "products/elf-brighticon/packshot.png",
+    "products/paulaschoice-c15/packshot.png",
+    "products/skinceuticals-ceferulic/packshot.png",
+    "products/timeless-vitcferulic/packshot.png"
+   ]
   }
  ]
 }
