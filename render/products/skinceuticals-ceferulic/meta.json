@@ -15,5 +15,9 @@
   ],
   "ingredients": "ingredients.png"
  },
- "credit": "Product image: Dermstore, captured Dec 3 2026"
+ "credit": "Product image: Dermstore, captured Dec 3 2026",
+ "price": "$185",
+ "size": "30 ml",
+ "price_source": "Dermstore listing (this page)",
+ "price_checked": "2026-12-04"
 }

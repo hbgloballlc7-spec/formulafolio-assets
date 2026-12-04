@@ -13,7 +13,12 @@
    2000,
    2000
   ],
-  "ingredients": "ingredients.png"
+  "ingredients": "ingredients.png",
+  "packshot_note": "brand image PDP_1, background removed by hand (GrabCut) Dec 4 2026"
  },
- "credit": "Product image: Drunk Elephant, captured Dec 3 2026"
+ "credit": "Product image: Drunk Elephant, captured Dec 3 2026",
+ "price": "$79",
+ "size": "28 ml",
+ "price_source": "drunkelephant.com (this page)",
+ "price_checked": "2026-12-04"
 }

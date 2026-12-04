@@ -856,54 +856,95 @@ TIERS = [('PAY FOR IT', TEAL), ('DEPENDS', AMBER_D), ('SKIP', OX)]
 
 
 def layout_E(spec, tl):
-    """4-6 real packshots drop into tiers. spec.items: [{slug, brand, price, tier: 0|1|2, s, word?}]"""
+    """Tier list. 4-6 real packshots, each gets a hero cut (brand huge, price + tag slam) then drops into its tier
+    on the board (camera pushes toward it, it is ringed, earlier items dim a touch).
+    spec: cold {title, sub, slugs?, beats? [{word, slug}], sub_word?}, header,
+          items [{slug, brand, price, tier: 0|1|2, s, word?, dt?, tag?, note?, hero?}], q_s, question, credit."""
     S = tl.s; end = tl.end; items = []
     for it in spec['items']:
-        at = tl.word(it['word'], S(it['s'])) if it.get('word') else S(it['s']) + it.get('dt', 0.2)
-        items.append(dict(it, at=at))
-    tl.fx(0.0, 'slam', 0.9)
-    for it in items: tl.fx(it['at'], 'whoosh', 0.7); tl.fx(it['at'] + 0.35, 'slam', 0.8)
-    tl.fx(S(spec['q_s']) - 0.05, 'whoosh'); tl.fx(end - 0.2, 'ding', 0.6)
+        at = tl.word(it['word'], S(it['s'])) if it.get('word') else S(it['s']) + it.get('dt', 0.05)
+        items.append(dict(it, at=at, drop=at + it.get('hero', 1.15)))
     cold = spec['cold']; TOP, TH = 330, 370
+    cslugs = cold.get('slugs') or [i['slug'] for i in spec['items']]
+    beats = [(tl.word(bt['word'], 0.0, 0.5 * k, before=S(1)), bt['slug']) for k, bt in enumerate(cold.get('beats', []))]
+    t_sub = tl.word(cold['sub_word'], beats[-1][0] + 0.3 if beats else 0.1, before=S(1)) if cold.get('sub_word') else 0.1
+    tl.fx(0.0, 'slam', 0.9)
+    for x, _ in beats[1:]: tl.fx(x, 'whoosh', 0.6)
+    tl.fx(t_sub, 'slam', 0.8)
+    for it in items:
+        tl.fx(it['at'] - 0.03, 'whoosh', 0.7); tl.fx(it['at'] + 0.4, 'pop', 0.7)
+        tl.fx(it['drop'], 'whoosh', 0.6); tl.fx(it['drop'] + 0.35, 'slam', 0.8)
+    tl.fx(S(spec['q_s']) - 0.05, 'whoosh'); tl.fx(end - 0.2, 'ding', 0.6)
+
+    def pos(it):
+        k = it['tier']; j = [x['slug'] for x in items if x['tier'] == k].index(it['slug'])
+        y0 = TOP + k * (TH + 20); return 380 + j * 230, y0 + TH / 2 - 45
+
+    def board(t, cur):
+        im = bg(t, False); brandbar(im, False)
+        text(im, spec['header'], W / 2, 200, fit(spec['header'], 84, 1000), INK)
+        ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+        for k, (lab, col) in enumerate(TIERS):
+            y0 = TOP + k * (TH + 20); hot = cur is not None and cur['tier'] == k and t >= cur['drop']
+            d.rounded_rectangle((40, y0, W - 40, y0 + TH), radius=24, fill=col + (70 if hot else 38,), outline=col + (255,), width=8 if hot else 4)
+            d.rounded_rectangle((40, y0, 250, y0 + TH), radius=24, fill=col + (255,))
+        im.alpha_composite(ov)
+        for k, (lab, col) in enumerate(TIERS):
+            y0 = TOP + k * (TH + 20); ws = lab.split()
+            for j, word in enumerate(ws):
+                text(im, word, 145, y0 + TH / 2 + (j - (len(ws) - 1) / 2) * 66, fit(word, 56, 190, 'sans:Bold'), WHITE, 'sans:Bold')
+        for it in items:
+            if t < it['drop']: continue
+            cx, cy = pos(it); p = clamp((t - it['drop']) / 0.35); yy = cy - 700 * (1 - ease_back(p, 1.2))
+            dim = 1.0 if it is cur else 0.8
+            place(im, it['slug'], cx, yy, fh(it['slug'], 200, 230), a=min(1, p * 2) * dim, shadow=False)
+            if p >= 1: text(im, it['price'], cx, cy + 165, 64, INK, 'sans:Bold', a=P(t, it['drop'] + 0.35, 0.2) * dim)
+        if cur is not None and t >= cur['drop'] + 0.5:
+            cx, cy = pos(cur); ring(im, (cx - 105, cy - 125, cx + 105, cy + 200), t, cur['drop'] + 0.5, AMBER, 9)
+        # camera: push toward the item that just landed
+        if cur is not None and t >= cur['drop']:
+            cx, cy = pos(cur); z = 1 + 0.07 * P(t, cur['drop'], 1.4)
+            cw, ch = W / z, H / z; x0 = min(max(cx - cw / 2, 0), W - cw); y0 = min(max(cy - ch / 2, 0), H - ch)
+            im = im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BILINEAR)
+        footer(im, spec['credit'], False); return im
+
+    def hero(t, it):
+        lt_ = t - it['at']; im = bg(t, True)
+        sl = it['slug']; place(im, sl, W / 2, 860, fh(sl, 760, 860) * (1.0 + 0.06 * lt_))
+        text(im, it['brand'], W / 2, 200, fit(it['brand'], 140, 1000), WHITE)
+        if it.get('note'): rise(im, it['note'], W / 2, 330, fit(it['note'], 64, 1000, 'sans:Bold'), AMBER, t, it['at'] + 0.1, 'sans:Bold')
+        sticker(im, it.get('tag') or it['price'], W / 2, 1360, 96, t, it['at'] + 0.4, bg=TIERS[it['tier']][1], rot=-5)
+        footer(im, spec['credit'], True); return im
 
     def f(t):
-        if t < S(1):                                               # ---- cold open: all products fill the frame
-            im = bg(t, True); sl = [i['slug'] for i in spec['items']]; n = len(sl); z = 1 + 0.04 * t
+        if t < S(1):                                               # ---- cold open: the named products, a beat per name
+            im = bg(t, True); n = len(cslugs); z = 1 + 0.04 * t
+            on = max([k for k, (x, _) in enumerate(beats) if t >= x] or [-1])
+            hot = beats[on][1] if on >= 0 and t < t_sub else None
             cols = min(3, n); rows = math.ceil(n / cols)
-            for k, s_ in enumerate(sl):
-                r, c = divmod(k, cols); cx = (c + 0.5) * W / cols; cy = 560 + r * 520
-                place(im, s_, cx, cy, fh(s_, W / cols - 40, 460) * z, rot=(k % 2 * 2 - 1) * 3)
-            text(im, cold['title'], W / 2, 190, fit(cold['title'], 130, 1000), WHITE)
-            slam(im, cold['sub'], W / 2, 1380, 84, AMBER, t, 0.1, 'sans:Bold')
+            for k, s_ in enumerate(cslugs):
+                r, c = divmod(k, cols); cx = (c + 0.5) * W / cols; cy = 700 + r * 520
+                g = 1.18 if s_ == hot else (0.9 if hot else 1.0)
+                place(im, s_, cx, cy, fh(s_, W / cols - 30, 620) * z * g, a=1.0 if (hot is None or s_ == hot) else 0.55,
+                      rot=(k % 2 * 2 - 1) * 3)
+            for k, ln in enumerate(cold['title'].split('|')):
+                text(im, ln.strip(), W / 2, 160 + k * 118, fit(ln.strip(), 112, 1000), WHITE)
+            if hot:
+                it = next((i for i in items if i['slug'] == hot), None); hk = cslugs.index(hot)
+                hx = (hk % cols + 0.5) * W / cols
+                if it: slam(im, it['price'], hx, 1085, 96, AMBER, t, beats[on][0], 'sans:Bold')
+            if t >= t_sub: stamp(im, cold['sub'], W / 2, 1300, 84, t, t_sub, AMBER, rot=-4)
             footer(im, spec['credit'], True); return im
         if t < S(spec['q_s']):
-            im = bg(t, False); brandbar(im, False)
-            text(im, spec['header'], W / 2, 200, fit(spec['header'], 84, 1000), INK)
-            ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-            for k, (lab, col) in enumerate(TIERS):
-                y0 = TOP + k * (TH + 20)
-                d.rounded_rectangle((40, y0, W - 40, y0 + TH), radius=24, fill=col + (38,), outline=col + (255,), width=4)
-                d.rounded_rectangle((40, y0, 250, y0 + TH), radius=24, fill=col + (255,))
-            im.alpha_composite(ov)
-            for k, (lab, col) in enumerate(TIERS):
-                y0 = TOP + k * (TH + 20); ws = lab.split()
-                for j, word in enumerate(ws):
-                    text(im, word, 145, y0 + TH / 2 + (j - (len(ws) - 1) / 2) * 66, fit(word, 56, 190, 'sans:Bold'), WHITE, 'sans:Bold')
-            slots = {0: 0, 1: 0, 2: 0}
-            for it in items:
-                if t < it['at']: continue
-                k = it['tier']; j = slots[k]; slots[k] += 1
-                y0 = TOP + k * (TH + 20); cx = 380 + j * 230; cy = y0 + TH / 2 - 45
-                p = clamp((t - it['at']) / 0.35); yy = cy - 700 * (1 - ease_back(p, 1.2))
-                place(im, it['slug'], cx, yy, fh(it['slug'], 200, 230), a=min(1, p * 2), shadow=False)
-                if p >= 1: text(im, it['price'], cx, cy + 165, 64, INK, 'sans:Bold', a=P(t, it['at'] + 0.35, 0.2))
-            footer(im, spec['credit'], False); return im
+            cur = ([i for i in items if i['at'] <= t] or [None])[-1]
+            if cur is not None and t < cur['drop']: return hero(t, cur)
+            return board(t, cur)
         t0 = S(spec['q_s']); im = bg(t, True); brandbar(im, True)
         y = 330
         for k, ln in enumerate(_wrap_words(spec['question'].split(), 112, 980)):
             slam(im, ' '.join(ln), W / 2, y, 112, WHITE, t, t0 + 0.15 * k); y += 132
         sl = [i['slug'] for i in spec['items']]; n = len(sl)
-        for k, s_ in enumerate(sl): place(im, s_, (k + 0.5) * W / n, 1050 + 12 * math.sin(t * 3 + k), fh(s_, W / n - 20, 380))
+        for k, s_ in enumerate(sl): place(im, s_, (k + 0.5) * W / n, 1050 + 12 * math.sin(t * 3 + k), fh(s_, W / n - 20, 420))
         rise(im, 'Tell me below ↓', W / 2, 1400, 76, AMBER, t, t0 + 1.0, 'sans:Bold')
         footer(im, spec['credit'], True); return im
     return f

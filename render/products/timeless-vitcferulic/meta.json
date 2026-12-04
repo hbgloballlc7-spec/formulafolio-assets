@@ -1,19 +1,23 @@
 {
  "slug": "timeless-vitcferulic",
- "url": "https://www.timelessha.com/products/20-vitamin-c-e-ferulic-acid-serum-1-oz",
- "retailer": "Timeless",
- "captured": "2026-12-03",
- "title": "20% Vitamin C Serum + E Ferulic Acid Travel Size | Timeless Skin Care",
- "price_text": "$75",
+ "url": "https://www.vitacost.com/timeless-skin-care-20-vitamin-c-e-ferulic-acid-brightening-serum-1-fl-oz",
+ "retailer": "Vitacost",
+ "captured": "2026-12-04",
+ "title": "Timeless Skin Care 20% Vitamin C Serum | 1 fl oz | Vitacost",
+ "price_text": "$25",
  "files": {
   "listing": "listing.png",
   "packshot": "packshot.png",
-  "packshot_src": "//www.timelessha.com/cdn/shop/files/bfcm_CEF_1_50__discount_product_image.png?v=1794932779&width=2400",
+  "packshot_src": "https://www.vitacost.com/cdn/shop/files/37_65a0465f-1186-4337-ad3f-f5875675f6ed.jpg?v=1793252232&width=2400",
   "packshot_px": [
-   1440,
-   1750
+   1600,
+   1600
   ],
-  "ingredients_txt": "ingredients.txt"
+  "ingredients": "ingredients.png"
  },
- "credit": "Product image: Timeless, captured Dec 3 2026"
+ "credit": "Product image: Vitacost, captured Dec 4 2026",
+ "price": "$27.95",
+ "size": "1 fl oz (30 ml)",
+ "price_source": "Vitacost listing (this page); same list price on timelessha.com",
+ "price_checked": "2026-12-04"
 }
