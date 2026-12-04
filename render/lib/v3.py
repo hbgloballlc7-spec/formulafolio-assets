@@ -443,7 +443,7 @@ def layout_B(spec, tl):
     for it in spec['lines']:
         at = it.get('word') and tl.word(it['word'], S(it['s']), S(it['s']) + it.get('dt', 0.6), before=S(it['s'] + 1)) or (S(it['s']) + it.get('dt', 0.2))
         items.append(dict(it, at=at))
-    t_o = tl.word(r'^ordinary', 0.5, 2.2, before=S(1)); t_r = tl.word(r'receipt', 0.5, S(1) - 0.5, before=S(1))
+    t_o = tl.word(spec.get('cold_side_word', r'^ordinary'), 0.5, 2.2, before=S(1)); t_r = tl.word(r'receipt', 0.5, S(1) - 0.5, before=S(1))
     cold_end = min(t_r + 0.15, S(1))
     lr = spec.get('label_ring'); qt = S(len(tl.S) - 1) + 1.3
     tl.fx(0.0, 'slam', 0.9); tl.fx(0.6, 'pop', 0.7); tl.fx(0.8, 'pop', 0.7); tl.fx(1.6, 'whoosh', 0.5); tl.fx(t_o, 'slam', 0.8); tl.fx(cold_end, 'whoosh')
@@ -453,39 +453,44 @@ def layout_B(spec, tl):
     if side: tl.fx(S(side['s']) - 0.05, 'whoosh'); tl.fx(S(side['s']) + 0.8, 'slam', 0.7)
     if lr: tl.fx(S(lr['s']) + 0.2, 'whoosh', 0.6); tl.fx(S(lr['s']) + 0.7, 'pop', 0.8)
     tl.fx(qt, 'slam', 0.9); tl.fx(qt + 1.6, 'slam', 0.8); tl.fx(1.15, 'whoosh', 0.8); tl.fx(end - 0.2, 'ding', 0.6)
-    LH = 92; TOP = 330; X0, X1 = 24, 760; RBOT = 1330
+    LH = 92; TOP = 330; RBOT = 1330
+    MIR = spec.get('variant') == 'B2'                     # B2: product left, receipt right
+    X0, X1 = (296, 1056) if MIR else (24, 760)
+    mx = (lambda x: W - x) if MIR else (lambda x: x)
+    HW = lambda sl, h: fh(sl, 600, h)                     # wide jars fit by width too
 
     def hero_at(t):
         """big product on the right; pushes in on the printed label during label_ring"""
-        cx, cy, h = 880, 860, 1040
+        cx, cy, h = mx(880), 860, HW(hero['slug'], 1040)
         if lr and S(lr['s']) <= t < S(lr['s'] + 1):
             p = ease(clamp((t - S(lr['s'])) / 0.5)); fy = (lr['box'][1] + lr['box'][3]) / 2 - 0.5
-            h = 1040 + 220 * p; cy = 860 + 40 * p; cx = 925
+            h = h * (1 + 0.21 * p); cy = 860 + 40 * p; cx = mx(925)
         return cx, cy, h
 
     def f(t):
         if 1.15 <= t < min(t_o, cold_end):                 # ---- cut 2: tight on the Bader label
             im = bg(t, True); lt_ = t - 1.15
-            place(im, hero['slug'], W / 2, 980 - 30 * lt_, 1500 * (1 + 0.06 * lt_), shadow=False)
-            sticker(im, hero['price'] + ' · 50 ML', W / 2, 260, 110, t, 1.15, OX, rot=-4)
+            place(im, hero['slug'], W / 2, 980 - 30 * lt_, fh(hero['slug'], 1000, 1500) * (1 + 0.06 * lt_), shadow=False)
+            sticker(im, hero['price'] + (' · ' + hero['size'] if hero.get('size') else ''), W / 2, 260, 110, t, 1.15, OX, rot=-4)
             footer(im, spec['credit'], True); return im
         if t_o <= t < cold_end and t_o > 1.3:              # ---- cut 3: tight on The Ordinary
             im = bg(t, True); lt_ = t - t_o
             place(im, cs['slug'], W / 2, 900, fh(cs['slug'], 900, 1300) * (1 + 0.05 * lt_), shadow=False)
             text(im, cs['brand'], W / 2, 170, fit(cs['brand'], 110, 1000), WHITE)
-            sticker(im, cs['price'] + ' · 30 ML', W / 2, 1380, 110, t, t_o, TEAL, rot=4)
+            sticker(im, cs['price'] + (' · ' + cs['size'] if cs.get('size') else ''), W / 2, 1380, 110, t, t_o, TEAL, rot=4)
             footer(im, spec['credit'], True); return im
         if t < cold_end:                                   # ---- cold open: both real products + prices
             im = bg(t, True); z = 1 + 0.04 * t; po = ease(clamp((t - t_o) / 0.3))
             punch = 1 + 0.08 * (1 - P(t, 0.8, 0.25)) * (t >= 0.8)
-            place(im, hero['slug'], 360 - 40 * po, 900, 1000 * z * punch * (1 - 0.12 * po))
+            place(im, hero['slug'], 360 - 40 * po, 900, fh(hero['slug'], 560, 1000) * z * punch * (1 - 0.12 * po))
             place(im, cs['slug'], 810, 1010, fh(cs['slug'], 380, 560) * z * (1 + 0.25 * po), rot=-4)
             if 1.6 <= t < 2.3:                               # specular sweep over the jar
                 x = 140 + 500 * (t - 1.6) / 0.7; ov = Image.new('RGBA', im.size, (0, 0, 0, 0))
                 ImageDraw.Draw(ov).polygon([(x, 380), (x + 60, 380), (x - 60, 1420), (x - 120, 1420)], fill=(255, 255, 255, 60)); im.alpha_composite(ov)
             text(im, hero['brand'], W / 2, 170, fit(hero['brand'], 150, 1000), WHITE, a=1 - 0.3 * po)
             sticker(im, hero['price'], 360, 320, 104 if t < 0.8 else 116, t, -1 if t < 0.8 else 0.8, OX, rot=-6)
-            text(im, cs['brand'], 810, 600, fit(cs['brand'], 72 if t < t_o else 80, 470, 'sans:Bold'), WHITE, 'sans:Bold')
+            ImageDraw.Draw(im).rounded_rectangle((580, 545, 1040, 655), radius=30, fill=INK + (235,))
+            text(im, cs['brand'], 810, 600, fit(cs['brand'], 72 if t < t_o else 80, 430, 'sans:Bold'), WHITE, 'sans:Bold')
             sticker(im, cs['price'], 810, 700, 88, t, 0.6 if t < t_o else t_o, TEAL, rot=6)
             footer(im, spec['credit'], True); return im
         for cut in spec.get('cuts', []):                 # full-frame real-product close-ups that break up the receipt
@@ -512,8 +517,8 @@ def layout_B(spec, tl):
         h *= 1 + 0.07 * (1 - P(t, lastl, 0.3)) + 0.025 * (nlines % 3); cx += 18 * ((nlines % 2) * 2 - 1)
         if sideon:
             ts = S(side['s']); p = ease(clamp((t - ts) / 0.35))
-            place(im, hero['slug'], cx + 400 * p, cy, h, a=1 - p)
-            place(im, side['slug'], 880 + 300 * (1 - p), 900, fh(side['slug'], 380, 760))
+            place(im, hero['slug'], cx + (400 if not MIR else -400) * p, cy, h, a=1 - p)
+            place(im, side['slug'], mx(880 + 300 * (1 - p)), 900, fh(side['slug'], 380, 760))
             if t > ts + 1.2:
                 pa = P(t, ts + 1.2, 0.25); dd = ImageDraw.Draw(im)
                 dd.rounded_rectangle((40, 1250, W - 40, 1460), radius=24, fill=PAPERW + (int(250 * pa),))
@@ -526,7 +531,7 @@ def layout_B(spec, tl):
                 x0 = cx - ph.width / 2 + bx[0] * ph.width; x1 = cx - ph.width / 2 + bx[2] * ph.width
                 y0 = cy - ph.height / 2 + bx[1] * ph.height; y1 = cy - ph.height / 2 + bx[3] * ph.height
                 ring(im, (x0, y0, x1, y1), t, S(lr['s']) + 0.6, AMBER, 11)
-        ImageDraw.Draw(im).rectangle((0, 60, X1 + 20, 280), fill=INK + (255,))
+        ImageDraw.Draw(im).rectangle((X0 - 24, 60, X1 + 20, 280) if MIR else (0, 60, X1 + 20, 280), fill=INK + (255,))
         text(im, hero['brand'], X0 + 4, 130, fit(hero['brand'], 80, X1 - X0, 'bod:700-normal'), WHITE, anchor='l')
         text(im, 'THE RECEIPT', X0 + 4, 225, 72, AMBER, 'sans:Bold', anchor='l')
         shown = [it for it in items if t >= it['at']]
@@ -560,10 +565,10 @@ def layout_B(spec, tl):
             y = 250
             for k, ln in enumerate(_wrap_words(spec['question'].split(), 100, 980)):
                 slam(im, ' '.join(ln), W / 2, y, 100, WHITE, t, qt + 0.12 * k); y += 118
-            place(im, hero['slug'], 320, 1110, 640 * a); place(im, cs['slug'], 790, 1150, fh(cs['slug'], 380, 480) * a)
+            place(im, hero['slug'], 320, 1110, fh(hero['slug'], 520, 640) * a); place(im, cs['slug'], 790, 1150, fh(cs['slug'], 380, 480) * a)
             sticker(im, hero['price'], 320, 1440, 88, t, qt + 0.3, OX, rot=-4)
             sticker(im, cs['price'], 790, 1440, 88, t, qt + 0.45, TEAL, rot=4)
-            if t >= qt + 1.6: sticker(im, spec.get('end_stamp', 'TFC8® = ?'), W / 2, 700, 84, t, qt + 1.6, OX, rot=-4)
+            if t >= qt + 1.6 and spec.get('end_stamp', 'TFC8® = ?'): sticker(im, spec.get('end_stamp', 'TFC8® = ?'), W / 2, 700, 84, t, qt + 1.6, OX, rot=-4)
         footer(im, spec['credit'], True); return im
     return f
 
