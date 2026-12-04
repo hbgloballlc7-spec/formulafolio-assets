@@ -457,11 +457,11 @@ def layout_B(spec, tl):
     MIR = spec.get('variant') == 'B2'                     # B2: product left, receipt right
     X0, X1 = (456, 1056) if MIR else (24, 760)
     mx = (lambda x: 228 + (x - 880) * 0.4) if MIR else (lambda x: x)   # B2: the product owns a 0-456 column
-    HW = lambda sl, h: fh(sl, 400 if MIR else 600, h)     # wide jars fit by width too
+    HW = lambda sl, h: fh(sl, 420 if MIR else 600, h)     # wide jars fit by width too
 
     def hero_at(t):
         """big product on the right; pushes in on the printed label during label_ring"""
-        cx, cy, h = mx(880), 860, HW(hero['slug'], 1040)
+        cx, cy, h = mx(880), 760 if MIR else 860, HW(hero['slug'], 1040)
         if lr and S(lr['s']) <= t < S(lr['s'] + 1):
             p = ease(clamp((t - S(lr['s'])) / 0.5)); fy = (lr['box'][1] + lr['box'][3]) / 2 - 0.5
             h = h * (1 + 0.21 * p); cy = 860 + 40 * p; cx = mx(925)
@@ -470,7 +470,7 @@ def layout_B(spec, tl):
     def f(t):
         if 1.15 <= t < min(t_o, cold_end):                 # ---- cut 2: tight on the Bader label
             im = bg(t, True); lt_ = t - 1.15
-            place(im, hero['slug'], W / 2, 980 - 30 * lt_, fh(hero['slug'], 1000, 1500) * (1 + 0.06 * lt_), shadow=False)
+            place(im, hero['slug'], W / 2, 980 - 30 * lt_, fh(hero['slug'], 900, 1500) * (1 + 0.04 * lt_), shadow=False)
             sticker(im, hero['price'] + (' · ' + hero['size'] if hero.get('size') else ''), W / 2, 260, 110, t, 1.15, OX, rot=-4)
             footer(im, spec['credit'], True); return im
         if t_o <= t < cold_end and t_o > 1.3:              # ---- cut 3: tight on The Ordinary
@@ -1087,7 +1087,8 @@ def render(spec, voice, out, tail=1.4, words=None):
     tl = TL(S, words, end)
     f = LAYOUTS[spec['layout']](spec, tl)
     with open(f'{work}/cap.ass', 'w') as fh:
-        fh.write(CAP + ''.join(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{x}\n" for a, b, x in (script_cues(spec['caps'], S, dur) if spec.get('caps') else cues(words))))
+        fh.write(CAP + ''.join(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{x}\n" for a, b, x in (script_cues(spec['caps'], S, dur) if spec.get('caps') else cues(words))
+                         if not (spec.get('no_q_caption') and a >= S[-1] - 0.05)))
     sfx.mix(tl.ev, end, f'{work}/sfx.wav')
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", f"{work}/v.mp4"], stdin=subprocess.PIPE)
