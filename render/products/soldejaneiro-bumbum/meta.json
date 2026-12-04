@@ -1,0 +1,24 @@
+{
+ "slug": "soldejaneiro-bumbum",
+ "url": "https://soldejaneiro.com/products/brazilian-bum-bum-cream",
+ "retailer": "Sol de Janeiro",
+ "captured": "2026-12-04",
+ "title": "Brazilian Bum Bum Cream - Skin Tightening Body Cream - Sol de Janeiro",
+ "price_text": "$35",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "//soldejaneiro.com/cdn/shop/files/01_SDJ_PPage_DTC_BB_BC_240ML_OVERHEAD_RGB_1452X1452_cb5b3d96-578a-4163-8c34-8c815fc465eb.jpg?v=1788873312&width=2400",
+  "packshot_px": [
+   1452,
+   1452
+  ],
+  "ingredients": "ingredients.png",
+  "packshot_note": "brand overhead image, background + shadow removed by hand (GrabCut + hull) Dec 4 2026"
+ },
+ "credit": "Product image: Sol de Janeiro, captured Dec 4 2026",
+ "price": "$48",
+ "size": "240 ml",
+ "price_source": "soldejaneiro.com (this page)",
+ "price_checked": "2026-12-04"
+}

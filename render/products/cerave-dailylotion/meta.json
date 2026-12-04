@@ -1,0 +1,23 @@
+{
+ "slug": "cerave-dailylotion",
+ "url": "https://www.cerave.com/skincare/moisturizers/daily-moisturizing-lotion",
+ "retailer": "CeraVe",
+ "captured": "2026-12-04",
+ "title": "Daily Moisturizing Lotion | CeraVe",
+ "price_text": "$14.99",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v3/daily-moisturizing-lotion/700x875/cerave_daily_moisturizing_lotion_12oz_front-700x875-v2.jpg?rev=c1f482b619984b46bd02512590f52dfc&w=900&hash=1CE688C6849CD2E3CA7FEFB78E0AE598",
+  "packshot_px": [
+   900,
+   1125
+  ],
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: CeraVe, captured Dec 4 2026",
+ "price": "$17.99",
+ "size": "12 fl oz (355 ml)",
+ "price_source": "Ulta listing (12 oz), checked Dec 4 2026",
+ "price_checked": "2026-12-04"
+}
