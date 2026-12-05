@@ -82,6 +82,17 @@
     "products/cerave-dailylotion/packshot.png",
     "products/soldejaneiro-bumbum/packshot.png"
    ]
+  },
+  {
+   "short": "v3_niacinamide_xray",
+   "date": "2026-12-10",
+   "status": "scheduled",
+   "layout": "C",
+   "variant": "C2",
+   "assets": [
+    "products/paulaschoice-niacinamide/packshot.png",
+    "products/theordinary-niacinamide/packshot.png"
+   ]
   }
  ]
 }

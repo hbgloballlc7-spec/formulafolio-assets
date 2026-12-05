@@ -1,0 +1,26 @@
+{
+ "slug": "theordinary-niacinamide",
+ "url": "https://theordinary.com/en-us/niacinamide-10-zinc-1-serum-100436.html",
+ "retailer": "The Ordinary",
+ "captured": "2026-12-05",
+ "title": "Niacinamide 10% + Zinc 1% Oil Control Serum | The Ordinary",
+ "price_text": "$25",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://theordinary.com/dw/image/v2/BFKJ_PRD/on/demandware.static/-/Sites-deciem-master/default/dwce8a7cdf/Images/products/The%20Ordinary/rdn-niacinamide-10pct-zinc-1pct-30ml.png?sw=2000&sh=2000&sm=fit",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients_txt": "ingredients.txt",
+  "packshot_note": "brand's own product photo, flattened on its studio grey and framed as a photo card (Dec 5 2026); original kept as packshot_src.png"
+ },
+ "credit": "Product image: The Ordinary, captured Dec 5 2026",
+ "price": "$6.00",
+ "size": "30 ml",
+ "price_source": "theordinary.com (this page)",
+ "price_checked": "2026-12-05",
+ "ingredients_inci": "Aqua (Water), Niacinamide, Pentylene Glycol, Zinc PCA, Dimethyl Isosorbide, Tamarindus Indica Seed Gum, Xanthan Gum, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin.",
+ "card": true
+}
