@@ -20,13 +20,23 @@ How to make a V3 Short (one per day, nearest day first, no two layouts in a row,
 5. After the go/no-go: `python -m folio.v3 release <key>`, then `/resume` once the nearest days are released.
 
 # Formula Folio living plan
-_Last updated: Fri Dec 4 2026, ~7:00 AM CT (autopilot). The Dec 1 reset (kit-repo/directives/2026-12-01-reset.md) overrides older parts of this plan._
+_Last updated: Sat Dec 5 2026, ~7:10 AM CT (autopilot). The Dec 1 reset (kit-repo/directives/2026-12-01-reset.md) overrides older parts of this plan._
 
 
 ## Remakes live: note it in growth.md
 - Hypoallergenic remake posts Sun Dec 6 12:15; PDRN remake Sat Dec 13 12:15. After each posts, add a line to status/growth.md ("remake live: <urls>") so Claude can delete the old V2 posts by hand.
 
-## Next V3 to build: finish Wed Dec 9 (B2 receipt, Sol de Janeiro Bum Bum vs CeraVe), then Dec 10 C, Dec 11 D, Dec 12 E
+## First V3 read (Dec 5): the receipt works
+- Bader receipt (V3 B, Dec 4) on TikTok: 107 views, **52% average viewed** (13.1 s of 25 s), 2 likes. The V2 Shorts sat at 10-14%. That is a 4x jump on the
+  same account in one post. Instagram (2 views) and YouTube (7) still get almost no distribution, so the read is TikTok-only.
+- Proven-winner share: lean receipts (B) and price-per-ml payoffs. Keep the rotation (the directive requires it), but every layout should end on a
+  per-ml number. The receipt's "bar" was 60% viewed for 'part 2 within 48 h'; it fell to 52% as views grew, so no forced part 2, but the next free
+  B slot goes to a Bader follow-up (e.g. "the $315 receipt vs a $30 cream", or a TFC8 decode) once Dec 11-12 are built.
+
+## Next V3 to build: Dec 11 D, Dec 12 E (Dec 9 and Dec 10 done Dec 5, both 10/10)
+- Dec 9 Bum Bum receipt passed 10/10 after the jar became the brand's own studio photo (photo card) and B2 became a vertical stack.
+- Dec 10 niacinamide X-ray (C2) passed 10/10: Paula's Choice $53 vs The Ordinary $6, both niacinamide No. 2, extras at No. 4, 13x per ml.
+- Dec 11 D: generalize layout D first (see v3.md Open). Candidate: Medicube Zero Pore Pads (trend radar Dec 5). Dec 12 E: needs an E2 composition.
 - Dec 7 E tier list is done and released (10/10). Products captured Dec 4: e.l.f. Bright Icon (elfcosmetics.com, $17 / 30 ml),
   Paula's Choice C15 (Dermstore, $59 / 20 ml), Timeless via Vitacost ($27.95 / 30 ml, clean bottle; timelessha.com only has promo tiles),
   C-Firma packshot cut by hand. Re-check all five prices the morning of Dec 7.
@@ -91,11 +101,28 @@ The cycle on each date verifies the on-screen prices before 12:15 PM CT. If a re
 - Fri Dec 4 `g1204_bader`: Augustinus Bader The Rich Cream 50 ml $315 (Dermstore).
 - Sat Dec 5 `g1205_goodgenes`: Good Genes $85, The Ordinary Lactic Acid $12.20.
 - Mon Dec 7 `v3_vitc_tier` + long video 1: SkinCeuticals C E Ferulic $185 (Dermstore), DE C-Firma $79 (brand), e.l.f. $17 (brand), Paula's Choice C15 $59 (Dermstore), Timeless $27.95 (Vitacost/brand). All checked Dec 4.
-- Wed Dec 9 `v3_bumbum_receipt` (if it passes): Sol de Janeiro $48 / 240 ml (brand), CeraVe Daily Lotion 12 oz $17.99 (Ulta).
+- Wed Dec 9 `v3_bumbum_receipt` (released): Sol de Janeiro $48 / 240 ml (brand), CeraVe Daily Lotion 12 oz $17.99 (Ulta).
+- Thu Dec 10 `v3_niacinamide_xray`: Paula's Choice booster $53 / 20 ml (Dermstore), The Ordinary niacinamide $6.00 / 30 ml (theordinary.com).
 - Tue Dec 8 `g1208_b5gel` ($95 vs $9.90), Wed Dec 9 `g1209_protini`, Fri Dec 11 `g1211_niacinamide` ($53 vs $6),
   Sat Dec 12 `g1212_cfirma` ($79), Mon Dec 14 `g1214_marula` ($72 vs $11), Tue Dec 15 `g1215_retinol` ($102 vs $9.90),
   Wed Dec 16 `g1216_bumbum` ($48), Fri Dec 18 `g1218_framboos` ($90 vs $13.50), Sat Dec 19 `g1219_dewdrops` ($36).
 - Sun Dec 20 `g1220_clean`: no prices (ingredient-list counts: Sephora 50+, Whole Foods 240+, Credo 2,700+; checked Dec 2).
+
+## Research: Sat Dec 5
+- Trend radar: **Medicube Zero Pore Pads** keep leading (called Amazon's fastest-selling skincare of 2026 in one UK list; #medicube ~10.6B TikTok views per
+  NewBeauty). Medicube's peel-off mask is named by TikTok's head of beauty as a top seller (Who What Wear). Rhode Glazing Mist still viral. Korean wrapping masks
+  and PDRN serums remain the 2026 K-beauty story. -> Dec 11 D candidate: Medicube Zero Pore Pads claim vs label (verify on the brand/retailer page first).
+- Launches: SkinCeuticals Phyto Corrective PDRN Serum $90 and TNXA-Shot $120 (press release Nov 17 2026; skinceuticals.com). PDRN part 3 / "$90 PDRN vs $21
+  Medicube PDRN" receipt is a ready B topic after the Dec 13 PDRN remake posts.
+- Reformulation wave (Cosmetics Business, 2026): Estée Lauder Double Wear, Charlotte Tilbury Magic Cream, SkinCeuticals C E Ferulic. "Old vs new label" is a
+  D/C idea for later.
+- MoCRA: nothing new since the Oct 22 2026 final recall guidance; GMP rule now listed as long-term; talc asbestos testing re-proposal still pending.
+- Sources: whowhatwear.com/beauty/tiktok-viral-beauty-products-2026, newbeauty.com (fastest-growing skin care brands on TikTok), cosmeticsbusiness.com
+  (2026 beauty reformulations), webull.com/news/15939496926036992 (SkinCeuticals PDRN launch), venable.com (MoCRA recall guidance, Nov 2026).
+
+## Same-day price checks: Sat Dec 5
+- `v3_protini_ordinary` (12:15 today): Drunk Elephant Protini $72.00 (drunkelephant.com), The Ordinary Multi-Peptide + HA $19.90 (theordinary.com). **OK to post.**
+- Captured today for Dec 10: Paula's Choice 10% Niacinamide Booster $53.00 / 20 ml (Dermstore), The Ordinary Niacinamide 10% + Zinc 1% $6.00 / 30 ml (theordinary.com).
 
 ## Research: Fri Dec 4
 - Trend searches came back thin (no December-dated roundups). Steady evergreen signals: vitamin C dupes of C E Ferulic
