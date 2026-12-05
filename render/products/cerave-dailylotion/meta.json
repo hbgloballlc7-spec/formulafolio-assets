@@ -19,5 +19,12 @@
  "price": "$17.99",
  "size": "12 fl oz (355 ml)",
  "price_source": "Ulta listing (12 oz), checked Dec 4 2026",
- "price_checked": "2026-12-04"
+ "price_checked": "2026-12-04",
+ "card": true,
+ "trim": [
+  0.04,
+  0.02,
+  0.04,
+  0.02
+ ]
 }

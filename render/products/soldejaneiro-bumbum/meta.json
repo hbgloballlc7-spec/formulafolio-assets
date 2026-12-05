@@ -14,11 +14,18 @@
    1452
   ],
   "ingredients": "ingredients.png",
-  "packshot_note": "brand overhead image, background + shadow removed by hand (GrabCut + hull) Dec 4 2026"
+  "packshot_note": "brand overhead photo used as-is (studio background + real shadow, shown as a photo card) Dec 5 2026; earlier hand cut kept as packshot_handcut.png"
  },
  "credit": "Product image: Sol de Janeiro, captured Dec 4 2026",
  "price": "$48",
  "size": "240 ml",
  "price_source": "soldejaneiro.com (this page)",
- "price_checked": "2026-12-04"
+ "price_checked": "2026-12-04",
+ "card": true,
+ "trim": [
+  0.09,
+  0.24,
+  0.1,
+  0.07
+ ]
 }
