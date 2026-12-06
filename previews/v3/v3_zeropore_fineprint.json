@@ -1,0 +1,192 @@
+{
+ "layout": "D",
+ "variant": "D2",
+ "format": "fine_print",
+ "researched": "2026-12-06",
+ "title": "Medicube Zero Pore Pads vs Paula's Choice 2% BHA: The Fine Print",
+ "sents": [
+  "Medicube Zero Pore versus Paula's Choice BHA.",
+  "Medicube: minimize the look of pores.",
+  "Paula's Choice: minimizes enlarged pores.",
+  "Medicube: two acids, 4.5 percent lactic, 0.45 percent salicylic. Paula's Choice: 2 percent salicylic.",
+  "Pore-size numbers on either page? Zero.",
+  "Two acids in a pad, or one stronger acid in a liquid?"
+ ],
+ "caps": [
+  "Medicube Zero Pore versus Paula's Choice BHA.",
+  "Medicube: minimize the look of pores.",
+  "Paula's Choice: minimizes enlarged pores.",
+  "Medicube: two acids, 4.5% lactic, 0.45% salicylic. Paula's Choice: 2% salicylic.",
+  "Pore-size numbers on either page? Zero.",
+  "Two acids in a pad, or one stronger acid in a liquid?"
+ ],
+ "keep": [
+  "Zero Pore",
+  "Paula's Choice",
+  "4.5% lactic,",
+  "0.45% salicylic.",
+  "2% salicylic.",
+  "Pore-size numbers"
+ ],
+ "credit": "Product pages + images: ulta.com · paulaschoice.com, captured Dec 6 2026",
+ "cold": {
+  "slugs": [
+   "medicube-zeroporepad",
+   "paulaschoice-bha"
+  ],
+  "names": [
+   "Medicube",
+   "Paula's Choice"
+  ],
+  "labels": [
+   "ZERO PORE PAD",
+   "2% BHA LIQUID"
+  ],
+  "prices": [
+   "$21",
+   "$37"
+  ],
+  "claim": "WHAT'S IN THE FINE PRINT?",
+  "sizes": [
+   "70 pads",
+   "118 ml"
+  ]
+ },
+ "shots": [
+  {
+   "s": 1,
+   "slug": "medicube-zeroporepad",
+   "brand": "MEDICUBE",
+   "quote": "minimize the look of pores",
+   "src": "Ulta listing, Dec 6",
+   "box": [
+    48,
+    5,
+    775,
+    50
+   ],
+   "skip": 1
+  },
+  {
+   "s": 2,
+   "slug": "paulaschoice-bha",
+   "brand": "PAULA'S CHOICE",
+   "quote": "Clears & minimizes enlarged pores",
+   "src": "paulaschoice.com, Dec 6",
+   "box": [
+    160,
+    1325,
+    778,
+    1380
+   ]
+  }
+ ],
+ "fine": {
+  "s": 3,
+  "title": "THE ACIDS",
+  "sub": "ON EACH PAGE",
+  "vals": [
+   {
+    "v": "0.45%",
+    "n": 0.45
+   },
+   {
+    "v": "2%",
+    "n": 2.0
+   }
+  ],
+  "cues": [
+   "^0|point|\\.45",
+   "^2$"
+  ],
+  "src": "Ulta listing · paulaschoice.com",
+  "after": "4.4× MORE BHA",
+  "proof_title": "MEDICUBE: 2 ACIDS",
+  "proof_lines": [
+   {
+    "slug": "medicube-zeroporepad",
+    "box": [
+     722,
+     962,
+     1080,
+     1004
+    ],
+    "parts": 1
+   },
+   {
+    "slug": "medicube-zeroporepad",
+    "box": [
+     168,
+     1010,
+     895,
+     1056
+    ],
+    "parts": 2
+   }
+  ],
+  "proof_hl": [
+   0,
+   1,
+   2
+  ],
+  "proof_step": 0.6,
+  "proof_src": "Ulta listing, Dec 6",
+  "hero": {
+   "title": "MEDICUBE: 2 ACIDS",
+   "tags": [
+    "4.5% LACTIC (AHA) + BHA"
+   ]
+  },
+  "hero_cue": "^4$|^4\\.|^lactic",
+  "label": "SALICYLIC ACID (BHA)",
+  "label2": "The pad: + 4.5% lactic (AHA)",
+  "hero2": {
+   "title": "PAULA'S CHOICE: 1 ACID",
+   "tag": "2% SALICYLIC (BHA)"
+  }
+ },
+ "results": {
+  "s": 4,
+  "title": "PORE-SIZE NUMBERS?",
+  "verdict_cue": "^zero",
+  "cards": [
+   {
+    "slug": "medicube-zeroporepad",
+    "head": "MEDICUBE",
+    "lines": [
+     "Own test: 8 results,",
+     "none is pore size"
+    ]
+   },
+   {
+    "slug": "paulaschoice-bha",
+    "head": "PAULA'S CHOICE",
+    "lines": [
+     "Studies + self-ratings",
+     "no pore-size figure"
+    ]
+   }
+  ],
+  "verdict": "PORE-SIZE NUMBERS: 0",
+  "note": "\"Pore waste\" ≠ pore size"
+ },
+ "q_s": 5,
+ "question": "Two acids in a pad, or one stronger acid?",
+ "abc": [
+  "4.5% AHA +|0.45% BHA",
+  "2% BHA|one acid"
+ ],
+ "fact": "Neither page lists a pore-size number · Medicube pad 4.5% AHA + 0.45% BHA ($0.30/pad) vs Paula's Choice 2% BHA ($0.31/ml)",
+ "caption": "Two pore promises, read off the real pages (Dec 6 2026). Medicube Zero Pore Pad's Ulta listing says the pads help \"minimize the look of pores\"; Paula's Choice says its 2% BHA Liquid Exfoliant \"clears & minimizes enlarged pores\". The acids: Medicube 4.5% AHA (lactic acid) + 0.45% BHA (salicylic acid) in a pad; Paula's Choice 2% BHA (salicylic acid) in a liquid. The evidence on each page: Medicube lists 8 results from its own test report excerpt (sebum/oil, pore waste, dead skin, blackheads, texture, moisture, makeup adhesion; \"results may vary\"); Paula's Choice says \"clinically proven\" based on independent clinical studies and self-assessment consumer panels. Neither page lists a pore-size measurement. Regular prices: Medicube $21 for 70 pads ($0.30 a pad; Ulta holiday sale $16.80), Paula's Choice $37 for 118 ml ($0.31 per ml). Two acids in a pad, or one stronger acid in a liquid: which would you pick?\n\nSources:\n- Medicube Zero Pore Pad (claims, acids, test results, price): https://www.ulta.com/p/zero-pore-pad-pimprod2053434\n- Paula's Choice 2% BHA Liquid Exfoliant (claims, clinical note, price): https://www.paulaschoice.com/skin-perfecting-2pct-bha-liquid-exfoliant/201.html\n#skincare #pores #medicube #paulaschoice",
+ "review_notes": "Both page images are the real product pages captured Dec 6 2026 at phone width (Ulta listing for Medicube, paulaschoice.com for Paula's Choice); the highlighted lines are the real claim text. Acid percentages: Ulta listing (4.5% AHA lactic + 0.45% BHA salicylic) and Paula's Choice's product name/page (2% BHA). Evidence cards summarize each page: Medicube's 'Research Results' list (8 results from its own test report excerpt, none is pore size); Paula's Choice's page says 'clinically proven ... visibly reduce pores' with the footnote 'Based on independent clinical studies and self-assessment consumer panels. Results may vary.' and gives no pore-size number. 'Pore waste' is Medicube's own term (one of its 8 results) and is not a pore-size measure; the video says so on screen. Prices (cold open): $21 for 70 pads (Ulta regular), $37 for 118 ml (paulaschoice.com). '4.4x the salicylic acid' = 2% / 0.45%; the 4.5% lactic acid is shown next to it. Packshots are the retailer/brand product images. Small footer lines are legal credits.",
+ "tail": 1.2,
+ "q_size": 104,
+ "ab_names": [
+  "A · PAD",
+  "B · LIQUID"
+ ],
+ "q_lines": [
+  "Two acids,",
+  "or one stronger?"
+ ]
+}

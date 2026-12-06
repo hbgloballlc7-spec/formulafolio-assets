@@ -906,6 +906,7 @@ def layout_D(spec, tl):
     the claim box, the box ringed); then a strike beat, the translation with a big number, the question.
     spec: cold {slugs, brands 'A|B', claim}, shots [{s, slug, brand, quote}], strike {s, word, sub, stamp},
     reveal {s, big, line, source}, q_s, question."""
+    if spec.get('variant') == 'D2': return layout_D2(spec, tl)
     S = tl.s; end = tl.end; cold = spec['cold']; shots = spec['shots']; st = spec['strike']; rv = spec['reveal']
     names = [tl.word('^' + re.escape(b.split()[0][:5]), 0.0, 0.6 * k, before=S(1)) for k, b in enumerate(spec['cold']['names'])]
     tl.fx(0.0, 'slam', 0.9)
@@ -1030,6 +1031,210 @@ def layout_D(spec, tl):
             rise(im, 'ABC'[k] + ' · ' + lab, W / 2, 1060 + k * 92, 72, AMBER if on else WHITE, t, t0 + 0.5 + 0.2 * k, 'sans:Bold')
         rise(im, 'Tell me below ↓', W / 2, 1380, 84, AMBER, t, t0 + 1.2, 'sans:Bold')
         footer(im, spec['credit'], True); return im
+    return f
+
+
+# ============================================================ layout D, variant D2: fine print, two products, light page
+def layout_D2(spec, tl):
+    """D2 (Dec 6 2026): cream 'paper' composition, two products. cold {slugs, names, labels, prices, claim};
+    shots [{s, slug, brand, quote, src, box}] (pack left + live page right, then the claim strip over the pack);
+    fine {s, title, sub, vals [{v, n, note, col}], src, cues [regex per value]}; results {s, slug, crop, title, sub,
+    rows [[label, value]], verdict, verdict_cue, cite [..]} on ink; q_s, question, abc."""
+    S = tl.s; end = tl.end; cold = spec['cold']; shots = spec['shots']; fn = spec['fine']; rs = spec['results']
+    sl = cold['slugs']; XS = [290, 790]
+    t_b = tl.word('^' + re.escape(cold['names'][1].split()[0][:5]), 0.4, 1.2, before=S(1))
+    t_a = min(0.55, t_b - 0.5)
+    tl.fx(0.0, 'slam', 0.9); tl.fx(0.15, 'pop', 0.6); tl.fx(t_a, 'whoosh', 0.7); tl.fx(t_b, 'whoosh', 0.7); tl.fx(t_b + 0.85, 'slam', 0.8)
+    for sh in shots: tl.fx(S(sh['s']) - 0.05, 'whoosh'); tl.fx(S(sh['s']) + 0.5, 'tick', 0.6); tl.fx(S(sh['s']) + 1.4, 'slam', 0.7)
+    t0f = S(fn['s']); tv = []
+    for k, c in enumerate(fn.get('cues', [])):
+        tv.append(tl.word(c, t0f + 0.3 + 0.4 * k, t0f + 1.0 + 1.3 * k, before=S(rs['s'])))
+    while len(tv) < len(fn['vals']): tv.append(t0f + 1.0 + 1.3 * len(tv))
+    th = [tl.word('^' + re.escape(n.split()[0][:5]), t0f - 0.1 + (tv[k - 1] - t0f + 0.2 if k else 0), tv[k] - 0.6, before=tv[k]) for k, n in enumerate(cold['names'])]
+    tnote = [tl.word(v['note_cue'], t0f, tv[k] + 0.6, before=S(rs['s'])) if v.get('note_cue') else tv[k] + 0.6 for k, v in enumerate(fn['vals'])]
+    tstrip = tv[0] + 0.8
+    tl.fx(t0f - 0.05, 'whoosh'); [tl.fx(x, 'slam', 0.8) for x in tv]; [tl.fx(x, 'pop', 0.6) for x in th + tnote]; tl.fx(tstrip, 'whoosh', 0.6)
+    t0r = S(rs['s']); nr = len(rs['cards'])
+    tvd = tl.word(rs.get('verdict_cue', '^zero'), t0r + 0.8, t0r + 1.6, before=S(spec['q_s']))
+    tvd = max(tvd - 0.2, t0r + 0.35 + 0.6 * nr)
+    tl.fx(t0r - 0.05, 'whoosh'); [tl.fx(t0r + 0.35 + 0.6 * i, 'whoosh', 0.5) for i in range(nr)]; tl.fx(tvd + 0.3, 'slam', 0.9)
+    tl.fx(S(spec['q_s']) - 0.05, 'whoosh'); tl.fx(end - 0.2, 'ding', 0.6)
+    LIGHT = False
+
+    def crop_page(slug, box, zp, w, h):
+        img, _ = claim_img(slug); bw = box[2] - box[0]; cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+        cw = img.width + (bw * 1.08 - img.width) * zp; chh = cw * h / w
+        x0 = min(max(0, cx - cw / 2), img.width - cw); y0 = min(max(0, cy - chh / 2), max(0, img.height - chh))
+        pg = img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + chh))).resize((w, h), Image.BILINEAR).convert('RGBA')
+        sx = w / cw; r = ((box[0] - x0) * sx, (box[1] - y0) * sx, (box[2] - x0) * sx, (box[3] - y0) * sx)
+        return pg, r
+
+    def rounded(p, rad=24):
+        m = Image.new('L', p.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, p.width - 1, p.height - 1), radius=rad, fill=255); p.putalpha(m); return p
+
+    def page_bg(im, slug, box, t, t0, ytarget=560, dim=150, top=360, bot=1320, sharpband=True):
+        img, _ = claim_img(slug); sc = (W - 80) / img.width * (1.0 + 0.05 * clamp((t - t0) / 2.5))
+        pg = img.resize((int(img.width * sc), int(img.height * sc)), Image.BILINEAR).convert('RGBA')
+        cy = (box[1] + box[3]) / 2 * sc; ytarget = top + min(cy, ytarget - top); y = int(ytarget - cy); x = int(W / 2 - pg.width / 2)
+        card = Image.new('RGBA', (W - 80, bot - top), PAPERW + (255,)); _paste(card, pg, x - 40, y - top)
+        sharp = card.copy(); card = card.filter(ImageFilter.GaussianBlur(4))
+        card.alpha_composite(Image.new('RGBA', card.size, PAPERW + (dim,)))
+        by0, by1 = int(y - top + box[1] * sc - 8), int(y - top + box[3] * sc + 8)
+        if sharpband and by1 > 0: card.paste(sharp.crop((0, max(0, by0), card.width, by1)), (0, max(0, by0)))
+        sh_ = Image.new('RGBA', (W, bot - top + 60), (0, 0, 0, 0)); ImageDraw.Draw(sh_).rounded_rectangle((40, 30, W - 40, bot - top + 30), radius=26, fill=(0, 0, 0, 60))
+        _paste(im, sh_.filter(ImageFilter.GaussianBlur(14)), 0, top - 20); _paste(im, rounded(card, 26), 40, top)
+        return (x + box[0] * sc, y + box[1] * sc, x + box[2] * sc, y + box[3] * sc)
+
+    def claim_strips(slug, box, skip=0, parts=2, maxw=1000):
+        img, _ = claim_img(slug); x0, y0, x1, y1 = box
+        a = np.array(img.convert('L').crop((x0, y0, x1, y1))) < 150; cols = a.any(0)
+        def _gaps(th):
+            g, run = [], 0
+            for x, c in enumerate(cols):
+                if not c: run += 1
+                else:
+                    if run >= th and x - run > 0: g.append(x - run // 2)
+                    run = 0
+            return g
+        gaps = _gaps(18) if len(_gaps(18)) > skip else _gaps(9)
+        xs = np.where(cols)[0]; left, right = (xs[0] if len(xs) else 0), (xs[-1] if len(xs) else x1 - x0)
+        if skip and len(gaps) >= skip: left = gaps[skip - 1]; gaps = gaps[skip:]
+        inner = [g for g in gaps if left < g < right]
+        cuts = [left] + ([min(inner, key=lambda g: abs(g - (left + (right - left) * k / parts))) for k in range(1, parts)] if inner else []) + [right]
+        out = []
+        for q, (u, v) in enumerate(zip(cuts, cuts[1:])):
+            c = img.crop((x0 + u - (10 if q == 0 else 0), y0 - 4, x0 + v + (10 if q == len(cuts) - 2 else 0), y1 + 4)); sc = min(3.0, maxw / c.width)
+            out.append(c.resize((int(c.width * sc), int(c.height * sc)), Image.LANCZOS).convert('RGBA'))
+        return out
+
+    def f(t):
+        if t < S(1):                                               # ---- cold open on cream: both packs, names, prices
+            im = bg(t, False)
+            solo = 0 if t_a <= t < t_b else (1 if t_b <= t < t_b + 0.85 else None)
+            if solo is not None:
+                s_ = sl[solo]; lt_ = t - (t_a if solo == 0 else t_b)
+                place(im, s_, W / 2, 860, fh(s_, 820, 860) * (1 + 0.05 * lt_))
+                text(im, cold['names'][solo].upper(), W / 2, 150, fit(cold['names'][solo].upper(), 130, 1000), INK)
+                text(im, cold['labels'][solo], W / 2, 280, fit(cold['labels'][solo], 84, 1000, 'sans:Bold'), OX, 'sans:Bold')
+                sticker(im, cold['prices'][solo], 840 if solo == 0 else 240, 1300, 110, t, (t_a if solo == 0 else t_b) + 0.1, OX if solo == 0 else TEAL, rot=-6 if solo == 0 else 6)
+            else:
+                text(im, cold['names'][0].upper(), W / 2, 130, fit(cold['names'][0].upper(), 124, 1000), INK)
+                text(im, 'vs ' + cold['names'][1].upper(), W / 2, 260, fit('vs ' + cold['names'][1].upper(), 110, 1000), INK)
+                for k in range(2):
+                    place(im, sl[k], XS[k], 790, fh(sl[k], 500, 760) * (1 + 0.03 * math.sin(t * 2 + k)))
+                    sticker(im, cold['prices'][k], XS[k], 1230, 104, t, 0.12 + 0.1 * k, OX if k == 0 else TEAL, rot=-6 if k == 0 else 6)
+                    if cold.get('sizes'): text(im, cold['sizes'][k], XS[k], 1345, 64, INK, 'sans:SemiBold')
+                if t >= t_b + 0.85: stamp(im, cold['claim'], W / 2, 1432, 76, t, t_b + 0.85, OX, rot=-1.5)
+            footer(im, spec['credit'], False); return im
+        if t < t0f:                                                # ---- each claim: live page full width -> pack + the quote big
+            cur = [sh for sh in shots if S(sh['s']) <= t][-1]; ts_ = S(cur['s']); lt_ = t - ts_; box = tuple(cur['box'])
+            im = bg(t, False)
+            if lt_ < 1.4:
+                r_ = page_bg(im, cur['slug'], box, t, ts_, 900, 90 if lt_ < 0.25 else 120, top=470)
+                ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(ov).rounded_rectangle((r_[0] - 8, r_[1] - 6, r_[2] + 8, r_[3] + 6), radius=8, fill=AMBER + (150,), outline=OX + (255,), width=4); im.alpha_composite(ov)
+                y = 230
+                for k_, st_ in enumerate(claim_strips(cur['slug'], box, cur.get('skip', 0), maxw=920)):
+                    tk_ = ts_ + 0.02 + 0.14 * k_
+                    if t < tk_: continue
+                    hl = Image.new('RGBA', st_.size, AMBER + (255,)); hl.alpha_composite(Image.fromarray(np.where(np.array(st_.convert('L'))[..., None] < 140, np.array(st_), [0, 0, 0, 0]).astype(np.uint8)))
+                    p_ = P(t, tk_, 0.2); sh_ = Image.new('RGBA', (st_.width + 40, st_.height + 40), (0, 0, 0, 0)); ImageDraw.Draw(sh_).rounded_rectangle((20, 24, st_.width + 20, st_.height + 24), radius=18, fill=(0, 0, 0, 60))
+                    _paste(im, sh_.filter(ImageFilter.GaussianBlur(10)), int(50 + 60 * (1 - p_)), y - 20)
+                    _paste(im, rounded(hl, 18), int(70 + 60 * (1 - p_)), y); y += st_.height + 24
+                text(im, cur['brand'], W / 2, 110, fit(cur['brand'], 100, 1000), INK)
+                sticker(im, cur['src'], W / 2, 1400, 80, t, ts_, bg=INK, fg=WHITE, rot=0, s0=1.0)
+            else:
+                text(im, cur['brand'], W / 2, 110, fit(cur['brand'], 100, 1000), INK)
+                place(im, cur['slug'], 270, 820, fh(cur['slug'], 440, 900) * (1 + 0.03 * (lt_ - 1.4)))
+                qz = 92; lines = _wrap_words(('“' + cur['quote'] + '”').split(), qz, 520)
+                y = 820 - (len(lines) - 1) * (qz + 16) / 2
+                for k_, ln in enumerate(lines): slam(im, ' '.join(ln), 790, y, qz, OX, t, ts_ + 1.4 + 0.12 * k_); y += qz + 16
+                rise(im, cur['src'], W / 2, 1400, 80, MUTED, t, ts_ + 1.6, 'sans:Bold')
+            footer(im, spec['credit'], False); return im
+        t_hero = tl.word(fn.get('hero_cue', '^4$|^4\\.'), t0f + 0.5, tv[0] - 1.6, before=tv[0]) if fn.get('hero') else tv[0]
+        if fn.get('hero') and t_hero <= t < tv[0]:                # ---- hero: the pad big, its acids as tags
+            im = bg(t, True); lt_ = t - t_hero
+            place(im, sl[0], W / 2, 820, fh(sl[0], 900, 800) * (1 + 0.05 * lt_))
+            text(im, fn['hero']['title'], W / 2, 150, fit(fn['hero']['title'], 110, 1000), WHITE)
+            sticker(im, fn['hero']['tags'][0], W / 2, 1290, 84, t, t_hero + 0.1, OX, rot=-3)
+            footer(im, spec['credit'], True); return im
+        if fn.get('proof_lines') and t0f <= t < tv[0]:            # ---- the acid line on the real page, big, with the pack
+            im = bg(t, False); pl0 = fn['proof_lines'][-1]
+            r_ = page_bg(im, pl0['slug'], pl0['box'], t, t0f, 1100, 110, top=480, sharpband=False)
+            text(im, fn.get('proof_title', 'THE ACIDS'), W / 2, 120, fit(fn.get('proof_title', 'THE ACIDS'), 104, 1000), INK)
+            y = 230; strips = []; tp_ = True
+            for pl in fn['proof_lines']: strips += claim_strips(pl['slug'], pl['box'], pl.get('skip', 0), pl.get('parts', 1), maxw=900)
+            for k_, st_ in enumerate(strips):
+                tk_ = t0f + 0.1 + fn.get('proof_step', 0.5) * k_
+                if t < tk_: continue
+                hl_ = Image.new('RGBA', st_.size, (AMBER if k_ in fn.get('proof_hl', []) else PAPERW) + (255,))
+                hl_.alpha_composite(Image.fromarray(np.where(np.array(st_.convert('L'))[..., None] < 140, np.array(st_), [0, 0, 0, 0]).astype(np.uint8))); st_ = hl_
+                p_ = P(t, tk_, 0.2); _paste(im, rounded(st_, 18), int(80 + 40 * (1 - p_)), y); y += st_.height + 20
+            place(im, sl[0], 950, 1250, fh(sl[0], 170, 170) * (1 + 0.03 * (t - t0f)))
+            sticker(im, fn['proof_src'], W / 2, 1400, 80, t, t0f, bg=INK, fg=WHITE, rot=0, s0=1.0)
+            footer(im, spec['credit'], False); return im
+        if fn.get('hero2') and th[1] <= t < tv[1]:                 # ---- hero cut: the liquid, its one acid
+            im = bg(t, True); lt_ = t - th[1]
+            place(im, sl[1], W / 2, 800, fh(sl[1], 700, 900) * (1 + 0.05 * lt_))
+            text(im, fn['hero2']['title'], W / 2, 150, fit(fn['hero2']['title'], 110, 1000), WHITE)
+            sticker(im, fn['hero2']['tag'], W / 2, 1330, 84, t, th[1] + 0.2, TEAL, rot=3)
+            footer(im, spec['credit'], True); return im
+        if t < t0r:                                                # ---- the fine print, as a number duel
+            im = bg(t, False); d = ImageDraw.Draw(im)
+            slam(im, fn['title'], W / 2, 130, fit(fn['title'], 110, 1000), INK, t, t0f)
+            rise(im, fn['sub'], W / 2, 250, fit(fn['sub'], 76, 1000, 'sans:Bold'), OX, t, tv[0], 'sans:Bold')
+            mx = max(v['n'] for v in fn['vals'])
+            for k, v in enumerate(fn['vals']):
+                on = t >= tv[k]; col = tuple(v.get('col', OX if k == 0 else TEAL))
+                sp = P(t, th[1], 0.4); xk = (W / 2 + (XS[0] - W / 2) * sp) if k == 0 else (XS[1] + 500 * (1 - sp))
+                if k == 1 and t < th[1]: continue
+                place(im, sl[k], xk, 600, fh(sl[k], 400, 460) * (1 + 0.04 * min(1.5, t - (tv[0] if k == 0 else th[1]))))
+                if on:
+                    slam(im, v['v'], xk, 970, 160, col, t, tv[k])
+            if fn.get('label') and t >= tv[0]: rise(im, fn['label'], W / 2, 1120, 76, INK, t, tv[0] + 0.2, 'sans:Bold')
+            if fn.get('label2') and t >= tv[0]: rise(im, fn['label2'], W / 2, 1205, 72, OX, t, tv[0] + 0.4, 'sans:Bold')
+            tpre = tl.word(fn.get('pre_cue', '^two'), t0f, th[0] + 0.8, before=tv[0])
+            if fn.get('pre') and tpre <= t < tv[0]: sticker(im, fn['pre'], W / 2, 980, 96, t, tpre, OX, rot=-3)
+            if fn.get('after') and t >= tv[-1] + 0.7: stamp(im, fn['after'], W / 2, 1345, 80, t, tv[-1] + 0.7, TEAL, rot=-1.5)
+            elif fn.get('proof') and tstrip <= t < tv[-1]:                 # the real page line, under the numbers
+                pr = fn['proof']; img, _ = claim_img(pr['slug']); bx = pr['box']
+                stp = img.crop(tuple(bx)).resize((1000, int(1000 * (bx[3] - bx[1]) / (bx[2] - bx[0]))), Image.BILINEAR).convert('RGBA')
+                hb = pr.get('hl'); hb and marker(stp, (hb[0] * 1000 / (bx[2] - bx[0]), hb[1] * 1000 / (bx[2] - bx[0]), hb[2] * 1000 / (bx[2] - bx[0]), hb[3] * 1000 / (bx[2] - bx[0])), t, tstrip + 0.3, AMBER, 0.4, 130)
+                stp = rounded(stp, 18); _paste(im, stp, 40, 1390 - stp.height // 2 + int(30 * (1 - P(t, tstrip, 0.3))))
+            else:
+                rise(im, fn['src'], W / 2, 1400, fit(fn['src'], 72, 1000, 'sans:Bold'), MUTED, t, t0f + 0.1, 'sans:Bold')
+            footer(im, spec['credit'], False); return im
+        if t < S(spec['q_s']):                                     # ---- evidence cards, one per brand, a big 0 each, then the verdict
+            im = bg(t, False)
+            slam(im, rs['title'], W / 2, 130, fit(rs['title'], 104, 1000), INK, t, t0r)
+            for k, c in enumerate(rs['cards']):
+                tk = t0r + 0.05 + 0.12 * k
+                if t < tk: continue
+                y0 = 250 + k * 470; p = P(t, tk, 0.25); x0 = int(40 + 120 * (1 - p) * (1 if k else -1))
+                ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(ov).rounded_rectangle((x0, y0, x0 + W - 80, y0 + 440), radius=24, fill=PAPERW + (255,), outline=RULE + (255,), width=3); im.alpha_composite(ov)
+                place(im, c['slug'], x0 + 105, y0 + 220, fh(c['slug'], 160, 340), a=p)
+                text(im, c['head'], x0 + 210, y0 + 90, fit(c['head'], 80, 560), INK, anchor='l', a=p)
+                for j_, ln in enumerate(c['lines']): text(im, ln, x0 + 205, y0 + 250 + 92 * j_, 70, (60, 62, 58), 'sans:Bold', anchor='l', a=p)
+                slam(im, '0', x0 + 900, y0 + 105, 190, OX, t, t0r + 0.35)
+            if rs.get('note'): rise(im, rs['note'], W / 2, 1300, 84, INK, t, tvd + 0.3, 'sans:Bold')
+            footer(im, spec['credit'], False); return im
+        t0 = S(spec['q_s']); im = bg(t, False)                    # ---- question: 50/50 split, A cream | B ink
+        on = (int(max(0, t - t0 - 1.0) / 0.7) % 2) if t > t0 + 1.0 else -1
+        ink = Image.new('RGBA', (W // 2, H), INK + (255,)); _paste(im, ink, W // 2, 0)
+        for k in range(2):
+            cx = W / 4 + k * W / 2; sc_ = 1.12 if on == k else 0.95
+            if on == k: ImageDraw.Draw(im).rectangle((k * W // 2 + 12, 392, (k + 1) * W // 2 - 12, 1468), outline=(OX if k == 0 else AMBER) + (255,), width=10)
+            place(im, sl[k], cx, 740, fh(sl[k], 460, 540) * sc_, a=1 if on in (-1, k) else 0.55)
+            lab = spec.get('ab_names', 'AB')[k]
+            slam(im, lab, cx, 1110, fit(lab, 96, 500), (OX if k == 0 else AMBER), t, t0 + 0.3 + 0.15 * k)
+            for j_, ln in enumerate(spec['abc'][k].split('|')):
+                rise(im, ln.strip(), cx, 1220 + 84 * j_, fit(ln.strip(), 76, 500, 'sans:Bold'), INK if k == 0 else WHITE, t, t0 + 0.5 + 0.15 * k, 'sans:Bold')
+        band = Image.new('RGBA', (W, 380), CREAM + (255,)); _paste(im, band, 0, 0); ImageDraw.Draw(im).line((0, 380, W, 380), fill=OX + (255,), width=6)
+        y = 130; qz = spec.get('q_size', 112)
+        for k, ln in enumerate(spec.get('q_lines', [spec['question']])):
+            slam(im, ln, W / 2, y, fit(ln, qz, 1000), INK, t, t0 + 0.15 * k); y += qz + 30
+        _paste(im, Image.new('RGBA', (W, H - 1480), CREAM + (255,)), 0, 1480)
+        sticker(im, 'Tell me below', W / 2, 1420, 66, t, t0 + 1.0, bg=OX, fg=WHITE, rot=0, s0=1.2)
+        footer(im, spec['credit'], False); return im
     return f
 
 

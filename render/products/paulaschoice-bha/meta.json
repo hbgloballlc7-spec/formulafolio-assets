@@ -1,0 +1,32 @@
+{
+ "slug": "paulaschoice-bha",
+ "url": "https://www.paulaschoice.com/skin-perfecting-2pct-bha-liquid-exfoliant/201.html",
+ "retailer": "Paula's Choice",
+ "captured": "2026-12-06",
+ "title": "BHA Exfoliant | SKIN PERFECTING 2% BHA Liquid Exfoliant | Paula's Choice",
+ "price_text": "$35",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://www.paulaschoice.com/dw/image/v2/BBNX_PRD/on/demandware.static/-/Sites-pc-catalog/default/dw954917ff/images/products/2-percent-bha-liquid-exfoliant-2010-L.png?sw=2000&sfrm=png",
+  "packshot_px": [
+   2000,
+   2667
+  ],
+  "claims": "claims.png",
+  "claim_view": "claim_view.png",
+  "claim_box": [
+   160,
+   1383,
+   778,
+   1427
+  ],
+  "claim_text": "Clears & minimizes enlarged pores",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Paula's Choice, captured Dec 6 2026",
+ "price": "$37",
+ "size": "118 ml",
+ "price_source": "paulaschoice.com (this page)",
+ "price_checked": "2026-12-06"
+}

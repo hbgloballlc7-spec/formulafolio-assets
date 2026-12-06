@@ -20,7 +20,7 @@ How to make a V3 Short (one per day, nearest day first, no two layouts in a row,
 5. After the go/no-go: `python -m folio.v3 release <key>`, then `/resume` once the nearest days are released.
 
 # Formula Folio living plan
-_Last updated: Sat Dec 5 2026, ~7:10 AM CT (autopilot). The Dec 1 reset (kit-repo/directives/2026-12-01-reset.md) overrides older parts of this plan._
+_Last updated: Sun Dec 6 2026, ~7:10 AM CT (autopilot). The Dec 1 reset (kit-repo/directives/2026-12-01-reset.md) overrides older parts of this plan._
 
 
 ## Remakes live: note it in growth.md
@@ -33,7 +33,17 @@ _Last updated: Sat Dec 5 2026, ~7:10 AM CT (autopilot). The Dec 1 reset (kit-rep
   per-ml number. The receipt's "bar" was 60% viewed for 'part 2 within 48 h'; it fell to 52% as views grew, so no forced part 2, but the next free
   B slot goes to a Bader follow-up (e.g. "the $315 receipt vs a $30 cream", or a TFC8 decode) once Dec 11-12 are built.
 
-## Next V3 to build: Dec 11 D, Dec 12 E (Dec 9 and Dec 10 done Dec 5, both 10/10)
+## Next V3 to build: Dec 12 E2, then Dec 14+ (Dec 11 D2 done Dec 6, 10/10)
+- **Dec 11 D2 released:** Medicube Zero Pore Pads $21 / 70 pads (Ulta, regular; sale $16.80) vs Paula's Choice 2% BHA $37 / 118 ml. Spec `v3_zeropore_fineprint`.
+  Re-check both prices on the morning of Dec 11. Layout D2 is spec-driven (cold, shots, fine {proof_lines, hero, hero2, cues, label, label2, after}, results {cards}, q_lines, ab_names, abc).
+- **Dec 12 E2 (next):** winter lip-treatment tier list. Verified Dec 6 on brand pages: Rhode Peptide Lip Treatment $20 / 10 ml, Laneige Lip Sleeping Mask $25 / 20 g,
+  Summer Fridays Lip Butter Balm $24 / 15 g, Kiehl's Lip Balm #1 $14 / 0.51 oz (Ulta). Products captured (render/products/rhode-peptidelip, laneige-lipsleepingmask,
+  summerfridays-lipbutterbalm, kiehls-lipbalm1). INCI: Rhode = hydrogenated polyisobutene, diisostearyl malate, shea, polybutene...; Summer Fridays = phytosteryl/... dimer dilinoleate,
+  diisostearyl malate, hydrogenated polyisobutene, polybutene... (3 of the first 4 shared). Laneige's lip-mask INCI still needs a first-party source (us.laneige.com shows a
+  different product's list in its JSON; Sephora denies headless). Units are mixed (ml vs g): show each unit as labeled, or rank by "same base" rather than price per unit.
+  E2 needs a composition unlike E1 (Dec 7), e.g. a vertical ranked ladder on cream. If it isn't 9/10 by Dec 12 morning, skip the day.
+- Lesson Dec 6: for #10 the reviewer wants (a) the same test applied to both brands, (b) captions that never run ahead of the visual cut, (c) page crops at word boundaries, 64 px or more,
+  inside a 60 px margin, (d) no static 2 s pair, including on the end card.
 - Dec 9 Bum Bum receipt passed 10/10 after the jar became the brand's own studio photo (photo card) and B2 became a vertical stack.
 - Dec 10 niacinamide X-ray (C2) passed 10/10: Paula's Choice $53 vs The Ordinary $6, both niacinamide No. 2, extras at No. 4, 13x per ml.
 - Dec 11 D: generalize layout D first (see v3.md Open). Candidate: Medicube Zero Pore Pads (trend radar Dec 5). Dec 12 E: needs an E2 composition.
@@ -103,6 +113,7 @@ The cycle on each date verifies the on-screen prices before 12:15 PM CT. If a re
 - Mon Dec 7 `v3_vitc_tier` + long video 1: SkinCeuticals C E Ferulic $185 (Dermstore), DE C-Firma $79 (brand), e.l.f. $17 (brand), Paula's Choice C15 $59 (Dermstore), Timeless $27.95 (Vitacost/brand). All checked Dec 4.
 - Wed Dec 9 `v3_bumbum_receipt` (released): Sol de Janeiro $48 / 240 ml (brand), CeraVe Daily Lotion 12 oz $17.99 (Ulta).
 - Thu Dec 10 `v3_niacinamide_xray`: Paula's Choice booster $53 / 20 ml (Dermstore), The Ordinary niacinamide $6.00 / 30 ml (theordinary.com).
+- Fri Dec 11 `v3_zeropore_fineprint`: Medicube Zero Pore Pad $21 / 70 pads (Ulta regular), Paula's Choice 2% BHA $37 / 118 ml (paulaschoice.com).
 - Tue Dec 8 `g1208_b5gel` ($95 vs $9.90), Wed Dec 9 `g1209_protini`, Fri Dec 11 `g1211_niacinamide` ($53 vs $6),
   Sat Dec 12 `g1212_cfirma` ($79), Mon Dec 14 `g1214_marula` ($72 vs $11), Tue Dec 15 `g1215_retinol` ($102 vs $9.90),
   Wed Dec 16 `g1216_bumbum` ($48), Fri Dec 18 `g1218_framboos` ($90 vs $13.50), Sat Dec 19 `g1219_dewdrops` ($36).
@@ -119,6 +130,18 @@ The cycle on each date verifies the on-screen prices before 12:15 PM CT. If a re
 - MoCRA: nothing new since the Oct 22 2026 final recall guidance; GMP rule now listed as long-term; talc asbestos testing re-proposal still pending.
 - Sources: whowhatwear.com/beauty/tiktok-viral-beauty-products-2026, newbeauty.com (fastest-growing skin care brands on TikTok), cosmeticsbusiness.com
   (2026 beauty reformulations), webull.com/news/15939496926036992 (SkinCeuticals PDRN launch), venable.com (MoCRA recall guidance, Nov 2026).
+
+## Research: Sun Dec 6
+- Trend radar: Medicube Zero Pore Pads are still the top signal (Amazon's fastest-selling skincare of 2026 per Who What Wear; 170M TikTok views). Used for Dec 11.
+  Winter barrier-first routines and lip care lead early-December roundups (New Engen, Nov 6). The Rhode / Summer Fridays / Laneige lip trio is the Dec 12 E2 topic.
+- Regulatory: nothing new from FDA on MoCRA since spring 2026 (FAERS cosmetic dashboard live; talc asbestos rule and GMP rule still pending). Nothing Short-worthy.
+- Kiehl's Lip Balm #1: Target/Macy's reviews complain about a reformulation (thinner, no lanolin). Possible "old vs new label" D idea; verify both INCI lists first.
+- Sources: whowhatwear.com/beauty/tiktok-viral-beauty-products-2026, newengen.com/insights/tiktok-skincare-trends, ulta.com (Medicube, Kiehl's), paulaschoice.com, rhodeskin.com,
+  summerfridays.com, us.laneige.com, kelleydrye.com (MoCRA, May 2026).
+
+## Same-day price checks: Sun Dec 6
+- `v3_hypoallergenic` (12:15 today): no prices. Claims re-checked on cerave.com, clinique.com and vanicream.com; "hypoallergenic" appears on none of them. **OK to post.**
+- Captured for Dec 11: Medicube Zero Pore Pad $21.00 regular / 70 pads (Ulta; holiday sale $16.80), Paula's Choice 2% BHA Liquid Exfoliant $37.00 / 118 ml (paulaschoice.com).
 
 ## Same-day price checks: Sat Dec 5
 - `v3_protini_ordinary` (12:15 today): Drunk Elephant Protini $72.00 (drunkelephant.com), The Ordinary Multi-Peptide + HA $19.90 (theordinary.com). **OK to post.**

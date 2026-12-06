@@ -93,6 +93,17 @@
     "products/paulaschoice-niacinamide/packshot.png",
     "products/theordinary-niacinamide/packshot.png"
    ]
+  },
+  {
+   "short": "v3_zeropore_fineprint",
+   "date": "2026-12-11",
+   "status": "scheduled",
+   "layout": "D",
+   "variant": "D2",
+   "assets": [
+    "products/medicube-zeroporepad/packshot.png",
+    "products/paulaschoice-bha/packshot.png"
+   ]
   }
  ]
 }

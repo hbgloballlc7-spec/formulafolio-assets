@@ -1,0 +1,33 @@
+{
+ "slug": "medicube-zeroporepad",
+ "url": "https://www.ulta.com/p/zero-pore-pad-pimprod2053434",
+ "retailer": "Ulta",
+ "captured": "2026-12-06",
+ "title": "medicube - Zero Pore Pad | Ulta Beauty",
+ "price_text": "$35",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2645351?w=1600&h=1600&fmt=auto",
+  "packshot_px": [
+   1600,
+   1600
+  ],
+  "claims": "claims.png",
+  "claim_view": "claim_view.png",
+  "claim_box": [
+   48,
+   2,
+   775,
+   48
+  ],
+  "claim_text": "Research Results",
+  "ingredients": "ingredients.png",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Ulta, captured Dec 6 2026",
+ "price": "$21",
+ "size": "70 pads (155 g)",
+ "price_source": "ulta.com (this page; regular $21.00, holiday sale $16.80)",
+ "price_checked": "2026-12-06"
+}

@@ -1,0 +1,85 @@
+water-like texture. . For combination/oily skin, with added antioxidants for anti-aging. . "
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "Is 2% BHA Liquid gluten free, vegan, fragrance, or alcohol free? ",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Our 2% BHA Liquid Exfoliant is gluten free, vegan, fragrance free, and alcohol free. Note: All Paula’s Choice are cruelty free."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "Can I use 2% BHA Liquid while pregnant or breastfeeding? ",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "1-2% BHA (salicylic acid) is generally considered safe during pregnancy. Use it in small areas like the face, neck and chest. Before use, consult your healthcare provider."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "How long does it take BHA to work?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Results can vary but 2% BHA is clinically proven to promote smoother, clearer, glowing skin in as little as 48 hours."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "Can I use Paula’s Choice BHA under my eyes?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Yes, although we recommend avoiding contact with the lash line and eyelids."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "What products should you not use with Paula’s Choice BHA?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "There aren’t specific ingredients that are universally off-limits. BHA can be paired with ingredients like niacinamide, vitamin C, peptides, retinoids, glycolic acid (AHA), hyaluronic acid, and azelaic acid. In fact, BHA enhances the absorption of other skincare ingredients. Just introduce combinations gradually and adjust frequency based on your skin’s tolerance."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "Do you apply moisturizer after Paula’s Choice BHA?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "You can apply a moisturizer directly after your 2% BHA but in general, we recommend that you follow BHA with treatments (layering thinnest to thickest), then moisturize and protect (SPF) in that order."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "How often should I use Paula’s Choice exfoliant?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "How often you use 2% BHA depends on your skin type and tolerance. Start every other day, then increase as your skin adjusts. Some people do well using it daily, while others prefer a few times per week. If you notice dryness or irritation, reduce frequency and focus on moisturizing. For daytime use, always follow with sunscreen."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "Is 2% BHA too much for sensitive skin?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Paula’s Choice 2% BHA is generally suitable for sensitive skin but start slowly (every other day) and increase use only if tolerated. Reduce frequency if irritation occurs."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "At what age can you start using 2% BHA?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Teenagers can use our 2% BHA Liquid, but they should also start slowly. Regardless of age, daily sunscreen is essential due to increased sun sensitivity. "
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "When to use 2% BHA Exfoliant in your routine?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Apply BHA after cleansing and toning, then follow with serums and moisturizer. You can use it morning or night, though many prefer nighttime use. Start with a few times per week and gradually increase to once or twice daily as your skin adjusts. For daytime, always finish with a SPF 30 or higher."
+			}
+		}
+	]
+}
