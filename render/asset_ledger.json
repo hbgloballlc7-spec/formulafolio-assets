@@ -104,6 +104,18 @@
     "products/medicube-zeroporepad/packshot.png",
     "products/paulaschoice-bha/packshot.png"
    ]
+  },
+  {
+   "short": "v3_lip_ladder",
+   "date": "2026-12-12",
+   "status": "scheduled",
+   "layout": "E",
+   "variant": "E2",
+   "assets": [
+    "products/laneige-lipsleepingmask-vanilla/packshot.png",
+    "products/rhode-peptidelip/packshot.png",
+    "products/summerfridays-lipbutterbalm/packshot.png"
+   ]
   }
  ]
 }

@@ -33,7 +33,12 @@ _Last updated: Sun Dec 6 2026, ~7:10 AM CT (autopilot). The Dec 1 reset (kit-rep
   per-ml number. The receipt's "bar" was 60% viewed for 'part 2 within 48 h'; it fell to 52% as views grew, so no forced part 2, but the next free
   B slot goes to a Bader follow-up (e.g. "the $315 receipt vs a $30 cream", or a TFC8 decode) once Dec 11-12 are built.
 
-## Next V3 to build: Dec 12 E2, then Dec 14+ (Dec 11 D2 done Dec 6, 10/10)
+## Next V3 to build: Dec 14+ (Dec 12 E2 done Dec 7, 10/10)
+- **Dec 12 E2 released:** `v3_lip_ladder` (Laneige vs Summer Fridays vs Rhode, same base; +33% per gram; Rhode by ml shown apart). Re-check $24 / $24 / $20 on Dec 12 morning.
+- **Dec 14 (next):** not A (Dec 13 is A2). B1/B2 are inside 14 days, so a receipt needs a new B3 composition (proven winner: Bader receipt 51% viewed on TikTok). Topic: SkinCeuticals Phyto Corrective PDRN $90 vs Medicube PDRN (we hold Medicube PDRN captures), or the "two #1 lip brands" label check. Build it early in the next cycle; reviewer rounds run 4-9 per new composition.
+- Week of Dec 7 format experiment: E2 spotlight + per-unit ladder (Dec 12) counts. Score it on the scorecard after it airs.
+
+## Older notes (Dec 12 E2 planning)
 - **Dec 11 D2 released:** Medicube Zero Pore Pads $21 / 70 pads (Ulta, regular; sale $16.80) vs Paula's Choice 2% BHA $37 / 118 ml. Spec `v3_zeropore_fineprint`.
   Re-check both prices on the morning of Dec 11. Layout D2 is spec-driven (cold, shots, fine {proof_lines, hero, hero2, cues, label, label2, after}, results {cards}, q_lines, ab_names, abc).
 - **Dec 12 E2 (next):** winter lip-treatment tier list. Verified Dec 6 on brand pages: Rhode Peptide Lip Treatment $20 / 10 ml, Laneige Lip Sleeping Mask $25 / 20 g,
@@ -130,6 +135,17 @@ The cycle on each date verifies the on-screen prices before 12:15 PM CT. If a re
 - MoCRA: nothing new since the Oct 22 2026 final recall guidance; GMP rule now listed as long-term; talc asbestos testing re-proposal still pending.
 - Sources: whowhatwear.com/beauty/tiktok-viral-beauty-products-2026, newbeauty.com (fastest-growing skin care brands on TikTok), cosmeticsbusiness.com
   (2026 beauty reformulations), webull.com/news/15939496926036992 (SkinCeuticals PDRN launch), venable.com (MoCRA recall guidance, Nov 2026).
+
+## Research: Mon Dec 7
+- Trend radar: barrier-first, 3-step winter routines and lip care still lead the roundups (New Engen, updated Nov 6). Medicube Zero Pore Pads are still the top product signal (ITV/Who What Wear: Amazon's fastest-selling skincare of 2026, 170M TikTok views); ours airs Dec 11. EADV 2026 study: ~95% of viral K-beauty / "glass skin" TikToks reviewed had at least one potentially misleading claim (small sample). Possible "claim check" hook later; verify the abstract first.
+- **Lip finding (Dec 12 E2):** each brand's own full ingredient list puts the same two emollients in the top 3. Laneige Lip Sleeping Mask (Vanilla and Berry): No. 1 diisostearyl malate, No. 2 hydrogenated polyisobutene. Summer Fridays Lip Butter Balm: No. 2 / No. 3. rhode Peptide Lip Treatment: No. 2 / No. 1. Prices today: Laneige $24 / 20 g (Berry and Vanilla; Gingerbread holiday $25 / 22 g), Summer Fridays $24 / 15 g, rhode $20 / 10 ml (Shopify product JSON + page). Kiehl's #1 $14 / 0.51 oz (Ulta) is dropped: no first-party ingredient list (kiehls.com blocks; the Ulta capture grabbed the wrong product).
+- Packshot pitfall: Laneige's "Berry" infographic shows the **8 g mini** jar. Never pair it with the 20 g price. Use the Vanilla 20 g studio shot.
+- Claim watch: Laneige says "#1 Lip Treatment Brand four years in a row" (Circana) and Summer Fridays says "#1 Lip Brand" (YipitData, 2025). Two "#1"s on two data sources is a ready D/"label lie detector" topic. Quote both footnotes exactly.
+- Regulatory: no new FDA/MoCRA action since the Oct 22 2026 final recall guidance. Nothing Short-worthy.
+- Sources: newengen.com/insights/tiktok-skincare-trends, itv.com/thismorning/articles/nadine-baggotts-viral-beauty-buys, us.laneige.com/products/lip-sleeping-mask, summerfridays.com/products/lip-butter-balm, rhodeskin.com/products/peptide-lip-treatment, venable.com (MoCRA recall guidance, Nov 2026).
+
+## Same-day price checks: Mon Dec 7
+- `v3_vitc_tier` (12:15 today): SkinCeuticals C E Ferulic $185.00 (Dermstore), Drunk Elephant C-Firma $79.00 regular (brand; promo $71.10), e.l.f. Bright Icon $17 (brand), Paula's Choice C15 $59.00 (Dermstore), Timeless $27.95 (Vitacost). **All match. OK to post.**
 
 ## Research: Sun Dec 6
 - Trend radar: Medicube Zero Pore Pads are still the top signal (Amazon's fastest-selling skincare of 2026 per Who What Wear; 170M TikTok views). Used for Dec 11.

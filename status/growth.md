@@ -75,3 +75,9 @@ HeyGen API wallet: **$0.28** (started at $5.00). This run used $4.72 for 12 narr
   - Dec 3: replaced an illustrative bar chart with the paper's single number (20%).
   - Dec 4: title and cover corrected to "same 3 ingredients after the first".
 - Live Reels, baseline before the change: Instagram average view 2.4-2.7 s (6.7-7.4% viewed), skip rate 75-88%. That is why every Short now leads with the hook.
+
+## V3 remakes live: old V2 posts ready to delete by hand (autopilot, Dec 7 2026)
+- **Hypoallergenic remake live (Sun Dec 6, 12:15 CT):** YouTube https://www.youtube.com/watch?v=WJIhPMCY71c · Instagram https://www.instagram.com/reel/Dgnebd_qKNY/ · TikTok https://www.tiktok.com/@theformulafolio/video/7716256258688339214
+  - Old V2 "Hypoallergenic" (Dec 1) to delete: YouTube https://www.youtube.com/watch?v=QwbRBKRAmWs · Instagram https://www.instagram.com/reel/DgamjWZBSl-/ · TikTok https://www.tiktok.com/@theformulafolio/video/7714400896871943438
+  - Note: the old TikTok has 95 views vs the remake's 87 (7% viewed), and the old post brought no follows; the remake brought our first TikTok follow.
+- PDRN remake posts Sun Dec 13; its line gets added here after it's live.

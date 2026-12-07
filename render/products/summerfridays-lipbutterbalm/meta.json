@@ -2,17 +2,29 @@
  "slug": "summerfridays-lipbutterbalm",
  "url": "https://summerfridays.com/products/lip-butter-balm",
  "retailer": "Summer Fridays",
- "captured": "2026-12-06",
+ "captured": "2026-12-07",
  "title": "Lip Butter Balm, Vanilla | Summer Fridays",
  "price_text": "$35",
  "files": {
   "listing": "listing.png",
   "packshot": "packshot.png",
-  "packshot_src": "//summerfridays.com/cdn/shop/files/Square-Lip-Butter-Balm-Vanilla-Main.jpg?v=1716507861&width=2400",
+  "packshot_src": "https://cdn.shopify.com/s/files/1/2382/2877/files/PDP_LBB-Vanilla.jpg",
   "packshot_px": [
    2000,
    2000
   ]
  },
- "credit": "Product image: Summer Fridays, captured Dec 6 2026"
+ "credit": "Product image: Summer Fridays, captured Dec 7 2026",
+ "price": "$24",
+ "size": "15 g (0.5 oz)",
+ "price_source": "summerfridays.com (this page)",
+ "card": true,
+ "inci_top": "Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Diisostearyl Malate, Hydrogenated Polyisobutene, Polybutene",
+ "price_checked": "2026-12-07",
+ "trim": [
+  0.1,
+  0,
+  0.1,
+  0
+ ]
 }

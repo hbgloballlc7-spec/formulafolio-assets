@@ -1246,7 +1246,9 @@ def layout_E(spec, tl):
     """Tier list. 4-6 real packshots, each gets a hero cut (brand huge, price + tag slam) then drops into its tier
     on the board (camera pushes toward it, it is ringed, earlier items dim a touch).
     spec: cold {title, sub, slugs?, beats? [{word, slug}], sub_word?}, header,
-          items [{slug, brand, price, tier: 0|1|2, s, word?, dt?, tag?, note?, hero?}], q_s, question, credit."""
+          items [{slug, brand, price, tier: 0|1|2, s, word?, dt?, tag?, note?, hero?}], q_s, question, credit.
+    variant E2: cream spotlight + per-unit bar ladder (see layout_E2)."""
+    if spec.get('variant') == 'E2': return layout_E2(spec, tl)
     S = tl.s; end = tl.end; items = []
     for it in spec['items']:
         at = tl.word(it['word'], S(it['s'])) if it.get('word') else S(it['s']) + it.get('dt', 0.05)
@@ -1352,6 +1354,163 @@ def layout_E(spec, tl):
             if 'per' in it: text(im, '${:.2f}'.format(it['per']), cx, 1250, 64, AMBER if k == n - 1 else WHITE, 'sans:Bold', a=min(1, p * 2))
         rise(im, 'PER ML · Tell me below ↓', W / 2, 1380, 72, AMBER, t, t0 + 0.1 * n + 0.2, 'sans:Bold')
         footer(im, spec['credit'], True); return im
+    return f
+
+
+# ============================================================ layout E, variant E2: spotlight + per-unit bar ladder
+def _bar(im, x0, y0, w, h, col, a=1.0):
+    if w < 2: return
+    ov = Image.new('RGBA', (int(w) + 4, int(h) + 4), (0, 0, 0, 0))
+    ImageDraw.Draw(ov).rounded_rectangle((0, 0, int(w), int(h)), radius=int(h) // 2, fill=col + (int(255 * a),))
+    _paste(im, ov, int(x0), int(y0))
+
+
+def _pill(im, s, cx, cy, size, bgc, fg=WHITE, a=1.0, font='sans:Bold'):
+    f = sans(size, font[5:]); w = int(f.getlength(s)) + size; h = int(size * 1.4)
+    tag = Image.new('RGBA', (w + 4, h + 4), (0, 0, 0, 0)); d = ImageDraw.Draw(tag)
+    d.rounded_rectangle((2, 2, w + 2, h + 2), radius=h // 2, fill=bgc + (255,)); d.text((w / 2 + 2, h / 2 + 2), s, font=f, fill=fg + (255,), anchor='mm')
+    if a < 1: tag.putalpha(tag.split()[3].point(lambda v: int(v * a)))
+    _paste(im, tag, int(cx - tag.width / 2), int(cy - tag.height / 2))
+
+
+def layout_E2(spec, tl):
+    """Cream page, three acts. (1) cold open: one product at a time fills the frame as its brand is spoken (brand huge,
+    price pill), then the trio lines up under a stamp. (2) ingredient match: the shared ingredient names slam in one
+    at a time with each product's list position popping under its card. (3) spotlight + ladder: the spoken product
+    owns the top half (card push-in, price pill) while its per-unit bar grows in a ranked ladder below with a ticking
+    counter; a verdict beat puts two cards head to head with the gap stamped. End card: question + all three per-unit.
+    spec: cold {beats [{word, slug, brand, price}], sub_word, sub, title}, match {s, header, rows [{word, name, pos[3]}]},
+          items [{slug, brand, price, per, unit, s, word?}], verdict {s, a, b, gap, header}, q_s, question, end_tag, credit."""
+    S = tl.s; end = tl.end; cold = spec['cold']; mt = spec['match']; vd = spec['verdict']
+    order = [b['slug'] for b in cold['beats']]
+    beats = [(0.0 if k == 0 else tl.word(b['word'], 0.2, 0.7 * k, before=S(1)), b) for k, b in enumerate(cold['beats'])]
+    t_sub = tl.word(cold['sub_word'], beats[-1][0] + 0.3, before=S(1)) if cold.get('sub_word') else S(1) - 0.6
+    rows = [(S(mt['s']) if k == 0 else tl.word(r['word'], S(mt['s']) + 0.4, S(mt['s']) + 1.2, before=S(mt['s'] + 1)), r) for k, r in enumerate(mt['rows'])]
+    items = []
+    for it in spec['items']:
+        at = tl.word(it['word'], S(it['s']) - 0.1, S(it['s'])) if it.get('word') else S(it['s'])
+        items.append(dict(it, at=at))
+    t_v = S(vd['s']); t_q = S(spec['q_s'])
+    pmax = max(i['per'] for i in items)
+    tl.fx(0.0, 'slam', 0.9)
+    for x, _ in beats[1:]: tl.fx(x - 0.03, 'whoosh', 0.7)
+    tl.fx(t_sub, 'slam', 0.9)
+    for x, _ in rows:
+        tl.fx(x, 'whoosh', 0.6)
+        for j in range(3): tl.fx(x + 0.35 + 0.15 * j, 'pop', 0.6)
+    for it in items:
+        tl.fx(it['at'] - 0.03, 'whoosh', 0.7); tl.fx(it['at'] + 0.35, 'pop', 0.8)
+        for j in range(5): tl.fx(it['at'] + 0.7 + 0.1 * j, 'tick', 0.45)
+    tl.fx(t_v, 'whoosh', 0.7); tl.fx(t_v + 0.45, 'slam', 0.9)
+    tl.fx(t_q - 0.05, 'whoosh'); tl.fx(end - 0.2, 'ding', 0.6)
+    brand = {i['slug']: i['brand'] for i in items}
+
+    def card(im, slug, cx, cy, h, a=1.0, maxw=None):
+        hh = fh(slug, maxw or 2000, h); place(im, slug, cx, cy, hh, a=a); return hh
+
+    def ladder(im, t, hot=None, dim=None, y0=1060, only=None):
+        """ranked per-unit bars: brand (64 px, wraps to 2 lines) | bar | value. A row appears as its item is spoken; the
+        bar grows in 0.25 s and the value is printed final (no partial counter frames). Dimmed rows stay >= 4.5:1."""
+        RH = 158; BX = 470; BW = 250; u0 = items[0]['unit']
+        gmax = max(i['per'] for i in items if i['unit'] == u0)
+        for k, it in enumerate(items):
+            ta = it['at'] + 1.7
+            if t < ta or (only and it['slug'] not in only): continue
+            y = y0 + k * RH; p = P(t, ta, 0.25); dm = bool(dim and it['slug'] in dim)
+            col = MUTED if dm else INK
+            if hot == it['slug']:
+                ov = Image.new('RGBA', (W - 60, RH - 10), (0, 0, 0, 0)); ImageDraw.Draw(ov).rounded_rectangle((0, 0, W - 61, RH - 11), radius=22, fill=AMBER + (70,))
+                _paste(im, ov, 30, int(y - (RH - 10) / 2))
+            odd_ = it['unit'] != u0
+            if odd_: _bar(im, 40, y - RH / 2 - 3, W - 80, 6, RULE)       # set apart: no rank against the other unit
+            else: text(im, str(sum(1 for i in items[:k + 1] if i['unit'] == u0)), 70, y, 80, AMBER_D)
+            ws = it['brand'].split() if sans(72, 'Bold').getlength(it['brand']) > BX - 150 else [it['brand']]
+            for q, ln in enumerate(ws):
+                text(im, ln, 120, y + (q - (len(ws) - 1) / 2) * 70, 72, col, 'sans:Bold', anchor='l')
+            if it['unit'] == u0:
+                bw = BW * it['per'] / gmax * p
+                _bar(im, BX, y - 28, bw, 56, OX if it['per'] == gmax else TEAL, a=0.45 if dm else 1.0)
+            else:
+                bw = 0; text(im, it.get('unit_note', ''), BX + 10, y, 72, MUTED, 'sans:SemiBold', a=min(1, p * 3), anchor='l')
+                if it.get('unit_note'): bw = sans(72, 'SemiBold').getlength(it['unit_note']) + 10
+            text(im, '${:.2f}{}'.format(it['per'], it['unit']), BX + bw + 20, y, 72, col, 'sans:Bold', a=min(1, p * 3), anchor='l')
+
+    def f(t):
+        im = bg(t, False)
+        if t < S(1):                                                 # ---- act 1: cold open
+            if t < t_sub:
+                k = max(j for j, (x, _) in enumerate(beats) if t >= x or j == 0); x0, b = beats[k]
+                z = (1 + 0.05 * (t - x0)) * (1 + 0.08 * (1 - P(t, x0, 0.18)) if k else 1)   # hard cut + punch-in
+                card(im, b['slug'], W / 2, 810, 1160 * z, maxw=940)
+                text(im, b['brand'], W / 2, 140, fit(b['brand'], 140, 960), INK)
+                sticker(im, b['price'], W / 2 + 250, 1400, 96, t, x0 + (0.12 if k else 0.0), bg=TEAL, rot=-5)
+                if cold.get('title') and k == 0: sticker(im, cold['title'], W / 2 - 200, 330, 72, t, 0.0, bg=OX, rot=-3, s0=1.0)
+            else:
+                for j, sl in enumerate(order):
+                    p = P(t, t_sub + 0.06 * j, 0.3); cx = (j + 0.5) * W / 3
+                    card(im, sl, cx, 740 + 120 * (1 - p), 640, a=p, maxw=340)
+                    for q, ln in enumerate(brand[sl].split()):
+                        text(im, ln, cx, 1120 + q * 76, 72, INK, 'sans:Bold', a=p)
+                text(im, cold.get('title', ''), W / 2, 260, fit(cold.get('title', ''), 96, 980), INK)
+                stamp(im, cold['sub'], W / 2, 1330, 80, t, t_sub + 0.15, OX, rot=-4)
+            footer(im, spec['credit']); return im
+        if t < (items[0]['at'] if items else t_v):                   # ---- act 2: ingredient match
+            text(im, mt['header'], W / 2, 140, fit(mt['header'], 80, 1000, 'sans:Bold'), INK, 'sans:Bold')
+            for j, sl in enumerate(order):
+                cx = (j + 0.5) * W / 3; z = 1 + 0.04 * (t - S(1))
+                card(im, sl, cx, 470, 470 * z, maxw=340)
+            for k, (x, r) in enumerate(rows):
+                if t < x: continue
+                y = 850 + k * 290; lns = r['name'].split('|'); n = len(lns)
+                for q, ln in enumerate(lns):                      # long names wrap ('|') instead of shrinking under 64 px
+                    slam(im, ln, W / 2, y + (q - (n - 1) / 2) * 92, fit(ln, 84, 980), OX if k == 0 else TEAL, t, x)
+                by = y + 120 + (n - 1) * 46
+                for j, ps in enumerate(r['pos']):
+                    cx = (j + 0.5) * W / 3; tp = x + 0.35 + 0.15 * j
+                    if t >= tp: sticker(im, ps, cx, by, 72, t, tp, bg=OX if k == 0 else TEAL, rot=0, s0=1.5)
+                marker(im, (60, by + 48, W - 60, by + 56), t, x + 0.4, AMBER, 0.6, 200)
+            footer(im, spec['credit']); return im
+        if t < t_v:                                                  # ---- act 3: spotlight + ladder
+            cur = [i for i in items if i['at'] <= t][-1]; lt_ = t - cur['at']
+            p = ease_back(clamp(lt_ / 0.32), 1.1); tb = cur['at'] + 1.25
+            if t < tb or not cur.get('math'):
+                cx = W / 2 + (1 - p) * 760
+                card(im, cur['slug'], cx, 600, 700 * (1 + 0.05 * lt_), maxw=760)
+                sticker(im, cur['price'], W / 2 + 300, 900, 80, t, cur['at'] + 0.35, bg=TEAL, rot=-6)
+            else:
+                q = P(t, tb, 0.3); cx = W / 2 - (W / 2 - 300) * q
+                card(im, cur['slug'], cx, 600, (700 - 120 * q) * (1 + 0.05 * lt_), maxw=760 - 260 * q)
+                for j, ln in enumerate(cur['math']):
+                    slam(im, ln, 790, 430 + j * 150, fit(ln, 104 if j != 1 else 88, 520), (INK, MUTED, TEAL)[min(j, 2)], t, tb + 0.15 + 0.25 * j)
+            text(im, cur['brand'], W / 2, 150, fit(cur['brand'], 120, 1000), INK)
+            ladder(im, t, hot=cur['slug'])
+            footer(im, spec['credit']); return im
+        if t < t_q:                                                  # ---- verdict: head to head
+            lt_ = t - t_v
+            for j, sl in enumerate((vd['a'], vd['b'])):
+                p = P(t, t_v + 0.08 * j, 0.32); cx = W / 2 + (-1 if j == 0 else 1) * (250 + (1 - p) * 90)
+                hh = 440 * (1 + 0.04 * lt_); card(im, sl, cx, 300 + hh / 2, hh, a=p, maxw=420)
+                ws = brand[sl].split() if sans(72, 'Bold').getlength(brand[sl]) > 440 else [brand[sl]]
+                for q, ln in enumerate(ws): text(im, ln, cx, 790 + q * 74, 72, INK, 'sans:Bold', a=p)
+            text(im, vd['header'], W / 2, 160, fit(vd['header'], 72, 980, 'sans:Bold'), INK, 'sans:Bold')
+            if vd.get('note'): text(im, vd['note'], W / 2, 250, fit(vd['note'], 64, 980, 'sans:SemiBold'), MUTED, 'sans:SemiBold')
+            stamp(im, vd['gap'], W / 2, 1010, 84, t, t_v + 0.45, OX, rot=-2)
+            ladder(im, t, hot=vd['a'], y0=1180, only=(vd['a'], vd['b']))
+            footer(im, spec['credit']); return im
+        t0 = t_q; y = 230                                            # ---- end card
+        for k, ln in enumerate(_wrap_words(spec['question'].split(), 104, 980)):
+            text(im, ' '.join(ln), W / 2, y, 104, INK, scale=1.0 + 0.25 * (1 - P(t, t0, 0.2))); y += 124
+        hot = int((t - t0 - 0.3) / 0.55) if t >= t0 + 0.3 else -1; u0 = items[0]['unit']
+        for j, it in enumerate(items):
+            p = P(t, t0, 0.2); g = 1.12 if j == hot else 1.0; odd = it['unit'] != u0
+            cx = (190, 520, 875)[j] if len(items) == 3 else (j + 0.5) * W / len(items)
+            card(im, it['slug'], cx, 760 + 60 * (1 - p), 520 * g, maxw=310 * g)
+            text(im, '${:.2f}{}'.format(it['per'], it['unit']), cx, 1110, 80 if j == hot else 72, (MUTED if odd else OX) if j == hot else (MUTED if odd else TEAL), 'sans:Bold')
+            if odd:
+                _bar(im, 700, 480, 6, 760, RULE)
+                text(im, it.get('end_note', 'by ml'), cx, 1195, 72, MUTED, 'sans:SemiBold')
+        rise(im, spec.get('end_tag', 'Tell me below ↓'), W / 2, 1340, 80, AMBER_D, t, t0 + 0.3 + 0.55 * len(items), 'sans:Bold')
+        footer(im, spec['credit']); return im
     return f
 
 
