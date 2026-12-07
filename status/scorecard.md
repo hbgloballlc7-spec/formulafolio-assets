@@ -1,14 +1,17 @@
-# Shorts scorecard - Sun Dec 06 2026 06:09 CST
+# Shorts scorecard - Sun Dec 06 2026 20:00 CST
 
 Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs swiped away" is not in the API: read it in YouTube Studio > Content > Shorts.
 
 | Posted | Item | Platform | Views | Swipe-away | Avg viewed | Shares | Saves | Follows | Bar |
 |---|---|---|---|---|---|---|---|---|---|
-| Dec 05 | v3-v3_protini_ordinary | youtube | 1 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 06 | v3-v3_hypoallergenic | youtube | 0 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 06 | v3-v3_hypoallergenic | instagram | 2 | 100% | 14% | 0 | 0 | n/a | below |
+| Dec 06 | v3-v3_hypoallergenic | tiktok | 84 | n/a | 7% | 0 | 0 | 1 | below |
+| Dec 05 | v3-v3_protini_ordinary | youtube | 4 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 05 | v3-v3_protini_ordinary | instagram | 7 | 86% | 9% | 0 | 0 | n/a | below |
-| Dec 05 | v3-v3_protini_ordinary | tiktok | 89 | n/a | 15% | 0 | 0 | 0 | below |
+| Dec 05 | v3-v3_protini_ordinary | tiktok | 91 | n/a | 17% | 0 | 0 | 0 | below |
 | Dec 04 | v3-v3_bader_receipt | youtube | 13 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 04 | v3-v3_bader_receipt | tiktok | 113 | n/a | 51% | 0 | 1 | 0 | below |
+| Dec 04 | v3-v3_bader_receipt | tiktok | 114 | n/a | 51% | 0 | 1 | 0 | below |
 | Dec 04 | v3-v3_bader_receipt | instagram | 2 | 100% | 17% | 0 | 0 | n/a | below |
 | Dec 03 | g-g1203_lamer | youtube | 6 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 03 | g-g1203_lamer | instagram | 2 | 100% | 7% | 0 | 0 | n/a | below |
