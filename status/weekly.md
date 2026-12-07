@@ -1,13 +1,13 @@
 # Weekly growth report - week ending Sun Dec 06 2026
 
-Shorts with stats this week: 8. Views = all platforms combined (Upload-Post post analytics).
+Shorts with stats this week: 9. Views = all platforms combined (Upload-Post post analytics).
 
 ## Top 3
 | Item | Title | Format | Views | Likes | Comments | Shares | Avg view | % viewed |
 |---|---|---|---|---|---|---|---|---|
-| v3-v3_bader_receipt | Augustinus Bader $315 vs The Ordinary $10.40: The Receipt | receipt | 128 (instagram 2, tiktok 113, youtube 13) | 2 | 1 | 0 | 8.5s | 34% |
+| v3-v3_bader_receipt | Augustinus Bader $315 vs The Ordinary $10.40: The Receipt | receipt | 129 (instagram 2, tiktok 114, youtube 13) | 2 | 1 | 0 | 8.5s | 34% |
 | g-g1201_hypoallergenic | "Hypoallergenic" Has No Federal Definition. Here's Why | label_word | 115 (instagram 15, tiktok 95, youtube 5) | 0 | 1 | 0 | 4.0s | 13% |
-| g-g1202_pdrn2 | PDRN "Salmon DNA" Skincare: Promising or Proven? | viral_ingredient | 99 (instagram 4, tiktok 93, youtube 2) | 0 | 1 | 0 | 4.6s | 18% |
+| v3-v3_protini_ordinary | Drunk Elephant Protini $72 vs The Ordinary $19.90: Peptides  | ingredient_xray | 102 (instagram 7, tiktok 91, youtube 4) | 0 | 1 | 0 | 3.1s | 13% |
 
 ## Bottom 3
 | Item | Title | Format | Views | Likes | Comments | Shares | Avg view | % viewed |
@@ -17,9 +17,9 @@ Shorts with stats this week: 8. Views = all platforms combined (Upload-Post post
 | ff-p1r | The $17 Cream Now Claims 120 Hours. Its Retailer Listing Say | fine_print | 13 (instagram 13) | 0 | 0 | 0 | 3.8s | 12% |
 
 ## What won (average views per Short)
-- Format: receipt 128 (1), label_word 115 (1), viral_ingredient 99 (1), ingredient_xray 97 (1)
+- Format: receipt 129 (1), label_word 115 (1), ingredient_xray 102 (1), viral_ingredient 99 (1)
 - Hook type: number 85 (1), question 73 (3)
-- Length: 25-30 s 114 (2), 30-35 s 64 (2), 20-25 s 63 (3), 35 s+ 1 (1)
+- Length: 25-30 s 114 (2), 20-25 s 70 (4), 30-35 s 64 (2), 35 s+ 1 (1)
 - Opening clip: v_finprint 115 (1), v_labpipette 99 (1), v_jarmarble 43 (2), v_cream 13 (1)
 
 ## Changing next week
