@@ -447,6 +447,7 @@ def layout_B(spec, tl):
     """Animated receipt on the left 62%, the real product big on the right the whole time. spec.lines:
     [{s, word?|dt, label, value?, hl?, ring?, rule?, bold?}], spec.side {s, slug, brand, price, chip},
     spec.label_ring {s, box:[x0,y0,x1,y1] as fractions of the packshot} rings a word printed on the real pack."""
+    if spec.get('variant') == 'B3': return layout_B3(spec, tl)
     S = tl.s; end = tl.end; hero = spec['hero']; side = spec.get('side'); cs = spec['cold_side']
     items = []
     for it in spec['lines']:
@@ -701,6 +702,163 @@ def layout_B(spec, tl):
             sticker(im, cs['price'], 790, 1440, 88, t, qt + 0.45, TEAL, rot=4)
             if t >= qt + 1.6 and spec.get('end_stamp', 'TFC8® = ?'): sticker(im, spec.get('end_stamp', 'TFC8® = ?'), W / 2, 700, 84, t, qt + 1.6, OX, rot=-4)
         footer(im, spec['credit'], True); return im
+    return f
+
+
+# ============================================================ layout B, variant B3: the line hunt (cream, two receipts)
+def layout_B3(spec, tl):
+    """Cream page. A stake cold open (both real products + '$19 vs $24 / FIND THE COLLAGEN'), then each product gets
+    its own receipt: the photo card owns the top, a big line counter (the receipt spine) tracks the label position,
+    the first lines print on the spoken words, then the receipt fast-scrolls to the hunted ingredient and lands on
+    the spoken number (stamp 'No. N of M'). A position ladder puts both labels side by side; end card = question.
+    spec: stake [l1, l2], prods [{slug, brand, price, size, rows [display names, label order], hit, total, also,
+          s_list, s_hit, words [regex per spoken row], land_word, side L|R}], ladder {s, header, marks}, q_s, question."""
+    S = tl.s; end = tl.end; A, B = spec['prods']; t_q = S(spec['q_s']); ld = spec['ladder']
+    t_b = tl.word(spec.get('b_word', r'^medicube'), 0.4, 1.2, before=S(1))
+    t_c = tl.word(spec.get('c_word', r'collagen'), t_b + 0.3, S(1) - 0.7, before=S(1))       # stake stamp
+    t_3 = min(t_c, tl.word(spec.get('shot3_word', r'^collagen'), t_b + 0.5, t_c, before=t_c) - 0.05)   # cut to the pair
+    for pr in (A, B):
+        s0, s1 = S(pr['s_list']), S(pr['s_list'] + 1); at = [s0 - 0.02]
+        for k, w in enumerate(pr['words'][1:]):
+            at.append(tl.word(w, at[-1] + 0.1, -1.0, before=s1) if w else -1.0)
+        for k in range(len(at) - 1, 0, -1):                 # unspoken row: 0.3 s before the next one
+            if at[k] < 0: at[k] = (at[k + 1] - 0.3) if k + 1 < len(at) else s1 - 0.4
+        pr['at'] = at
+        pr['t_s'] = S(pr['s_hit']) + 0.05
+        pr['t_land'] = max(pr['t_s'] + 0.7, tl.word(pr['land_word'], pr['t_s'] + 0.4, pr['t_s'] + 1.1, before=S(pr['s_hit'] + 1)) - 0.05)
+    tl.fx(0.0, 'slam', 0.9); tl.fx(0.45, 'pop', 0.7); tl.fx(t_b, 'slam', 0.8); tl.fx(t_3, 'whoosh', 0.8); tl.fx(t_c, 'slam', 0.9)
+    for pr in (A, B):
+        tl.fx(S(pr['s_list']) - 0.05, 'whoosh')
+        for x in pr['at']: tl.fx(x, 'print', 0.9)
+        for k in range(8): tl.fx(pr['t_s'] + (pr['t_land'] - pr['t_s']) * k / 8, 'tick', 0.45)
+        tl.fx(pr['t_land'], 'slam', 0.9)
+    tl.fx(t_q - 0.05, 'whoosh'); tl.fx(t_q + 0.6, 'pop', 0.8); tl.fx(t_q + 1.1, 'pop', 0.8); tl.fx(t_q + 1.7, 'slam', 0.8); tl.fx(end - 0.2, 'ding', 0.6)
+    RH = 100; RX = 40; RW = W - 80; RTOP = 910; RVIS = 5
+
+    def receipt(im, pr, t):
+        """rows printed so far (spoken rows on their words, then the fast scroll to the hit), last RVIS visible"""
+        n_sp = len(pr['words']); hit = pr['hit']
+        if t < pr['t_s']: n = sum(1 for x in pr['at'] if t >= x); prog = None
+        else:
+            prog = ease(clamp((t - pr['t_s']) / (pr['t_land'] - pr['t_s']))); n = min(hit, n_sp + int(round((hit - n_sp) * prog)))
+        if n <= 0: return 0, prog
+        last_at = pr['at'][n - 1] if n <= n_sp and t < pr['t_s'] else (pr['t_land'] if n == hit else t)
+        feed = ease(clamp((t - last_at) / 0.25)) if (n <= n_sp and t < pr['t_s']) else 1.0   # the hit row lands at full strength
+        rows = list(range(max(0, n - RVIS), n)); off = 0.0      # whole-row steps: a row is never cut in half
+        ph = len(rows) * RH + 40
+        paper = Image.new('RGBA', (RW, ph + 24), (0, 0, 0, 0)); pd = ImageDraw.Draw(paper)
+        pd.rectangle((0, 0, RW, ph), fill=PAPERW + (255,))
+        for xx in range(0, RW, 30): pd.polygon([(xx, ph), (xx + 15, ph + 18), (xx + 30, ph)], fill=PAPERW + (255,))
+        for j, k in enumerate(rows):
+            y = 20 + j * RH + RH / 2 - off; newest = k == n - 1
+            name = pr['rows'][k]; num = k + 1
+            is_hit = num == hit; is_also = num in [int(x) for x in pr.get('also', {})]
+            scrolling = prog is not None and n < hit
+            if is_hit: pd.rounded_rectangle((10, y - 46, RW - 10, y + 46), radius=14, fill=(246, 214, 200, 255))
+            elif is_also: pd.rounded_rectangle((10, y - 46, RW - 10, y + 46), radius=14, fill=(206, 232, 228, 255))
+            col = OX if is_hit else (TEAL if is_also else (INK if not scrolling else (90, 92, 88)))
+            a = (feed if newest else 1.0) * (1.0 if (newest or is_also or is_hit or not (prog is None)) else 0.55 if j < len(rows) - 3 else 0.8)
+            sc = (1 + 0.12 * (1 - feed)) if newest and not scrolling else 1.0
+            text(paper, f"{num:02d}", 30, y, 68, col, 'sans:Bold', anchor='l', a=a)
+            text(paper, name, 150, y, fit(name, 68, RW - 190, 'sans:SemiBold'), col, 'sans:Bold' if (is_hit or is_also) else 'sans:SemiBold', anchor='l', a=a, scale=sc)
+            if newest and not scrolling:
+                x = RW * ease(clamp((t - last_at) / 0.45))
+                if 14 < x < RW - 2: pd.rectangle((12, y + 38, x, y + 44), fill=AMBER + (255,))
+        _paste(im, paper, RX, RTOP)
+        ImageDraw.Draw(im).rounded_rectangle((RX - 14, RTOP - 24, RX + RW + 14, RTOP + 8), radius=12, fill=INK + (255,))
+        return n, prog
+
+    def act(im, pr, t):
+        """one product's receipt: card top (alternating side), counter = the receipt spine"""
+        t0 = S(pr['s_list']); L_ = pr['side'] == 'L'
+        n, prog = receipt(im, pr, t)
+        shown = [x for x in pr['at'] if t >= x]; lastl = shown[-1] if shown else t0
+        hop = len(shown) % 2
+        ccx = 290 if L_ else W - 290; tcx = W - 260 if L_ else 260
+        pin = ease(clamp((t - t0 + 0.3) / 0.35))           # the card is already settled ~0.05 s after the cut
+        sl = pr['slug']; h = fh(sl, 540, 560) * (1 + 0.02 * (t - t0)) * (1 + 0.06 * (1 - P(t, lastl, 0.3)))
+        if pr['t_s'] <= t: h *= 1 - 0.06 * ease(clamp((t - pr['t_s']) / 0.4))
+        place(im, sl, ccx + (-1 if L_ else 1) * 650 * (1 - pin) + (12 if hop else -12), 590, h, rot=(1.5 if hop else -1.5))
+        text(im, pr['brand'], W / 2, 150, fit(pr['brand'], 130, 1000), INK)
+        _pill(im, f"{pr['price']} · {pr['size']}", tcx, 360, 64, OX if L_ else TEAL, a=pin)
+        if prog is not None and n < pr['hit']:
+            text(im, 'SCANNING', tcx, 560, 72, MUTED, 'sans:Bold'); text(im, '↓', tcx, 680, 110, MUTED, 'sans:Bold', scale=1 + 0.2 * math.sin(t * 20))
+        elif n >= pr['hit']:
+            text(im, 'COLLAGEN', tcx, 480, fit('COLLAGEN', 72, 470, 'sans:Bold'), OX, 'sans:Bold')
+            stamp(im, f"No. {pr['hit']}", tcx, 620, 120, t, pr['t_land'] - 0.2, OX, rot=-5)
+            text(im, f"of {pr['total']}", tcx, 770, 72, OX, 'sans:Bold', a=P(t, pr['t_land'] + 0.2, 0.2))
+        else:
+            nn = max(1, sum(1 for x in pr['at'] if t >= x + 0.12))      # steps only once its row has printed
+            text(im, 'LINE', tcx, 450, 72, MUTED, 'sans:Bold')
+            text(im, f"{nn}", tcx, 570, 170, INK, scale=1 + 0.15 * (1 - P(t, lastl + 0.12, 0.3)))
+            text(im, f"OF {pr['total']}", tcx, 690, 76, INK, 'sans:Bold')
+            _pill(im, 'COLLAGEN: ?', tcx, 810, 64, OX)
+
+    def endcard(im, t):
+        """question on top, then both labels on one scale (one step per list position): rail length = list length,
+        dots at the niacinamide and collagen positions, the ingredient name between the rails at that height, the
+        position pills outside; the highlight alternates every 0.5 s"""
+        t0 = t_q; MX = max(A['total'], B['total']); y = 150
+        for k, ln in enumerate(_wrap_words(spec['question'].split(), 88, 1000)):
+            slam(im, ' '.join(ln), W / 2, y, 88, INK, t, t0 + 0.1 * k); y += 100
+        top, bot = 800, 1430; yp = lambda pos: top + (bot - top) * (pos - 1) / (MX - 1)
+        XS = (270, 810)
+        hot = int(max(0, t - t0 - 1.9) / 0.5) % 2 if t >= t0 + 1.9 else -1
+        for k, pr in enumerate((A, B)):
+            cx = XS[k]
+            place(im, pr['slug'], cx, 530, fh(pr['slug'], 400, 330) * (1 + 0.08 * (1 - P(t, t0, 0.3))) * (1.07 if hot == k else 1.0))
+            yb = top + (yp(pr['total']) - top) * ease(clamp((t - t0) / 0.35))
+            ImageDraw.Draw(im).rounded_rectangle((cx - 11, top, cx + 11, max(top + 20, yb)), radius=11, fill=(120, 112, 98, 255))
+            text(im, f"{pr['total']} LINES", cx, 742, 72, INK, 'sans:Bold', a=P(t, t0 + 0.15, 0.2))
+        for (key, lab, colr, dt) in (('also', 'NIACINAMIDE', TEAL, 0.25), ('hit', 'COLLAGEN', OX, 0.6)):
+            ys = []
+            for k, pr in enumerate((A, B)):
+                pos = int(list(pr['also'])[0]) if key == 'also' else pr['hit']; cx = XS[k]
+                pp = P(t, t0 + dt + 0.15 * k, 0.25)
+                if pp <= 0: continue
+                yy = yp(pos); ys.append(yy); r = 26 * (1 + 0.4 * (1 - pp)) * ((1.35 + 0.15 * math.sin(t * 9)) if hot == k and colr == OX else 1)
+                ImageDraw.Draw(im).ellipse((cx - r, yy - r, cx + r, yy + r), fill=colr + (255,))
+                _pill(im, f"No. {pos}", cx + (-125 if k == 0 else 125), yy, 64, colr, a=pp)
+            if ys: text(im, lab, W / 2, sum(ys) / len(ys), 64, colr, 'sans:Bold', a=P(t, t0 + dt, 0.25))
+        if t >= t0 + 1.7: stamp(im, ld['stamp'], W / 2, 1060, 76, t, t0 + 1.7, OX, rot=-4)
+        if ld.get('caveat') and t >= t0 + 1.2:            # fairness line on screen (order = amount, not effect)
+            for k, ln in enumerate(ld['caveat']):
+                rise(im, ln, W / 2, 1490 + 82 * k, max(64, fit(ln, 66, 1000, 'sans:Bold')), INK, t, t0 + 1.2 + 0.15 * k, 'sans:Bold')
+
+    def f(t):
+        im = bg(t, False)
+        if t >= t_q:
+            endcard(im, t); footer(im, spec['credit'], False); return im
+        if t < S(1):                                       # ---- stake cold open: hard cuts, products huge
+            hdr = lambda: (text(im, spec['stake'][0], W / 2, 150, fit(spec['stake'][0], 150, 1000), INK),
+                           text(im, spec['stake'][1], W / 2, 290, fit(spec['stake'][1], 80, 1000, 'sans:Bold'), OX, 'sans:Bold') if t < t_c else
+                           stamp(im, spec['stake'][1], W / 2, 290, 84, t, t_c, OX, rot=-3))
+            if t < t_b:                                    # shot 1: both, Biodance leading (big), Medicube behind
+                z = 1 + 0.04 * t; pu = 1 + 0.07 * (1 - P(t, 0, 0.3))
+                place(im, B['slug'], 800, 1090, fh(B['slug'], 520, 640) * z, rot=3)
+                place(im, A['slug'], 330, 790, fh(A['slug'], 640, 600) * z * pu, rot=-2)
+                text(im, A['brand'], 330, 440, fit(A['brand'], 88, 560), INK)
+                text(im, B['brand'], 860, 715, fit(B['brand'], 80, 380), INK)
+                sticker(im, A['price'] + ' · ' + A['size'], 330, 1140, 72, t, -1, OX, rot=-5)
+                t19 = tl.word(r'^19|^nineteen', 0.3, 0.8, before=t_b)
+                if t >= t19: sticker(im, B['price'], 860, 720, 92, t, t19 + 0.35, TEAL, rot=6)
+            elif t < t_3:                                  # shot 2: hard cut, Medicube fills the frame
+                lt_ = t - t_b
+                place(im, B['slug'], W / 2, 900, fh(B['slug'], 820, 800) * (1.04 + 0.04 * lt_), shadow=False)
+                text(im, B['brand'], W / 2, 430, fit(B['brand'], 110, 1000), INK)
+                sticker(im, B['price'] + ' · ' + B['size'], W / 2, 1390, 96, t, t_b, TEAL, rot=4)
+            else:                                          # shot 3: side by side, the hunt is on
+                lt_ = t - t_3
+                for k, pr in enumerate((A, B)):
+                    cx = 280 + 520 * k; h = fh(pr['slug'], 500, 640) * (1 + 0.05 * lt_)
+                    place(im, pr['slug'], cx, 830, h, rot=(-2 if k == 0 else 2))
+                    sticker(im, pr['price'], cx, 830 + h / 2 + 30, 92, t, t_3 + 0.1 * k, OX if k == 0 else TEAL, rot=-5 if k == 0 else 5)
+                    text(im, pr['brand'], cx, 830 - h / 2 - 60, fit(pr['brand'], 80, 480), INK)
+            hdr()
+            footer(im, spec['credit'], False); return im
+        if t < S(B['s_list']): act(im, A, t)
+        else: act(im, B, t)
+        footer(im, spec['credit'], False); return im
     return f
 
 

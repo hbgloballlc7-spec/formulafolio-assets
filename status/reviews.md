@@ -563,3 +563,61 @@ Separate `claude -p` reviewer run per render (directive 2026-12-03 §4). Checkli
 - fix: At 16 s, finish the Rhode sum on the left ('= $2.00/ml') the way Summer Fridays gets '= $1.60/g', so the numbers read the same way and the ladder value isn't the only place it appears.
 - fix: The end card stays almost unchanged from 20 s to the end (only 'Tell me below' is added). Bring the CTA in sooner, or add a small change to the ladder, so the last 3–4 s don't sit still.
 - fix: Put a small Summer Fridays and Rhode chip or name in the 0.3 s frame. Right now the first spoken line names three brands but the first frame shows only Laneige.
+
+## 2026-12-08 06:16 CT · v3_collagen_hunt · layout B (prev layout A (v3_pdrn, 2026-12-13)) · **10/11 BLOCK**
+- File: `v3_collagen_hunt.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:0
+- #11: The first 0–2 s give prices ('$19 vs $24', spoken 'Biodance, nineteen. Medicube, twenty-four') plus the command 'FIND THE COLLAGEN'. The ending never returns to the prices. It resolves collagen's position in the list (No. 24 of 34, No. 25 of 26), which the open never states. So the opening numbers are a stake that never pays off. The spoken tension ('Both sell collagen') also doesn't arrive until about 4 s. The open works as a label plus a challenge, not as a number-plus-tension claim that the ending resolves.
+- fix: Rewrite the 0–2 s hook so its number is the one the ending pays off. On screen: 'COLLAGEN MASK. COLLAGEN IS INGREDIENT No. 24.' Spoken first line: 'Biodance and Medicube both sell a collagen mask. In both, collagen is in the twenties.' Keep the brand names as the first spoken words. Prices can move to the price pills.
+- fix: If prices stay in the hook, give them a payoff at the end, e.g. '$19 / $24 buys niacinamide at No. 4 / No. 5'. Or drop them from the headline so the hook isn't a red herring.
+- fix: At 16 s the frame is almost empty, with postage-stamp thumbnails. Bring the ladder in sooner, or carry the product cards at a larger size into the ending so the real products stay the star at the payoff.
+- fix: On the 18 s ladder, make the product photos at least 30% of the frame width. Make the rails darker, because the faint 34-vs-26 rails are hard to read on a phone.
+- fix: Make 'OF 34' / 'OF 26' and the ingredient rows a little larger (they sit close to the 64 px minimum). Remove or make solid the half-cut faded rows at the top and bottom of the scrolling list (8 s).
+
+## 2026-12-08 06:21 CT · v3_collagen_hunt · layout B (prev layout A (v3_pdrn, 2026-12-13)) · **10/11 PASS**
+- File: `v3_collagen_hunt.mp4` · scores 1:0 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1
+- #1: Both brand names are readable on the packs in frame 0 (Biodance box and sachet, medicube tube), but the products don't fill a third of the frame. The Biodance card is about 580x580 px and the Medicube card about 470x490 px, which together is roughly 27% of 1080x1920. Each product photo also sits inside a card with margin, and the oversized 'MEDICUBE' word and the empty band between it and the caption take space the products could use. The Medicube product line ('COLLAGEN NIGHT WRAPPING MASK') can't be read at phone size.
+- fix: Frame 0: make both photo cards about 25% bigger so the products fill at least 35-40% of the frame. Move the 'MEDICUBE' label up beside or over its card and close the empty gap above the caption.
+- fix: Crop the Medicube photo tighter on the tube and less on the gel-swatch disc so the tube and its 'COLLAGEN NIGHT WRAPPING MASK' text read at phone size.
+- fix: 0.3-2.0 s: frames at 0.3 s and 1.0 s are identical. Bring the Medicube push-in from about 1.8 s forward to about 1.2 s so the first change lands within 1.5 s.
+- fix: End card at 16 s: the '34 LINES / 26 LINES' labels are pale grey on cream and the lower half is empty. Darken the labels to full ink and start the No. 4 / No. 24 markers sooner so the frame never looks blank.
+- fix: Hook: consider 'COLLAGEN IS No. 24+' or 'COLLAGEN IS NEAR LAST' instead of 'IN THE 20s'. 'In the 20s' doesn't land as tension until viewers know the lists are 34 and 26 long.
+- fix: Check that the sampled frames include a beat that holds on the Biodance 'No. 24 OF 34 / COLLAGEN EXTRACT' row as long as the Medicube No. 25 beat (14 s), so both brands' payoffs carry equal weight.
+
+## 2026-12-08 06:26 CT · v3_collagen_hunt · layout B (prev layout A (v3_pdrn, 2026-12-13)) · **11/11 PASS**
+- File: `v3_collagen_hunt.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1
+- #1: Met, but only just. At 0.3 s the Biodance card and the Medicube tube together cover about a third of the frame (roughly 32%). Both labels are readable.
+- #6: Met. Every pair of frames 2 s apart differs in content: the hero frame changes from both products to Medicube alone and back, receipt rows step, the counter changes, and the brand changes at 10 s. The one exception is 16 to 18 s on the end card, where the only change is the 'NIACINAMIDE IS HIGHER' stamp. A spacing of 1.5 s or less can't be confirmed from 2 s frames.
+- #7: Met, but close to the limit. The smallest overlay text (end-card '34 LINES', 'NIACINAMIDE', 'No. 4' chips, receipt rows) works out to about 64 to 72 px at full size. Footer is exempt.
+- #10: Met. The cream receipt look, real studio photos, exact list positions and the Biodance/Medicube contrast are worth sharing. Small risk: the hook reads as 'collagen is useless', and the fairness caveat is only in the description.
+- #11: Met. 'COLLAGEN MASKS. / COLLAGEN IS IN THE 20s' with both products and price chips gives a number plus tension from frame 0, and the ending resolves it (No. 24 of 34, No. 25 of 26). It is weaker than it could be because 'the 20s' has no list length, so a viewer can't tell it is near the bottom.
+- fix: Make the hook sharper by giving the list length: e.g. 'COLLAGEN: NO. 25 OF 26' or 'COLLAGEN IS SECOND-TO-LAST' instead of 'IN THE 20s'. Without it, the 20s could sound high up a long list.
+- fix: At 10 s the Medicube counter reads 'No. 3 OF 26' but the receipt shows only rows 01–02. Keep the counter in step with the last visible row, as Biodance does at 6 s.
+- fix: At 4 s the Biodance card is mostly off the left edge and the receipt is empty, so the price chip and 'No. 1' sit in a blank frame. Bring the card in before 4 s or show row 01 at the same moment.
+- fix: End card from 16 to 18 s: add one more change, e.g. pulse the No. 24/No. 25 markers or animate the collagen rungs, so the last 2 s isn't one static frame plus a stamp.
+- fix: Add a short on-screen 'order = amount, not efficacy' line on the end card (at least 64 px), so the caveat isn't only in the description and an editor feels safe sharing it.
+
+## 2026-12-08 06:30 CT · v3_collagen_hunt · layout B (prev layout A (v3_pdrn, 2026-12-13)) · **11/11 PASS**
+- File: `v3_collagen_hunt.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1
+- #1: Passes, just barely. In the cover frame the two product cards together cover about 31% of the frame. Neither product fills a third on its own. The Biodance and medicube logos and the 'BIO COLLAGEN' and 'COLLAGEN NIGHT WRAPPING MASK' text are readable.
+- #7: Passes, but with little margin. The smallest text that isn't the exempt footer is the end-card fairness note. Measured from the 1/3-scale sheet, its letters work out to about 55-64 px, so it could be under the 64 px minimum. I could not measure the full-size 18 s frame, because the folder could only be read through the files given.
+- #10: Passes. The cream receipt look, the real studio product shots, exact list positions and the on-screen caveat feel editorial, not stock. Two things hurt it: the 4.0 s frame is caught mid-transition (almost empty, with a cut-off card at the left edge and a faded price chip), and the hook wording is unclear (see 11).
+- #11: Passes. 'COLLAGEN IS IN THE 20s' gives a number and a tension in the first frame, and the ending answers it with No. 24 of 34 and No. 25 of 26. On first read, though, 'in the 20s' can sound like an age (your 20s), which weakens the stake.
+- fix: Make the hook clearer, e.g. 'COLLAGEN MASKS. COLLAGEN IS INGREDIENT No. 24' or 'COLLAGEN: LINE 24 OF 34', so 'in the 20s' can't be read as an age.
+- fix: Fix the 4.0 s gap: have the Biodance product card already settled and the price chip fully visible by about 3.6 s, so no frame shows a nearly empty layout with a cut-off card.
+- fix: Check the end-card fairness lines at full size. If they are under 64 px, set them to 64-68 px, or cut them to one line ('ORDER = AMOUNT, NOT EFFECT. ≤1%: ANY ORDER.').
+- fix: The brief says the end card includes '(US labeling rule, 21 CFR 701.3)', but it isn't visible at 18.0 s. Either add it at 64 px or take it out of the brief so the brief and the video agree.
+- fix: Make the cover products bigger: enlarge both product cards by about 10% so the products clearly fill more than a third of the frame, not just reach it.
+
+## 2026-12-08 06:34 CT · v3_collagen_hunt · layout B (prev layout A (v3_pdrn, 2026-12-13)) · **11/11 PASS**
+- File: `v3_collagen_hunt.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1
+- fix: Fix the counter/question lockup on the receipt cards. At 4 s, 'No. 1 OF 34' sits directly above 'COLLAGEN?', so for a moment it reads as 'collagen is No. 1?'. Put the counter and the question on separate lines, or relabel the counter 'LINE 1 OF 34', so the counter isn't read as collagen's position.
+- fix: Keep the position counter in step with the printed rows. At 10 s the Medicube card shows 'No. 3 OF 26' but only rows 01–02 are on screen. Show the counter only after its row has printed.
+- fix: At 1.0 s, Medicube fills the frame and Biodance disappears. Keep a small Biodance card on screen there, so both brands stay visible through the whole 0–2 s hook and it reads as a two-product comparison from the first second.
+- fix: Make the end card's rail headers ('34 LINES' / '26 LINES') larger, about 72 px or more, so they don't look like the smallest text on screen next to the 66 px caveat.
+
+## 2026-12-08 06:38 CT · v3_collagen_hunt · layout B (prev layout A (v3_pdrn, 2026-12-13)) · **11/11 PASS**
+- File: `v3_collagen_hunt.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1
+- fix: Check the pixel sizes of the smallest overlay text: the end-card 'No. 4 / No. 5 / No. 24 / No. 25' chips and the 'NIACINAMIDE' and 'COLLAGEN' rail labels look close to the 64 px floor on the contact sheet. Set them to at least 68 px for margin.
+- fix: The 16 s and 18 s end-card frames differ only by the 'NIACINAMIDE IS HIGHER' stamp and the caveat appearing. Add one more beat around 17 s (for example, the collagen markers sliding down their rails) so the last 4 s never look static.
+- fix: The 1.0 s hook frame shows only the Medicube tube while the caption still says 'Biodance and Medicube:'. Keep both products visible through the first 2 s, or cut to Biodance at around 1.5 s so the two brands get equal time.
+- fix: The rails on the end card are mostly empty space. Add faint tick marks for every list position (34 and 26) so the 'one step per position' scale can be read at a glance and the card reads less sparse.

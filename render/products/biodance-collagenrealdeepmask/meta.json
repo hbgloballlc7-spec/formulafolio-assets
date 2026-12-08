@@ -1,0 +1,33 @@
+{
+ "slug": "biodance-collagenrealdeepmask",
+ "url": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
+ "retailer": "Biodance",
+ "captured": "2026-12-08",
+ "title": "Bio Collagen-Real Deep Mask \u2013 Biodance | Unmask Your Own Glow",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "//biodance.com/cdn/shop/files/2510_4_388c8df8-fc8d-45eb-af91-a9d884fad801.jpg?v=1761116311&width=2400",
+  "packshot_px": [
+   1600,
+   1600
+  ],
+  "claims": "claims.png",
+  "claim_view": "claim_view.png",
+  "claim_box": [
+   477,
+   1353,
+   635,
+   1401
+  ],
+  "claim_text": "The BIODANCE Bio-Collagen Real Deep Mask is absolutely amazing!",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image + price: Biodance, captured Dec 8 2026",
+ "card": true,
+ "price": "$19",
+ "size": "4 masks (34 g each)",
+ "price_source": "biodance.com product page (4 Masks variant, regular; also lists 8 for $36.50, 16 for $62)",
+ "price_checked": "2026-12-08",
+ "inci_source": "biodance.com product page, 'Ingredient list' section (34 ingredients; Collagen Extract No. 24, Niacinamide No. 4)"
+}

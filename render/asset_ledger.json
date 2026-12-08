@@ -116,6 +116,17 @@
     "products/rhode-peptidelip/packshot.png",
     "products/summerfridays-lipbutterbalm/packshot.png"
    ]
+  },
+  {
+   "short": "v3_collagen_hunt",
+   "date": "2026-12-14",
+   "status": "scheduled",
+   "layout": "B",
+   "variant": "B3",
+   "assets": [
+    "products/biodance-collagenrealdeepmask/packshot.png",
+    "products/medicube-collagennightwrapping/packshot.png"
+   ]
   }
  ]
 }

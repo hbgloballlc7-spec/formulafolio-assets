@@ -1,0 +1,39 @@
+{
+ "slug": "medicube-collagennightwrapping",
+ "url": "https://medicube.us/products/collagen-night-wrapping-mask",
+ "retailer": "medicube",
+ "captured": "2026-12-08",
+ "title": "medicube Collagen Wrapping Mask | Overnight Peel Off for Glowing Skin",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "//medicube.us/cdn/shop/files/00_6d878aff-381d-4cd6-b9e1-d8b924225025.jpg?v=1766713832",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "claims": "claims.png",
+  "claim_view": "claim_view.png",
+  "claim_box": [
+   421,
+   316,
+   759,
+   414
+  ],
+  "claim_text": "Collagen Night Wrapping Mask",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image + price: medicube, captured Dec 8 2026",
+ "card": true,
+ "price": "$24",
+ "size": "75 ml",
+ "price_source": "medicube.us product page (SINGLE, regular; compare-at equals price)",
+ "price_checked": "2026-12-08",
+ "inci_source": "medicube.us product page, 'View full ingredients' popup (26 ingredients; Collagen Extract No. 25, Niacinamide No. 5)",
+ "trim": [
+  0.17,
+  0,
+  0.17,
+  0
+ ]
+}

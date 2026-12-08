@@ -1,0 +1,152 @@
+{
+ "layout": "B",
+ "variant": "B3",
+ "format": "receipt",
+ "researched": "2026-12-08",
+ "title": "Biodance $19 vs Medicube $24: Find the Collagen",
+ "sents": [
+  "Biodance and Medicube: two collagen masks. So where's the collagen?",
+  "Biodance: water, glycerin, gel, niacinamide.",
+  "Collagen? Number twenty-four, of thirty-four.",
+  "Medicube: water, film, glycerin, niacinamide.",
+  "Collagen? Twenty-five, of twenty-six.",
+  "So: collagen mask, or niacinamide mask?"
+ ],
+ "caps": [
+  "Biodance and Medicube: two collagen masks. So where's the collagen?",
+  "Biodance: water, glycerin, gel, niacinamide.",
+  "Collagen? No. 24, of 34.",
+  "Medicube: water, film, glycerin, niacinamide.",
+  "Collagen? No. 25, of 26.",
+  "So: collagen mask, or niacinamide mask?"
+ ],
+ "keep": [
+  "No. 24,",
+  "of 34.",
+  "No. 25,",
+  "of 26."
+ ],
+ "stake": [
+  "COLLAGEN MASKS.",
+  "COLLAGEN IS IN THE 20s"
+ ],
+ "b_word": "^medicube",
+ "c_word": "^where",
+ "prods": [
+  {
+   "slug": "biodance-collagenrealdeepmask",
+   "brand": "BIODANCE",
+   "price": "$19",
+   "size": "4 MASKS",
+   "side": "L",
+   "s_list": 1,
+   "s_hit": 2,
+   "words": [
+    "^water",
+    "^glycerin",
+    "^gel",
+    "^niacinamide"
+   ],
+   "land_word": "^twenty|^24",
+   "hit": 24,
+   "total": 34,
+   "also": {
+    "4": "NIACINAMIDE"
+   },
+   "rows": [
+    "WATER",
+    "GLYCERIN",
+    "ACRYLATES COPOLYMER",
+    "NIACINAMIDE",
+    "CAROB GUM",
+    "CHONDRUS CRISPUS",
+    "DIPROPYLENE GLYCOL",
+    "BETAINE",
+    "ALGIN",
+    "AGAR",
+    "HYDROXYACETOPHENONE",
+    "1,2-HEXANEDIOL",
+    "POTASSIUM CHLORIDE",
+    "CAPRYLYL GLYCOL",
+    "SUCROSE",
+    "ALLANTOIN",
+    "POLYGLYCERYL-10 LAURATE",
+    "ETHYLHEXYLGLYCERIN",
+    "GALACTOMYCES FERMENT",
+    "ADENOSINE",
+    "DISODIUM EDTA",
+    "PEAR FRUIT EXTRACT",
+    "ROSE FLOWER WATER",
+    "COLLAGEN EXTRACT"
+   ]
+  },
+  {
+   "slug": "medicube-collagennightwrapping",
+   "brand": "MEDICUBE",
+   "price": "$24",
+   "size": "75 ML",
+   "side": "R",
+   "s_list": 3,
+   "s_hit": 4,
+   "words": [
+    "^water",
+    "^film",
+    "^glycerin",
+    "^xxagave",
+    "^niacinamide"
+   ],
+   "land_word": "^twenty|^25",
+   "hit": 25,
+   "total": 26,
+   "also": {
+    "5": "NIACINAMIDE"
+   },
+   "rows": [
+    "WATER",
+    "POLYVINYL ALCOHOL",
+    "GLYCERIN",
+    "AGAVE STEM EXTRACT",
+    "NIACINAMIDE",
+    "SODIUM HYALURONATE",
+    "1,2-HEXANEDIOL",
+    "CAPRYLYL GLYCOL",
+    "POLYGLYCERYL-10 LAURATE",
+    "CHLORELLA EXTRACT",
+    "GLUCOSE",
+    "BUTYLENE GLYCOL",
+    "ETHYLHEXYLGLYCERIN",
+    "FRUCTOOLIGOSACCHARIDES",
+    "FRUCTOSE",
+    "ADENOSINE",
+    "XANTHAN GUM",
+    "CYNANCHUM EXTRACT",
+    "CAPRYLIC TRIGLYCERIDE",
+    "HYDROGENATED LECITHIN",
+    "HOLLYHOCK EXTRACT",
+    "CERAMIDE NP",
+    "TOCOPHEROL",
+    "SEA DAFFODIL EXTRACT",
+    "COLLAGEN EXTRACT"
+   ]
+  }
+ ],
+ "ladder": {
+  "s": 5,
+  "stamp": "NIACINAMIDE IS HIGHER",
+  "caveat": [
+   "LIST ORDER = AMOUNT,",
+   "NOT EFFECT. AT 1% OR LESS,",
+   "ANY ORDER IS ALLOWED."
+  ]
+ },
+ "q_s": 5,
+ "question": "Collagen mask, or | niacinamide mask?",
+ "no_q_caption": true,
+ "credit": "Product images + prices: Biodance · medicube, captured Dec 8 2026",
+ "fact": "Collagen extract No. 24 of 34 (Biodance) · No. 25 of 26 (Medicube)",
+ "caption": "Biodance Bio-Collagen Real Deep Mask: $19 for 4 masks = $4.75 per mask (biodance.com, Dec 8 2026). Its own ingredient list (34 lines): Water, Glycerin, Acrylates Copolymer, Niacinamide (No. 4) ... Collagen Extract is No. 24.\nMedicube Collagen Night Wrapping Mask: $24 for 75 ml (medicube.us, Dec 8 2026). Its own full ingredient list (26 lines): Water, Polyvinyl Alcohol (the peel-off film), Glycerin, Agave Americana Stem Extract, Niacinamide (No. 5) ... Collagen Extract is No. 25. Medicube's page doesn't say how many nights a tube lasts, so there's no honest per-use number for it.\nFair note: ingredient order shows relative amount, not how well something works, and ingredients at 1% or less can be listed in any order. A small amount of an ingredient can still do something. Both prices are regular (non-sale) list prices.\n\nSources:\n- Biodance (price, size, ingredient list): https://biodance.com/products/biodance-bio-collagen-real-deep-mask\n- Medicube (price, size, full ingredients): https://medicube.us/products/collagen-night-wrapping-mask\n#skincare #kbeauty #biodance #medicube",
+ "review_notes": "Prices and both full ingredient lists were read from each brand's own product page on Dec 8 2026 (biodance.com 'Ingredient list'; medicube.us 'View full ingredients'). Positions are exact: Biodance Niacinamide No. 4, Collagen Extract No. 24 of 34; Medicube Niacinamide No. 5, Collagen Extract No. 25 of 26. Long INCI names are shown by their common names on the receipt (e.g. 'CAROB GUM' for Ceratonia Siliqua (Carob) Gum, 'SEA DAFFODIL EXTRACT' for Pancratium Maritimum Extract). The same test is applied to both brands. The fair note (order = amount, not efficacy; <=1% can be in any order) is in the description. The ladder uses one scale (one step per list position) for both, so the rail lengths differ (34 vs 26). Medicube is sold by ml and Biodance by mask, so no per-unit comparison is made. Products are shown as the brands' own studio photos (photo cards). Legal footer (credit + disclaimer) is exempt from #7. This is layout B3 (cream two-receipt hunt), new on Dec 8; B1 (dark receipt) was Dec 4 and B2 (dark vertical stack) Dec 9. Round 2 (Dec 8): the hook now states the stake the ending resolves: on screen 'COLLAGEN MASKS. / COLLAGEN IS IN THE 20s' from frame 0 (both real products + both brand names + price chips in the same frame), spoken 'Biodance and Medicube: two collagen masks. So where's the collagen?'; the payoff is the exact position (No. 24 of 34, No. 25 of 26). Prices stay on the product chips, not in the hook. End card: bigger product photos, darker rails. Receipt rows step whole rows (no half-cut rows). Round 3: word timings re-transcribed from the current narration (round 2 had stale cue times from the earlier voice); frame 0 cards larger, Medicube photo cropped tighter on the tube, MEDICUBE label beside its card; end-card labels in ink, markers earlier. Round 4: the fairness caveat is now on screen on the end card (64 px: list order = amount, not effect; 1% or less: any order allowed), and the hot collagen marker pulses in the last seconds. Round 5: the on-screen caveat is 3 lines at 66 px (\"LIST ORDER = AMOUNT, / NOT EFFECT. AT 1% OR LESS, / ANY ORDER IS ALLOWED.\"; the 1% rule is the US labeling rule for cosmetic ingredient lists); each receipt card is settled at the cut, with row 01 printed at once. Round 6: the receipt counter reads \"LINE n OF 34\" (it counts label lines, not collagen's position) and steps only after its row prints; the hunt pill reads \"COLLAGEN: ?\"; rail headers 72 px.",
+ "speed": 1.15,
+ "max_voice": 17.6,
+ "tail": 1.0
+}

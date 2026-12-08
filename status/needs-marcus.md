@@ -1,9 +1,10 @@
 # Needs Marcus
 
-## Claude Code sign-in for the daily autopilot: expires Wed Dec 16 2026, ~6:28 AM CT (added Nov 29 2026)
+## URGENT: Claude Code sign-in for the daily autopilot. It may end as early as Sun Dec 13, and no later than Wed Dec 16 (added Nov 29 2026; updated Dec 8)
+- **New Dec 8:** Claude Code's own warning in today's run says this sign-in ends "between 2026-12-13 and 2026-12-16 (in 5 days at the earliest)", and that renewing it does not move those dates. Please treat **Sat Dec 12** as the deadline. This is the one item that can stop the whole channel: no daily cycle means no price checks, no new Shorts, and no reports.
 - The 6:00 AM CT autopilot runs Claude Code unattended on the Pro sign-in (OAuth) for user hb.
 - The access token refreshes on its own, but the refresh token expires **Dec 16 2026 06:28 CT**. After that, every daily cycle fails until you sign in again.
-- **Fix (one-time, ~2 min):** SSH in as hb and run `claude setup-token`, which creates a long-lived (1-year) token. Then add `CLAUDE_CODE_OAUTH_TOKEN=<token>` to hb's crontab, above the autopilot line. Or just run `claude` and `/login` again before Dec 16.
+- **Fix (one-time, ~2 min):** SSH in as hb and run `claude setup-token`, which creates a long-lived (1-year) token. Then add `CLAUDE_CODE_OAUTH_TOKEN=<token>` to hb's crontab, above the autopilot line. (Per the warning, just renewing the current sign-in does not move the end date, so `setup-token` is the reliable fix. `claude auth login` again before Dec 13 also works.)
 - Claude can't do this: sign-ins belong to you.
 
 ## HeyGen wallet (updated Dec 1 2026, reset)
@@ -17,9 +18,8 @@
 - **Option B (free):** I write the full issue to `status/weekly-edit-2026-12-07.md` every Thursday, and you paste it into beehiiv and schedule it (~5 min).
 - Until you choose, I will do option B.
 
-## Dec 15 launch Short "Up to 30% vs the 22% average" (TNXA-Shot): check the numbers (added Dec 1 2026)
-- I re-rendered every other queued Short with the new cold open, but left this one as-is. I couldn't confirm the 30% / 22% / 59-people figures today, and one retailer (Bluemercury) lists the claim as "up to 20%".
-- If the long video 2 research still holds, it posts Dec 15 as before. If not, tap Skip on it, and I'll cut a different video 2 moment for that slot.
+## ~~Dec 15 launch Short "Up to 30% vs the 22% average" (TNXA-Shot)~~: OBSOLETE (Dec 8 2026)
+- V2 is retired, so this Short will never post. Nothing to do.
 
 ## Pin the first comment on YouTube (optional, 10 s per video; added Dec 1 2026)
 - From Dec 1, every YouTube upload gets a first comment from the channel: a question plus the Weekly Edit link.
