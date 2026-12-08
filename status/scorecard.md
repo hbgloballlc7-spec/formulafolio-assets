@@ -1,11 +1,11 @@
-# Shorts scorecard - Mon Dec 07 2026 21:00 CST
+# Shorts scorecard - Tue Dec 08 2026 06:01 CST
 
 Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs swiped away" is not in the API: read it in YouTube Studio > Content > Shorts.
 
 | Posted | Item | Platform | Views | Swipe-away | Avg viewed | Shares | Saves | Follows | Bar |
 |---|---|---|---|---|---|---|---|---|---|
-| Dec 07 | v3-v3_vitc_tier | youtube | 1 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 07 | v3-v3_vitc_tier | tiktok | 130 | n/a | 20% | 0 | 1 | 0 | below |
+| Dec 07 | v3-v3_vitc_tier | youtube | 4 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 07 | v3-v3_vitc_tier | tiktok | 187 | n/a | 25% | 0 | 1 | 0 | below |
 | Dec 07 | v3-v3_vitc_tier | instagram | 4 | 100% | 7% | 0 | 0 | n/a | below |
 | Dec 06 | v3-v3_hypoallergenic | youtube | 0 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 06 | v3-v3_hypoallergenic | instagram | 3 | 100% | 8% | 0 | 0 | n/a | below |
