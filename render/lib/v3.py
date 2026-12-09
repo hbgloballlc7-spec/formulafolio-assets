@@ -864,6 +864,7 @@ def layout_B3(spec, tl):
 
 # ============================================================ layout C: ingredient X-ray
 def layout_C(spec, tl):
+    if spec.get('variant') == 'C3': return layout_C3(spec, tl)
     S = tl.s; end = tl.end; L, R = dict(spec['left']), dict(spec['right'])
     L['hit_t'] = tl.word(L.get('hit_word', r'^10\b|^ten'), S(3), S(3) + 1.0, before=S(4))
     R['hit_t'] = tl.word(R.get('hit_word', r'^4\b|^four'), S(4) + R.get('hit_after', 1.5), S(4) + 3.0, before=S(5))
@@ -1046,6 +1047,152 @@ def layout_C(spec, tl):
         rise(im, 'Tell me below ↓', W / 2, 1430 if C2 else 1330, 76, AMBER, t, t0 + 1.2, 'sans:Bold')
         if spec.get('per_note'): text(im, spec['per_note'], W / 2, 1420, 64, (200, 196, 186), 'sans:Bold', a=P(t, t0 + 0.6))
         footer(im, spec['credit'], True); return im
+    return f
+
+
+# ============================================================ layout C, variant C3: set X-ray (holiday-set receipt)
+def layout_C3(spec, tl):
+    """Cream page. Is the gift set a deal? (1) stake cold open: the brand's own set photo fills the frame under
+    '$44 SET. "$71 VALUE"?', the price sticker and a '?' stamp land on the spoken numbers, then the set fans out into
+    its items. (2) one beat per item (cut on the spoken item word): its full-size studio card, the in-set amount, the
+    brand's full-size price, and the value at that full-size rate landing on the spoken number; underneath, the receipt
+    prints a row per item and a running-total bar (the receipt spine) grows past the $44 PAID mark toward the CLAIMED mark.
+    (3) verdict: total vs paid vs claimed on one bar, the real % off stamped, the brand's % struck. End card: question.
+    spec: set {slug, price, claimed, paid_v, claimed_v}, stake [l1, l2], fan_word, items [{slug, name, inset, full, value,
+          v, s, word, num_word}], extra_rows [[name, value]], total {s, v, word_pct, word_not, pct, not_pct}, q_s, question,
+          caveat [lines], credit."""
+    S = tl.s; end = tl.end; st = spec['set']; its = spec['items']; tot = spec['total']; t_q = S(spec['q_s'])
+    t_41 = tl.word(spec.get('price_word', r'^forty|^44'), 0.35, 0.65, before=S(1))
+    t_71 = tl.word(spec.get('claim_word', r'^seventy|^71'), t_41 + 0.3, t_41 + 0.8, before=S(1))
+    t_fan = S(1) - 0.05
+    for it in its:
+        it['t0'] = tl.word(it['word'], S(it['s']) - 0.1, S(it['s']), before=S(it['s'] + 1)) - 0.05
+        it['tv'] = max(it['t0'] + 0.35, tl.word(it['num_word'], it['t0'] + 0.2, it['t0'] + 0.6, before=S(it['s'] + 1)) - 0.05)
+    its[0]['t0'] = max(its[0]['t0'], t_fan + 0.6)
+    t_tot = S(tot['s']) - 0.05
+    t_pct = tl.word(tot.get('word_pct', r'^twenty'), t_tot + 0.4, t_tot + 0.9, before=t_q)
+    t_not = tl.word(tot.get('word_not', r'^not$'), t_pct + 0.4, t_pct + 0.9, before=t_q)
+    tl.fx(0.0, 'slam', 0.9); tl.fx(t_41, 'slam', 0.8); tl.fx(t_71, 'slam', 0.9); tl.fx(t_fan, 'whoosh', 0.9)
+    for it in its: tl.fx(it['t0'], 'whoosh', 0.7); tl.fx(it['tv'], 'print', 0.9); tl.fx(it['tv'] + 0.25, 'ding', 0.35)
+    tl.fx(t_tot, 'whoosh'); [tl.fx(t_tot + 0.1 + 0.08 * k, 'tick', 0.45) for k in range(7)]
+    tl.fx(t_pct, 'slam', 1.0); tl.fx(t_not, 'slam', 0.8); tl.fx(t_q - 0.05, 'whoosh'); tl.fx(end - 0.2, 'ding', 0.6)
+    VMAX = spec.get('vmax', 80.0); BX0, BX1 = 70, W - 70
+    vx = lambda v: BX0 + (BX1 - BX0) * v / VMAX
+
+    def running(t):
+        v = 0.0
+        for it in its:
+            v += it['v'] * ease(clamp((t - it['tv']) / 0.35))
+        return v
+
+    def spine(im, t, y, v, big=False):
+        """running-total bar with PAID / CLAIMED marks (the receipt spine)"""
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((BX0, y, BX1, y + 44), radius=22, fill=(226, 218, 204, 255))
+        x = vx(v)
+        if x > BX0 + 8: _bar(im, BX0, y, x - BX0, 44, TEAL)
+        for val, lab, col, up in ((st['paid_v'], f"PAID {st['price']}", INK, True), (st['claimed_v'], f"CLAIMED {st['claimed']}", OX, False)):
+            mx = vx(val); d.rectangle((mx - 4, y - 26, mx + 4, y + 70), fill=col + (255,))
+            text(im, lab, min(max(mx, 290), W - 300), y - 70 if up else y + 118, 80, col, 'sans:Bold')
+
+    def receipt(im, t, y0, rows, hi):
+        RH = 98; ph = 36 + RH * max(1, len(rows))
+        d = ImageDraw.Draw(im); d.rounded_rectangle((40, y0, W - 40, y0 + ph), radius=18, fill=PAPERW + (255,))
+        for xx in range(40, W - 40, 30): d.polygon([(xx, y0 + ph), (xx + 15, y0 + ph + 16), (xx + 30, y0 + ph)], fill=PAPERW + (255,))
+        for j, (nm, val, tr) in enumerate(rows):
+            y = y0 + 20 + RH * j + RH / 2; a = ease(clamp((t - tr) / 0.2))
+            if j == hi: d.rounded_rectangle((52, y - 46, W - 52, y + 46), radius=14, fill=(246, 224, 192, 255))
+            col = OX if j == hi else INK
+            text(im, nm, 72, y, 76, col, 'sans:Bold', anchor='l', a=a)
+            text(im, val, W - 72, y, 80, col, 'sans:Bold', anchor='r', a=a, scale=1 + 0.15 * (1 - P(t, tr, 0.25)) if j == hi else 1)
+
+    def rows_at(t, upto):
+        out = []
+        for it in its[:upto + 1]:
+            if t >= it['tv']: out.append((it.get('row', it['name']), it['value'], it['tv']))
+        return out
+
+    def f(t):
+        im = bg(t, False)
+        if t >= t_q:                                       # ---- end card
+            t0 = t_q; hot = int(max(0, t - t0 - 1.0) / 0.7) % 2 if t >= t0 + 1.0 else -1
+            y = 170
+            for k, ln in enumerate(spec['question'].split('|')):
+                slam(im, ln.strip(), W / 2, y, fit(ln.strip(), 110, 1000), INK, t, t0 + 0.12 * k); y += 130
+            if t >= t0 + 1.5:                              # end card part 2: the four full sizes, each lit in turn
+                t2 = t0 + 1.5; lit = int((t - t2) / 0.5) % len(its)
+                for k, it in enumerate(its):
+                    cx = 285 + 510 * (k % 2); cy = 520 + 480 * (k // 2); ts = t2 + 0.08 * k
+                    place(im, it['slug'], cx, cy, fh(it['slug'], 420, 280) * (1.1 if k == lit else 1.0) * (1 + 0.1 * (1 - P(t, ts, 0.25))), rot=(-2 if k % 2 == 0 else 2))
+                    text(im, it.get('row', it['name']), cx, cy + 185, 68, OX if k == lit else INK, 'sans:Bold')
+                    _pill(im, it['value'], cx, cy + 265, 72, OX if k == lit else INK)
+                _pill(im, f"WORTH ${tot['v']:.2f} · YOU PAY {st['price']}", W / 2, 1400, 72, TEAL, a=P(t, t2 + 0.3, 0.2))
+                footer(im, spec['credit'], False); return im
+            place(im, st['slug'], W / 2, 680, fh(st['slug'], 1000, 420) * (1 + 0.09 * (t - t0)), shadow=False)
+            ph_ = int(max(0, t - t0 - 0.9) / 0.8) % 2 if t >= t0 + 0.9 else -1
+            if ph_ == 1: _pill(im, f"{st['price']} PAID · ${tot['v']:.2f} REAL", W / 2, 990, 80, TEAL)
+            else: _pill(im, tot['pct'] + ' OFF, NOT ' + tot['not_pct'], W / 2, 990, 80, OX, a=P(t, t0 + 0.3, 0.2))
+            spine(im, t, 1180, tot['v'] * (0.92 + 0.08 * (0.5 + 0.5 * math.sin((t - t0) * 6))) if t >= t0 + 0.9 else tot['v'])
+            for k, ln in enumerate(spec.get('caveat', [])):
+                rise(im, ln, W / 2, 1390 + 86 * k, fit(ln, 76, 1000, 'sans:Bold'), INK, t, t0 + 0.6 + 0.12 * k, 'sans:Bold')
+            footer(im, spec['credit'], False); return im
+        if t < t_fan:                                      # ---- stake cold open: the set itself, huge
+            z = 1 + 0.035 * t; pu = 1 + 0.06 * (1 - P(t, 0, 0.3)) + 0.05 * (1 - P(t, t_41, 0.25)) * (t >= t_41)
+            punch = t < 0.6                                # frame 0: tight on the items (names readable); 0.6 s hard cut to the whole set
+            sl0 = st.get('open_slug', st['slug'])
+            if punch: place(im, sl0, W / 2 + 200, 860, 980 * (1 + 0.05 * t), shadow=False)
+            else: place(im, sl0, W / 2, 800, fh(sl0, 1080, 700) * z * pu, shadow=False)
+            _pill(im, spec.get('cold_pill', '4 ITEMS + A CASE'), W / 2, 1290 if t < 0.6 else 1420, 80, TEAL)
+            text(im, spec['stake'][0], W / 2, 170, fit(spec['stake'][0], 150, 1000), INK, scale=1 + 0.08 * (1 - P(t, 0, 0.25)))
+            text(im, spec['stake'][1], W / 2, 320, fit(spec['stake'][1], 96, 1000, 'sans:Bold'), OX, 'sans:Bold')
+            if t >= t_41: sticker(im, st['price'], 260, 1240, 150, t, t_41, INK, rot=-6)
+            if t >= t_71: stamp(im, st['claimed'] + ' ?', 790, 1250, 140, t, t_71, OX, rot=5)
+            footer(im, spec['credit'], False); return im
+        if t < its[0]['t0']:                               # ---- fan-out: the set opens into its items
+            lt_ = t - t_fan; p = ease(clamp(lt_ / 0.45))
+            slam(im, spec.get('fan_title', 'FULL-SIZE PRICES'), W / 2, 190, 110, INK, t, t_fan)
+            rise(im, spec.get('fan_sub', "THE BRAND'S OWN, PER ML"), W / 2, 320, fit(spec.get('fan_sub', "THE BRAND'S OWN, PER ML"), 72, 1000, 'sans:Bold'), OX, t, t_fan + 0.15, 'sans:Bold')
+            n = len(its)
+            for k, it in enumerate(its):
+                cx = W / 2 + ((k - (n - 1) / 2) * 250) * p
+                place(im, it['slug'], cx, 800 + (40 if k % 2 else -40) * p, fh(it['slug'], 300, 600) * (1 + 0.04 * lt_), rot=(-3 if k % 2 else 3) * p)
+            spine(im, t, 1300, 0)
+            footer(im, spec['credit'], False); return im
+        if t < t_tot:                                      # ---- one beat per item
+            k = max(i for i, it in enumerate(its) if t >= it['t0'] or i == 0); it = its[k]; lt_ = t - it['t0']
+            L_ = k % 2 == 0; ccx = 300 if L_ else W - 300; tcx = W - 270 if L_ else 270
+            pin = 0.75 + 0.25 * ease(clamp(lt_ / 0.25)); pop = 1 + 0.06 * (1 - P(t, it['tv'], 0.3)) * (t >= it['tv'])
+            text(im, it['name'], W / 2, 100, fit(it['name'], 96, 1000), INK, scale=1 + 0.06 * (1 - P(t, it['t0'], 0.25)))
+            place(im, it['slug'], ccx + (-1 if L_ else 1) * 300 * (1 - pin), 440, fh(it['slug'], 520, 540) * (1 + 0.03 * lt_) * pop, rot=(-2 if L_ else 2))
+            text(im, 'IN THE SET', tcx, 225, 72, TEAL, 'sans:Bold')
+            _pill(im, it['inset'], tcx, 315, 80, TEAL)
+            for j, ln in enumerate(it['full']):
+                text(im, ln, tcx, 440 + 82 * j, fit(ln, 78, 460, 'sans:Bold'), INK, 'sans:Bold')
+            if t >= it['tv']: stamp(im, '= ' + it['value'], tcx, 655, fit('= ' + it['value'], 108, 440), t, it['tv'], OX, rot=-4)
+            receipt(im, t, 730, rows_at(t, k), k if t >= it['tv'] else -1)
+            spine(im, t, 1290, running(t))
+            footer(im, spec['credit'], False); return im
+        t0 = t_tot; lt_ = t - t0                           # ---- verdict
+        if t < t_pct:                                      # phase 1: the whole receipt, case at $0, total counting up
+            text(im, 'THE RECEIPT', W / 2, 110, 110, INK, scale=1 + 0.08 * (1 - P(t, t0, 0.25)))
+            rows = [(it.get('row', it['name']), it['value'], -1) for it in its] + [(n_, v_, t0 + 0.1) for n_, v_ in spec.get('extra_rows', [])]
+            receipt(im, t, 220, rows, -1)
+            yT = 220 + 36 + 98 * len(rows) + 60; v = counter(t, t0 + 0.1, 0.45, running(t0), tot['v'])
+            ImageDraw.Draw(im).rounded_rectangle((40, yT - 60, W - 40, yT + 60), radius=18, fill=INK + (255,))
+            text(im, 'TOTAL', 72, yT, 80, WHITE, 'sans:Bold', anchor='l'); text(im, f"${v:.2f}", W - 72, yT, 84, AMBER, 'sans:Bold', anchor='r')
+            spine(im, t, yT + 190, v)
+            footer(im, spec['credit'], False); return im
+        place(im, st['slug'], W / 2, 330, fh(st['slug'], 900, 380) * (1 + 0.03 * lt_), shadow=False)
+        v = counter(t, t0 + 0.05, 0.55, running(t0), tot['v'])
+        text(im, 'REAL VALUE', W / 2, 610, 88, INK, 'sans:Bold')
+        text(im, f"${v:.2f}", W / 2, 730, 150, TEAL, scale=1 + 0.1 * (1 - P(t, t0 + 0.6, 0.3)) * (t >= t0 + 0.6))
+        spine(im, t, 990, v)
+        if t >= t_pct: stamp(im, tot['pct'] + ' OFF', W / 2, 1230, 150, t, t_pct, OX, rot=-4)
+        if t >= t_not:
+            pp = P(t, t_not, 0.25); text(im, 'NOT ' + tot['not_pct'], W / 2, 1400, 96, MUTED, 'sans:Bold', a=pp)
+            sw = 300 * ease(clamp((t - t_not - 0.15) / 0.25))
+            if sw > 2: ImageDraw.Draw(im).rectangle((W / 2 - 150, 1396, W / 2 - 150 + sw, 1408), fill=OX + (255,))
+        footer(im, spec['credit'], False); return im
     return f
 
 
@@ -1793,7 +1940,7 @@ def render(spec, voice, out, tail=1.4, words=None):
         p.stdin.write(f(i / FPS).convert('RGB').tobytes())
     p.stdin.close(); assert p.wait() == 0
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{work}/v.mp4', '-i', voice, '-i', f'{work}/sfx.wav', '-filter_complex',
-                    f"[1:a]apad=pad_dur={tail}[v1];[v1][2:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a];"
+                    f"[1:a]apad=pad_dur={tail}[v1];[v1][2:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11" + (f",volume={spec['post_gain']}dB,alimiter=limit=0.84" if spec.get('post_gain') else "") + "[a];"
                     f"[0:v]ass={work}/cap.ass:fontsdir={FONTS}[v]",
                     '-map', '[v]', '-map', '[a]', '-t', f"{end:.3f}", '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '8M', '-bufsize', '16M',
                     '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', out + '.tmp.mp4'], check=True)

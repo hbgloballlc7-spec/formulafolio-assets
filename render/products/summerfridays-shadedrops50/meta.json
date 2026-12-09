@@ -1,0 +1,31 @@
+{
+ "slug": "summerfridays-shadedrops50",
+ "url": "https://summerfridays.com/products/shadedrops-broad-spectrum-spf-50-mineral-milk-sunscreen",
+ "retailer": "Summer Fridays",
+ "captured": "2026-12-09",
+ "title": "ShadeDrops\u00ae Broad Spectrum SPF 50 Mineral Milk Sunscreen (US) \u2013 Summer Fridays",
+ "price_text": "$35",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "//summerfridays.com/cdn/shop/files/US-shadedrops-spf-50-main.jpg?v=1777579666&width=2400",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients": "ingredients.png",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Summer Fridays, captured Dec 9 2026",
+ "price": "$38",
+ "size": "50 ml",
+ "trim": [
+  0.24,
+  0.1,
+  0.24,
+  0.1
+ ],
+ "card": true,
+ "price_source": "summerfridays.com (this page, Shopify product JSON)",
+ "price_checked": "2026-12-09"
+}

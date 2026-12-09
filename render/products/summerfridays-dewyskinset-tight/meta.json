@@ -1,0 +1,32 @@
+{
+ "slug": "summerfridays-dewyskinset-tight",
+ "url": "https://summerfridays.com/products/dewy-skin-set",
+ "retailer": "Summer Fridays",
+ "captured": "2026-12-09",
+ "title": "Dewy Skin Set | Summer Fridays",
+ "price_text": "$35",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "//summerfridays.com/cdn/shop/files/HOL26-MainDewySkinSet.jpg?v=1791564308&width=2400",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients": "ingredients.png",
+  "packshot_note": "same brand set photo as summerfridays-dewyskinset, cropped tight on the four items for the cold open"
+ },
+ "credit": "Product image: Summer Fridays, captured Dec 9 2026",
+ "price": "$44",
+ "size": "set of 4 + case",
+ "value": "$71",
+ "trim": [
+  0.0,
+  0.45,
+  0.28,
+  0.17
+ ],
+ "card": true,
+ "price_source": "summerfridays.com (this page, Shopify product JSON)",
+ "price_checked": "2026-12-09"
+}

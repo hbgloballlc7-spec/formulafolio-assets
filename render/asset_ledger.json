@@ -127,6 +127,20 @@
     "products/biodance-collagenrealdeepmask/packshot.png",
     "products/medicube-collagennightwrapping/packshot.png"
    ]
+  },
+  {
+   "short": "v3_holiday_set",
+   "date": "2026-12-15",
+   "status": "scheduled",
+   "layout": "C",
+   "variant": "C3",
+   "assets": [
+    "products/summerfridays-clouddew/packshot.png",
+    "products/summerfridays-dewyskinset/packshot.png",
+    "products/summerfridays-gentlereset/packshot.png",
+    "products/summerfridays-pinkdewcleanser/packshot.png",
+    "products/summerfridays-shadedrops50/packshot.png"
+   ]
   }
  ]
 }
