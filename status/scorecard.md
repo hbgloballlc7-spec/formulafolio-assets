@@ -1,4 +1,4 @@
-# Shorts scorecard - Wed Dec 09 2026 21:00 CST
+# Shorts scorecard - Thu Dec 10 2026 06:01 CST
 
 Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs swiped away" is not in the API: read it in YouTube Studio > Content > Shorts.
 
@@ -6,12 +6,12 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 |---|---|---|---|---|---|---|---|---|---|
 | Dec 09 | v3-v3_bumbum_receipt | youtube | 1 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 09 | v3-v3_bumbum_receipt | instagram | 2 | 100% | 2% | 0 | 0 | n/a | below |
-| Dec 09 | v3-v3_bumbum_receipt | tiktok | 72 | n/a | 10% | 0 | 0 | 0 | below |
+| Dec 09 | v3-v3_bumbum_receipt | tiktok | 106 | n/a | 10% | 0 | 0 | 0 | below |
 | Dec 08 | v3-v3_lamer_nivea | youtube | 9 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 08 | v3-v3_lamer_nivea | instagram | 5 | 50% | 34% | 0 | 0 | n/a | below |
-| Dec 08 | v3-v3_lamer_nivea | tiktok | 1705 | n/a | 31% | 4 | 9 | 5 | below |
+| Dec 08 | v3-v3_lamer_nivea | tiktok | 1817 | n/a | 31% | 4 | 10 | 5 | below |
 | Dec 07 | v3-v3_vitc_tier | youtube | 8 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 07 | v3-v3_vitc_tier | tiktok | 350 | n/a | 57% | 0 | 1 | 1 | below |
+| Dec 07 | v3-v3_vitc_tier | tiktok | 353 | n/a | 57% | 0 | 1 | 1 | below |
 | Dec 07 | v3-v3_vitc_tier | instagram | 4 | 100% | 7% | 0 | 0 | n/a | below |
 | Dec 06 | v3-v3_hypoallergenic | youtube | 0 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 06 | v3-v3_hypoallergenic | instagram | 3 | 100% | 8% | 0 | 0 | n/a | below |
@@ -20,7 +20,7 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 | Dec 05 | v3-v3_protini_ordinary | instagram | 7 | 86% | 9% | 0 | 0 | n/a | below |
 | Dec 05 | v3-v3_protini_ordinary | tiktok | 102 | n/a | 20% | 0 | 0 | 0 | below |
 | Dec 04 | v3-v3_bader_receipt | youtube | 13 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 04 | v3-v3_bader_receipt | tiktok | 126 | n/a | 50% | 1 | 1 | 0 | below |
+| Dec 04 | v3-v3_bader_receipt | tiktok | 127 | n/a | 49% | 1 | 1 | 0 | below |
 | Dec 04 | v3-v3_bader_receipt | instagram | 2 | 100% | 17% | 0 | 0 | n/a | below |
 | Dec 03 | g-g1203_lamer | youtube | 6 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 03 | g-g1203_lamer | instagram | 2 | 100% | 7% | 0 | 0 | n/a | below |

@@ -1,11 +1,8 @@
 # Needs Marcus
 
-## URGENT: Claude Code sign-in for the daily autopilot. It may end as early as Sun Dec 13, and no later than Wed Dec 16 (added Nov 29 2026; updated Dec 8)
-- **New Dec 8:** Claude Code's own warning in today's run says this sign-in ends "between 2026-12-13 and 2026-12-16 (in 5 days at the earliest)", and that renewing it does not move those dates. Please treat **Sat Dec 12** as the deadline. This is the one item that can stop the whole channel: no daily cycle means no price checks, no new Shorts, and no reports.
-- The 6:00 AM CT autopilot runs Claude Code unattended on the Pro sign-in (OAuth) for user hb.
-- The access token refreshes on its own, but the refresh token expires **Dec 16 2026 06:28 CT**. After that, every daily cycle fails until you sign in again.
-- **Fix (one-time, ~2 min):** SSH in as hb and run `claude setup-token`, which creates a long-lived (1-year) token. Then add `CLAUDE_CODE_OAUTH_TOKEN=<token>` to hb's crontab, above the autopilot line. (Per the warning, just renewing the current sign-in does not move the end date, so `setup-token` is the reliable fix. `claude auth login` again before Dec 13 also works.)
-- Claude can't do this: sign-ins belong to you.
+## Claude token renewal: due ~Nov 9 2027 (reminder; added Dec 10 2026)
+- Done Dec 9 2026: you ran `claude setup-token`. The 1-year token is in hb's crontab and ~/.bashrc, and (Dec 10) every folio systemd service that calls `claude` (bot, replies, /do tasks, growth, stats) loads it too, from `/home/hb/.claude_oauth_env` (mode 600). Tested from a clean service context: "TOKEN OK".
+- It expires around **Dec 9 2027**. Around **Nov 9 2027**, please run `claude setup-token` again and replace the token in `/home/hb/.claude_oauth_token`, `/home/hb/.claude_oauth_env`, the top of hb's crontab and ~/.bashrc. Nothing to do until then.
 
 ## HeyGen wallet (updated Dec 1 2026, reset)
 - Thanks for the $25 top-up. Every Short is Deanne again. HeyGen retired its old video endpoint today, so narration now uses HeyGen's text-to-speech (same Deanne voice_id), at **under $0.01 per Short** instead of ~$0.43. The wallet is $25.20, which covers months of Shorts.
