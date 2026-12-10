@@ -1,7 +1,7 @@
 """The Formula Folio V3 Short renderer (directive 2026-12-03): the real product is the star.
 
-Real packshots captured from the retailer/brand page (render/products/<slug>/, see capture.py), five layouts
-(A VS Duel, B Receipt, C Ingredient X-ray, D Fine-print zoom, E Tier list), kinetic Bodoni/Inter type in the
+Real packshots captured from the retailer/brand page (render/products/<slug>/, see capture.py), six layouts
+(A VS Duel, B Receipt, C Ingredient X-ray, D Fine-print zoom, E Tier list, F Price Guess), kinetic Bodoni/Inter type in the
 cream/ink/amber palette, something moving every <=1.5 s, synthesized SFX (sfx.py), burned captions snapped to the
 script. No stock photos; no AI clips.
 
@@ -1819,7 +1819,167 @@ def layout_E2(spec, tl):
     return f
 
 
-LAYOUTS = {'A': layout_A, 'B': layout_B, 'C': layout_C, 'D': layout_D, 'E': layout_E}
+# ============================================================ layout F: Price Guess (directive 2026-12-07 §3)
+def layout_F(spec, tl):
+    """Cream page. Two real products, same headline active; which one costs $X? (1) stake cold open: both brand
+    studio cards fill the frame under 'SAME 10%. ONE IS $42.', each price tag covered by a redaction bar; the $42
+    sticker swings between them. (2) three clues (cut on 'clue'): each adds a segment to the clue bar (the spine)
+    and lands evidence under BOTH products on the spoken word (same test for both brands). (3) reveal: the redaction
+    bars slide off on the spoken prices. (4) per-ml bars + the multiple. End card: the question, two compositions.
+    spec: prods [{slug, name, price, v_ml, ml_txt, col}] (left, right), stake [l1, l2], guess_price, guess_word,
+          clues [{s, title, word?, kind: same|rank|extras, ...}], reveal {s, words [w_left, w_right]},
+          perml {s, word, mult}, q_s, question, credit."""
+    S = tl.s; end = tl.end; t_q = S(spec['q_s']); cl = spec['clues']
+    COLS = {'OX': OX, 'TEAL': TEAL, 'INK': INK, 'AMBER_D': AMBER_D}
+    L, R = [dict(pr, col=COLS[pr.get('col', 'INK')]) for pr in spec['prods']]
+    t_g = tl.word(spec.get('guess_word', r'^\$?42|^forty'), 0.4, 1.2, before=S(1))
+    t_which = tl.word(r'^which', t_g + 0.3, t_g + 0.9, before=S(1) + 0.2)
+    for c in cl:
+        c['t0'] = S(c['s']) - 0.05
+        c['tw'] = [tl.word(w, c['t0'] + 0.2, c['t0'] + 0.7 + 0.5 * k, before=S(c['s'] + 1)) - 0.05 for k, w in enumerate(c.get('words', []))]
+    rv = spec['reveal']; t_rv = S(rv['s']) - 0.05
+    t_rl = tl.word(rv['words'][0], t_rv, t_rv + 0.4, before=S(rv['s'] + 1)) - 0.05
+    t_rr = max(t_rl + 0.5, tl.word(rv['words'][1], t_rl + 0.4, t_rl + 1.2, before=S(rv['s'] + 1)) - 0.05)
+    pm = spec['perml']; t_pm = S(pm['s']) - 0.05; t_mult = tl.word(pm.get('word', r'^three|^3'), t_pm + 0.3, t_pm + 0.9, before=t_q) - 0.05
+    tl.fx(0.0, 'slam', 0.9); tl.fx(0.6, 'whoosh', 0.6); tl.fx(t_g, 'slam', 1.0); tl.fx(t_which, 'tick', 0.6)
+    for c in cl:
+        tl.fx(c['t0'], 'whoosh', 0.8)
+        for x in c['tw']: tl.fx(x, 'slam', 0.7)
+    tl.fx(t_rv, 'whoosh'); tl.fx(t_rl, 'print', 1.0); tl.fx(t_rl + 0.3, 'ding', 0.5); tl.fx(t_rr, 'print', 1.0); tl.fx(t_rr + 0.3, 'ding', 0.5)
+    tl.fx(t_pm, 'whoosh'); [tl.fx(t_pm + 0.15 + 0.08 * k, 'tick', 0.4) for k in range(6)]; tl.fx(t_mult, 'slam', 1.0)
+    tl.fx(t_q - 0.05, 'whoosh'); tl.fx(t_q + 1.5, 'whoosh', 0.6); tl.fx(end - 0.2, 'ding', 0.6)
+    CX = (285, W - 285)
+
+    def redact(im, cx, cy, t, p_off=0.0, price=None, col=OX, size=96):
+        """price tag: the real price under a black redaction bar that slides off right as p_off goes 0 -> 1"""
+        f = sans(size, 'Bold'); s = price or '$00.00'; w = int(f.getlength(s)) + size; h = int(size * 1.45)
+        w = max(w, 380); x0, y0 = int(cx - w / 2), int(cy - h / 2)
+        d = ImageDraw.Draw(im); d.rounded_rectangle((x0, y0, x0 + w, y0 + h), radius=h // 2, fill=(col if p_off > 0 else INK) + (255,))
+        if p_off > 0: text(im, s, cx, cy, size, WHITE, 'sans:Bold', scale=1 + 0.18 * (1 - ease(clamp(p_off))))
+        if p_off < 1:
+            xo = 0; lift = int(160 * ease(clamp(p_off))); fade = 1 - ease(clamp(p_off))
+            bar = Image.new('RGBA', (w + 16, h + 16), (0, 0, 0, 0)); bd = ImageDraw.Draw(bar)
+            bd.rounded_rectangle((8, 8, w + 8, h + 8), radius=h // 2, fill=INK + (255,))
+            for k in range(3): bd.rounded_rectangle((40 + k * (w - 60) // 3, h // 2 - 6, 40 + k * (w - 60) // 3 + (w - 60) // 3 - 24, h // 2 + 22), radius=12, fill=(60, 62, 64, 255))
+            bd.text((w // 2 + 8, h // 2 + 8), '?', font=sans(size, 'Bold'), fill=AMBER + (255,), anchor='mm')
+            bar = bar.rotate(-3 + 2 * math.sin(t * 5 + cx) - 14 * ease(clamp(p_off)), expand=True, resample=Image.BICUBIC)
+            if fade < 1: bar.putalpha(bar.split()[3].point(lambda v: int(v * fade)))
+            _paste(im, bar, int(cx - bar.width / 2 + xo), int(cy - bar.height / 2 - lift))
+
+    def spine(im, t, y, n_done, cur=-1):
+        """clue bar: one segment per clue, filled as each clue lands (the running ticker)"""
+        n = len(cl); gw = (W - 140 - 20 * (n - 1)) / n; d = ImageDraw.Draw(im)
+        for k in range(n):
+            x0 = 70 + k * (gw + 20); d.rounded_rectangle((x0, y, x0 + gw, y + 30), radius=15, fill=(226, 218, 204, 255))
+            if k < n_done or k == cur:
+                fill = 1.0 if k < n_done else ease(clamp((t - cl[k]['t0']) / 0.5))
+                _bar(im, x0, y, gw * fill, 30, TEAL if k != cur else OX)
+
+    def cards(im, t, cy, h, pulse=None, lift=(0, 0)):
+        for j, pr in enumerate((L, R)):
+            z = 1.0 + (0.07 if pulse == j else 0.0)
+            place(im, pr['slug'], CX[j], cy - lift[j], fh(pr['slug'], 470, h) * z, rot=(-2 if j == 0 else 2))
+
+    def f(t):
+        im = bg(t, False)
+        if t >= t_q:                                         # ---- end card (two compositions)
+            t0 = t_q
+            for k, ln in enumerate(spec['question'].split('|')):
+                slam(im, ln.strip(), W / 2, 170 + 135 * k, fit(ln.strip(), 112, 1000), INK, t, t0 + 0.12 * k)
+            if t < t0 + 1.5:                                 # part 1: both products with their revealed prices, lit in turn
+                hot = int(max(0, t - t0 - 0.3) / 0.7) % 2
+                cards(im, t, 820, 760, pulse=hot)
+                for j, pr in enumerate((L, R)): redact(im, CX[j], 1320, t, 1.0, pr['price'], pr['col'], 92)
+            else:                                            # part 2: the per-ml split, halves alternate
+                t2 = t0 + 1.5; hot = int((t - t2) / 0.7) % 2; d = ImageDraw.Draw(im)
+                for j, pr in enumerate((L, R)):
+                    x0 = 40 + j * 510; d.rounded_rectangle((x0, 470, x0 + 490, 1420), radius=28, fill=(pr['col'] if hot == j else (226, 218, 204)) + (255,))
+                    fg = WHITE if hot == j else INK
+                    place(im, pr['slug'], x0 + 245, 800, fh(pr['slug'], 360, 520) * (1.06 if hot == j else 1.0), shadow=False)
+                    text(im, pr['ml_txt'], x0 + 245, 1170, fit(pr['ml_txt'], 92, 450, 'sans:Bold'), fg, 'sans:Bold')
+                    text(im, 'PER ML', x0 + 245, 1290, 72, fg, 'sans:Bold')
+            footer(im, spec['credit']); return im
+        if t < S(1) - 0.05:                                  # ---- stake cold open
+            text(im, spec['stake'][0], W / 2, 150, fit(spec['stake'][0], 140, 1000), INK, scale=1 + 0.08 * (1 - P(t, 0, 0.25)))
+            text(im, spec['stake'][1], W / 2, 295, fit(spec['stake'][1], 100, 1000, 'sans:Bold'), OX, 'sans:Bold')
+            t_b1 = tl.word(r'^choice', 0.3, 0.6, before=1.2); t_b2 = tl.word(r'^ordinary', t_b1 + 0.3, 1.1, before=2.0)
+            t_same = tl.word(r'^same', t_b2 + 0.3, 2.1, before=S(1)) - 0.05
+            if t < 0.6:                                      # frame 0: both labels big and readable, hard cut at 0.6 s
+                for j, pr in enumerate((L, R)): place(im, pr['slug'], 272 + 536 * j, 900, fh(pr['slug'], 528, 1150) * (1 + 0.04 * t), shadow=False)
+            elif t < t_same:                                 # each brand lands on its spoken name
+                z = 1 + 0.03 * (t - 0.6); hot = 0 if t < t_b2 else 1
+                cards(im, t, 860, 1000 * z, pulse=hot)
+                ring(im, (CX[hot] - 240, 400, CX[hot] + 240, 1320), t, t_b1 if hot == 0 else t_b2, AMBER, 10, 0.3)
+            else:
+                z = 1 + 0.03 * (t - t_same); hot = int(max(0, t - t_which) / 0.45) % 2 if t >= t_which else -1
+                cards(im, t, 800, 900 * z, pulse=hot if hot >= 0 else None)
+                for j in range(2):
+                    sticker(im, '10%', CX[j] + (-150 if j == 0 else 150), 470, 96, t, t_same + 0.12 * j, TEAL, rot=(-8 if j == 0 else 8))
+                    redact(im, CX[j], 1360, t, size=92)
+                if t >= t_g:                                 # the guess sticker swings between the two tags
+                    sw = math.sin((t - t_g) * 4.2) if t >= t_g + 0.35 else 0.0
+                    sticker(im, spec['guess_price'], W / 2 + 230 * sw, 1100, 130, t, t_g, OX, rot=-6 + 10 * sw)
+                if hot >= 0: ring(im, (CX[hot] - 230, 380, CX[hot] + 230, 1220), t, t_which + 0.45 * int((t - t_which) / 0.45), AMBER, 10, 0.3)
+            footer(im, spec['credit']); return im
+        if t < t_rv:                                         # ---- the three clues
+            k = max(i for i, c in enumerate(cl) if t >= c['t0'] or i == 0); c = cl[k]; lt_ = t - c['t0']
+            text(im, f"CLUE {k + 1} OF {len(cl)}", W / 2, 95, 72, TEAL, 'sans:Bold')
+            slam(im, c['title'], W / 2, 215, fit(c['title'], 120, 1000), INK, t, c['t0'])
+            spine(im, t, 300, k, k)
+            pulse = None
+            if c['tw']: pulse = 0 if t < (c['tw'][1] if len(c['tw']) > 1 else 1e9) else 1
+            cards(im, t, 680, 640 * (0.92 + 0.08 * ease(clamp(lt_ / 0.3))) * (1 + 0.02 * lt_), pulse=pulse if t >= c['tw'][0] else None)
+            for j in range(2): redact(im, CX[j], 1060, t, size=72)
+            kind = c['kind']
+            if kind == 'same':                               # both get the same evidence pill, then a TIE stamp
+                for j in range(2):
+                    if t >= c['tw'][0] + 0.12 * j: sticker(im, c['value'], CX[j], 1230, 96, t, c['tw'][0] + 0.12 * j, TEAL, rot=(-4 if j == 0 else 4))
+                if t >= c['tw'][0] + 0.5: stamp(im, c['verdict'], W / 2, 1390, 104, t, c['tw'][0] + 0.5, INK, rot=-3)
+            elif kind == 'rank':                             # each brand's own list, top rows down to the active
+                for j, pr in enumerate((L, R)):
+                    tj = c['tw'][j] if j < len(c['tw']) else c['t0']
+                    rows = c['rows'][j]; x0 = CX[j] - 235
+                    for q, nm in enumerate(rows):
+                        y = 1170 + 82 * q; a = ease(clamp((t - (c['t0'] + 0.1 + 0.08 * q)) / 0.2))
+                        hit = q == len(rows) - 1
+                        if hit and t >= tj: marker(im, (x0 - 4, y - 38, x0 + 474, y + 38), t, tj, AMBER, 0.3, 150)
+                        text(im, f"{q + 1}  {nm}", x0, y, fit(f"{q + 1}  {nm}", 66, 470, 'sans:Bold'), OX if hit and t >= tj else INK, 'sans:Bold', a=a, anchor='l')
+                    if t >= tj: stamp(im, f"No. {len(rows)}", CX[j], 720, 110, t, tj, OX, rot=(-6 if j == 0 else 6))
+            elif kind == 'extras':                           # same check on both lists: is it there?
+                for j, pr in enumerate((L, R)):
+                    for q, (nm, has) in enumerate(c['checks'][j]):
+                        tq = c['tw'][q] if q < len(c['tw']) else c['t0'] + 0.4 * (q + 1)
+                        if t < tq: continue
+                        y = 1200 + 115 * q; col = TEAL if has else MUTED
+                        _pill(im, ('+ ' if has else 'NO ') + nm, CX[j], y, 66, col, a=P(t, tq, 0.2))
+                if t >= c['t0'] + 0.1: text(im, c.get('note', "PER EACH BRAND'S FULL LIST"), W / 2, 1150 if t < (c['tw'][0] if c['tw'] else 0) else 1440, 64, MUTED, 'sans:Bold', a=P(t, c['t0'] + 0.1, 0.3))
+            footer(im, spec['credit']); return im
+        if t < t_pm:                                         # ---- reveal
+            text(im, spec.get('reveal_title', 'THE ANSWER'), W / 2, 140, 130, INK, scale=1 + 0.08 * (1 - P(t, t_rv, 0.25)))
+            spine(im, t, 260, len(cl))
+            hot = 0 if t < t_rr else 1
+            cards(im, t, 790, 900 * (1 + 0.025 * (t - t_rv)), pulse=hot if t >= t_rl else None)
+            for j, (pr, tj) in enumerate(((L, t_rl), (R, t_rr))):
+                redact(im, CX[j], 1360, t, clamp((t - tj) / 0.45) if t >= tj else 0.0, pr['price'], pr['col'], 96)
+            footer(im, spec['credit']); return im
+        lt_ = t - t_pm                                       # ---- per ml + the multiple
+        text(im, 'PER ML', W / 2, 140, 130, INK, scale=1 + 0.08 * (1 - P(t, t_pm, 0.25)))
+        vmax = max(L['v_ml'], R['v_ml'])
+        for j, pr in enumerate((L, R)):
+            y = 420 + 400 * j
+            place(im, pr['slug'], 150, y + 50, fh(pr['slug'], 240, 360) * (1 + 0.03 * lt_), shadow=False)
+            v = counter(t, t_pm + 0.1 + 0.15 * j, 0.6, 0, pr['v_ml'])
+            _bar(im, 290, y - 10, 720 * v / vmax, 100, pr['col'])
+            text(im, f"${v:.2f}", 310 + max(0, 720 * v / vmax - 260) if v / vmax > 0.45 else 320 + 720 * v / vmax, y + 40, 84, WHITE if v / vmax > 0.45 else pr['col'], 'sans:Bold', anchor='l')
+            text(im, pr['name'], 290, y + 135, fit(pr['name'], 66, 720, 'sans:Bold'), INK, 'sans:Bold', anchor='l')
+        if t < t_mult: text(im, '?', W / 2, 1220, 200, MUTED, a=0.55 + 0.45 * math.sin(t * 8), scale=1 + 0.15 * math.sin(t * 8))
+        if t >= t_mult: stamp(im, pm['mult'], W / 2, 1220, 190, t, t_mult, OX, rot=-5)
+        if t >= t_mult + 0.4: text(im, pm.get('sub', 'SAME 10%'), W / 2, 1420, 72, INK, 'sans:Bold', a=P(t, t_mult + 0.4, 0.25))
+        footer(im, spec['credit']); return im
+    return f
+
+
+LAYOUTS = {'A': layout_A, 'B': layout_B, 'C': layout_C, 'D': layout_D, 'E': layout_E, 'F': layout_F}
 
 
 # ------------------------------------------------------------------ narration timing + captions

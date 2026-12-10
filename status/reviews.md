@@ -662,3 +662,11 @@ Separate `claude -p` reviewer run per render (directive 2026-12-03 §4). Checkli
 - fix: At 4 s ('FULL-SIZE PRICES'), make the four product cards bigger. They are small, tilted thumbnails whose labels can't be read on a phone. That frame is the hand-off into the X-ray, and the product should be the star there.
 - fix: On the receipt card (12 s), make the TOTAL $60.13 figure stronger than orange on black, or switch it to the cream or teal used for the other money figures. As it stands it is the weakest-contrast number on the key frame.
 - fix: Give the 18 s grid the same layout for all four cells. Right now SPF 50 is the only red label and the pad card is wider than the others, so the grid reads as uneven rather than a clean receipt line-up.
+
+## 2026-12-10 06:15 CT · v3_azelaic_guess · layout F (prev layout C (v3_holiday_set, 2026-12-15)) · **11/11 PASS**
+- File: `v3_azelaic_guess.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1
+- fix: At 6.0 s the '$42 ?' sticker and the orange circle sit on the Paula's Choice card. That gives away the answer before the clues start. Put the '$42 ?' sticker centred between the two cards, or swing it between both, and remove the circle until the reveal at about 16 s.
+- fix: Clue 3 only shows '+ SALICYLIC / NO SALICYLIC', but the narration also says licorice. Add '+ LICORICE / NO LICORICE' chips so both halves of the clue are on screen.
+- fix: The per-ml count-up shows mid-animation values at 20 s ($1.39 and $0.37, which never appear in the facts). Make the count-up finish within about 0.5 s, or start it from $0.00 so no wrong-looking price stays on screen.
+- fix: Make the ingredient-list lines ('3 DIMETHICONE', '4 AZELAIC ACID') and the 'PER EACH BRAND'S FULL LIST' kicker a little bigger. On the 2 s sheet they look close to the 64 px minimum, so check them against a full-resolution frame.
+- fix: The 16 s and 18 s answer frames reuse the clue-card composition with only the price chip changed. Add a stamp or scale-up on the $42 card when it's revealed so the payoff hits harder visually.

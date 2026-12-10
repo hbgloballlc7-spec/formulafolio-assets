@@ -141,6 +141,17 @@
     "products/summerfridays-pinkdewcleanser/packshot.png",
     "products/summerfridays-shadedrops50/packshot.png"
    ]
+  },
+  {
+   "short": "v3_azelaic_guess",
+   "date": "2026-12-16",
+   "status": "scheduled",
+   "layout": "F",
+   "variant": "F1",
+   "assets": [
+    "products/paulaschoice-azelaic/packshot.png",
+    "products/theordinary-azelaic/packshot.png"
+   ]
   }
  ]
 }

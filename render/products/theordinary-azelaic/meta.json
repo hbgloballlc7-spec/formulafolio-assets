@@ -1,0 +1,25 @@
+{
+ "slug": "theordinary-azelaic",
+ "url": "https://theordinary.com/en-us/azelaic-acid-suspension-10-exfoliator-100407.html",
+ "retailer": "The Ordinary",
+ "captured": "2026-12-10",
+ "title": "Azelaic Acid Suspension 10% for Exfoliation & Even Skin Tone",
+ "price_text": "$25",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://theordinary.com/dw/image/v2/BFKJ_PRD/on/demandware.static/-/Sites-deciem-master/default/dw711cec9a/Images/products/The%20Ordinary/rdn-azelaic-acid-suspension-10pct-30ml.png",
+  "packshot_px": [
+   1150,
+   920
+  ],
+  "ingredients_txt": "ingredients.txt",
+  "packshot_note": "brand's own studio photo, centred on white and framed as a photo card (Dec 10 2026); original kept as packshot_src"
+ },
+ "credit": "Product image: The Ordinary, captured Dec 10 2026",
+ "price": "$12.20",
+ "size": "30 ml",
+ "price_source": "theordinary.com (this page; 30 ml variant, Product-Variation JSON $12.20, no list/compare price)",
+ "price_checked": "2026-12-10",
+ "card": true
+}
