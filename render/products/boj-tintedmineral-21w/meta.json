@@ -1,0 +1,25 @@
+{
+ "slug": "boj-tintedmineral-21w",
+ "url": "https://beautyofjoseon.com/products/tinted-mineral-dayscreen-spf-30-us",
+ "retailer": "Beauty of Joseon",
+ "captured": "2026-12-11",
+ "title": "Tinted Mineral Dayscreen SPF 30, shade 21W",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/03_0625__Tinted_Mineral_Dayscreen_-_US__21W.jpg",
+  "listing_from": "boj-tintedmineral"
+ },
+ "credit": "Product image: Beauty of Joseon, captured Dec 11 2026",
+ "price": "$20",
+ "size": "40 ml",
+ "price_source": "beautyofjoseon.com (US product page + products.json, $20.00 every shade, compare-at $20.00)",
+ "price_checked": "2026-12-11",
+ "card": true,
+ "trim": [
+  0.3,
+  0.17,
+  0.3,
+  0.08
+ ],
+ "packshot_note": "brand's own per-shade studio photo; trim removes the brand's award/seal badges"
+}

@@ -1552,8 +1552,9 @@ def layout_E(spec, tl):
     on the board (camera pushes toward it, it is ringed, earlier items dim a touch).
     spec: cold {title, sub, slugs?, beats? [{word, slug}], sub_word?}, header,
           items [{slug, brand, price, tier: 0|1|2, s, word?, dt?, tag?, note?, hero?}], q_s, question, credit.
-    variant E2: cream spotlight + per-unit bar ladder (see layout_E2)."""
+    variant E2: cream spotlight + per-unit bar ladder (see layout_E2). variant E3: shade ladder (see layout_E3)."""
     if spec.get('variant') == 'E2': return layout_E2(spec, tl)
+    if spec.get('variant') == 'E3': return layout_E3(spec, tl)
     S = tl.s; end = tl.end; items = []
     for it in spec['items']:
         at = tl.word(it['word'], S(it['s'])) if it.get('word') else S(it['s']) + it.get('dt', 0.05)
@@ -1975,6 +1976,164 @@ def layout_F(spec, tl):
         if t < t_mult: text(im, '?', W / 2, 1220, 200, MUTED, a=0.55 + 0.45 * math.sin(t * 8), scale=1 + 0.15 * math.sin(t * 8))
         if t >= t_mult: stamp(im, pm['mult'], W / 2, 1220, 190, t, t_mult, OX, rot=-5)
         if t >= t_mult + 0.4: text(im, pm.get('sub', 'SAME 10%'), W / 2, 1420, 72, INK, 'sans:Bold', a=P(t, t_mult + 0.4, 0.25))
+        footer(im, spec['credit']); return im
+    return f
+
+
+def layout_E3(spec, tl):
+    """Cream page, "shade ladder" (Dec 11 2026). Two tinted products, how many shades does each brand sell?
+    (1) stake cold open: both hero studio cards fill the frame under '$20 vs $40 / WHO HAS MORE SHADES?', price pills
+    slam on the spoken prices, a shade-count scoreboard with '?' counters (the spine) appears on 'shades'. (2) same check
+    for both labels: the shared filter names land under BOTH cards on the spoken word, then a SAME stamp. (3) brand B's
+    range: its tint cards drop into a grid one per beat while its counter ticks. (4) brand A's range: every shade card
+    cascades into a 5-column ladder with its shade code, the counter ticks to the total. (5) per-ml bars + the multiple.
+    End card: part 1 the deepest shade on each list, part 2 the question + split halves that alternate.
+    spec: prods [{key, name, hero, price, price_word, v_ml, ml_txt, col, shades [{slug, code}], count_label}] (A = the
+          wide range, B = the short range), stake [l1, l2], shades_word, same {s, title, words[], pills[], verdict, note},
+          rangeB {s, title, words[]?, extra}, rangeA {s, title, word?}, perml {s, word, mult, sub}, deep {title},
+          q_s, question, credit."""
+    S = tl.s; end = tl.end; t_q = S(spec['q_s'])
+    COLS = {'OX': OX, 'TEAL': TEAL, 'INK': INK, 'AMBER_D': AMBER_D}
+    A, B = [dict(pr, col=COLS[pr.get('col', 'INK')]) for pr in spec['prods']]
+    nA, nB = len(A['shades']), len(B['shades'])
+    t_pa = tl.word(A['price_word'], 0.3, 0.9, before=S(1))
+    t_bb = tl.word(B.get('name_word', r'^super'), t_pa + 0.2, t_pa + 0.6, before=S(1))
+    t_pb = tl.word(B['price_word'], t_bb + 0.1, t_bb + 0.5, before=S(1))
+    t_sh = tl.word(spec.get('shades_word', r'^shade'), t_pb + 0.2, S(1) - 0.5, before=S(1) + 0.1) - 0.05
+    sm = spec['same']; t_sm = S(sm['s']) - 0.05
+    t_sw = [tl.word(w, t_sm + 0.2, t_sm + 0.6 + 0.6 * k, before=S(sm['s'] + 1)) - 0.05 for k, w in enumerate(sm['words'])]
+    t_sv = t_sw[-1] + 0.55
+    rb = spec['rangeB']; t_rb = S(rb['s']) - 0.05; t_rb1 = S(rb['s'] + 1) - 0.05
+    tB = [t_rb + 0.25 + k * max(0.3, (t_rb1 - t_rb - 0.6) / nB) for k in range(nB)]
+    ra = spec['rangeA']; t_ra = S(ra['s']) - 0.05; t_ra1 = S(ra['s'] + 1) - 0.05
+    t_ra0 = tl.word(ra['word'], t_ra + 0.1, t_ra + 0.5, before=t_ra1) - 0.05 if ra.get('word') else t_ra + 0.3
+    stepA = min(0.16, max(0.08, (t_ra1 - t_ra0 - 0.5) / nA))
+    tA = [t_ra0 + k * stepA for k in range(nA)]
+    pm = spec['perml']; t_pm = S(pm['s']) - 0.05; t_mult = tl.word(pm.get('word', r'^1|^one'), t_pm + 0.5, t_pm + 1.4, before=t_q) - 0.05
+    tl.fx(0.0, 'slam', 0.9); tl.fx(t_pa, 'slam', 0.8); tl.fx(t_bb, 'whoosh', 0.6); tl.fx(t_pb, 'slam', 0.8); tl.fx(t_sh, 'tick', 0.7)
+    tl.fx(t_sm, 'whoosh', 0.8); [tl.fx(x, 'pop', 0.7) for x in t_sw]; tl.fx(t_sv, 'slam', 0.8)
+    tl.fx(t_rb, 'whoosh', 0.8); [tl.fx(x, 'pop', 0.6) for x in tB]
+    tl.fx(t_ra, 'whoosh', 0.8); [tl.fx(x, 'tick', 0.45) for x in tA]; tl.fx(tA[-1] + 0.25, 'slam', 0.9)
+    tl.fx(t_pm, 'whoosh'); [tl.fx(t_pm + 0.15 + 0.08 * k, 'tick', 0.4) for k in range(6)]; tl.fx(t_mult, 'slam', 1.0)
+    tl.fx(t_q - 0.05, 'whoosh'); tl.fx(t_q + 1.5, 'whoosh', 0.6); tl.fx(end - 0.2, 'ding', 0.6)
+    CX = (285, W - 285)
+
+    def board(im, t, y, cA, cB, hot=None):
+        """the spine: shade-count scoreboard, one full-width row per brand with a live counter ('?' until counted)"""
+        d = ImageDraw.Draw(im)
+        for j, (pr, c) in enumerate(((A, cA), (B, cB))):
+            yy = y + 112 * j; on = hot == j
+            d.rounded_rectangle((60, yy - 50, W - 60, yy + 50), radius=50, fill=(pr['col'] if on else (226, 218, 204)) + (255,))
+            fg = WHITE if on else INK
+            text(im, pr['name'], 100, yy, fit(pr['name'], 68, 760, 'sans:Bold'), fg, 'sans:Bold', anchor='l')
+            s = '?' if c is None else str(int(c))
+            text(im, s, W - 100, yy, 84, fg, 'sans:Bold', anchor='r', scale=1.0 + (0.12 * math.sin(t * 9) if c is None else 0))
+
+    def heroes(im, t, cy, h, pulse=None):
+        for j, pr in enumerate((A, B)):
+            z = 1.0 + (0.12 if pulse == j else 0.0)
+            place(im, pr['hero'], CX[j], cy - (30 if pulse == j else 0), fh(pr['hero'], 480, h) * z, rot=(-2 if j == 0 else 2))
+
+    def f(t):
+        im = bg(t, False)
+        if t >= t_q:                                            # ---- end card, two compositions
+            t0 = t_q
+            if t < t0 + 1.5:                                    # part 1: the deepest shade on each list
+                slam(im, spec['deep']['title'], W / 2, 150, fit(spec['deep']['title'], 110, 1000), INK, t, t0)
+                hot = int(max(0, t - t0 - 0.3) / 0.7) % 2
+                for j, pr in enumerate((A, B)):
+                    dp = next((x for x in pr['shades'] if x['code'] == pr.get('deep')), pr['shades'][-1])
+                    place(im, dp['slug'], CX[j], 760, fh(dp['slug'], 470, 900) * (1.07 if hot == j else 1.0), rot=(-2 if j == 0 else 2))
+                    _pill(im, dp['code'], CX[j], 1330, fit(dp['code'], 96, 460, 'sans:Bold'), pr['col'])
+            else:                                               # part 2: the question + split halves that alternate
+                for k, ln in enumerate(spec['question'].split('|')):
+                    slam(im, ln.strip(), W / 2, 170 + 135 * k, fit(ln.strip(), 112, 1000), INK, t, t0 + 1.5 + 0.12 * k)
+                t2 = t0 + 1.5; hot = int((t - t2) / 0.7) % 2; d = ImageDraw.Draw(im)
+                for j, pr in enumerate((A, B)):
+                    x0 = 40 + j * 510; d.rounded_rectangle((x0, 470, x0 + 490, 1420), radius=28, fill=(pr['col'] if hot == j else (226, 218, 204)) + (255,))
+                    fg = WHITE if hot == j else INK
+                    place(im, pr['hero'], x0 + 245, 760, fh(pr['hero'], 380, 480) * (1.06 if hot == j else 1.0), shadow=False)
+                    text(im, pr['count_label'], x0 + 245, 1095, fit(pr['count_label'], 92, 450, 'sans:Bold'), fg, 'sans:Bold')
+                    text(im, pr['ml_txt'] + ' / ML', x0 + 245, 1250, fit(pr['ml_txt'] + ' / ML', 80, 450, 'sans:Bold'), fg, 'sans:Bold')
+            footer(im, spec['credit']); return im
+        if t < t_sm:                                            # ---- stake cold open
+            text(im, spec['stake'][0], W / 2, 150, fit(spec['stake'][0], 140, 1000), INK, scale=1 + 0.08 * (1 - P(t, 0, 0.25)))
+            text(im, spec['stake'][1], W / 2, 290, fit(spec['stake'][1], 92, 1000, 'sans:Bold'), OX, 'sans:Bold')
+            if t < t_sh:                                        # brand names under the products until the scoreboard lands
+                for j, pr in enumerate((A, B)):
+                    for q, ln in enumerate(pr.get('label_lines', [pr['name']])):
+                        text(im, ln, 272 + 536 * j, 1350 + 80 * q, fit(ln, 72, 500, 'sans:Bold'), pr['col'], 'sans:Bold')
+            if t < 0.6:                                         # frame 0: both labels big, hard cut at 0.6 s
+                for j, pr in enumerate((A, B)): place(im, pr['hero'], 272 + 536 * j, 830, fh(pr['hero'], 528, 960) * (1 + 0.04 * t), shadow=False)
+            else:
+                z = 1 + 0.03 * (t - 0.6)
+                hot = 0 if t < t_bb else 1
+                if t >= t_sh: hot = int((t - t_sh) / 0.45) % 2
+                cy = 850 if t < t_sh else 830
+                heroes(im, t, cy, (840 if t < t_sh else 720) * z, pulse=hot)
+                ring(im, (CX[hot] - 240, cy - 470, CX[hot] + 240, cy + 450), t, (0.6 if hot == 0 else t_bb) if t < t_sh else t_sh + 0.45 * int((t - t_sh) / 0.45), AMBER, 10, 0.3)
+                for j, (pr, tp) in enumerate(((A, t_pa), (B, t_pb))):
+                    if t >= tp: sticker(im, pr['price'], CX[j] + (-120 if j == 0 else 120), 470, 110, t, tp, pr['col'], rot=(-8 if j == 0 else 8))
+                if t >= t_sh: board(im, t, 1300, None, None, hot)
+            footer(im, spec['credit']); return im
+        if t < t_rb:                                            # ---- same check on both labels
+            lt_ = t - t_sm
+            slam(im, sm['title'], W / 2, 140, fit(sm['title'], 120, 1000), INK, t, t_sm)
+            board(im, t, 262, None, None)
+            heroes(im, t, 800, 540 * (0.92 + 0.08 * ease(clamp(lt_ / 0.3))) * (1 + 0.02 * lt_), pulse=(int(lt_ / 0.6) % 2))
+            for q, (tw, nm) in enumerate(zip(t_sw, sm['pills'])):   # one shared row per filter, a check under each brand
+                if t < tw: continue
+                y = 1140 + 125 * q
+                _pill(im, nm, W / 2, y, fit(nm, 72, 640, 'sans:Bold'), INK, a=P(t, tw, 0.2))
+                for j in range(2):
+                    if t >= tw + 0.12 * j:                     # drawn check badge (the fonts have no check glyph)
+                        pz = ease_back(clamp((t - tw - 0.12 * j) / 0.25)); r = 46 * pz; cx = 95 if j == 0 else W - 95
+                        if r > 4:
+                            d = ImageDraw.Draw(im); d.ellipse((cx - r, y - r, cx + r, y + r), fill=TEAL + (255,))
+                            d.line([(cx - 0.45 * r, y + 0.02 * r), (cx - 0.1 * r, y + 0.36 * r), (cx + 0.5 * r, y - 0.36 * r)], fill=WHITE + (255,), width=max(2, int(0.2 * r)), joint='curve')
+            if t >= t_sv: stamp(im, sm['verdict'], W / 2, 1395, 96, t, t_sv, INK, rot=-3)
+            footer(im, spec['credit']); return im
+        if t < t_ra:                                            # ---- the short range: B's tints drop into a grid
+            slam(im, rb['title'], W / 2, 140, fit(rb['title'], 120, 1000), INK, t, t_rb)
+            nb = sum(1 for x in tB if t >= x)
+            board(im, t, 262, None, min(nb, rb.get('count', nB)), hot=1)
+            cols = 2 if nB <= 4 else 3; cw = (W - 120) / cols; rows = math.ceil(nB / cols); chh = min(520, (1420 - 450) / rows)
+            for k, sh in enumerate(B['shades']):
+                if t < tB[k]: continue
+                p = ease_back(clamp((t - tB[k]) / 0.3))
+                cx = 60 + cw * (k % cols) + cw / 2; cy = 450 + chh * (k // cols) + chh / 2 - 30
+                place(im, sh['slug'], cx, cy, fh(sh['slug'], cw - 30, chh - 90) * (1 + 0.02 * (t - tB[k])) * (0.55 + 0.45 * p), a=min(1, p * 1.5))
+                text(im, sh['code'], cx, cy + (chh - 90) / 2 + 34, fit(sh['code'], 76, cw - 10, 'sans:Bold'), INK, 'sans:Bold', a=min(1, p * 1.5))
+            if rb.get('extra') and t >= tB[-1] + 0.3: sticker(im, rb['extra'], W / 2, 1400, 72, t, tB[-1] + 0.3, OX, rot=-3, s0=1.5)
+            footer(im, spec['credit']); return im
+        if t < t_pm:                                            # ---- the wide range: A's ladder cascades in
+            slam(im, ra['title'], W / 2, 140, fit(ra['title'], 120, 1000), INK, t, t_ra)
+            na = sum(1 for x in tA if t >= x)
+            board(im, t, 262, na if t >= tA[0] else None, rb.get('count', nB), hot=0)
+            cols = 5; cw = (W - 80) / cols; rows = math.ceil(nA / cols); chh = (1440 - 440) / rows
+            for k, sh in enumerate(A['shades']):
+                if t < tA[k]: continue
+                p = ease_back(clamp((t - tA[k]) / 0.25))
+                cx = 40 + cw * (k % cols) + cw / 2; cy = 440 + chh * (k // cols) + chh / 2 - 26
+                hot = k == na - 1 and t < tA[-1] + 0.3
+                place(im, sh['slug'], cx, cy, fh(sh['slug'], cw - 14, chh - 70) * (1.12 if hot else 1.0) * (0.55 + 0.45 * p), a=min(1, p * 1.6), shadow=False)
+                text(im, sh['code'], cx, cy + (chh - 70) / 2 + 26, 72 if not hot else 80, OX if hot else INK, 'sans:Bold', a=min(1, p * 1.6))
+            if t >= tA[-1] + 0.25: stamp(im, ra.get('stamp', f'{nA} SHADES'), W / 2, 925, 150, t, tA[-1] + 0.25, OX, rot=-5)
+            footer(im, spec['credit']); return im
+        lt_ = t - t_pm                                          # ---- per ml + the multiple
+        text(im, 'PER ML', W / 2, 140, 130, INK, scale=1 + 0.08 * (1 - P(t, t_pm, 0.25)))
+        vmax = max(A['v_ml'], B['v_ml'])
+        for j, pr in enumerate((A, B)):
+            y = 420 + 400 * j
+            place(im, pr['hero'], 150, y + 50, fh(pr['hero'], 240, 360) * (1 + 0.03 * lt_), shadow=False)
+            t_b = t_pm + 0.1 + 0.15 * j; v = counter(t, t_b, 0.6, 0, pr['v_ml']); bw = 440 * v / vmax
+            _bar(im, 290, y - 10, bw, 100, pr['col'])
+            if t >= t_b + 0.6:                                 # the price appears only once the bar has settled (no in-between values)
+                slam(im, pr['ml_txt'], 290 + 440 * pr['v_ml'] / vmax + 30 + 120, y + 40, 92, pr['col'], t, t_b + 0.6, 'sans:Bold')
+            text(im, pr['size_txt'], 290, y + 140, fit(pr['size_txt'], 76, 720, 'sans:Bold'), INK, 'sans:Bold', anchor='l')
+        if t < t_mult: text(im, '?', W / 2, 1220, 200, MUTED, a=0.55 + 0.45 * math.sin(t * 8), scale=1 + 0.15 * math.sin(t * 8))
+        if t >= t_mult: stamp(im, pm['mult'], W / 2, 1220, 190, t, t_mult, OX, rot=-5)
+        if t >= t_mult + 0.4: text(im, pm.get('sub', ''), W / 2, 1420, 72, INK, 'sans:Bold', a=P(t, t_mult + 0.4, 0.25))
         footer(im, spec['credit']); return im
     return f
 

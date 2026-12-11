@@ -1,0 +1,24 @@
+{
+ "slug": "supergoop-mattescreen",
+ "url": "https://supergoop.com/products/smooth-and-poreless-mattescreen",
+ "retailer": "Supergoop!",
+ "captured": "2026-12-11",
+ "title": "Mineral Mattescreen SPF 40 Makeup Primer | Matte Sunscreen | Supergoop!",
+ "price_text": "$90",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://cdn.shopify.com/s/files/1/1503/5658/files/mineral-mattescreen-sunset-FAFAFA_18119d96-318b-4a49-9dcc-eb6ec4c201fa.jpg",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients": "ingredients.png"
+ },
+ "credit": "Product image: Supergoop!, captured Dec 11 2026",
+ "price": "$40",
+ "size": "1.5 fl oz / 45 ml",
+ "price_source": "supergoop.com (product JSON: every tint 1.5 fl oz $40.00, no compare-at)",
+ "price_checked": "2026-12-11",
+ "price_text_note": "capture price_text was a page banner; real price in price/price_source"
+}

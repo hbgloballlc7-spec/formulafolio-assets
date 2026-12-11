@@ -670,3 +670,31 @@ Separate `claude -p` reviewer run per render (directive 2026-12-03 §4). Checkli
 - fix: The per-ml count-up shows mid-animation values at 20 s ($1.39 and $0.37, which never appear in the facts). Make the count-up finish within about 0.5 s, or start it from $0.00 so no wrong-looking price stays on screen.
 - fix: Make the ingredient-list lines ('3 DIMETHICONE', '4 AZELAIC ACID') and the 'PER EACH BRAND'S FULL LIST' kicker a little bigger. On the 2 s sheet they look close to the 64 px minimum, so check them against a full-resolution frame.
 - fix: The 16 s and 18 s answer frames reuse the clue-card composition with only the price chip changed. Add a stamp or scale-up on the $42 card when it's revealed so the payoff hits harder visually.
+
+## 2026-12-11 06:16 CT · v3_shade_ladder · layout E (prev layout F (v3_azelaic_guess, 2026-12-16)) · **10/11 PASS**
+- File: `v3_shade_ladder.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:0 8:1 9:1 10:1 11:1
+- #7: Body text is large, but some text on the key frames looks below 64 px. At the frame's 3x scale, the 15C to 59N shade codes in the 14 s grid look about 55 to 60 px, and the shade-ladder grid is the main content. The tint names at 10 s (SUNRISE, GOLDEN HOUR, SUNSET), the '$20 / 40 ML' and '$40 / 45 ML' lines (16 to 18 s) and 'PER EACH BRAND'S LABEL' (6 to 8 s) are at or just under the limit. The 15C thumbnail and label at 12 s are tiny. I measured these by eye from the contact sheet because I wasn't allowed to run a pixel check, so treat the sizes as estimates. The footer is a legal credit, so I didn't mark it down.
+- fix: Set the shade codes and tint names to at least 72 px. Show the 15 BoJ tubes in 3 rows of 5, with larger tubes, or show 5 at a time as the ladder climbs, so each code stays readable on a phone.
+- fix: Set '$20 / 40 ML' and '$40 / 45 ML' and 'PER EACH BRAND'S LABEL' to at least 64 px, or cut 'PER EACH BRAND'S LABEL' and leave that point to the narration.
+- fix: Change the 'SAME' stamp at 8 s to 'SAME 2 ACTIVES' or move it off the products. As it stands it can read as 'same product' or a dupe claim, but the zinc levels aren't shown as equal (Supergoop lists 17.42%; BoJ doesn't publish one). A careful beauty editor would flag it.
+- fix: From 0 to 4 s the headline and products don't move; only the circle and price badges change. Push in on each tube in turn while its price badge lands, so the hook has real motion and not just added overlays.
+- fix: In the 12 s frame, the 15C tube sits alone in a mostly empty frame. Start the ladder with several tubes already showing, or make the first tube large, so this frame doesn't look half-empty.
+
+## 2026-12-11 06:27 CT · v3_shade_ladder · layout E (prev layout F (v3_azelaic_guess, 2026-12-16)) · **10/11 PASS**
+- File: `v3_shade_ladder.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:0 8:1 9:1 10:1 11:1
+- #7: In the per-ml payoff frames (16 s and 18 s), the white price numbers spill past the end of their colored bars onto the cream background. The last digit of '$0.50' and '$0.89' is cut off or almost invisible, so the key payoff number can't be fully read on a phone. The 30-thumbnail shade ladder at 12–14 s is also small: the codes read, but the tubes are too small to see on a phone. I couldn't crop the frames to check the pixels (the crop command needed approval), so these readings come from the contact sheet. The footer is legal credits, so it isn't counted here.
+- fix: Make the per-ml bars wide enough for the full number, or put the price outside the bar in dark ink, so '$0.50' and '$0.89' are never cut off. Keep at least 64 px cap height.
+- fix: Make the per-ml count-up go straight to the real values, or hide the number until it settles. The 16 s frame shows '$0.42' and '$0.46'. Those are wrong prices, and anyone who pauses or screenshots that frame will repeat them.
+- fix: Add a dashed 'UNTINTED' tile to the Supergoop! range frame (10 s), or a '+1 untinted' line next to the scoreboard's 3. The narration says 'plus untinted', and right now the screen only shows 3 tiles in an uneven 2+1 grid.
+- fix: Fill the empty lower half of the 12 s frame. Grow the shade ladder at full size from the start, or show the 59N and Sunset tubes there.
+- fix: End on a frame with the 15 vs 3 scoreboard and '1.8x' on screen together, with the question 'IS YOUR SHADE ON EITHER LIST?' in large type. That way the ending question and the receipt are both visible in one frame people can screenshot.
+- fix: Put both brand names in the on-screen header of the first frame (for example 'BEAUTY OF JOSEON $20 vs SUPERGOOP! $40'). The caption only shows the second name 1–2 s in, so the first frame relies on the Supergoop! logo on the tube.
+
+## 2026-12-11 06:31 CT · v3_shade_ladder · layout E (prev layout F (v3_azelaic_guess, 2026-12-16)) · **11/11 PASS**
+- File: `v3_shade_ladder.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1
+- fix: At 4.0 s the orange circle around the Supergoop tube runs over the 'Supergoop!' wordmark, and the $40 badge covers part of it. Move the doodle and badge so the brand logo stays clean on the frame that names it.
+- fix: 0.3–4.0 s keeps the same two-card layout and only adds a circle and price badges. Before 2 s, add a bigger change, such as a push-in on the BoJ label or a swap of the scoreboard rows, so the open doesn't feel static.
+- fix: Shade codes (15C…59N), tint names (SUNRISE/GOLDEN HOUR) and the '$20 / 40 ML' lines are close to the 64 px minimum. Make them about 10–15% bigger or render them at 1080 to check they are at least 64 px tall.
+- fix: The 10–12 s tint thumbnails and the 15-shade grid tubes are too small to read as products on a phone. Show the BoJ ladder in two steps (light half, then deep half) with larger tubes, or zoom into the 59N end as '15 SHADES' lands.
+- fix: The ending frame (DEEPEST ON EACH LIST) has no on-screen question. Burn 'IS YOUR SHADE ON EITHER LIST?' as a headline, not just a caption, so the comment prompt holds even with the sound off.
+- fix: The 1.8x per-ml stamp answers a different question than the 'who has more shades?' hook. Put '15 vs 3' as the big final stamp and keep 1.8x as the secondary receipt, so the payoff answers the opening question.

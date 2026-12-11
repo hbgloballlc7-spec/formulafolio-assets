@@ -1,0 +1,24 @@
+{
+ "slug": "supergoop-mattescreen-goldenhour",
+ "url": "https://supergoop.com/products/smooth-and-poreless-mattescreen",
+ "retailer": "Supergoop!",
+ "captured": "2026-12-11",
+ "title": "Mineral Mattescreen SPF 40, goldenhour",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://cdn.shopify.com/s/files/1/1503/5658/files/mineral-mattescreen-golden-hour-FAFAFA_ebc90ddb-5ceb-413d-9674-33b37f535bee.jpg",
+  "listing_from": "supergoop-mattescreen"
+ },
+ "credit": "Product image: Supergoop!, captured Dec 11 2026",
+ "price": "$40",
+ "size": "1.5 fl oz / 45 ml",
+ "price_source": "supergoop.com (product JSON: every tint 1.5 fl oz $40.00, no compare-at)",
+ "price_checked": "2026-12-11",
+ "card": true,
+ "trim": [
+  0.22,
+  0.02,
+  0.18,
+  0.08
+ ]
+}

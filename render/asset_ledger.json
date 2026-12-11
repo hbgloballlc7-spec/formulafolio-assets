@@ -152,6 +152,34 @@
     "products/paulaschoice-azelaic/packshot.png",
     "products/theordinary-azelaic/packshot.png"
    ]
+  },
+  {
+   "short": "v3_shade_ladder",
+   "date": "2026-12-17",
+   "status": "scheduled",
+   "layout": "E",
+   "variant": "E3",
+   "assets": [
+    "products/boj-tintedmineral-15c/packshot.png",
+    "products/boj-tintedmineral-17n/packshot.png",
+    "products/boj-tintedmineral-21w/packshot.png",
+    "products/boj-tintedmineral-23n/packshot.png",
+    "products/boj-tintedmineral-25w/packshot.png",
+    "products/boj-tintedmineral-29n/packshot.png",
+    "products/boj-tintedmineral-33n/packshot.png",
+    "products/boj-tintedmineral-35n/packshot.png",
+    "products/boj-tintedmineral-39w/packshot.png",
+    "products/boj-tintedmineral-43w/packshot.png",
+    "products/boj-tintedmineral-45n/packshot.png",
+    "products/boj-tintedmineral-47n/packshot.png",
+    "products/boj-tintedmineral-51n/packshot.png",
+    "products/boj-tintedmineral-54n/packshot.png",
+    "products/boj-tintedmineral-59n/packshot.png",
+    "products/supergoop-mattescreen-goldenhour/packshot.png",
+    "products/supergoop-mattescreen-sunrise/packshot.png",
+    "products/supergoop-mattescreen-sunset/packshot.png",
+    "products/supergoop-mattescreen-untinted/packshot.png"
+   ]
   }
  ]
 }
