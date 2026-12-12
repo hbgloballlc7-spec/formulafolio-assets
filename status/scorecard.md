@@ -1,20 +1,23 @@
-# Shorts scorecard - Fri Dec 11 2026 06:01 CST
+# Shorts scorecard - Fri Dec 11 2026 21:00 CST
 
 Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs swiped away" is not in the API: read it in YouTube Studio > Content > Shorts.
 
 | Posted | Item | Platform | Views | Swipe-away | Avg viewed | Shares | Saves | Follows | Bar |
 |---|---|---|---|---|---|---|---|---|---|
-| Dec 10 | v3-v3_niacinamide_xray | youtube | 10 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 10 | v3-v3_niacinamide_xray | tiktok | 107 | n/a | 14% | 0 | 0 | 0 | below |
+| Dec 11 | v3-v3_zeropore_fineprint | youtube | 1 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 11 | v3-v3_zeropore_fineprint | instagram | 10 | 90% | 15% | 0 | 0 | n/a | below |
+| Dec 11 | v3-v3_zeropore_fineprint | tiktok | 72 | n/a | 8% | 0 | 1 | 0 | below |
+| Dec 10 | v3-v3_niacinamide_xray | youtube | 18 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 10 | v3-v3_niacinamide_xray | tiktok | 112 | n/a | 14% | 0 | 0 | 0 | below |
 | Dec 10 | v3-v3_niacinamide_xray | instagram | 17 | 93% | 19% | 0 | 0 | n/a | below |
 | Dec 09 | v3-v3_bumbum_receipt | youtube | 6 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 09 | v3-v3_bumbum_receipt | instagram | 2 | 100% | 2% | 0 | 0 | n/a | below |
-| Dec 09 | v3-v3_bumbum_receipt | tiktok | 117 | n/a | 12% | 0 | 0 | 0 | below |
-| Dec 08 | v3-v3_lamer_nivea | youtube | 9 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 09 | v3-v3_bumbum_receipt | tiktok | 118 | n/a | 12% | 0 | 0 | 0 | below |
+| Dec 08 | v3-v3_lamer_nivea | youtube | 11 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 08 | v3-v3_lamer_nivea | instagram | 5 | 50% | 34% | 0 | 0 | n/a | below |
-| Dec 08 | v3-v3_lamer_nivea | tiktok | 1925 | n/a | 31% | 5 | 11 | 5 | below |
+| Dec 08 | v3-v3_lamer_nivea | tiktok | 1967 | n/a | 31% | 5 | 11 | 5 | below |
 | Dec 07 | v3-v3_vitc_tier | youtube | 8 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 07 | v3-v3_vitc_tier | tiktok | 360 | n/a | 56% | 1 | 1 | 1 | below |
+| Dec 07 | v3-v3_vitc_tier | tiktok | 361 | n/a | 56% | 1 | 1 | 1 | below |
 | Dec 07 | v3-v3_vitc_tier | instagram | 4 | 100% | 7% | 0 | 0 | n/a | below |
 | Dec 06 | v3-v3_hypoallergenic | youtube | 2 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 06 | v3-v3_hypoallergenic | instagram | 3 | 100% | 8% | 0 | 0 | n/a | below |
@@ -23,14 +26,14 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 | Dec 05 | v3-v3_protini_ordinary | instagram | 7 | 86% | 9% | 0 | 0 | n/a | below |
 | Dec 05 | v3-v3_protini_ordinary | tiktok | 103 | n/a | 20% | 0 | 0 | 0 | below |
 | Dec 04 | v3-v3_bader_receipt | youtube | 18 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 04 | v3-v3_bader_receipt | tiktok | 128 | n/a | 50% | 1 | 1 | 0 | below |
+| Dec 04 | v3-v3_bader_receipt | tiktok | 129 | n/a | 50% | 1 | 1 | 0 | below |
 | Dec 04 | v3-v3_bader_receipt | instagram | 2 | 100% | 17% | 0 | 0 | n/a | below |
 | Dec 03 | g-g1203_lamer | youtube | 6 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 03 | g-g1203_lamer | instagram | 2 | 100% | 7% | 0 | 0 | n/a | below |
-| Dec 03 | g-g1203_lamer | tiktok | 90 | n/a | 13% | 0 | 0 | 0 | below |
+| Dec 03 | g-g1203_lamer | tiktok | 91 | n/a | 13% | 0 | 0 | 0 | below |
 | Dec 02 | c-c_v1_10years | youtube | 7 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 02 | g-g1202_pdrn2 | youtube | 2 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 02 | g-g1202_pdrn2 | tiktok | 104 | n/a | 14% | 0 | 0 | 0 | below |
+| Dec 02 | g-g1202_pdrn2 | tiktok | 104 | n/a | 16% | 0 | 0 | 0 | below |
 | Dec 02 | g-g1202_pdrn2 | instagram | 4 | 100% | 22% | 0 | 0 | n/a | below |
 | Dec 01 | g-g1201_hypoallergenic | youtube | 5 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 01 | g-g1201_hypoallergenic | tiktok | 107 | n/a | 7% | 0 | 0 | 0 | below |
