@@ -118,17 +118,6 @@
    ]
   },
   {
-   "short": "v3_collagen_hunt",
-   "date": "2026-12-14",
-   "status": "scheduled",
-   "layout": "B",
-   "variant": "B3",
-   "assets": [
-    "products/biodance-collagenrealdeepmask/packshot.png",
-    "products/medicube-collagennightwrapping/packshot.png"
-   ]
-  },
-  {
    "short": "v3_holiday_set",
    "date": "2026-12-15",
    "status": "scheduled",
@@ -179,6 +168,39 @@
     "products/supergoop-mattescreen-sunrise/packshot.png",
     "products/supergoop-mattescreen-sunset/packshot.png",
     "products/supergoop-mattescreen-untinted/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_collagen_hunt",
+   "date": "2026-12-14",
+   "status": "preview",
+   "layout": "B",
+   "variant": "B3",
+   "assets": [
+    "products/biodance-collagenrealdeepmask/packshot.png",
+    "products/medicube-collagennightwrapping/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_lamer_aquaphor",
+   "date": "2026-12-14",
+   "status": "scheduled",
+   "layout": "B",
+   "variant": "B4",
+   "assets": [
+    "products/aquaphor-healingointment-jar/packshot.png",
+    "products/lamer-cremedelamer-2oz/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_marula_receipt",
+   "date": "2026-12-18",
+   "status": "scheduled",
+   "layout": "B",
+   "variant": "B5",
+   "assets": [
+    "products/drunkelephant-virginmarula/packshot.png",
+    "products/theordinary-marula/packshot.png"
    ]
   }
  ]

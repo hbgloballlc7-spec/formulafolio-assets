@@ -1,0 +1,25 @@
+{
+ "slug": "aquaphor-healingointment-jar",
+ "url": "https://www.ulta.com/p/healing-ointment-jar-xlsImpprod11821033",
+ "retailer": "Ulta",
+ "captured": "2026-12-12",
+ "title": "Aquaphor - 2.8 oz Healing Ointment Jar | Ulta Beauty",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2659909 (w=1500, flattened on white)",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "ingredients_source": "https://www.aquaphorus.com/products/aquaphor-repairing-ointment/aquaphor-healing-ointment-14oz",
+ "credit": "Product image: Ulta, captured Dec 12 2026",
+ "price": "$10.49",
+ "size": "2.8 oz (80 g)",
+ "price_source": "Ulta list price (Replenish & Save $9.97 not used)",
+ "price_checked": "2026-12-12",
+ "card": true,
+ "trim": [
+  0,
+  0.147,
+  0,
+  0.123
+ ]
+}

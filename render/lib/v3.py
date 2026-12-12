@@ -448,6 +448,8 @@ def layout_B(spec, tl):
     [{s, word?|dt, label, value?, hl?, ring?, rule?, bold?}], spec.side {s, slug, brand, price, chip},
     spec.label_ring {s, box:[x0,y0,x1,y1] as fractions of the packshot} rings a word printed on the real pack."""
     if spec.get('variant') == 'B3': return layout_B3(spec, tl)
+    if spec.get('variant') == 'B4': return layout_B4(spec, tl)
+    if spec.get('variant') == 'B5': return layout_B5(spec, tl)
     S = tl.s; end = tl.end; hero = spec['hero']; side = spec.get('side'); cs = spec['cold_side']
     items = []
     for it in spec['lines']:
@@ -587,6 +589,7 @@ def layout_B(spec, tl):
         footer(im, spec['credit'], True); return im
 
     def f(t):
+        if spec.get('loop') and t >= end - 0.5: return f(0.95)      # loop: the last 0.5 s is the frame-0 composition
         if 1.15 <= t < min(t_o, cold_end):                 # ---- cut 2: tight on the Bader label
             im = bg(t, True); lt_ = t - 1.15
             place(im, hero['slug'], W / 2, 980 - 30 * lt_, fh(hero['slug'], 900, 1500) * (1 + 0.04 * lt_), shadow=False)
@@ -620,7 +623,9 @@ def layout_B(spec, tl):
             sticker(im, hero['price'], 360, 320, 104 if t < 0.8 else 116, t, -1 if t < 0.8 else 0.8, OX, rot=-6)
             ImageDraw.Draw(im).rounded_rectangle((580, 545, 1040, 655), radius=30, fill=INK + (235,))
             text(im, cs['brand'], 810, 600, fit(cs['brand'], 72 if t < t_o else 80, 430, 'sans:Bold'), WHITE, 'sans:Bold')
-            sticker(im, cs['price'], 810, 1340 if MIR else 700, 88, t, (-1 if MIR else 0.6) if t < t_o else t_o, TEAL, rot=6)
+            sticker(im, cs['price'], 810, 1340 if MIR else 700, 88, t, (-1 if (MIR or spec.get('cs_price_at0')) else 0.6) if t < t_o else t_o, TEAL, rot=6)
+            if spec.get('cold_stake'):                     # the stake the ending resolves (gate #11)
+                text(im, spec['cold_stake'], W / 2, 1420, fit(spec['cold_stake'], 92, 1000, 'sans:Bold'), AMBER, 'sans:Bold', scale=1 + 0.12 * (1 - P(t, 0.8, 0.3)) * (t >= 0.8))
             footer(im, spec['credit'], True); return im
         for cut in spec.get('cuts', []):                 # full-frame real-product close-ups that break up the receipt
             c0 = S(cut['s']) + cut.get('dt', 0.0)
@@ -701,11 +706,148 @@ def layout_B(spec, tl):
             sticker(im, hero['price'], 320, 1440, 88, t, qt + 0.3, OX, rot=-4)
             sticker(im, cs['price'], 790, 1440, 88, t, qt + 0.45, TEAL, rot=4)
             if t >= qt + 1.6 and spec.get('end_stamp', 'TFC8® = ?'): sticker(im, spec.get('end_stamp', 'TFC8® = ?'), W / 2, 700, 84, t, qt + 1.6, OX, rot=-4)
+            for k, ln in enumerate(spec.get('end_caveat', [])):      # fairness line on the end card (>= 64 px)
+                rise(im, ln, W / 2, 1580 + 84 * k, 66, WHITE, t, qt + 0.8 + 0.15 * k, 'sans:Bold')
         footer(im, spec['credit'], True); return im
     return f
 
 
 # ============================================================ layout B, variant B3: the line hunt (cream, two receipts)
+def layout_B5(spec, tl):
+    """B5 'twin receipts' (dark). Cold open: both real products stacked large + both prices + a small stake strip;
+    hard cut to each product on its spoken brand word. Then one receipt per product (card top, rows print on the
+    words, a label close-up rings the one-line claim on the real pack), then both receipts side by side and a
+    'difference' total stamp on the spoken multiple. End: question, both products large, small caveat chip; the
+    last 0.5 s returns to the frame-0 composition (loop).
+    spec: stake, prods [{slug, tight?, brand, price, size, per_txt, rows [{label, value, word?, hl?}], macro [x0,y0,x1,y1],
+    macro_word, macro_label, s_rx}] (A = pricier), brand_words [re, re], s_both, total {word, text}, q_s, question, caveat"""
+    S = tl.s; end = tl.end; A, B = spec['prods']; t_q = S(spec['q_s']); loop_t = end - 0.5
+    t_b = tl.word(spec['brand_words'][1], 0.6, 1.5, before=S(1)) - 0.05          # cut to B on its brand word
+    t_ap = tl.word(spec.get('price_a_word', r'^\$?72|^seventy'), 0.2, 0.8, before=t_b)
+    t_r = tl.word(r'^here', t_b + 0.6, S(1) - 0.6, before=S(1)) - 0.05            # 'Here's the receipt': both again
+    for pr in (A, B):
+        s0 = S(pr['s_rx']); s1 = S(pr.get('s_end', pr['s_rx'] + 1)); at = []; last = s0 - 0.05
+        for k, r in enumerate(pr['rows']):
+            x = tl.word(r['word'], last + 0.05, -1, before=s1) if r.get('word') else -1
+            at.append(x if x > 0 else (s0 + 0.1 + 0.45 * k)); last = at[-1]
+        pr['at'] = at
+        mw = tl.word(pr['macro_word'], s0 + 0.3, -1, before=s1 + 0.2)
+        pr['m0'] = (mw if mw > 0 else s1 - 1.4) - 0.05; pr['m1'] = min(s1 - 0.05, pr['m0'] + 1.3)
+    t_both = S(spec['s_both']); t_tot = tl.word(spec['total']['word'], t_both + 0.3, t_both + 1.6, before=t_q) - 0.05
+    tl.fx(0.0, 'slam', 0.9); tl.fx(t_ap, 'pop', 0.8); tl.fx(t_b, 'slam', 0.9); tl.fx(t_r, 'whoosh', 0.7)
+    for pr in (A, B):
+        tl.fx(S(pr['s_rx']) - 0.05, 'whoosh')
+        for x in pr['at']: tl.fx(x, 'print', 0.9)
+        tl.fx(pr['m0'], 'whoosh', 0.7); tl.fx(pr['m0'] + 0.3, 'pop', 0.8)
+    tl.fx(t_both - 0.05, 'whoosh'); tl.fx(t_tot, 'slam', 0.9); tl.fx(t_q - 0.05, 'whoosh'); tl.fx(t_q + 0.5, 'pop', 0.8)
+    tl.fx(loop_t, 'whoosh', 0.6); tl.fx(end - 0.2, 'ding', 0.6)
+    tight = lambda pr: pr.get('tight', pr['slug'])
+    up = lambda pr: pr.get('upright', tight(pr))
+
+    def cold(im, t, shot=None):
+        shot = shot or (1 if t < t_b else 2 if t < t_r else 3)
+        if shot == 2:                                      # B fills the frame on its name
+            lt_ = t - t_b
+            place(im, tight(B), W / 2, 820, fh(tight(B), 900, 1120) * (1.02 + 0.04 * lt_))
+            text(im, B['brand'], W / 2, 150, fit(B['brand'], 120, 1000), WHITE)
+            sticker(im, f"{B['price']} · {B['size']}", W / 2, 1430, 104, t, t_b, TEAL, rot=4)
+            return
+        z = 1 + 0.03 * (t if shot == 1 else t - t_r)
+        pu = 1 + 0.08 * (1 - P(t, t_ap, 0.3)) * (t >= t_ap) if shot == 1 else 1 + 0.06 * (1 - P(t, t_r, 0.3))
+        hop = P(t, 0.5, 0.3) if shot == 1 else 1.0
+        place(im, up(A), 360, 820, fh(up(A), 640, 900) * z * pu, rot=-1)
+        place(im, tight(B), 860 - 30 * hop, 1020 + 30 * (1 - hop), fh(tight(B), 380, 660) * z * (1 + 0.05 * hop), rot=3 - 5 * hop)
+        h1 = f"{A['brand']} {A['price']}"; h2 = f"{B['brand']} {B['price']}"
+        text(im, h1, W / 2, 110, fit(h1, 88, 1000), WHITE, scale=pu)
+        text(im, h2, W / 2, 215, fit(h2, 88, 1000), (120, 200, 190))
+        _pill(im, spec['stake'], W / 2, 1400, 72, OX)
+
+    RX, RW, LH = 40, 1000, 112
+    def receipt(im, pr, t, x0, w, top, rows_at, size=76, val=True):
+        n = sum(1 for x in rows_at if t >= x)
+        if n == 0: return 0
+        pd = ImageDraw.Draw(im); h = 40 + max(1, n) * LH + 20
+        pd.rectangle((x0, top, x0 + w, top + h), fill=PAPERW + (255,))
+        for xx in range(int(x0), int(x0 + w), 30): pd.polygon([(xx, top + h), (xx + 15, top + h + 18), (xx + 30, top + h)], fill=PAPERW + (255,))
+        pd.rounded_rectangle((x0 - 14, top - 24, x0 + w + 14, top + 8), radius=12, fill=(48, 50, 52, 255))
+        for k in range(n):
+            r = pr['rows'][k]; y = top + 40 + k * LH + LH / 2; fd = P(t, rows_at[k], 0.22)
+            if r.get('hl'): pd.rounded_rectangle((x0 + 10, y - 50, x0 + w - 10, y + 50), radius=14, fill=(246, 224, 192, 255))
+            col = OX if r.get('hl') else INK; sc = 1 + 0.12 * (1 - P(t, rows_at[k] + 0.05, 0.3))
+            vw = sans(size, 'Bold').getlength(r['value']) + 50
+            text(im, r['label'], x0 + 26, y, fit(r['label'], size, w - 52 - vw, 'sans:Bold'), col, 'sans:Bold', anchor='l', a=fd, scale=sc)
+            text(im, r['value'], x0 + w - 26, y, size, col, 'sans:Bold', anchor='r', a=fd, scale=sc)
+            if k == n - 1:
+                x = w * ease(clamp((t - rows_at[k]) / 0.45))
+                if 14 < x < w - 2: pd.rectangle((x0 + 12, y + 40, x0 + x, y + 46), fill=AMBER + (255,))
+        return n
+
+    def macro(im, pr, t):
+        ph = _scaled(up(pr), 2400); bx = pr['macro']; lt_ = t - pr['m0']
+        x0 = bx[0] * ph.width; y0 = bx[1] * ph.height; x1 = bx[2] * ph.width; y1 = bx[3] * ph.height
+        cw = (x1 - x0) * (1.35 - 0.08 * lt_); chh = cw * 1100 / 1000; cxm, cym = (x0 + x1) / 2, (y0 + y1) / 2
+        crop = ph.crop((int(cxm - cw / 2), int(cym - chh / 2), int(cxm + cw / 2), int(cym + chh / 2))).resize((1000, 1100), Image.BILINEAR)
+        mk = Image.new('L', crop.size, 0); ImageDraw.Draw(mk).rounded_rectangle((0, 0, 999, 1099), radius=28, fill=255); crop.putalpha(mk)
+        _paste(im, crop, 40, 170)
+        bx_ = (40 + (x0 - (cxm - cw / 2)) * 1000 / cw, 170 + (y0 - (cym - chh / 2)) * 1100 / chh,
+               40 + (x1 - (cxm - cw / 2)) * 1000 / cw, 170 + (y1 - (cym - chh / 2)) * 1100 / chh)
+        pp = P(t, pr['m0'] + 0.2, 0.3)                    # crisp editorial outline, drawn open -> closed
+        if pp > 0:
+            cxb, cyb = (bx_[0] + bx_[2]) / 2, (bx_[1] + bx_[3]) / 2; hw, hh = (bx_[2] - bx_[0]) / 2 * (0.6 + 0.4 * pp) + 16, (bx_[3] - bx_[1]) / 2 + 12
+            ImageDraw.Draw(im).rounded_rectangle((cxb - hw, cyb - hh, cxb + hw, cyb + hh), radius=12, outline=AMBER + (255,), width=7)
+        sticker(im, pr['macro_label'], W / 2, 1380, 72, t, pr['m0'] + 0.3, OX if pr is A else TEAL, rot=-3)
+
+    def act(im, pr, t):
+        if pr['m0'] <= t < pr['m1']: macro(im, pr, t); return
+        s0 = S(pr['s_rx']); pin = P(t, s0 - 0.25, 0.3); last = max([x for x in pr['at'] if t >= x] or [s0])
+        ImageDraw.Draw(im).rectangle((0, 60, W, 250), fill=(0, 0, 0, 255))
+        text(im, pr['brand'], W / 2, 120, fit(pr['brand'], 100, 1000), WHITE)
+        text(im, 'THE RECEIPT', W / 2, 205, 76, AMBER if pr is A else (120, 200, 190), 'sans:Bold')
+        h = fh(tight(pr), 640, 540) * (1 + 0.02 * (t - s0)) * (1 + 0.06 * (1 - P(t, last, 0.3)))
+        n = sum(1 for x in pr['at'] if t >= x)
+        place(im, tight(pr), W / 2 + (60 if n % 2 else -60) * ease(clamp((t - last) / 0.4)) + 700 * (1 - pin), 540, h, rot=(2 if n % 2 else -2))
+        receipt(im, pr, t, RX, RW, 860, pr['at'])
+
+    def both(im, t):
+        ImageDraw.Draw(im).rectangle((0, 60, W, 250), fill=(0, 0, 0, 255))
+        text(im, spec.get('both_title', 'SAME 30 ML, TWO RECEIPTS'), W / 2, 155, fit(spec.get('both_title', ''), 84, 1000), WHITE)
+        for k, pr in enumerate((A, B)):
+            cx = 280 + 520 * k; pin = P(t, t_both + 0.1 * k, 0.3)
+            place(im, tight(pr), cx, 470, fh(tight(pr), 440, 360) * (0.8 + 0.2 * pin) * (1.05 if (int((t - t_both) / 0.6) % 2 == k) else 1.0), rot=(-2 if k == 0 else 2))
+            pd = ImageDraw.Draw(im); x0 = cx - 240; top = 720
+            pd.rectangle((x0, top, x0 + 480, top + 420), fill=PAPERW + (255,)); pd.rounded_rectangle((x0 - 10, top - 22, x0 + 490, top + 6), radius=10, fill=(48, 50, 52, 255))
+            for xx in range(x0, x0 + 480, 30): pd.polygon([(xx, top + 420), (xx + 15, top + 438), (xx + 30, top + 420)], fill=PAPERW + (255,))
+            col = OX if k == 0 else TEAL
+            text(im, pr['size'].upper(), cx, top + 70, 64, INK, 'sans:Bold', a=pin)
+            text(im, pr['price'], cx, top + 170, 96, col, a=pin)
+            text(im, pr['per_txt'], cx, top + 275, 72, col, 'sans:Bold', a=P(t, t_both + 0.35 + 0.15 * k, 0.25))
+            text(im, '1 LINE', cx, top + 365, 64, INK, 'sans:Bold', a=P(t, t_both + 0.6 + 0.15 * k, 0.25))
+        if t >= t_tot: stamp(im, spec['total']['text'], W / 2, 1300, 92, t, t_tot, OX, rot=-3)
+
+    def endcard(im, t):
+        t0 = t_q; y = 170
+        for k, ln in enumerate(spec['question'].split('|')):
+            slam(im, ln.strip(), W / 2, y, fit(ln.strip(), 100, 1000), WHITE, t, t0 + 0.1 * k); y += 114
+        hot = int(max(0, t - t0 - 0.8) / 0.5) % 2 if t >= t0 + 0.8 else -1
+        for k, pr in enumerate((A, B)):
+            cx = 290 + 500 * k
+            place(im, up(pr), cx, 820, fh(up(pr), 470, 620) * (1 + 0.08 * (1 - P(t, t0, 0.3))) * (1.06 if hot == k else 1.0), rot=(-2 if k == 0 else 2))
+            sticker(im, f"{pr['per_txt']}", cx, 1200, 76 if hot == k else 68, t, t0 + 0.25 + 0.1 * k, OX if k == 0 else TEAL, rot=(-4 if k == 0 else 4))
+        if spec.get('end_stamp') and t >= t0 + 0.9: sticker(im, spec['end_stamp'], W / 2, 1360, 72, t, t0 + 0.9, OX, rot=-3)
+        if spec.get('caveat'): _pill(im, spec['caveat'], W / 2, 1520, 64, (60, 62, 64), a=P(t, t0 + 0.6, 0.25))
+
+    def f(t):
+        im = bg(t, True)
+        if t >= loop_t: cold(im, 0.95, 1)
+        elif t >= t_q: endcard(im, t)
+        elif t >= t_both: both(im, t)
+        elif t >= S(B['s_rx']): act(im, B, t)
+        elif t >= S(A['s_rx']): act(im, A, t)
+        else: cold(im, t)
+        footer(im, spec['credit'], True); return im
+    return f
+
+
 def layout_B3(spec, tl):
     """Cream page. A stake cold open (both real products + '$19 vs $24 / FIND THE COLLAGEN'), then each product gets
     its own receipt: the photo card owns the top, a big line counter (the receipt spine) tracks the label position,
@@ -858,6 +1000,223 @@ def layout_B3(spec, tl):
             footer(im, spec['credit'], False); return im
         if t < S(B['s_list']): act(im, A, t)
         else: act(im, B, t)
+        footer(im, spec['credit'], False); return im
+    return f
+
+
+def _check(im, cx, cy, r, col, p=1.0, width=12):
+    """hand-drawn check mark (the fonts have no check glyph), drawn over p 0..1"""
+    if p <= 0: return
+    a = (cx - r, cy); b = (cx - r * 0.3, cy + r * 0.7); c = (cx + r, cy - r * 0.8)
+    d = ImageDraw.Draw(im)
+    if p < 0.4: q = p / 0.4; d.line([a, (a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q)], fill=col + (255,), width=width); return
+    q = (p - 0.4) / 0.6; d.line([a, b, (b[0] + (c[0] - b[0]) * q, b[1] + (c[1] - b[1]) * q)], fill=col + (255,), width=width, joint='curve')
+
+
+def _cross(im, cx, cy, r, col, p=1.0, width=12):
+    if p <= 0: return
+    d = ImageDraw.Draw(im); q1 = clamp(p / 0.5); q2 = clamp((p - 0.5) / 0.5)
+    d.line([(cx - r, cy - r), (cx - r + 2 * r * q1, cy - r + 2 * r * q1)], fill=col + (255,), width=width)
+    if q2 > 0: d.line([(cx + r, cy - r), (cx + r - 2 * r * q2, cy - r + 2 * r * q2)], fill=col + (255,), width=width)
+
+
+def layout_B4(spec, tl):
+    """B4 'label match' (receipt family, cream page). Cold open: both real jars + both prices + the stake ('$390 vs
+    $10.49 / SAME BASE?'), hard cut on each brand word. Act 1: the short label (B) prints as a receipt; each spoken
+    ingredient gets a drawn check and the long label's line number (the MATCH counter = receipt spine); the misses get
+    crossed. Act 2: the long label (A) scrolls from its No. 1 (what B lacks) to its last line, shared lines flashing.
+    Act 3: per-unit bars (values only once settled). End: question, both jars, per-unit pills, the shared list, the
+    caveat, alternating highlight; the last 0.5 s cuts back to the frame-0 composition so a replay loops.
+    spec: stake [l1, l2], a {slug, brand, price, size, per, total, first, rows_hit {line: name}}, b {slug, brand, price,
+    size, per, rows [{name, a_line|null, word}]}, s_b, s_match, s_all, s_miss, s_a, s_per, q_s, question, unit,
+    ratio, caveat [lines], end_title, b_word, price_b_word, a_first_word, credit"""
+    S = tl.s; end = tl.end; A, B = spec['a'], spec['b']; t_q = S(spec['q_s'])
+    t_bw = tl.word(spec.get('b_word', r'^aquaphor'), 0.5, 1.1, before=S(1))           # brand word B: hard cut
+    t_pb = tl.word(spec.get('price_b_word', r'^\$?10|^ten'), t_bw + 0.2, t_bw + 0.6, before=S(1))   # its price: side by side
+    t_pb = max(t_pb, t_bw + 0.45)
+    rows = B['rows']; nr = len(rows)
+    s1, s2 = S(spec['s_b']), S(spec['s_b'] + 1)
+    t_print = [s1 + 0.15 + (min(s2, s1 + 1.6) - s1 - 0.3) * k / max(1, nr - 1) for k in range(nr)]
+    sm0, sm1 = S(spec['s_match']), S(spec['s_match'] + 1); hit_t = {}; last = sm0 - 0.12
+    for k, r in enumerate(rows):
+        if r.get('a_line'):
+            x = tl.word(r['word'], last + 0.08, -1.0, before=sm1 + 0.3)
+            hit_t[k] = x if x > 0 else None; last = max(last, x if x > 0 else last)
+    ks = [k for k in hit_t]                                   # unheard words: spread inside the sentence
+    for j, k in enumerate(ks):
+        if hit_t[k] is None: hit_t[k] = sm0 + (sm1 - sm0) * (j + 0.5) / len(ks)
+    for j in range(1, len(ks)): hit_t[ks[j]] = max(hit_t[ks[j]], hit_t[ks[j - 1]] + 0.25)
+    t_all = S(spec['s_all']); t_miss = S(spec['s_miss']); t_a = S(spec['s_a']); t_per = S(spec['s_per'])
+    miss = [k for k, r in enumerate(rows) if not r.get('a_line')]
+    miss_t = {k: t_miss + 0.1 + 0.45 * j for j, k in enumerate(miss)}
+    for j, k in enumerate(miss):
+        w = rows[k].get('word')
+        if w: miss_t[k] = max(t_miss + 0.05, tl.word(w, t_miss - 0.1, miss_t[k], before=t_a) - 0.05)
+    t_alg = tl.word(spec.get('a_first_word', r'^alga'), t_a, t_a + 0.4, before=S(spec['s_a'] + 1)) - 0.05
+    t_scan = max(t_alg + 0.9, tl.word(spec.get('a_more_word', r'more'), t_alg + 0.3, t_alg + 1.4, before=t_per) - 0.9)
+    t_land = max(t_scan + 0.8, t_per - 0.35)
+    t_pa = tl.word(spec.get('per_a_word', r'^\$?195|^one|^hundred'), t_per + 0.2, t_per + 0.8, before=t_q)
+    t_pbw = tl.word(spec.get('per_b_word', r'^\$?3|^three'), t_pa + 0.3, t_pa + 1.0, before=t_q + 0.3)
+    loop_t = end - 0.5
+    t_ap = tl.word(spec.get('price_a_word', r'^\$?390|^three'), 0.2, 0.75, before=t_bw)
+    # SFX
+    tl.fx(0.0, 'slam', 0.9); tl.fx(0.5, 'pop', 0.7); tl.fx(t_bw, 'slam', 0.8); tl.fx(t_pb, 'whoosh', 0.7); tl.fx(t_pb + 0.25, 'slam', 0.9)
+    tl.fx(s1 - 0.05, 'whoosh')
+    for x in t_print: tl.fx(x, 'print', 0.8)
+    for k in ks: tl.fx(hit_t[k], 'pop', 0.8)
+    tl.fx(t_all + 0.1, 'slam', 0.9)
+    for k in miss: tl.fx(miss_t[k], 'tick', 0.9)
+    tl.fx(t_a - 0.05, 'whoosh'); tl.fx(t_alg, 'slam', 0.8)
+    for j in range(8): tl.fx(t_scan + (t_land - t_scan) * j / 8, 'tick', 0.45)
+    tl.fx(t_land, 'slam', 0.8); tl.fx(t_per - 0.05, 'whoosh'); tl.fx(t_pa, 'pop', 0.8); tl.fx(t_pbw, 'pop', 0.8)
+    tl.fx(t_q - 0.05, 'whoosh'); tl.fx(t_q + 0.3, 'slam', 0.9); tl.fx(loop_t, 'whoosh', 0.6)
+
+    def cold(im, t, shot=None):
+        """frame-0 stake: both jars big, both prices, the gap word; hard cuts on brand B and on its price"""
+        shot = shot or (1 if t < t_bw else 2 if t < t_pb else 3)
+        if shot == 1:
+            z = 1 + 0.05 * t; pu = 1 + 0.07 * (1 - P(t, 0, 0.3)) + 0.08 * (1 - P(t, t_ap, 0.35)) * (t >= t_ap)
+            lift = -40 * (1 - P(t, t_ap, 0.35)) * (t >= t_ap)
+            place(im, B['slug'], 800, 1150, fh(B['slug'], 540, 420) * z, rot=3)
+            place(im, A['slug'], 350, 760 + lift, fh(A['slug'], 680, 660) * z * pu, rot=-2)
+            sticker(im, f"{A['price']} · {A['size']}", 250, 1140, 76, t, -1, OX, rot=-5)
+            sticker(im, f"{B['price']} · {B['size']}", 800, 1430, 76, t, 0.45 if t < 2 else -1, TEAL, rot=5)
+        elif shot == 2:
+            lt_ = t - t_bw
+            place(im, B['slug'], W / 2, 860, fh(B['slug'], 980, 760) * (1.03 + 0.05 * lt_), rot=1)
+            text(im, B['brand'], W / 2, 450, fit(B['brand'], 130, 1000), INK)
+            sticker(im, f"{B['price']} · {B['size']}", W / 2, 1300, 100, t, t_bw, TEAL, rot=4)
+        else:
+            lt_ = t - t_pb
+            for k, pr in enumerate((A, B)):
+                cx = 285 + 510 * k; h = fh(pr['slug'], 480, 560) * (1 + 0.05 * lt_)
+                place(im, pr['slug'], cx, 830, h, rot=(-2 if k == 0 else 2))
+                sticker(im, pr['price'], cx, 830 + h / 2 + 70, 100, t, t_pb + 0.08 * k, OX if k == 0 else TEAL, rot=-5 if k == 0 else 5)
+                text(im, pr['size'], cx, 830 + h / 2 + 190, 72, INK, 'sans:Bold')
+        text(im, spec['stake'][0], W / 2, 150, fit(spec['stake'][0], 150, 1000), INK)
+        if shot == 3: stamp(im, spec['stake'][1], W / 2, 300, 96, t, t_pb + 0.15, OX, rot=-3)
+        else: text(im, spec['stake'][1], W / 2, 300, fit(spec['stake'][1], 92, 1000, 'sans:Bold'), OX, 'sans:Bold')
+
+    RX, RW, RT, RH = 40, 1000, 560, 100
+    def act_b(im, t):
+        """B's whole label as a receipt; checks + A's line numbers on the spoken words; misses crossed"""
+        text(im, spec.get('b_title', f"{B['brand']}'S LABEL"), W / 2, 140, fit(spec.get('b_title', ''), 100, 1000), INK)
+        pin = P(t, s1 - 0.3, 0.35)
+        place(im, B['slug'], 265, 330, fh(B['slug'], 360, 230) * (1 + 0.02 * (t - s1)), rot=-2 * pin + (1 - pin) * -8)
+        _pill(im, f"{B['price']} · {B['size']}", 265, 480, 64, TEAL, a=pin)
+        n_ok = sum(1 for k in ks if t >= hit_t[k] + 0.12)
+        hot = t >= sm0 - 0.1
+        lab = 'ON LA MER’S LIST' if hot else 'LINES'
+        text(im, spec.get('spine_label', lab) if hot else 'LINES', 760, 290, fit(spec.get('spine_label', lab), 66, 600, 'sans:Bold') if hot else 66, MUTED if not hot else TEAL, 'sans:Bold')
+        val = (f"{n_ok} OF {nr}" if hot else f"{sum(1 for x in t_print if t >= x + 0.1)}")
+        bump = 1 + 0.18 * (1 - P(t, max([hit_t[k] + 0.12 for k in ks if t >= hit_t[k] + 0.12] or [0]), 0.3))
+        text(im, val, 760, 410, 120, TEAL if hot else INK, scale=bump if hot else 1.0)
+        pd = ImageDraw.Draw(im)
+        n = sum(1 for x in t_print if t >= x)
+        ph = RH * nr + 150
+        pd.rectangle((RX, RT - 20, RX + RW, RT - 20 + ph), fill=PAPERW + (255,))
+        for xx in range(RX, RX + RW, 30): pd.polygon([(xx, RT - 20 + ph), (xx + 15, RT - 2 + ph), (xx + 30, RT - 20 + ph)], fill=PAPERW + (255,))
+        pd.rounded_rectangle((RX - 14, RT - 44, RX + RW + 14, RT - 12), radius=12, fill=INK + (255,))
+        if t >= sm0 - 0.1: text(im, spec.get('col_head', 'LA MER LINE'), RX + RW - 20, RT + 36, 64, TEAL, 'sans:Bold', anchor='r', a=P(t, sm0 - 0.1, 0.25))
+        y0 = RT + 126 + (0 if t >= sm0 - 0.1 else -50)
+        for k in range(n):
+            r = rows[k]; y = y0 + k * RH; feed = P(t, t_print[k], 0.2)
+            ok = k in hit_t and t >= hit_t[k]; bad = k in miss_t and t >= miss_t[k]
+            if ok: pd.rounded_rectangle((RX + 10, y - 50, RX + RW - 10, y + 50), radius=14, fill=(206, 232, 228, 255))
+            if bad: pd.rounded_rectangle((RX + 10, y - 50, RX + RW - 10, y + 50), radius=14, fill=(246, 214, 200, 255))
+            col = TEAL if ok else (OX if bad else INK)
+            text(im, f"{k + 1}", RX + 40, y, 66, col, 'sans:Bold', a=feed)
+            nm = r['name']; nw = text(im, nm, RX + 110, y, fit(nm, 66, 600, 'sans:Bold'), col, 'sans:Bold', anchor='l', a=feed)
+            if ok:
+                pp = P(t, hit_t[k], 0.3)
+                _check(im, RX + RW - 195, y, 26, TEAL, pp)
+                _pill(im, f"{r['a_line']}", RX + RW - 80 + 60 * (1 - pp), y, 64, TEAL, a=pp)
+            if bad:
+                pp = P(t, miss_t[k], 0.3)
+                _cross(im, RX + RW - 195, y, 22, OX, pp)
+                text(im, spec.get('miss_word', '—'), RX + RW - 80, y, 64, OX, 'sans:Bold', a=pp)
+                if pp > 0: pd.line((RX + 110, y + 4, RX + 110 + max(0, nw - 16) * pp, y + 4), fill=OX + (255,), width=6)
+        if t >= t_all + 0.1 and t < t_miss + 0.35:
+            stamp(im, spec.get('all_stamp', '5 OF 7 ON BOTH'), W / 2, RT + 126 + nr * RH + 50, 76, t, t_all + 0.1, TEAL, rot=-3)
+
+    def act_a(im, t):
+        """A's long label: No. 1 (B doesn't list it) big, then a whole-row scroll to the last line, shared lines teal"""
+        text(im, spec.get('a_title', f"{A['brand']}'S LABEL"), W / 2, 140, fit(spec.get('a_title', ''), 100, 1000), INK)
+        pin = P(t, t_a - 0.3, 0.35)
+        place(im, A['slug'], 250, 420, fh(A['slug'], 380, 380) * (1 + 0.025 * (t - t_a)) * (1 + 0.06 * (1 - P(t, t_alg, 0.3))), rot=-2 + 8 * (1 - pin))
+        _pill(im, f"{A['price']} · {A['size']}", 250, 650, 64, OX, a=pin)
+        tot = A['total']
+        if t < t_scan:
+            text(im, 'LINE', 790, 300, 72, MUTED, 'sans:Bold'); text(im, '1', 790, 430, 170, OX, scale=1 + 0.15 * (1 - P(t, t_alg, 0.3)))
+            text(im, f"OF {tot}", 790, 560, 76, INK, 'sans:Bold')
+            pa = P(t, t_alg + 0.15, 0.25)
+            text(im, 'NOT IN', 790, 640, 64, OX, 'sans:Bold', a=pa); text(im, 'AQUAPHOR', 790, 705, 64, OX, 'sans:Bold', a=pa)
+        elif t < t_land:
+            text(im, 'SCANNING', 790, 400, 72, MUTED, 'sans:Bold'); text(im, '↓', 790, 520, 110, MUTED, 'sans:Bold', scale=1 + 0.2 * math.sin(t * 20))
+        else:
+            text(im, f"{tot}", 790, 360, 170, INK, scale=1 + 0.15 * (1 - P(t, t_land, 0.3)))
+            text(im, 'LINES', 790, 490, 76, INK, 'sans:Bold')
+            _pill(im, spec.get('a_extra', ''), 790, 600, 64, OX, a=P(t, t_land + 0.15, 0.25))
+        prog = ease(clamp((t - t_scan) / (t_land - t_scan))) if t >= t_scan else 0.0
+        n = max(6, int(round(6 + (tot - 6) * prog)))
+        VIS = 6; rws = list(range(max(1, n - VIS + 1), n + 1))
+        pd = ImageDraw.Draw(im); top = 790
+        pd.rectangle((RX, top - 20, RX + RW, top + VIS * RH + 20), fill=PAPERW + (255,))
+        pd.rounded_rectangle((RX - 14, top - 44, RX + RW + 14, top - 12), radius=12, fill=INK + (255,))
+        names = A['lines']
+        for j, num in enumerate(rws):
+            y = top + 50 + j * RH; nm = names[num - 1]
+            shared = str(num) in A['rows_hit']; first = num == 1
+            if first: pd.rounded_rectangle((RX + 10, y - 50, RX + RW - 10, y + 50), radius=14, fill=(250, 226, 190, 255))
+            elif shared: pd.rounded_rectangle((RX + 10, y - 50, RX + RW - 10, y + 50), radius=14, fill=(206, 232, 228, 255))
+            col = AMBER_D if first else (TEAL if shared else (INK if prog in (0.0, 1.0) else (90, 92, 88)))
+            text(im, f"{num:02d}", RX + 22, y, 64, col, 'sans:Bold', anchor='l')
+            text(im, nm, RX + 132, y, fit(nm, 64, RW - 145, 'sans:Bold' if (first or shared) else 'sans:SemiBold'), col, 'sans:Bold' if (first or shared) else 'sans:SemiBold', anchor='l')
+        if t < t_scan and t >= t_alg:
+            pass
+
+    def act_per(im, t):
+        text(im, spec.get('per_title', 'PER OUNCE'), W / 2, 170, 120, INK)
+        mx = max(A['per'], B['per']); BW = 960
+        for k, (pr, tt, col) in enumerate(((A, t_pa, OX), (B, t_pbw, TEAL))):
+            y = 520 + 470 * k; g = ease(clamp((t - (t_per + 0.15 + 0.25 * k)) / 0.5))
+            place(im, pr['slug'], 220, y - 60, fh(pr['slug'], 300, 230) * (1 + 0.05 * (1 - P(t, tt, 0.3))), rot=(-2 if k == 0 else 2))
+            text(im, pr['brand'], 420, y - 120, fit(pr['brand'], 80, 600), INK, anchor='l')
+            _bar(im, 60, y + 110, max(24, BW * pr['per'] / mx * g), 70, col)
+            tv = min(tt, t_per + 0.15 + 0.25 * k + 0.3)
+            if t >= tv:
+                text(im, pr['per_txt'], 420, y - 10, 96, col, 'sans:Bold', anchor='l', scale=1 + 0.15 * (1 - P(t, tv, 0.25)))
+        if t >= t_pbw + 0.35: stamp(im, spec['ratio'], W / 2, 1330, 84, t, t_pbw + 0.35, OX, rot=-3)
+
+    def endcard(im, t):
+        t0 = t_q; y = 140
+        for k, ln in enumerate(spec['question'].split('|')):
+            slam(im, ln.strip(), W / 2, y, fit(ln.strip(), 100, 1000), INK, t, t0 + 0.1 * k); y += 112
+        hot = int(max(0, t - t0 - 0.9) / 0.5) % 2 if t >= t0 + 0.9 else -1
+        for k, pr in enumerate((A, B)):
+            cx = 285 + 510 * k
+            place(im, pr['slug'], cx, 545, fh(pr['slug'], 420, 300) * (1 + 0.08 * (1 - P(t, t0, 0.3))) * (1.06 if hot == k else 1.0), rot=(-2 if k == 0 else 2))
+            _pill(im, pr['per_txt'], cx, 755, 72 if hot == k else 64, OX if k == 0 else TEAL, a=P(t, t0 + 0.2 + 0.1 * k, 0.25))
+        pd = ImageDraw.Draw(im); top = 850
+        pd.rounded_rectangle((60, top, W - 60, top + 600), radius=26, fill=PAPERW + (255,), outline=RULE + (255,), width=4)
+        text(im, spec.get('end_title', 'ON BOTH LABELS'), W / 2, top + 60, 72, TEAL, 'sans:Bold', a=P(t, t0 + 0.3, 0.25))
+        sh = spec['shared']; hl = int(max(0, t - t0 - 0.9) / 0.5) % len(sh) if t >= t0 + 0.9 else -1
+        for j, nm in enumerate(sh):
+            cx = W / 2; yy = top + 155 + j * 96
+            pp = P(t, t0 + 0.4 + 0.08 * j, 0.25)
+            _pill(im, nm, cx, yy, 64, TEAL if hl == j else (120, 112, 98), a=pp)
+        for k, ln in enumerate(spec.get('caveat', [])):
+            rise(im, ln, W / 2, 1520 + 84 * k, 66, INK, t, t0 + 0.6 + 0.15 * k, 'sans:Bold')
+
+    def f(t):
+        im = bg(t, False)
+        if t >= loop_t:                                    # loop: back to the frame-0 composition
+            cold(im, 0.9, 1); footer(im, spec['credit'], False); return im
+        if t >= t_q: endcard(im, t)
+        elif t >= t_per: act_per(im, t)
+        elif t >= t_a: act_a(im, t)
+        elif t >= s1: act_b(im, t)
+        else: cold(im, t)
         footer(im, spec['credit'], False); return im
     return f
 

@@ -1,0 +1,23 @@
+{
+ "slug": "theordinary-marula",
+ "url": "https://theordinary.com/en-us/100-cold-pressed-virgin-marula-face-oil-100389.html",
+ "retailer": "The Ordinary",
+ "captured": "2026-12-12",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "theordinary.com JSON-LD image rdn-100pct-cold-pressed-virgin-marula-oil-30ml.png (sw=2000, flattened on white)",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: The Ordinary, captured Dec 12 2026",
+ "price": "$11.40",
+ "size": "30 ml",
+ "price_source": "theordinary.com, 30 ml",
+ "price_checked": "2026-12-12",
+ "card": true,
+ "trim": [
+  0.313,
+  0.213,
+  0.28,
+  0
+ ]
+}
