@@ -748,3 +748,22 @@ Separate `claude -p` reviewer run per render (directive 2026-12-03 §4). Checkli
 - fix: Some secondary text looks borderline for the 64 px minimum: 'THE RECEIPT' subheads, the '30 ML EACH · TWO RECEIPTS' header and the '1 LINE' rows on the small cards at 18 s, and the 'Processing can differ' chip at 22 s. Measure them on the full 1080x1920 render and bump any below 64 px. The fairness caveat in particular deserves to be readable.
 - fix: The 22 s end card has a lot in it: question, two per-ml badges, the 'BOTH LABELS: MARULA OIL' ribbon and the caveat chip. Give the '6.3×' a bigger typographic moment so the payoff number is the first thing the eye lands on.
 - fix: Caption '38 cents a ml.' reads awkwardly. Write 'per ml' or '/ml' to match the '$0.38/ML' badges.
+
+## 2026-12-13 06:15 CT · v3_b5_label · layout C (prev layout B (v3_marula_receipt, 2026-12-18)) · **10/11 BLOCK**
+- File: `v3_b5_label.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:0 7:1 8:1 9:1 10:1 11:1
+- #6: The opener is visually static from about 1.0 s until the scene cut (somewhere after 2.0 s, likely around 3 s). The 1.0 s and 2.0 s frames are identical in composition and content. Only the burned caption changes, from 'SkinCeuticals,' to 'The Ordinary,'. The green '$9.90 · 30 ml' tag is already on screen at 1.0 s, before the narration reaches 'The Ordinary', so it adds nothing to the second half of the hold. That leaves a hold of at least ~1–2 s with no visual change during the most important seconds for retention. The 16 s to 18 s step is also thin: the only change is the '9.6× PER ML' stamp added under an otherwise frozen bar chart.
+- fix: Time the green '$9.90 · 30 ml' tag to pop in on the spoken 'The Ordinary' (about 1.6 s), not before 1.0 s. Add a second beat in the opener: at about 0.8 s, briefly punch in on the SkinCeuticals card or flash '$95' on the headline, then shift focus to The Ordinary card when its tag lands.
+- fix: Cut to the 'SKINCEUTICALS: WHOLE LABEL' scene as soon as 'nine ninety' ends (about 2.4 s at the latest), so no shot holds longer than 1.5 s.
+- fix: In the per-ml scene, grow the bars on screen (red to $3.17, then teal to $0.33) between 15 s and 17 s, then slam in the '9.6× PER ML' stamp. This gives the 16→18 s stretch two real changes instead of one late stamp.
+- fix: Optional, for editor appeal: the 23-line bar chart at 14 s has no labels, so the grey bars carry no information. Label the bars for lines 1, 2, 9 and 22 (Water, Sodium Hyaluronate, Panthenol, Phenoxyethanol) so viewers can see the three matches and the B5 row among the 23 lines.
+- fix: Optional: make the 'SKINCEUTICALS: WHOLE LABEL' header a little bigger. It is close to the 64 px minimum on a 1080 px-wide frame.
+
+## 2026-12-13 06:19 CT · v3_b5_label · layout C (prev layout B (v3_marula_receipt, 2026-12-18)) · **11/11 PASS**
+- File: `v3_b5_label.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1
+- fix: At 2.0 s the caption says 'The Ordinary,' while the frame has zoomed in to SkinCeuticals alone and The Ordinary card has left the screen. Keep The Ordinary card in view, or cut to it, while its name is spoken.
+- fix: At 2.0 s the '4 INGREDIENTS?' stamp covers the bottom of the SkinCeuticals label (the '30 ml' line). Move it off the bottle so the hero label stays fully readable.
+- fix: The 14 s '23 LINES' frame is an anonymous grey bar chart with no ingredient names. Name the 3 matching rows (No. 1 water, No. 2 sodium hyaluronate, No. 22 phenoxyethanol) and the amber No. 9 panthenol row on the bars, so the X-ray reads as a real label and not an abstract graphic.
+- fix: From 8 to 12 s the layout is identical and only small stamps or badges are added. Add a stronger visual beat at 10 s, such as an inset crop of The Ordinary's actual list with the matches highlighted, so the middle doesn't feel static.
+- fix: The 16 s frame shows unlabeled bars before the values appear at 18 s. Show '$3.17/ml' and '$0.33/ml' as soon as the bars appear, so they land with the narration '$3.17 vs 33 cents'.
+- fix: At 0.3 s The Ordinary card is small and its label is barely readable. Make it a little larger, or bring it closer, so both brands are clear in the first frame and together fill well over a third of it.
+- fix: The final card is dense, with 6 pills and a footnote. Trim it to the 9.6× line, the two per-ml prices, 'Worth it?' and 'A label lists what's in it, not how much.' so the ending lands cleanly.

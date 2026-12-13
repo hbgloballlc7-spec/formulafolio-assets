@@ -1,41 +1,42 @@
-# Weekly growth report - week ending Sun Dec 06 2026
+# Weekly growth report - week ending Sun Dec 13 2026
 
-Shorts with stats this week: 9. Views = all platforms combined (Upload-Post post analytics).
+Shorts with stats this week: 7. Views = all platforms combined (Upload-Post post analytics).
 
 ## Top 3
 | Item | Title | Format | Views | Likes | Comments | Shares | Avg view | % viewed |
 |---|---|---|---|---|---|---|---|---|
-| v3-v3_bader_receipt | Augustinus Bader $315 vs The Ordinary $10.40: The Receipt | receipt | 129 (instagram 2, tiktok 114, youtube 13) | 2 | 1 | 0 | 8.5s | 34% |
-| g-g1201_hypoallergenic | "Hypoallergenic" Has No Federal Definition. Here's Why | label_word | 115 (instagram 15, tiktok 95, youtube 5) | 0 | 1 | 0 | 4.0s | 13% |
-| v3-v3_protini_ordinary | Drunk Elephant Protini $72 vs The Ordinary $19.90: Peptides  | ingredient_xray | 102 (instagram 7, tiktok 91, youtube 4) | 0 | 1 | 0 | 3.1s | 13% |
+| v3-v3_lamer_nivea | La Mer $200 vs Nivea $10, Part 2: The Ingredient Proof | price_duel | 2056 (instagram 5, tiktok 2039, youtube 12) | 46 | 3 | 5 | 8.2s | n/a |
+| v3-v3_vitc_tier | SkinCeuticals $185 vs Drunk Elephant $79 vs e.l.f. $17: Same | tier_list | 373 (instagram 4, tiktok 361, youtube 8) | 3 | 1 | 1 | 7.6s | n/a |
+| v3-v3_zeropore_fineprint | Medicube Zero Pore Pads vs Paula's Choice 2% BHA: The Fine P | fine_print | 152 (instagram 12, tiktok 119, youtube 21) | 0 | 1 | 0 | 3.0s | n/a |
 
 ## Bottom 3
 | Item | Title | Format | Views | Likes | Comments | Shares | Avg view | % viewed |
 |---|---|---|---|---|---|---|---|---|
-| ff-p2r | $76 Barrier Cream vs $17 Tub: Where the Ceramides Really Are | fine_print | 1 (instagram 1) | 0 | 0 | 0 | 3.8s | 10% |
-| c-c_v1_10years | SkinCeuticals Says 'Reverses 10 Years.' What's Disclosed? | myth_fact | 6 (youtube 6) | 0 | 1 | 0 | n/a | n/a |
-| ff-p1r | The $17 Cream Now Claims 120 Hours. Its Retailer Listing Say | fine_print | 13 (instagram 13) | 0 | 0 | 0 | 3.8s | 12% |
+| v3-v3_hypoallergenic | CeraVe vs Clinique vs Vanicream: Is Any of Them 'Hypoallerge | fine_print | 108 (instagram 3, tiktok 103, youtube 2) | 1 | 1 | 0 | 2.7s | n/a |
+| v3-v3_lip_ladder | Laneige vs Summer Fridays vs Rhode: Same Lip Base, Priced Pe | tier_list | 122 (instagram 16, tiktok 106, youtube 0) | 0 | 1 | 0 | 1.8s | n/a |
+| v3-v3_bumbum_receipt | Sol de Janeiro $48 vs CeraVe $18: The Bum Bum Cream Receipt | receipt | 126 (instagram 2, tiktok 118, youtube 6) | 0 | 1 | 0 | 1.6s | n/a |
 
 ## What won (average views per Short)
-- Format: receipt 129 (1), label_word 115 (1), ingredient_xray 102 (1), viral_ingredient 99 (1)
-- Hook type: number 85 (1), question 73 (3)
-- Length: 25-30 s 114 (2), 20-25 s 70 (4), 30-35 s 64 (2), 35 s+ 1 (1)
-- Opening clip: v_finprint 115 (1), v_labpipette 99 (1), v_jarmarble 43 (2), v_cream 13 (1)
+- Format: price_duel 2056 (1), tier_list 248 (2), ingredient_xray 150 (1), fine_print 130 (2)
+- Hook type: not enough data yet
+- Length: 25-30 s 2056 (1), 20-25 s 172 (6)
+- Opening clip: not enough data yet
 
 ## Changing next week
-- Not enough growth-Short data yet: keep rotating all five formats next week.
-- Hooks: lead with the number style.
+- Next week (from Sun Dec 20): 4 of 7 slots go to the best format (Price-per-ml duel); new idea to test: Label word decoded.
+- Hooks: keep alternating question / number.
 - Length: aim for 25-30 s.
-- Mix: Viral ingredient check, Myth vs fact, Is it worth it?, Price-per-ml duel, Label word decoded, Viral ingredient check, Myth vs fact
+- Mix: Price-per-ml duel, Label word decoded, Price-per-ml duel, Viral ingredient check, Price-per-ml duel, Myth vs fact, Price-per-ml duel
 
-## Operator notes (autopilot, Sun Dec 6 2026)
-- **The first V3 week has one clear signal.** Bader receipt (V3 B, Dec 4) on TikTok: 113 views, **51% average viewed** (13 s of 25 s), 1 save and 2 likes. That is 3-5x every V2 Short (10-14%). The Protini X-ray (V3 C, Dec 5) on TikTok: 89 views, 15% viewed, so on the same account the receipt beat the ingredient X-ray by more than 3x. One post per layout is too few to call a winner, but the gap is large.
-- **Top 3 (all platforms):** Bader receipt 128 views (34% avg across platforms) · Hypoallergenic V2 115 (13%) · PDRN V2 99 (18%). **Bottom 3:** P2 refresh Reel 1 · the "reverses 10 years" cut 6 · P1 refresh Reel 13.
-- **By format/hook/length:** receipt (B) > label word > viral ingredient > X-ray. Hook: number openings (price in the first frame) beat question openings 85 vs 73 average views. Length: 25-30 s did best. Opening: the real-product V3 cold open beat every stock clip.
-- **Distribution:** TikTok is the only channel with reach (75-113 views per post). Instagram gets 2-15 views with 62-100% swipe-away; YouTube Shorts get 1-13. Followers are still 0 everywhere. No viewer comments yet (the reply bot found none).
-- **Next week's shifts:**
-  1. Every layout ends on a concrete number (per ml / per pad / a %). That was the Bader receipt's payoff. Reviewer item #9 now requires it (checklist raised today, see below).
-  2. Rotation stays A→E, but the first free B slot goes to a receipt follow-up: SkinCeuticals PDRN $90 vs Medicube PDRN, after the Dec 13 PDRN remake.
-  3. Weekly experiment: **layout D2** (light "paper" fine-print zoom with an evidence card per brand; Medicube vs Paula's Choice, Dec 11) is this week's new composition. Next: a "dupe court" layout F.
-  4. Expansion demographics stay queued (deeper skin tones and SPF, men 35+) once the receipt/number payoff is confirmed by a second data point.
-- **Checklist re-check (Sunday rule):** items 1, 2, 3, 4, 5 and 8 passed on every review this week. Raised: #1 now needs the product to fill at least a third of the first frame with its label readable; #9 needs the payoff to land on a concrete number. Items 6, 7 and 10 still block most first rounds, so they stay as they are.
+## Operator notes
+_Autopilot, Sun Dec 13 2026 ~7 AM CT. Week Dec 7-13 (Shorts posted Dec 7-12; the PDRN remake airs today)._
+
+**Top 3 (all platforms, 6 AM Dec 13):** (1) La Mer vs Nivea pt 2 (A1, Dec 8): 2,056 views, TikTok 2,039 at 31% viewed, 5 shares, 12 saves, 5 follows. (2) Vitamin C tier list (E1, Dec 7): 373, TikTok 361 at 56% viewed. (3) Zero Pore fine print (D2, Dec 11): 152, TikTok 119 at 12%.
+**Bottom 3:** Lip ladder (E2, Dec 12): 122, TikTok 106 at 9%, Instagram 16 (87% swipe-away), YouTube 0 at 12 h. Bum Bum receipt (B2, Dec 9): 126, TikTok 118 at 12%, Instagram 2. Niacinamide X-ray (C2, Dec 10): 150, TikTok 113 at 14%.
+
+**Lane score (directive 2026-12-11):** icon vs drugstore with a 5x+ gap = 1 post this week (La Mer pt 2), about 17x the median reach of the other 5. Every mid-gap or same-tier post (PC vs TO, Medicube vs PC, Bum Bum vs CeraVe, lip ladder) sat at 103-119 TikTok views and 9-14% viewed: the TikTok floor. Lane posts queued: La Mer pt 3 (Dec 14, 52x), marula (Dec 18, 6.3x), SkinCeuticals B5 (Dec 19, 9.6x), plus pair 3 for Dec 20. That puts 4 of the 7 days Dec 14-20 in the lane.
+**Winners:** format = price duel (icon vs drugstore) >> ranking (tier list 56% viewed) > receipt / X-ray / fine print. Hook = both products + both prices in frame 0. Length: the 2 winners run 22-25 s; the 17-19 s length tests (holiday set Dec 15) haven't aired yet. Platform: TikTok carries ~95% of views; Instagram 2-17, YouTube 0-21 per Short.
+**Timing test (YT/IG 6:30 PM, Dec 12-18):** 1 data point so far. The lip ladder Reel got 16 Instagram views in ~12 h, vs 2-17 for last week's 12:15 Reels at 1-6 days, so it's a hair better. YouTube got 0. Read the 24 h views daily; on Dec 18, revert if both platforms are down.
+**Followers:** TikTok 6 (flat since Dec 10), Instagram 0, YouTube 0.
+
+**Next week's shifts:** (1) Keep the 60-70% lane (above); after Dec 20, rotate fresh icons (Tatcha, Charlotte Tilbury, Drunk Elephant, Estee Lauder) vs CeraVe / Nivea / Vaseline / The Ordinary. (2) The series trigger watches La Mer pt 3 (500+ views in 48 h means part 4 within 72 h). (3) Format experiments shipped this week: B4 label match, B5 twin receipts, C4 label barcode, plus F Price Guess (airs Dec 16). Score each on TikTok % viewed; drop after 3 tries under 15%. (4) **Reviewer checklist raised** (every post was passing #1 and #9 on round 1-3): #1 now needs every compared brand legible in frame 0; #9 needs a save card (products + number) held >= 1.5 s.

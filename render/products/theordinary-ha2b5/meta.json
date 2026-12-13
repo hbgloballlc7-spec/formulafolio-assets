@@ -1,0 +1,24 @@
+{
+ "url": "https://theordinary.com/en-us/hyaluronic-acid-2-b5-hydrating-serum-with-ceramides-100637.html",
+ "retailer": "The Ordinary",
+ "title": "The Ordinary Hyaluronic Acid 2% + B5 (with Ceramides) 30 ml",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "theordinary.com JSON-LD image ord-hyaluronic-acid-2pct-B5-30ml-Clr-Acu.png (sw=2000, flattened on white)",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: The Ordinary, captured Dec 13 2026",
+ "price": "$9.90",
+ "size": "30 ml",
+ "price_source": "theordinary.com Product-Variation JSON, 30 ml $9.90 (60 ml also sold)",
+ "slug": "theordinary-ha2b5",
+ "captured": "2026-12-13",
+ "price_checked": "2026-12-13",
+ "card": true,
+ "trim": [
+  0.32,
+  0.22,
+  0.299,
+  0
+ ]
+}

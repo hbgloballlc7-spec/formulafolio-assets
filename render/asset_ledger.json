@@ -202,6 +202,17 @@
     "products/drunkelephant-virginmarula/packshot.png",
     "products/theordinary-marula/packshot.png"
    ]
+  },
+  {
+   "short": "v3_b5_label",
+   "date": "2026-12-19",
+   "status": "scheduled",
+   "layout": "C",
+   "variant": "C4",
+   "assets": [
+    "products/skinceuticals-hydratingb5/packshot.png",
+    "products/theordinary-ha2b5/packshot.png"
+   ]
   }
  ]
 }

@@ -11,7 +11,7 @@ REPO = os.path.dirname(KIT)
 REVIEWS = os.path.join(REPO, 'status', 'reviews.md')
 CLAUDE = os.environ.get('CLAUDE_BIN', '/home/hb/.local/bin/claude')
 
-CHECKLIST = """1. A real recognizable product is in the first frame, filling at least a third of it, with its label readable.
+CHECKLIST = """1. A real recognizable product is in the first frame, filling at least a third of it, with its label readable; when brands are compared, every compared brand's product or name is legible in that first frame.
 2. Brand names appear in the first frame and the first spoken words.
 3. No stock-looking imagery.
 4. Layout differs from the previous post.
@@ -19,7 +19,7 @@ CHECKLIST = """1. A real recognizable product is in the first frame, filling at 
 6. Something changes every <=1.5 s.
 7. Text is legible on a phone (min 64 px on a 1080x1920 frame).
 8. Captions are spelled correctly.
-9. A clear payoff that lands on a concrete number (price per ml, a %, a count) and a question at the end.
+9. A clear payoff that lands on a concrete number (price per ml, a %, a count) and a question at the end, on a save-worthy end card (the products + the number) held at least 1.5 s.
 10. Would a beauty editor share this?
 11. The first 0-2 s state a concrete stake (a number + tension, e.g. "$21 pad. $37 liquid. One has 4x the acid.") that the ending resolves. A title-only or label-only open ("BRAND vs BRAND") fails."""
 
