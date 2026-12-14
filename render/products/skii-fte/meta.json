@@ -1,0 +1,19 @@
+{
+ "slug": "skii-fte",
+ "url": "https://www.dermstore.com/p/sk-ii-facial-treatment-essence-pitera-essence-2.5-fl.-oz./12901075/",
+ "retailer": "Dermstore",
+ "captured": "2026-12-14",
+ "title": "SK-II Facial Treatment Essence (2.5 oz)",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://static.thcdn.com/productimg/original/12901075-1915333935955589.jpg (2000x2000 studio photo, white, padded 120 px top + bottom)",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Dermstore, captured Dec 14 2026",
+ "price": "$99",
+ "size": "2.5 oz (75 ml)",
+ "price_source": "sk-ii.com Shopify product JSON 2.5 oz $99.00 regular (5.4 oz $190, 7.7 oz $245, 11 oz $325); Dermstore $99.00",
+ "price_checked": "2026-12-14",
+ "card": true,
+ "trim": [0.29, 0.0, 0.29, 0.0]
+}

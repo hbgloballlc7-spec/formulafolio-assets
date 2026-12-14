@@ -767,3 +767,14 @@ Separate `claude -p` reviewer run per render (directive 2026-12-03 §4). Checkli
 - fix: The 16 s frame shows unlabeled bars before the values appear at 18 s. Show '$3.17/ml' and '$0.33/ml' as soon as the bars appear, so they land with the narration '$3.17 vs 33 cents'.
 - fix: At 0.3 s The Ordinary card is small and its label is barely readable. Make it a little larger, or bring it closer, so both brands are clear in the first frame and together fill well over a third of it.
 - fix: The final card is dense, with 6 pills and a footnote. Trim it to the 9.6× line, the two per-ml prices, 'Worth it?' and 'A label lists what's in it, not how much.' so the ending lands cleanly.
+
+## 2026-12-14 06:14 CT · v3_skii_cosrx · layout A (prev layout C (v3_b5_label, 2026-12-19)) · **10/11 PASS**
+- File: `v3_skii_cosrx.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:0 8:1 9:1 10:1 11:1
+- #7: I estimated this from the contact sheet at 1/3 scale; my tool call to crop the image and measure it was denied. On the 14 s frame ('COSRX: WHOLE LABEL 12 LINES') each list row is about 80 px tall, so the ingredient text comes out at roughly 55–60 px. The inline tags '+ SK-II' and 'NOT SK-II' look the same size or smaller. That is under the 64 px minimum. The end-card disclaimer ('Brand-stated %. Ferments and processing can differ.') is right at the limit, about 64 px.
+- fix: On the 14 s frame, show only 1–6 at 64 px or larger (the two shared lines plus niacinamide in its own colour) and put '+6 more' in place of 7–12. Or split the list across two beats, so the text and the '+ SK-II' / 'NOT SK-II' tags reach at least 64 px.
+- fix: Make the end-card disclaimer at least 72 px so it clearly clears the minimum.
+- fix: At 10 s the caption says 'COSRX says 95%.' but the COSRX bar is only about 3/4 full and has no '95% COSRX SAYS' chip, so it looks lower than SK-II's >90% bar. Time the bar to finish filling and show its chip by the time that word is spoken.
+- fix: The 14 s caption shows just '2.' as a fragment. Change it to 'Niacinamide at No. 2' so it makes sense with the sound off.
+- fix: The COSRX product photo is smaller and set back compared with SK-II on the cover. Give both cards equal size and keep the pink COSRX label at a readable size, so neither product looks secondary.
+- fix: Consider replacing 'SAME LINE 1?' with 'SAME FIRST INGREDIENT?'. Editors and viewers say 'first ingredient', and 'line 1' reads like jargon.
+- fix: From 0.3 to 2 s the headline stays the same and only the cards zoom. Add a quick cut or price tick-up in that stretch so there is a visible change at least every 1.5 s.

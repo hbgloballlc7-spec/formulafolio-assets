@@ -213,6 +213,17 @@
     "products/skinceuticals-hydratingb5/packshot.png",
     "products/theordinary-ha2b5/packshot.png"
    ]
+  },
+  {
+   "short": "v3_skii_cosrx",
+   "date": "2026-12-20",
+   "status": "scheduled",
+   "layout": "A",
+   "variant": "A3",
+   "assets": [
+    "products/cosrx-galactomyces95/packshot.png",
+    "products/skii-fte/packshot.png"
+   ]
   }
  ]
 }
