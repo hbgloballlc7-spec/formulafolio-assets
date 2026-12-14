@@ -5,21 +5,21 @@ Shorts with stats this week: 7. Views = all platforms combined (Upload-Post post
 ## Top 3
 | Item | Title | Format | Views | Likes | Comments | Shares | Avg view | % viewed |
 |---|---|---|---|---|---|---|---|---|
-| v3-v3_lamer_nivea | La Mer $200 vs Nivea $10, Part 2: The Ingredient Proof | price_duel | 2056 (instagram 5, tiktok 2039, youtube 12) | 46 | 3 | 5 | 8.2s | n/a |
-| v3-v3_vitc_tier | SkinCeuticals $185 vs Drunk Elephant $79 vs e.l.f. $17: Same | tier_list | 373 (instagram 4, tiktok 361, youtube 8) | 3 | 1 | 1 | 7.6s | n/a |
-| v3-v3_zeropore_fineprint | Medicube Zero Pore Pads vs Paula's Choice 2% BHA: The Fine P | fine_print | 152 (instagram 12, tiktok 119, youtube 21) | 0 | 1 | 0 | 3.0s | n/a |
+| v3-v3_lamer_nivea | La Mer $200 vs Nivea $10, Part 2: The Ingredient Proof | price_duel | 2088 (instagram 5, tiktok 2070, youtube 13) | 46 | 5 | 5 | 8.2s | 33% |
+| v3-v3_vitc_tier | SkinCeuticals $185 vs Drunk Elephant $79 vs e.l.f. $17: Same | tier_list | 373 (instagram 4, tiktok 361, youtube 8) | 3 | 1 | 1 | 7.6s | 32% |
+| v3-v3_zeropore_fineprint | Medicube Zero Pore Pads vs Paula's Choice 2% BHA: The Fine P | fine_print | 164 (instagram 12, tiktok 125, youtube 27) | 0 | 1 | 0 | 3.2s | 13% |
 
 ## Bottom 3
 | Item | Title | Format | Views | Likes | Comments | Shares | Avg view | % viewed |
 |---|---|---|---|---|---|---|---|---|
-| v3-v3_hypoallergenic | CeraVe vs Clinique vs Vanicream: Is Any of Them 'Hypoallerge | fine_print | 108 (instagram 3, tiktok 103, youtube 2) | 1 | 1 | 0 | 2.7s | n/a |
-| v3-v3_lip_ladder | Laneige vs Summer Fridays vs Rhode: Same Lip Base, Priced Pe | tier_list | 122 (instagram 16, tiktok 106, youtube 0) | 0 | 1 | 0 | 1.8s | n/a |
-| v3-v3_bumbum_receipt | Sol de Janeiro $48 vs CeraVe $18: The Bum Bum Cream Receipt | receipt | 126 (instagram 2, tiktok 118, youtube 6) | 0 | 1 | 0 | 1.6s | n/a |
+| v3-v3_pdrn | Rejuran $52 vs Medicube $21: Where's the PDRN on the Label? | price_duel | 106 (instagram 0, tiktok 106, youtube 0) | 0 | 1 | 0 | 4.8s | 20% |
+| v3-v3_bumbum_receipt | Sol de Janeiro $48 vs CeraVe $18: The Bum Bum Cream Receipt | receipt | 126 (instagram 2, tiktok 118, youtube 6) | 0 | 1 | 0 | 1.6s | 7% |
+| v3-v3_lip_ladder | Laneige vs Summer Fridays vs Rhode: Same Lip Base, Priced Pe | tier_list | 132 (instagram 16, tiktok 112, youtube 4) | 1 | 1 | 0 | 1.9s | 8% |
 
 ## What won (average views per Short)
-- Format: price_duel 2056 (1), tier_list 248 (2), ingredient_xray 150 (1), fine_print 130 (2)
+- Format: price_duel 1097 (2), tier_list 252 (2), fine_print 164 (1), ingredient_xray 151 (1)
 - Hook type: not enough data yet
-- Length: 25-30 s 2056 (1), 20-25 s 172 (6)
+- Length: 25-30 s 2088 (1), 20-25 s 175 (6)
 - Opening clip: not enough data yet
 
 ## Changing next week
