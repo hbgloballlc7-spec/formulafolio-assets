@@ -1,4 +1,4 @@
-# Shorts scorecard - Sun Dec 13 2026 20:01 CST
+# Shorts scorecard - Sun Dec 13 2026 21:01 CST
 
 Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs swiped away" is not in the API: read it in YouTube Studio > Content > Shorts.
 
@@ -6,7 +6,7 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 |---|---|---|---|---|---|---|---|---|---|
 | Dec 13 | v3-v3_pdrn | youtube | 0 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 13 | v3-v3_pdrn | instagram | 0 | 0% | n/a | 0 | 0 | n/a | beat |
-| Dec 13 | v3-v3_pdrn | tiktok | 106 | n/a | 20% | 0 | 0 | 0 | below |
+| Dec 13 | v3-v3_pdrn | tiktok | 112 | n/a | 19% | 0 | 0 | 0 | below |
 | Dec 12 | v3-v3_lip_ladder | youtube | 4 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 12 | v3-v3_lip_ladder | instagram | 16 | 87% | 7% | 0 | 0 | n/a | below |
 | Dec 12 | v3-v3_lip_ladder | tiktok | 112 | n/a | 10% | 0 | 0 | 0 | below |
@@ -21,7 +21,7 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 | Dec 09 | v3-v3_bumbum_receipt | tiktok | 118 | n/a | 12% | 0 | 0 | 0 | below |
 | Dec 08 | v3-v3_lamer_nivea | youtube | 13 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 08 | v3-v3_lamer_nivea | instagram | 5 | 50% | 34% | 0 | 0 | n/a | below |
-| Dec 08 | v3-v3_lamer_nivea | tiktok | 2070 | n/a | 31% | 5 | 12 | 5 | below |
+| Dec 08 | v3-v3_lamer_nivea | tiktok | 2072 | n/a | 31% | 5 | 12 | 5 | below |
 | Dec 07 | v3-v3_vitc_tier | youtube | 8 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 07 | v3-v3_vitc_tier | tiktok | 361 | n/a | 56% | 1 | 1 | 1 | below |
 | Dec 07 | v3-v3_vitc_tier | instagram | 4 | 100% | 7% | 0 | 0 | n/a | below |
