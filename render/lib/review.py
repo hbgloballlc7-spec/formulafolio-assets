@@ -1,9 +1,9 @@
 """V3 creative review gate (directive 2026-12-03 §4): a separate `claude -p` run with no memory of making the
-Short scores the contact sheet (0.3 s, 1 s, then every 2 s) + the script against the 11-point checklist.
-Pass = 10/11 or better with #6, #10 and #11 all met (strategist review 2026-12-07 §2); anything else is blocked. Scores are appended to status/reviews.md.
+Short scores the contact sheet (0.3 s, 1 s, then every 2 s) + the script against the 12-point checklist.
+Pass = 11/12 or better with #6, #7, #10, #11 and #12 all met (strategist review 2026-12-14 §2); anything else is blocked. Scores are appended to status/reviews.md.
 
   python review.py --key K --video V --spec S --sheet contact.jpg --prev-layout B [--ledger-ok yes|no: detail]
-exit 0 = pass (>= 10/11 + #6/#10/#11), 1 = blocked, 2 = reviewer error."""
+exit 0 = pass (>= 11/12 + #6/#7/#10/#11/#12), 1 = blocked, 2 = reviewer error."""
 import argparse, datetime, json, os, re, subprocess, sys
 
 KIT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
@@ -17,11 +17,12 @@ CHECKLIST = """1. A real recognizable product is in the first frame, filling at 
 4. Layout differs from the previous post.
 5. No asset reused within 14 days.
 6. Something changes every <=1.5 s.
-7. Text is legible on a phone (min 64 px on a 1080x1920 frame).
+7. Text is legible on a phone: every text element except the small legal footer (credit + disclaimer) is at least 64 px tall on a 1080x1920 frame. This is mandatory; when a list row, label or caption looks smaller than 64 px, score 0.
 8. Captions are spelled correctly.
 9. A clear payoff that lands on a concrete number (price per ml, a %, a count) and a question at the end, on a save-worthy end card (the products + the number) held at least 1.5 s.
 10. Would a beauty editor share this?
-11. The first 0-2 s state a concrete stake (a number + tension, e.g. "$21 pad. $37 liquid. One has 4x the acid.") that the ending resolves. A title-only or label-only open ("BRAND vs BRAND") fails."""
+11. The first 0-2 s state a concrete stake (a number + tension, e.g. "$21 pad. $37 liquid. One has 4x the acid.") that the ending resolves. A title-only or label-only open ("BRAND vs BRAND") fails.
+12. Mid-video turn: in a frame between 8 s and 16 s, one beat reverses or sharpens the stake (a shock multiple, a missing ingredient, a crossed-out claim) in type at least 96 px tall. A list building up row by row does not count."""
 
 PROMPT = """You are an independent creative reviewer for The Formula Folio, a luxury-editorial skincare Shorts channel.
 You did not make this video. Be strict: the owner rejected earlier Shorts as generic and stock-looking, and he wants
@@ -43,10 +44,10 @@ Checklist:
 {checklist}
 
 Reply with ONLY one JSON object, no prose before or after:
-{{"scores": {{"1": 0|1, ..., "11": 0|1}}, "total": N, "notes": {{"<item>": "<why, for every 0>"}},
- "fixes": ["<concrete change that would raise the score>", ...], "verdict": "pass" if total >= 10 and items 6, 10 and 11 are all 1, else "block"}}"""
+{{"scores": {{"1": 0|1, ..., "12": 0|1}}, "total": N, "notes": {{"<item>": "<why, for every 0>"}},
+ "fixes": ["<concrete change that would raise the score>", ...], "verdict": "pass" if total >= 11 and items 6, 7, 10, 11 and 12 are all 1, else "block"}}"""
 
-NAMES = {'A': 'VS Duel', 'B': 'Receipt', 'C': 'Ingredient X-ray', 'D': 'Fine-print zoom', 'E': 'Tier list', 'F': 'Price Guess'}
+NAMES = {'A': 'VS Duel', 'B': 'Receipt', 'C': 'Ingredient X-ray', 'D': 'Fine-print zoom', 'E': 'Tier list', 'F': 'Price Guess', 'G': 'Front vs Back'}
 
 
 def run(key, video, spec, sheet, prev, ledger, extra=None, timeout=900):
@@ -59,13 +60,14 @@ def run(key, video, spec, sheet, prev, ledger, extra=None, timeout=900):
     m = re.search(r'\{.*\}', r.stdout, re.S)
     if not m: raise RuntimeError(f"reviewer gave no JSON: {r.stdout[-400:]} {r.stderr[-400:]}")
     res = json.loads(m.group(0))
-    res['scores'] = {k: int(v) for k, v in res['scores'].items() if str(k).isdigit() and 1 <= int(k) <= 11}
-    if len(res['scores']) != 11: raise RuntimeError(f"reviewer scored {len(res['scores'])} items, want 11")
+    res['scores'] = {k: int(v) for k, v in res['scores'].items() if str(k).isdigit() and 1 <= int(k) <= 12}
+    if len(res['scores']) != 12: raise RuntimeError(f"reviewer scored {len(res['scores'])} items, want 12")
     res['total'] = sum(res['scores'].values())
     # go directive (2026-12-03-v3-go.md) + strategist review 2026-12-07 §2: 10/11 AND #6 (motion), #10 (editor would
     # share) and #11 (0-2 s stake the ending resolves) must all pass
-    res['max'] = 11
-    res['verdict'] = 'pass' if res['total'] >= 10 and all(res['scores'].get(k) == 1 for k in ('6', '10', '11')) else 'block'
+    # strategist review 2026-12-14 §2: 11/12 AND #6, #7 (64 px), #10, #11, #12 (mid-video turn) must all pass
+    res['max'] = 12
+    res['verdict'] = 'pass' if res['total'] >= 11 and all(res['scores'].get(k) == 1 for k in ('6', '7', '10', '11', '12')) else 'block'
     return res
 
 
@@ -75,7 +77,7 @@ def log(key, video, spec, res, prev):
         open(REVIEWS, 'w').write("# V3 creative reviews\n\nSeparate `claude -p` reviewer run per render (directive 2026-12-03 §4). "
                                  "Checklist items 1-11 (since Dec 8 2026; 1-10 before), 1 point each; pass = 10/11 + #6/#10/#11.\n")
     sc = ' '.join(f"{k}:{v}" for k, v in sorted(res['scores'].items(), key=lambda kv: int(kv[0])))
-    lines = [f"\n## {now} · {key} · layout {spec['layout']} (prev {prev}) · **{res['total']}/11 {res['verdict'].upper()}**",
+    lines = [f"\n## {now} · {key} · layout {spec['layout']} (prev {prev}) · **{res['total']}/{res.get('max', 12)} {res['verdict'].upper()}**",
              f"- File: `{os.path.basename(video)}` · scores {sc}"]
     for k, v in (res.get('notes') or {}).items(): lines.append(f"- #{k}: {v}")
     for f in res.get('fixes') or []: lines.append(f"- fix: {f}")

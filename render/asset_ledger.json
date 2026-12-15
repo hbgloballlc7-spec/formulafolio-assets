@@ -118,20 +118,6 @@
    ]
   },
   {
-   "short": "v3_holiday_set",
-   "date": "2026-12-15",
-   "status": "scheduled",
-   "layout": "C",
-   "variant": "C3",
-   "assets": [
-    "products/summerfridays-clouddew/packshot.png",
-    "products/summerfridays-dewyskinset/packshot.png",
-    "products/summerfridays-gentlereset/packshot.png",
-    "products/summerfridays-pinkdewcleanser/packshot.png",
-    "products/summerfridays-shadedrops50/packshot.png"
-   ]
-  },
-  {
    "short": "v3_azelaic_guess",
    "date": "2026-12-16",
    "status": "scheduled",
@@ -182,17 +168,6 @@
    ]
   },
   {
-   "short": "v3_lamer_aquaphor",
-   "date": "2026-12-14",
-   "status": "scheduled",
-   "layout": "B",
-   "variant": "B4",
-   "assets": [
-    "products/aquaphor-healingointment-jar/packshot.png",
-    "products/lamer-cremedelamer-2oz/packshot.png"
-   ]
-  },
-  {
    "short": "v3_marula_receipt",
    "date": "2026-12-18",
    "status": "scheduled",
@@ -223,6 +198,31 @@
    "assets": [
     "products/cosrx-galactomyces95/packshot.png",
     "products/skii-fte/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_holiday_set",
+   "date": "2026-12-21",
+   "status": "scheduled",
+   "layout": "C",
+   "variant": "C3",
+   "assets": [
+    "products/summerfridays-clouddew/packshot.png",
+    "products/summerfridays-dewyskinset/packshot.png",
+    "products/summerfridays-gentlereset/packshot.png",
+    "products/summerfridays-pinkdewcleanser/packshot.png",
+    "products/summerfridays-shadedrops50/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_lamer_aquaphor",
+   "date": "2026-12-15",
+   "status": "scheduled",
+   "layout": "B",
+   "variant": "B4",
+   "assets": [
+    "products/aquaphor-healingointment-jar/packshot.png",
+    "products/lamer-cremedelamer-2oz/packshot.png"
    ]
   }
  ]
