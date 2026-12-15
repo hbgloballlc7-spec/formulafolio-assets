@@ -1,0 +1,148 @@
+{
+ "layout": "A",
+ "variant": "A3",
+ "title": "SK-II $99 vs COSRX $24: Same Line 1?",
+ "sents": [
+  "S-K-two, ninety-nine. Cos-R-X, twenty-four.",
+  "Line one on both labels: galactomyces ferment filtrate.",
+  "S-K-two says more than ninety percent.",
+  "Cos-R-X says ninety-five.",
+  "Cos-R-X adds niacinamide at number two.",
+  "Per ounce: thirty-nine sixty, versus seven ten.",
+  "Five point six times. Worth it?"
+ ],
+ "caps": [
+  "SK-II, $99. COSRX, $24.",
+  "Line 1 on both labels: galactomyces ferment filtrate.",
+  "SK-II says more than 90%.",
+  "COSRX says 95%.",
+  "COSRX adds niacinamide at No. 2.",
+  "Per oz: $39.60 vs $7.10.",
+  "5.6x. Worth it?"
+ ],
+ "speed": 1.15,
+ "max_voice": 20.0,
+ "tail": 1.6,
+ "post_gain": 1.5,
+ "no_q_caption": true,
+ "credit": "Images: Dermstore · COSRX, captured Dec 14 2026",
+ "stake": [
+  "$99 vs $24",
+  "SAME LINE 1?"
+ ],
+ "cold_close": "LINE 1?",
+ "a": {
+  "slug": "skii-fte",
+  "brand": "SK-II",
+  "price": "$99",
+  "size": "2.5 oz",
+  "per": 39.6,
+  "per_txt": "$39.60/oz",
+  "pct": 90,
+  "pct_txt": ">90%",
+  "pct_word": "90|^ninety",
+  "says": "SK-II SAYS"
+ },
+ "b": {
+  "slug": "cosrx-galactomyces95",
+  "brand": "COSRX",
+  "price": "$24",
+  "size": "3.38 oz",
+  "per": 7.1,
+  "per_txt": "$7.10/oz",
+  "pct": 95,
+  "pct_txt": "95%",
+  "pct_word": "^\\$?95|^ninety",
+  "says": "COSRX SAYS"
+ },
+ "line1": [
+  "GALACTOMYCES",
+  "FERMENT FILTRATE"
+ ],
+ "alias": "SK-II's name for it: PITERA",
+ "b_rows": [
+  {
+   "name": "GALACTOMYCES|FERMENT FILTRATE",
+   "hl": "teal"
+  },
+  {
+   "name": "NIACINAMIDE",
+   "hl": "amber",
+   "word": "^nia"
+  },
+  {
+   "name": "PANTHENOL"
+  },
+  {
+   "name": "GLYCERIN"
+  },
+  {
+   "name": "1,2-HEXANEDIOL"
+  },
+  {
+   "name": "BUTYLENE GLYCOL",
+   "hl": "teal"
+  },
+  {
+   "name": "BETAINE"
+  },
+  {
+   "name": "SODIUM HYALURONATE"
+  },
+  {
+   "name": "ALLANTOIN"
+  },
+  {
+   "name": "XANTHAN GUM"
+  },
+  {
+   "name": "ETHYL HEXANEDIOL"
+  },
+  {
+   "name": "ADENOSINE"
+  }
+ ],
+ "both_tag": "+ SK-II",
+ "extra_tag": "NOT SK-II",
+ "s_line": 1,
+ "s_ga": 2,
+ "s_gb": 3,
+ "s_extra": 4,
+ "s_per": 5,
+ "q_s": 6,
+ "price_a_word": "99|ninety",
+ "b_word": "^(?!\\$?99|ninety|dollars)\\w",
+ "price_b_word": "24|^twenty",
+ "line1_word": "^gal|^lact",
+ "per_a_word": "^\\$?39|^thirty",
+ "per_b_word": "^\\$?7|^seven",
+ "line_title": "LINE 1 ON BOTH LABELS",
+ "gauge_title": "WHAT EACH BRAND SAYS",
+ "gauge_sub": "LINE 1, AS A % OF THE BOTTLE",
+ "extra_title": "COSRX: WHOLE LABEL",
+ "per_title": "PER OUNCE",
+ "ratio": "5.6× PER OZ",
+ "question": "5.6× the price.|Worth it?",
+ "end_title": "LINE 1 ON BOTH LABELS",
+ "says_title": "WHAT EACH BRAND SAYS",
+ "caveat": [
+  "Brand-stated %. Ferments",
+  "and processing can differ."
+ ],
+ "keep": [
+  "SK-II",
+  "COSRX",
+  "galactomyces",
+  "niacinamide",
+  "PITERA"
+ ],
+ "review_notes": "SK-II photo is Dermstore's studio photo of the 2.5 oz bottle; COSRX's is the brand's own studio photo; both shown whole as photo cards. Both full ingredient lists are from each brand's own US product page today (SK-II 7 lines, COSRX 12). The percentages (>90% PITERA, 95% galactomyces ferment filtrate) are each brand's own stated figure, labelled 'SAYS' on screen; PITERA is SK-II's name for its galactomyces ferment filtrate (the INCI on its list). Per-oz math uses each page's stated size (2.5 oz, 3.38 fl oz). The last 0.5 s returns to the frame-0 composition on purpose (loop rule, directive 2026-12-11 §4). Small footer lines are legal credits.",
+ "format": "price_duel",
+ "researched": "2026-12-14",
+ "fact": "$39.60/oz vs $7.10/oz · galactomyces ferment filtrate is line 1 on both labels",
+ "caption": "SK-II Facial Treatment Essence, 2.5 oz: $99 (sk-ii.com and Dermstore, regular price, Dec 14 2026). COSRX Galactomyces 95 Tone Balancing Essence, 3.38 fl oz (100 ml): $24 (cosrx.com). That's $39.60 per oz vs $7.10, about 5.6x.\nLine 1 on both brands' own ingredient lists is galactomyces ferment filtrate (SK-II calls its version PITERA). SK-II says its essence has more than 90% PITERA; COSRX says 95% galactomyces ferment filtrate. SK-II's whole list is 7 lines: galactomyces ferment filtrate, butylene glycol, pentylene glycol, water, sodium benzoate, methylparaben, sorbic acid. COSRX's is 12, with niacinamide at No. 2; butylene glycol is on both.\nFair note: the percentages are what each brand states, not our test. Ferment strains and processing can differ, and an ingredient list says nothing about how a product works for you. The biggest SK-II bottle (11 oz, $325) is $29.55 per oz, still about 4.2x. This compares labels and prices only. Worth 5.6x to you?\n\nSources:\n- SK-II Facial Treatment Essence, price (2.5 oz $99; 5.4 oz $190, 7.7 oz $245, 11 oz $325) + full ingredients + \"more than 90% PITERA\": https://www.sk-ii.com/products/facial-treatment-essence\n- Same 2.5 oz at $99.00: https://www.dermstore.com/p/sk-ii-facial-treatment-essence-pitera-essence-2.5-fl.-oz./12901075/\n- COSRX Galactomyces 95, price ($24, 3.38 fl oz / 100 ml) + full ingredients + \"95% Galactomyces Ferment Filtrate\": https://www.cosrx.com/products/galactomyces-95-tone-balancing-essence\n#skincare #skii #cosrx",
+ "yt_title": "SK-II $99 vs COSRX $24: Same Line 1?",
+ "yt_desc": "SK-II Facial Treatment Essence vs COSRX Galactomyces 95: ingredients and price per ounce.\n\nSK-II Facial Treatment Essence, 2.5 oz: $99 (sk-ii.com and Dermstore, regular price, Dec 14 2026). COSRX Galactomyces 95 Tone Balancing Essence, 3.38 fl oz (100 ml): $24 (cosrx.com). That's $39.60 per oz vs $7.10, about 5.6x.\nLine 1 on both brands' own ingredient lists is galactomyces ferment filtrate (SK-II calls its version PITERA). SK-II says its essence has more than 90% PITERA; COSRX says 95% galactomyces ferment filtrate. SK-II's whole list is 7 lines: galactomyces ferment filtrate, butylene glycol, pentylene glycol, water, sodium benzoate, methylparaben, sorbic acid. COSRX's is 12, with niacinamide at No. 2; butylene glycol is on both.\nFair note: the percentages are what each brand states, not our test. Ferment strains and processing can differ, and an ingredient list says nothing about how a product works for you. The biggest SK-II bottle (11 oz, $325) is $29.55 per oz, still about 4.2x. This compares labels and prices only. Worth 5.6x to you?\n\nSources:\n- SK-II Facial Treatment Essence, price (2.5 oz $99; 5.4 oz $190, 7.7 oz $245, 11 oz $325) + full ingredients + \"more than 90% PITERA\": https://www.sk-ii.com/products/facial-treatment-essence\n- Same 2.5 oz at $99.00: https://www.dermstore.com/p/sk-ii-facial-treatment-essence-pitera-essence-2.5-fl.-oz./12901075/\n- COSRX Galactomyces 95, price ($24, 3.38 fl oz / 100 ml) + full ingredients + \"95% Galactomyces Ferment Filtrate\": https://www.cosrx.com/products/galactomyces-95-tone-balancing-essence\n\nOne decode a week, free: The Weekly Edit -> https://theformulafolio.beehiiv.com\n#skincare #skii #cosrx",
+ "ig_caption": "SK-II Facial Treatment Essence vs COSRX Galactomyces 95: ingredients and price per ounce.\nSend this to whoever swears by their SK-II.\n\nSK-II Facial Treatment Essence, 2.5 oz: $99 (sk-ii.com and Dermstore, regular price, Dec 14 2026). COSRX Galactomyces 95 Tone Balancing Essence, 3.38 fl oz (100 ml): $24 (cosrx.com). That's $39.60 per oz vs $7.10, about 5.6x.\nLine 1 on both brands' own ingredient lists is galactomyces ferment filtrate (SK-II calls its version PITERA). SK-II says its essence has more than 90% PITERA; COSRX says 95% galactomyces ferment filtrate. SK-II's whole list is 7 lines: galactomyces ferment filtrate, butylene glycol, pentylene glycol, water, sodium benzoate, methylparaben, sorbic acid. COSRX's is 12, with niacinamide at No. 2; butylene glycol is on both.\nFair note: the percentages are what each brand states, not our test. Ferment strains and processing can differ, and an ingredient list says nothing about how a product works for you. The biggest SK-II bottle (11 oz, $325) is $29.55 per oz, still about 4.2x. This compares labels and prices only. Worth 5.6x to you?\n\nSources:\n- SK-II Facial Treatment Essence, price (2.5 oz $99; 5.4 oz $190, 7.7 oz $245, 11 oz $325) + full ingredients + \"more than 90% PITERA\": https://www.sk-ii.com/products/facial-treatment-essence\n- Same 2.5 oz at $99.00: https://www.dermstore.com/p/sk-ii-facial-treatment-essence-pitera-essence-2.5-fl.-oz./12901075/\n- COSRX Galactomyces 95, price ($24, 3.38 fl oz / 100 ml) + full ingredients + \"95% Galactomyces Ferment Filtrate\": https://www.cosrx.com/products/galactomyces-95-tone-balancing-essence\n#skincare #skii #cosrx #kbeauty",
+ "tt_caption": "SK-II vs COSRX galactomyces essence ingredients. Is SK-II worth it?\n\nSK-II Facial Treatment Essence, 2.5 oz: $99 (sk-ii.com and Dermstore, regular price, Dec 14 2026). COSRX Galactomyces 95 Tone Balancing Essence, 3.38 fl oz (100 ml): $24 (cosrx.com). That's $39.60 per oz vs $7.10, about 5.6x.\nLine 1 on both brands' own ingredient lists is galactomyces ferment filtrate (SK-II calls its version PITERA). SK-II says its essence has more than 90% PITERA; COSRX says 95% galactomyces ferment filtrate. SK-II's whole list is 7 lines: galactomyces ferment filtrate, butylene glycol, pentylene glycol, water, sodium benzoate, methylparaben, sorbic acid. COSRX's is 12, with niacinamide at No. 2; butylene glycol is on both.\nFair note: the percentages are what each brand states, not our test. Ferment strains and processing can differ, and an ingredient list says nothing about how a product works for you. The biggest SK-II bottle (11 oz, $325) is $29.55 per oz, still about 4.2x. This compares labels and prices only. Worth 5.6x to you?\n\nSources:\n- SK-II Facial Treatment Essence, price (2.5 oz $99; 5.4 oz $190, 7.7 oz $245, 11 oz $325) + full ingredients + \"more than 90% PITERA\": https://www.sk-ii.com/products/facial-treatment-essence\n- Same 2.5 oz at $99.00: https://www.dermstore.com/p/sk-ii-facial-treatment-essence-pitera-essence-2.5-fl.-oz./12901075/\n- COSRX Galactomyces 95, price ($24, 3.38 fl oz / 100 ml) + full ingredients + \"95% Galactomyces Ferment Filtrate\": https://www.cosrx.com/products/galactomyces-95-tone-balancing-essence\n#skincare #skintok #skii #cosrx"
+}

@@ -1,0 +1,194 @@
+{
+ "layout": "E",
+ "variant": "E3",
+ "format": "shade ladder",
+ "researched": "2026-12-11",
+ "title": "Beauty of Joseon vs Supergoop: Who Has More Shades?",
+ "sents": [
+  "Beauty of Joseon, twenty dollars. Supergoop, forty. Who has more shades?",
+  "Both labels: zinc oxide and titanium dioxide.",
+  "Supergoop: three tints, plus untinted.",
+  "Beauty of Joseon: fifteen shades, fifteen C to fifty-nine N.",
+  "Per milliliter, fifty cents versus eighty-nine.",
+  "Is your shade on either list?"
+ ],
+ "caps": [
+  "Beauty of Joseon, $20. Supergoop, $40. Who has more shades?",
+  "Both labels: zinc oxide and titanium dioxide.",
+  "Supergoop: 3 tints, plus untinted.",
+  "Beauty of Joseon: 15 shades, 15C to 59N.",
+  "Per ml, 50 cents versus 89.",
+  "Is your shade on either list?"
+ ],
+ "keep": [
+  "Beauty of Joseon,",
+  "zinc oxide",
+  "titanium dioxide.",
+  "15C to 59N."
+ ],
+ "speed": 1.12,
+ "no_q_caption": true,
+ "prods": [
+  {
+   "key": "A",
+   "name": "BEAUTY OF JOSEON",
+   "hero": "boj-tintedmineral-35n",
+   "price": "$20",
+   "price_word": "^\\$?20|^twenty",
+   "v_ml": 0.5,
+   "ml_txt": "$0.50",
+   "col": "TEAL",
+   "count_label": "15 SHADES",
+   "size_txt": "$20 / 40 ML",
+   "deep": "59N",
+   "shades": [
+    {
+     "slug": "boj-tintedmineral-15c",
+     "code": "15C"
+    },
+    {
+     "slug": "boj-tintedmineral-17n",
+     "code": "17N"
+    },
+    {
+     "slug": "boj-tintedmineral-21w",
+     "code": "21W"
+    },
+    {
+     "slug": "boj-tintedmineral-23n",
+     "code": "23N"
+    },
+    {
+     "slug": "boj-tintedmineral-25w",
+     "code": "25W"
+    },
+    {
+     "slug": "boj-tintedmineral-29n",
+     "code": "29N"
+    },
+    {
+     "slug": "boj-tintedmineral-33n",
+     "code": "33N"
+    },
+    {
+     "slug": "boj-tintedmineral-35n",
+     "code": "35N"
+    },
+    {
+     "slug": "boj-tintedmineral-39w",
+     "code": "39W"
+    },
+    {
+     "slug": "boj-tintedmineral-43w",
+     "code": "43W"
+    },
+    {
+     "slug": "boj-tintedmineral-45n",
+     "code": "45N"
+    },
+    {
+     "slug": "boj-tintedmineral-47n",
+     "code": "47N"
+    },
+    {
+     "slug": "boj-tintedmineral-51n",
+     "code": "51N"
+    },
+    {
+     "slug": "boj-tintedmineral-54n",
+     "code": "54N"
+    },
+    {
+     "slug": "boj-tintedmineral-59n",
+     "code": "59N"
+    }
+   ],
+   "label_lines": [
+    "BEAUTY OF",
+    "JOSEON"
+   ]
+  },
+  {
+   "key": "B",
+   "name": "SUPERGOOP!",
+   "name_word": "^super",
+   "hero": "supergoop-mattescreen-sunset",
+   "price": "$40",
+   "price_word": "^\\$?40|^forty",
+   "v_ml": 0.8889,
+   "ml_txt": "$0.89",
+   "col": "OX",
+   "count_label": "3 TINTS",
+   "size_txt": "$40 / 45 ML",
+   "deep": "SUNSET",
+   "shades": [
+    {
+     "slug": "supergoop-mattescreen-sunrise",
+     "code": "SUNRISE"
+    },
+    {
+     "slug": "supergoop-mattescreen-goldenhour",
+     "code": "GOLDEN HOUR"
+    },
+    {
+     "slug": "supergoop-mattescreen-sunset",
+     "code": "SUNSET"
+    },
+    {
+     "slug": "supergoop-mattescreen-untinted",
+     "code": "+ UNTINTED"
+    }
+   ],
+   "label_lines": [
+    "SUPERGOOP!"
+   ]
+  }
+ ],
+ "stake": [
+  "$20 vs $40.",
+  "WHO HAS MORE SHADES?"
+ ],
+ "shades_word": "^shade",
+ "same": {
+  "s": 1,
+  "title": "SAME MINERALS",
+  "words": [
+   "^zinc",
+   "^titan"
+  ],
+  "pills": [
+   "ZINC OXIDE",
+   "TITANIUM DIOXIDE"
+  ],
+  "verdict": "ON BOTH LABELS"
+ },
+ "rangeB": {
+  "s": 2,
+  "title": "SUPERGOOP! RANGE",
+  "count": 3
+ },
+ "rangeA": {
+  "s": 3,
+  "title": "BEAUTY OF JOSEON RANGE",
+  "stamp": "15 SHADES"
+ },
+ "perml": {
+  "s": 4,
+  "word": "^eighty|^\\$?0?\\.?89|^89",
+  "mult": "1.8x",
+  "sub": "BOTH TINTED MINERAL SPF"
+ },
+ "deep": {
+  "title": "DEEPEST ON EACH LIST"
+ },
+ "q_s": 5,
+ "question": "IS YOUR SHADE | ON EITHER LIST?",
+ "credit": "Images + prices: beautyofjoseon.com, supergoop.com. Dec 11 2026",
+ "fact": "Tinted mineral SPF shade ranges: Beauty of Joseon Tinted Mineral Dayscreen SPF 30, 15 shades (15C to 59N), $20 / 40 ml ($0.50/ml) vs Supergoop! Mineral Mattescreen SPF 40, 3 tints + untinted, $40 / 45 ml ($0.89/ml) = 1.8x per ml; both list zinc oxide + titanium dioxide",
+ "caption": "Two tinted mineral sunscreens, two shade ranges.\nBeauty of Joseon Tinted Mineral Dayscreen SPF 30: 15 shades, 15C to 59N, $20 for 40 ml ($0.50 per ml).\nSupergoop! Mineral Mattescreen SPF 40: 3 tints (Sunrise, Golden Hour, Sunset) plus Untinted, $40 for 1.5 fl oz / 45 ml ($0.89 per ml). That's 1.8x per ml.\nSame minerals on both labels: zinc oxide and titanium dioxide (Supergoop lists 17.42% zinc oxide and 1.33% titanium dioxide as actives; Beauty of Joseon's ingredient list puts zinc oxide second and titanium dioxide fifth).\nShade names and counts are from each brand's own product page. A tint only works if it matches you, so check the shade finder before you buy. Regular prices, checked Dec 11 2026.\nIs your shade on either list?\n\nSources:\n- Beauty of Joseon: https://beautyofjoseon.com/products/tinted-mineral-dayscreen-spf-30-us\n- Supergoop!: https://supergoop.com/products/smooth-and-poreless-mattescreen\n#skincare #sunscreen #mineralsunscreen #beautyofjoseon #supergoop",
+ "review_notes": "Every image is the brand's own studio photo from its own US product page (beautyofjoseon.com per-shade photos, one per shade, cropped to the tube so the brand's award/seal badges are out of frame; supergoop.com per-tint photos with the brand's own swatch), shown whole as photo cards so styles match within each brand. Prices checked Dec 11 2026 on each brand's own product JSON: Beauty of Joseon Tinted Mineral Dayscreen SPF 30 (US), $20.00 for every one of its 15 shades (15C, 17N, 21W, 23N, 25W, 29N, 33N, 35N, 39W, 43W, 45N, 47N, 51N, 54N, 59N), 40 mL / 1.35 fl oz; Supergoop! Mineral Mattescreen SPF 40, options Sunrise, Golden Hour, Sunset, Untinted, $40.00 for 1.5 fl oz (the tube says 45 mL). Same check on both labels: Supergoop actives = Titanium Dioxide 1.33%, Zinc Oxide 17.42%; Beauty of Joseon full list = Water, Zinc Oxide, Dimethicone, Methyl Trimethicone, Titanium Dioxide, ... (every shade). No efficacy, white-cast or skin-tone-match claims are made: only the counts, codes and prices the brands publish. $20/40 = $0.50/ml; $40/45 = $0.889/ml; ratio 1.78 -> 1.8x. 'Deepest on each list' = the last shade in each brand's own shade order (59N; Sunset). New variant E3 'shade ladder' (this week's demographic slot from directive 2026-12-07 §3): the shade-count scoreboard is the receipt-spine ticker. Footer lines are legal credits. The verdict stamp reads 'ON BOTH LABELS' (both lists name zinc oxide and titanium dioxide; levels are not compared because only Supergoop publishes percentages).",
+ "yt_title": "Beauty of Joseon $20 vs Supergoop $40: Shades?",
+ "yt_desc": "Beauty of Joseon Tinted Mineral Dayscreen SPF 30 vs Supergoop! Mineral Mattescreen SPF 40: shade range and price per ml.\n\nTwo tinted mineral sunscreens, two shade ranges.\nBeauty of Joseon Tinted Mineral Dayscreen SPF 30: 15 shades, 15C to 59N, $20 for 40 ml ($0.50 per ml).\nSupergoop! Mineral Mattescreen SPF 40: 3 tints (Sunrise, Golden Hour, Sunset) plus Untinted, $40 for 1.5 fl oz / 45 ml ($0.89 per ml). That's 1.8x per ml.\nSame minerals on both labels: zinc oxide and titanium dioxide (Supergoop lists 17.42% zinc oxide and 1.33% titanium dioxide as actives; Beauty of Joseon's ingredient list puts zinc oxide second and titanium dioxide fifth).\nShade names and counts are from each brand's own product page. A tint only works if it matches you, so check the shade finder before you buy. Regular prices, checked Dec 11 2026.\nIs your shade on either list?\n\nSources:\n- Beauty of Joseon: https://beautyofjoseon.com/products/tinted-mineral-dayscreen-spf-30-us\n- Supergoop!: https://supergoop.com/products/smooth-and-poreless-mattescreen\n\n#sunscreen #beautyofjoseon #supergoop",
+ "ig_caption": "Beauty of Joseon Tinted Mineral Dayscreen SPF 30 vs Supergoop! Mineral Mattescreen SPF 40: shade range and price per ml.\nSend this to whoever can never find their sunscreen shade.\n\nTwo tinted mineral sunscreens, two shade ranges.\nBeauty of Joseon Tinted Mineral Dayscreen SPF 30: 15 shades, 15C to 59N, $20 for 40 ml ($0.50 per ml).\nSupergoop! Mineral Mattescreen SPF 40: 3 tints (Sunrise, Golden Hour, Sunset) plus Untinted, $40 for 1.5 fl oz / 45 ml ($0.89 per ml). That's 1.8x per ml.\nSame minerals on both labels: zinc oxide and titanium dioxide (Supergoop lists 17.42% zinc oxide and 1.33% titanium dioxide as actives; Beauty of Joseon's ingredient list puts zinc oxide second and titanium dioxide fifth).\nShade names and counts are from each brand's own product page. A tint only works if it matches you, so check the shade finder before you buy. Regular prices, checked Dec 11 2026.\nIs your shade on either list?\n\nSources:\n- Beauty of Joseon: https://beautyofjoseon.com/products/tinted-mineral-dayscreen-spf-30-us\n- Supergoop!: https://supergoop.com/products/smooth-and-poreless-mattescreen\n\n#skincare #sunscreen #mineralsunscreen #beautyofjoseon #supergoop",
+ "tt_caption": "Beauty of Joseon tinted mineral sunscreen vs Supergoop Mattescreen shades. Tinted sunscreen for dark skin?\n\nTwo tinted mineral sunscreens, two shade ranges.\nBeauty of Joseon Tinted Mineral Dayscreen SPF 30: 15 shades, 15C to 59N, $20 for 40 ml ($0.50 per ml).\nSupergoop! Mineral Mattescreen SPF 40: 3 tints (Sunrise, Golden Hour, Sunset) plus Untinted, $40 for 1.5 fl oz / 45 ml ($0.89 per ml). That's 1.8x per ml.\nSame minerals on both labels: zinc oxide and titanium dioxide (Supergoop lists 17.42% zinc oxide and 1.33% titanium dioxide as actives; Beauty of Joseon's ingredient list puts zinc oxide second and titanium dioxide fifth).\nShade names and counts are from each brand's own product page. A tint only works if it matches you, so check the shade finder before you buy. Regular prices, checked Dec 11 2026.\nIs your shade on either list?\n\nSources:\n- Beauty of Joseon: https://beautyofjoseon.com/products/tinted-mineral-dayscreen-spf-30-us\n- Supergoop!: https://supergoop.com/products/smooth-and-poreless-mattescreen\n\n#skincare #skintok #beautyofjoseon #supergoop"
+}

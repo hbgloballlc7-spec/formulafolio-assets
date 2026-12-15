@@ -1,0 +1,136 @@
+{
+ "layout": "C",
+ "variant": "C4",
+ "title": "SkinCeuticals $95 vs The Ordinary $9.90: The 4-Line Label",
+ "sents": [
+  "SkinCeuticals, ninety-five. The Ordinary, nine ninety.",
+  "SkinCeuticals' whole label: four ingredients.",
+  "Water, phenoxyethanol, sodium hyaluronate.",
+  "All three are on The Ordinary's list.",
+  "B5 is there too, in another form.",
+  "The Ordinary lists twenty-three.",
+  "Per milliliter: three seventeen versus thirty-three cents.",
+  "Nine point six times. Worth it?"
+ ],
+ "caps": [
+  "SkinCeuticals, $95. The Ordinary, $9.90.",
+  "SkinCeuticals' whole label: 4 ingredients.",
+  "Water, phenoxyethanol, sodium hyaluronate.",
+  "All 3 are on The Ordinary's list.",
+  "B5 is there too, in another form.",
+  "The Ordinary lists 23.",
+  "Per ml: $3.17 vs 33 cents.",
+  "9.6x. Worth it?"
+ ],
+ "speed": 1.15,
+ "max_voice": 20.0,
+ "tail": 1.6,
+ "post_gain": 1.5,
+ "no_q_caption": true,
+ "credit": "Images: Bluemercury · The Ordinary, captured Dec 13 2026",
+ "stake": [
+  "$95 vs $9.90",
+  "4 INGREDIENTS?"
+ ],
+ "a": {
+  "slug": "skinceuticals-hydratingb5",
+  "brand": "SKINCEUTICALS",
+  "price": "$95",
+  "size": "30 ml",
+  "per": 3.17,
+  "per_txt": "$3.17/ml",
+  "rows": [
+   {
+    "name": "WATER",
+    "b_line": 1,
+    "word": "^water"
+   },
+   {
+    "name": "PHENOXYETHANOL",
+    "b_line": 22,
+    "word": "^phen|^fen"
+   },
+   {
+    "name": "CALCIUM PANTOTHENATE",
+    "b_line": 9,
+    "word": "^b\\b|^b5|^b-5|^b-?five",
+    "form": true
+   },
+   {
+    "name": "SODIUM HYALURONATE",
+    "b_line": 2,
+    "word": "^sodium|^hyal"
+   }
+  ]
+ },
+ "b": {
+  "slug": "theordinary-ha2b5",
+  "brand": "THE ORDINARY",
+  "price": "$9.90",
+  "size": "30 ml",
+  "per": 0.33,
+  "per_txt": "$0.33/ml",
+  "total": 23,
+  "hits": {
+   "1": "teal",
+   "2": "teal",
+   "9": "amber",
+   "22": "teal"
+  }
+ },
+ "s_label": 1,
+ "s_match": 2,
+ "s_all": 3,
+ "s_form": 4,
+ "s_b": 5,
+ "s_per": 6,
+ "q_s": 7,
+ "b_word": "^the$|^ordinary",
+ "price_b_word": "^\\$?9|^nine",
+ "price_a_word": "^\\$?95|^ninety",
+ "per_a_word": "^\\$?3|^three",
+ "per_b_word": "^33|^thirty|^\\$?0?\\.33",
+ "total_word": "^23|^twenty",
+ "a_title": "SKINCEUTICALS' LABEL",
+ "b_title": "THE ORDINARY'S LABEL",
+ "spine_label": "ON BOTH LABELS",
+ "col_head": "THE ORDINARY No.",
+ "all_stamp": "ALL 3 ON THE ORDINARY'S LIST",
+ "form_stamp": "B5: OTHER FORM (No. 9)",
+ "b_extra": "19 NOT ON SKINCEUTICALS",
+ "legend": [
+  "ON BOTH",
+  "B5, OTHER FORM"
+ ],
+ "per_title": "PER ML",
+ "ratio": "9.6× PER ML",
+ "question": "9.6× the price.|Worth it?",
+ "end_title": "ON BOTH LABELS",
+ "shared": [
+  "WATER",
+  "SODIUM HYALURONATE",
+  "PHENOXYETHANOL"
+ ],
+ "form_title": "B5, TWO FORMS",
+ "form_line": "CALCIUM PANTOTHENATE vs PANTHENOL",
+ "caveat": [
+  "A label lists what's in it,",
+  "not how much."
+ ],
+ "keep": [
+  "SkinCeuticals",
+  "The Ordinary",
+  "phenoxyethanol",
+  "sodium hyaluronate",
+  "panthenol"
+ ],
+ "review_notes": "SkinCeuticals photo is Bluemercury's studio photo; The Ordinary's is the brand's own studio photo; both shown whole as photo cards. SkinCeuticals' full 4-ingredient list is as published by Bluemercury and Dermstore today; The Ordinary's 23-line list is theordinary.com's. Line numbers are positions on The Ordinary's list. Calcium pantothenate and panthenol are two different vitamin B5 forms, so that row is shown amber (other form), not as a match. Small footer lines are legal credits.",
+ "format": "price_duel",
+ "researched": "2026-12-13",
+ "caption": "SkinCeuticals Hydrating B5 Gel, 30 ml: $95 (Bluemercury and Dermstore, regular price, Dec 13 2026). The Ordinary Hyaluronic Acid 2% + B5 (with Ceramides), 30 ml: $9.90 (theordinary.com). That's $3.17 per ml vs $0.33, about 9.6x.\nSkinCeuticals' whole ingredient list is 4 lines: water, phenoxyethanol, calcium pantothenate, sodium hyaluronate. Three of them are on The Ordinary's 23-line list by the same name: water No. 1, sodium hyaluronate No. 2, phenoxyethanol No. 22. The fourth, calcium pantothenate, is a vitamin B5 form; The Ordinary's B5 is a different form, panthenol (No. 9). The Ordinary also lists more hyaluronic acid forms, phospholipids, sphingolipids, glycerin and more.\nFair note: an ingredient list shows what's in a product, not how much of each one, and it says nothing about how it works for you. This compares labels and prices only. Worth 9.6x to you?\n\nSources:\n- SkinCeuticals Hydrating B5 Gel, price + full ingredients: https://bluemercury.com/collections/skinceuticals/products/skinceuticals-hydrating-b5-gel\n- Same list + $95.00: https://www.dermstore.com/p/skinceuticals-hydrating-b5-hyaluronic-acid-gel-moisturizer-30ml/11289619/\n- The Ordinary price + full ingredients: https://theordinary.com/en-us/hyaluronic-acid-2-b5-hydrating-serum-with-ceramides-100637.html\n#skincare #skinceuticals #theordinary",
+ "fact": "$3.17/ml vs $0.33/ml · 3 of SkinCeuticals' 4 ingredients on The Ordinary's list",
+ "yt_title": "SkinCeuticals $95 vs The Ordinary $9.90: 4 Lines?",
+ "yt_desc": "SkinCeuticals Hydrating B5 vs The Ordinary Hyaluronic Acid 2% + B5: ingredients and price per ml.\n\nSkinCeuticals Hydrating B5 Gel, 30 ml: $95 (Bluemercury and Dermstore, regular price, Dec 13 2026). The Ordinary Hyaluronic Acid 2% + B5 (with Ceramides), 30 ml: $9.90 (theordinary.com). That's $3.17 per ml vs $0.33, about 9.6x.\nSkinCeuticals' whole ingredient list is 4 lines: water, phenoxyethanol, calcium pantothenate, sodium hyaluronate. Three of them are on The Ordinary's 23-line list by the same name: water No. 1, sodium hyaluronate No. 2, phenoxyethanol No. 22. The fourth, calcium pantothenate, is a vitamin B5 form; The Ordinary's B5 is a different form, panthenol (No. 9). The Ordinary also lists more hyaluronic acid forms, phospholipids, sphingolipids, glycerin and more.\nFair note: an ingredient list shows what's in a product, not how much of each one, and it says nothing about how it works for you. This compares labels and prices only. Worth 9.6x to you?\n\nSources:\n- SkinCeuticals Hydrating B5 Gel, price + full ingredients: https://bluemercury.com/collections/skinceuticals/products/skinceuticals-hydrating-b5-gel\n- Same list + $95.00: https://www.dermstore.com/p/skinceuticals-hydrating-b5-hyaluronic-acid-gel-moisturizer-30ml/11289619/\n- The Ordinary price + full ingredients: https://theordinary.com/en-us/hyaluronic-acid-2-b5-hydrating-serum-with-ceramides-100637.html\n\nOne decode a week, free: The Weekly Edit -> https://theformulafolio.beehiiv.com\n#skincare #skinceuticals #theordinary",
+ "ig_caption": "SkinCeuticals Hydrating B5 vs The Ordinary Hyaluronic Acid 2% + B5: ingredients and price per ml.\nSend this to whoever swears by their $95 serum.\n\nSkinCeuticals Hydrating B5 Gel, 30 ml: $95 (Bluemercury and Dermstore, regular price, Dec 13 2026). The Ordinary Hyaluronic Acid 2% + B5 (with Ceramides), 30 ml: $9.90 (theordinary.com). That's $3.17 per ml vs $0.33, about 9.6x.\nSkinCeuticals' whole ingredient list is 4 lines: water, phenoxyethanol, calcium pantothenate, sodium hyaluronate. Three of them are on The Ordinary's 23-line list by the same name: water No. 1, sodium hyaluronate No. 2, phenoxyethanol No. 22. The fourth, calcium pantothenate, is a vitamin B5 form; The Ordinary's B5 is a different form, panthenol (No. 9). The Ordinary also lists more hyaluronic acid forms, phospholipids, sphingolipids, glycerin and more.\nFair note: an ingredient list shows what's in a product, not how much of each one, and it says nothing about how it works for you. This compares labels and prices only. Worth 9.6x to you?\n\nSources:\n- SkinCeuticals Hydrating B5 Gel, price + full ingredients: https://bluemercury.com/collections/skinceuticals/products/skinceuticals-hydrating-b5-gel\n- Same list + $95.00: https://www.dermstore.com/p/skinceuticals-hydrating-b5-hyaluronic-acid-gel-moisturizer-30ml/11289619/\n- The Ordinary price + full ingredients: https://theordinary.com/en-us/hyaluronic-acid-2-b5-hydrating-serum-with-ceramides-100637.html\n#skincare #skinceuticals #theordinary #hyaluronicacid",
+ "tt_caption": "SkinCeuticals B5 vs The Ordinary hyaluronic acid ingredients. Is SkinCeuticals worth it?\n\nSkinCeuticals Hydrating B5 Gel, 30 ml: $95 (Bluemercury and Dermstore, regular price, Dec 13 2026). The Ordinary Hyaluronic Acid 2% + B5 (with Ceramides), 30 ml: $9.90 (theordinary.com). That's $3.17 per ml vs $0.33, about 9.6x.\nSkinCeuticals' whole ingredient list is 4 lines: water, phenoxyethanol, calcium pantothenate, sodium hyaluronate. Three of them are on The Ordinary's 23-line list by the same name: water No. 1, sodium hyaluronate No. 2, phenoxyethanol No. 22. The fourth, calcium pantothenate, is a vitamin B5 form; The Ordinary's B5 is a different form, panthenol (No. 9). The Ordinary also lists more hyaluronic acid forms, phospholipids, sphingolipids, glycerin and more.\nFair note: an ingredient list shows what's in a product, not how much of each one, and it says nothing about how it works for you. This compares labels and prices only. Worth 9.6x to you?\n\nSources:\n- SkinCeuticals Hydrating B5 Gel, price + full ingredients: https://bluemercury.com/collections/skinceuticals/products/skinceuticals-hydrating-b5-gel\n- Same list + $95.00: https://www.dermstore.com/p/skinceuticals-hydrating-b5-hyaluronic-acid-gel-moisturizer-30ml/11289619/\n- The Ordinary price + full ingredients: https://theordinary.com/en-us/hyaluronic-acid-2-b5-hydrating-serum-with-ceramides-100637.html\n#skincare #skintok #skinceuticals #theordinary"
+}

@@ -1,0 +1,139 @@
+{
+ "layout": "F",
+ "variant": "F1",
+ "format": "price guess",
+ "researched": "2026-12-10",
+ "title": "Paula's Choice vs The Ordinary: Guess the $42",
+ "sents": [
+  "Paula's Choice, The Ordinary: same ten percent azelaic, and one is forty-two dollars. Which?",
+  "Clue one: both are thirty milliliters.",
+  "Clue two: azelaic is ingredient two here, four there.",
+  "Clue three: one adds salicylic acid and licorice.",
+  "The forty-two is Paula's Choice. The Ordinary is twelve twenty.",
+  "Per milliliter, that's three point four times.",
+  "Worth it for the extras?"
+ ],
+ "caps": [
+  "Paula's Choice, The Ordinary: same 10% azelaic, and one is $42. Which?",
+  "Clue one: both are 30 ml.",
+  "Clue two: azelaic is ingredient 2 here, 4 there.",
+  "Clue three: one adds salicylic acid and licorice.",
+  "The $42 is Paula's Choice. The Ordinary is $12.20.",
+  "Per milliliter, that's 3.4x.",
+  "Worth it for the extras?"
+ ],
+ "speed": 1.12,
+ "no_q_caption": true,
+ "prods": [
+  {
+   "slug": "paulaschoice-azelaic",
+   "name": "PAULA'S CHOICE",
+   "price": "$42",
+   "v_ml": 1.4,
+   "ml_txt": "$1.40",
+   "col": "OX"
+  },
+  {
+   "slug": "theordinary-azelaic",
+   "name": "THE ORDINARY",
+   "price": "$12.20",
+   "v_ml": 0.4067,
+   "ml_txt": "$0.41",
+   "col": "TEAL"
+  }
+ ],
+ "stake": [
+  "SAME 10% AZELAIC.",
+  "ONE IS $42. WHICH?"
+ ],
+ "guess_price": "$42 ?",
+ "guess_word": "^\\$?42|^forty",
+ "clues": [
+  {
+   "s": 1,
+   "title": "SIZE",
+   "kind": "same",
+   "words": [
+    "^\\$?30|^thirty|^milli"
+   ],
+   "value": "30 ML",
+   "verdict": "TIE"
+  },
+  {
+   "s": 2,
+   "title": "WHERE AZELAIC SITS",
+   "kind": "rank",
+   "words": [
+    "^here",
+    "^there"
+   ],
+   "rows": [
+    [
+     "WATER",
+     "AZELAIC ACID"
+    ],
+    [
+     "WATER",
+     "EMOLLIENT",
+     "DIMETHICONE",
+     "AZELAIC ACID"
+    ]
+   ]
+  },
+  {
+   "s": 3,
+   "title": "EXTRAS ON THE LIST",
+   "kind": "extras",
+   "words": [
+    "^salicylic",
+    "^licorice"
+   ],
+   "checks": [
+    [
+     [
+      "SALICYLIC",
+      true
+     ],
+     [
+      "LICORICE",
+      true
+     ]
+    ],
+    [
+     [
+      "SALICYLIC",
+      false
+     ],
+     [
+      "LICORICE",
+      false
+     ]
+    ]
+   ],
+   "note": "PER EACH BRAND'S FULL LIST"
+  }
+ ],
+ "reveal": {
+  "s": 4,
+  "words": [
+   "^paula",
+   "^\\$?12|^twelve"
+  ]
+ },
+ "perml": {
+  "s": 5,
+  "word": "^3|^three",
+  "mult": "3.4x",
+  "sub": "BOTH 10% AZELAIC · 30 ML"
+ },
+ "q_s": 6,
+ "question": "WORTH 3.4x | FOR THE EXTRAS?",
+ "credit": "Images + prices: The Ordinary site; Paula's Choice via Dermstore. Dec 10 2026",
+ "fact": "Same 10% azelaic acid, both 30 ml: Paula's Choice $42 ($1.40/ml) vs The Ordinary $12.20 ($0.41/ml) = 3.4x per ml",
+ "caption": "Price guess: Paula's Choice 10% Azelaic Acid Booster vs The Ordinary Azelaic Acid Suspension 10%. Both say 10% azelaic acid on the front, both are 30 ml. Which one is $42?\nClue 2, each brand's own full ingredient list: azelaic acid is No. 2 in Paula's Choice (after water) and No. 4 in The Ordinary (after water, isodecyl neopentanoate and dimethicone). Same 10% on both labels; the order just shows what else is in each base.\nClue 3: Paula's Choice also lists salicylic acid and licorice root extract (both on its front label); The Ordinary's list has neither.\nAnswer: Paula's Choice is $42 / 30 ml = $1.40 per ml. The Ordinary is $12.20 / 30 ml = $0.41 per ml. That's 3.4x per ml. Regular prices, checked Dec 10 2026; sale prices vary.\nWorth it for the extras?\n\nSources:\n- The Ordinary: https://theordinary.com/en-us/azelaic-acid-suspension-10-exfoliator-100407.html\n- Paula's Choice: https://www.paulaschoice.com/10pct-azelaic-acid-booster/775.html and https://www.dermstore.com/p/paula-s-choice-10-azelaic-acid-booster-30ml/11174228/\n#skincare #azelaicacid #theordinary #paulaschoice",
+ "review_notes": "Both images are the brands' own studio photos (The Ordinary from theordinary.com, Paula's Choice from Dermstore's product image), centred on white and shown whole as matching photo cards. Prices checked Dec 10 2026: The Ordinary Azelaic Acid Suspension 10% 30 ml $12.20 (theordinary.com product JSON, no compare-at price); Paula's Choice 10% Azelaic Acid Booster 30 ml / 1 fl oz $42.00 regular on paulaschoice.com and Dermstore (Dermstore sale $35.70 not used). Ingredient lists are each brand's own: PC = Water, Azelaic Acid, C12-15 Alkyl Benzoate, ... Salicylic Acid (No. 10), ... Glycyrrhiza Glabra (Licorice) Root Extract (No. 12); TO = Aqua, Isodecyl Neopentanoate (an emollient ester, shown as EMOLLIENT to stay above 64 px), Dimethicone, Azelaic Acid, ... no salicylic acid or licorice. Every clue applies the same check to both products. $42/30 = $1.40/ml; $12.20/30 = $0.407/ml; ratio 3.44 -> 3.4x. New layout F 'Price Guess' (directive 2026-12-07 §3): prices hidden under redaction bars from frame 0 and revealed on the spoken prices; the clue bar at the top fills one segment per clue (the receipt-spine ticker). Footer lines are legal credits.",
+ "yt_title": "Paula's Choice vs The Ordinary: Which One Is $42?",
+ "yt_desc": "Paula's Choice 10% Azelaic Acid Booster vs The Ordinary Azelaic Acid Suspension 10%: ingredients and price per ml.\n\nPrice guess: Paula's Choice 10% Azelaic Acid Booster vs The Ordinary Azelaic Acid Suspension 10%. Both say 10% azelaic acid on the front, both are 30 ml. Which one is $42?\nClue 2, each brand's own full ingredient list: azelaic acid is No. 2 in Paula's Choice (after water) and No. 4 in The Ordinary (after water, isodecyl neopentanoate and dimethicone). Same 10% on both labels; the order just shows what else is in each base.\nClue 3: Paula's Choice also lists salicylic acid and licorice root extract (both on its front label); The Ordinary's list has neither.\nAnswer: Paula's Choice is $42 / 30 ml = $1.40 per ml. The Ordinary is $12.20 / 30 ml = $0.41 per ml. That's 3.4x per ml. Regular prices, checked Dec 10 2026; sale prices vary.\nWorth it for the extras?\n\nSources:\n- The Ordinary: https://theordinary.com/en-us/azelaic-acid-suspension-10-exfoliator-100407.html\n- Paula's Choice: https://www.paulaschoice.com/10pct-azelaic-acid-booster/775.html and https://www.dermstore.com/p/paula-s-choice-10-azelaic-acid-booster-30ml/11174228/\n\n#azelaicacid #theordinary #paulaschoice",
+ "ig_caption": "Paula's Choice 10% Azelaic Acid Booster vs The Ordinary Azelaic Acid Suspension 10%: ingredients and price per ml.\nSend this to whoever uses azelaic acid.\n\nPrice guess: Paula's Choice 10% Azelaic Acid Booster vs The Ordinary Azelaic Acid Suspension 10%. Both say 10% azelaic acid on the front, both are 30 ml. Which one is $42?\nClue 2, each brand's own full ingredient list: azelaic acid is No. 2 in Paula's Choice (after water) and No. 4 in The Ordinary (after water, isodecyl neopentanoate and dimethicone). Same 10% on both labels; the order just shows what else is in each base.\nClue 3: Paula's Choice also lists salicylic acid and licorice root extract (both on its front label); The Ordinary's list has neither.\nAnswer: Paula's Choice is $42 / 30 ml = $1.40 per ml. The Ordinary is $12.20 / 30 ml = $0.41 per ml. That's 3.4x per ml. Regular prices, checked Dec 10 2026; sale prices vary.\nWorth it for the extras?\n\nSources:\n- The Ordinary: https://theordinary.com/en-us/azelaic-acid-suspension-10-exfoliator-100407.html\n- Paula's Choice: https://www.paulaschoice.com/10pct-azelaic-acid-booster/775.html and https://www.dermstore.com/p/paula-s-choice-10-azelaic-acid-booster-30ml/11174228/\n\n#skincare #azelaicacid #theordinary #paulaschoice",
+ "tt_caption": "Paula's Choice vs The Ordinary azelaic acid. Is Paula's Choice azelaic acid worth it?\n\nPrice guess: Paula's Choice 10% Azelaic Acid Booster vs The Ordinary Azelaic Acid Suspension 10%. Both say 10% azelaic acid on the front, both are 30 ml. Which one is $42?\nClue 2, each brand's own full ingredient list: azelaic acid is No. 2 in Paula's Choice (after water) and No. 4 in The Ordinary (after water, isodecyl neopentanoate and dimethicone). Same 10% on both labels; the order just shows what else is in each base.\nClue 3: Paula's Choice also lists salicylic acid and licorice root extract (both on its front label); The Ordinary's list has neither.\nAnswer: Paula's Choice is $42 / 30 ml = $1.40 per ml. The Ordinary is $12.20 / 30 ml = $0.41 per ml. That's 3.4x per ml. Regular prices, checked Dec 10 2026; sale prices vary.\nWorth it for the extras?\n\nSources:\n- The Ordinary: https://theordinary.com/en-us/azelaic-acid-suspension-10-exfoliator-100407.html\n- Paula's Choice: https://www.paulaschoice.com/10pct-azelaic-acid-booster/775.html and https://www.dermstore.com/p/paula-s-choice-10-azelaic-acid-booster-30ml/11174228/\n\n#skincare #skintok #theordinary #paulaschoice"
+}

@@ -1,0 +1,197 @@
+{
+ "layout": "B",
+ "variant": "B4",
+ "title": "La Mer $390 vs Aquaphor $10.49, Part 3: Label Match",
+ "sents": [
+  "La Mer, three ninety. Aquaphor, ten forty-nine.",
+  "Aquaphor's whole label: seven ingredients.",
+  "Petrolatum, mineral oil, lanolin alcohol, panthenol, glycerin.",
+  "All five are on La Mer's list.",
+  "Ceresin and bisabolol aren't.",
+  "La Mer adds algae extract, and thirty-seven more.",
+  "Per ounce: one ninety-five, versus three seventy-five.",
+  "Fifty-two times the price. Worth it?"
+ ],
+ "caps": [
+  "La Mer, $390. Aquaphor, $10.49.",
+  "Aquaphor's whole label: 7 ingredients.",
+  "Petrolatum, mineral oil, lanolin alcohol, panthenol, glycerin.",
+  "All 5 are on La Mer's list.",
+  "Ceresin and bisabolol aren't.",
+  "La Mer adds algae extract, and 37 more.",
+  "Per ounce: $195, vs $3.75.",
+  "52x the price. Worth it?"
+ ],
+ "speed": 1.15,
+ "max_voice": 19.5,
+ "tail": 1.6,
+ "post_gain": 1.5,
+ "no_q_caption": true,
+ "credit": "Images: Bluemercury · Ulta, captured Dec 12 2026",
+ "stake": [
+  "$390 vs $10.49",
+  "SAME BASE?"
+ ],
+ "a": {
+  "slug": "lamer-cremedelamer-2oz",
+  "brand": "LA MER",
+  "price": "$390",
+  "size": "2 oz",
+  "per": 195.0,
+  "per_txt": "$195.00/oz",
+  "total": 43,
+  "lines": [
+   "ALGAE EXTRACT",
+   "MINERAL OIL",
+   "PETROLATUM",
+   "GLYCERIN",
+   "ISOHEXADECANE",
+   "MICROCRYSTALLINE WAX",
+   "LANOLIN ALCOHOL",
+   "LIME EXTRACT",
+   "SESAME SEED OIL",
+   "EUCALYPTUS LEAF OIL",
+   "SESAME SEED POWDER",
+   "ALFALFA SEED POWDER",
+   "SUNFLOWER SEEDCAKE",
+   "SWEET ALMOND SEED MEAL",
+   "SODIUM GLUCONATE",
+   "POTASSIUM GLUCONATE",
+   "COPPER GLUCONATE",
+   "CALCIUM GLUCONATE",
+   "MAGNESIUM GLUCONATE",
+   "ZINC GLUCONATE",
+   "MAGNESIUM SULFATE",
+   "PARAFFIN",
+   "TOCOPHERYL SUCCINATE",
+   "NIACIN",
+   "WATER",
+   "BETA-CAROTENE",
+   "DECYL OLEATE",
+   "ALUMINUM DISTEARATE",
+   "OCTYLDODECANOL",
+   "CITRIC ACID",
+   "CYANOCOBALAMIN",
+   "MAGNESIUM STEARATE",
+   "PANTHENOL",
+   "LIMONENE",
+   "GERANIOL",
+   "LINALOOL",
+   "HYDROXYCITRONELLAL",
+   "CITRONELLOL",
+   "BENZYL SALICYLATE",
+   "CITRAL",
+   "SODIUM BENZOATE",
+   "ALCOHOL DENAT.",
+   "FRAGRANCE (PARFUM)"
+  ],
+  "rows_hit": {
+   "2": "MINERAL OIL",
+   "3": "PETROLATUM",
+   "4": "GLYCERIN",
+   "7": "LANOLIN ALCOHOL",
+   "33": "PANTHENOL"
+  }
+ },
+ "b": {
+  "slug": "aquaphor-healingointment-jar",
+  "brand": "AQUAPHOR",
+  "price": "$10.49",
+  "size": "2.8 oz",
+  "per": 3.75,
+  "per_txt": "$3.75/oz",
+  "rows": [
+   {
+    "name": "PETROLATUM 41%",
+    "a_line": 3,
+    "word": "^petrol"
+   },
+   {
+    "name": "MINERAL OIL",
+    "a_line": 2,
+    "word": "^mineral"
+   },
+   {
+    "name": "CERESIN",
+    "a_line": null,
+    "word": "^ceres|^sere|^seri"
+   },
+   {
+    "name": "LANOLIN ALCOHOL",
+    "a_line": 7,
+    "word": "^lanol"
+   },
+   {
+    "name": "PANTHENOL",
+    "a_line": 33,
+    "word": "^panth"
+   },
+   {
+    "name": "GLYCERIN",
+    "a_line": 4,
+    "word": "^glyc"
+   },
+   {
+    "name": "BISABOLOL",
+    "a_line": null,
+    "word": "^bisab|^bisa"
+   }
+  ]
+ },
+ "s_b": 1,
+ "s_match": 2,
+ "s_all": 3,
+ "s_miss": 4,
+ "s_a": 5,
+ "s_per": 6,
+ "q_s": 7,
+ "b_title": "AQUAPHOR'S LABEL",
+ "a_title": "LA MER'S LABEL",
+ "col_head": "LA MER No.",
+ "miss_word": "NO",
+ "all_stamp": "5 OF 7 ON LA MER'S LIST",
+ "first_note": "NOT ON AQUAPHOR'S LABEL",
+ "a_extra": "38 NOT IN AQUAPHOR",
+ "per_title": "PER OUNCE",
+ "ratio": "52× PER OUNCE",
+ "question": "52× the price.|Worth it?",
+ "end_title": "ON BOTH LABELS",
+ "shared": [
+  "PETROLATUM",
+  "MINERAL OIL",
+  "GLYCERIN",
+  "LANOLIN ALCOHOL",
+  "PANTHENOL"
+ ],
+ "caveat": [
+  "A label lists what's in it,",
+  "not how much. Textures differ."
+ ],
+ "keep": [
+  "La Mer",
+  "Crème de la Mer",
+  "mineral oil",
+  "lanolin alcohol",
+  "algae extract"
+ ],
+ "review_notes": "La Mer 2 oz jar photo and Aquaphor 2.8 oz jar photo are the retailers' own studio photos (Bluemercury, Ulta), shown whole as photo cards. Ingredient positions are counted on La Mer's full list as published on Bluemercury today (43 lines). Aquaphor's full list is the brand's own (aquaphorus.com): petrolatum 41% active + 6 inactives. Small footer lines are legal credits.",
+ "format": "price_duel",
+ "researched": "2026-12-12",
+ "caption": "Part 3: La Mer vs Aquaphor. Crème de la Mer, 2 oz: $390 (Bluemercury, regular price, Dec 12 2026). Aquaphor ointment (Advanced Therapy), 2.8 oz jar: $10.49 (Ulta list price). That's $195.00 an ounce vs $3.75, about 52x.\nAquaphor's whole label is 7 ingredients: petrolatum 41% (the active), mineral oil, ceresin, lanolin alcohol, panthenol, glycerin, bisabolol (aquaphorus.com). Five of them are on La Mer's 43-line list (Bluemercury): mineral oil No. 2, petrolatum No. 3, glycerin No. 4, lanolin alcohol No. 7, panthenol No. 33. Ceresin and bisabolol aren't. La Mer's list starts with algae (seaweed) extract and adds 37 more ingredients Aquaphor doesn't list, including lime extract, sesame seed oil, eucalyptus leaf oil, minerals, vitamins and fragrance.\nFair note: an ingredient list shows what's in a product, not how much of each one past the active, and it says nothing about how it works for you. One is a cream and one is an ointment, so they feel different. This compares labels and prices only. Worth 52x to you?\n\nSources:\n- La Mer price (2 oz) + full ingredients: https://bluemercury.com/collections/la-mer/products/la-mer-creme-de-la-mer\n- Aquaphor ingredients: https://www.aquaphorus.com/products/aquaphor-repairing-ointment/aquaphor-healing-ointment-14oz\n- Aquaphor 2.8 oz price: https://www.ulta.com/p/healing-ointment-jar-xlsImpprod11821033\n#skincare #lamer #aquaphor",
+ "fact": "$195/oz vs $3.75/oz · 5 of Aquaphor's 7 ingredients on La Mer's list",
+ "yt_title": "La Mer $390 vs Aquaphor $10.49: Same Base?",
+ "yt_desc": "La Mer vs Aquaphor ingredients: Crème de la Mer vs Aquaphor ointment, label and price per ounce.\n\nPart 3 of La Mer vs the drugstore. Crème de la Mer, 2 oz: $390 (Bluemercury, regular price, Dec 12 2026). Aquaphor ointment (Advanced Therapy), 2.8 oz jar: $10.49 (Ulta list price). That's $195.00 an ounce vs $3.75, about 52x.\nAquaphor's whole label is 7 ingredients: petrolatum 41% (the active), mineral oil, ceresin, lanolin alcohol, panthenol, glycerin, bisabolol (aquaphorus.com). Five of them are on La Mer's 43-line list (Bluemercury): mineral oil No. 2, petrolatum No. 3, glycerin No. 4, lanolin alcohol No. 7, panthenol No. 33. Ceresin and bisabolol aren't. La Mer's list starts with algae (seaweed) extract and adds 37 more ingredients Aquaphor doesn't list, including lime extract, sesame seed oil, eucalyptus leaf oil, minerals, vitamins and fragrance.\nFair note: an ingredient list shows what's in a product, not how much of each one past the active, and it says nothing about how it works for you. One is a cream and one is an ointment, so they feel different. This compares labels and prices only. Worth 52x to you?\n\nSources:\n- La Mer price (2 oz) + full ingredients: https://bluemercury.com/collections/la-mer/products/la-mer-creme-de-la-mer\n- Aquaphor ingredients: https://www.aquaphorus.com/products/aquaphor-repairing-ointment/aquaphor-healing-ointment-14oz\n- Aquaphor 2.8 oz price: https://www.ulta.com/p/healing-ointment-jar-xlsImpprod11821033\n\n#lamer #aquaphor #skincare",
+ "ig_caption": "La Mer vs Aquaphor ingredients: Crème de la Mer vs Aquaphor ointment, label and price per ounce.\nSend this to whoever swears by La Mer.\n\nPart 3 of La Mer vs the drugstore. Crème de la Mer, 2 oz: $390 (Bluemercury, regular price, Dec 12 2026). Aquaphor ointment (Advanced Therapy), 2.8 oz jar: $10.49 (Ulta list price). That's $195.00 an ounce vs $3.75, about 52x.\nAquaphor's whole label is 7 ingredients: petrolatum 41% (the active), mineral oil, ceresin, lanolin alcohol, panthenol, glycerin, bisabolol (aquaphorus.com). Five of them are on La Mer's 43-line list (Bluemercury): mineral oil No. 2, petrolatum No. 3, glycerin No. 4, lanolin alcohol No. 7, panthenol No. 33. Ceresin and bisabolol aren't. La Mer's list starts with algae (seaweed) extract and adds 37 more ingredients Aquaphor doesn't list, including lime extract, sesame seed oil, eucalyptus leaf oil, minerals, vitamins and fragrance.\nFair note: an ingredient list shows what's in a product, not how much of each one past the active, and it says nothing about how it works for you. One is a cream and one is an ointment, so they feel different. This compares labels and prices only. Worth 52x to you?\n\nSources:\n- La Mer price (2 oz) + full ingredients: https://bluemercury.com/collections/la-mer/products/la-mer-creme-de-la-mer\n- Aquaphor ingredients: https://www.aquaphorus.com/products/aquaphor-repairing-ointment/aquaphor-healing-ointment-14oz\n- Aquaphor 2.8 oz price: https://www.ulta.com/p/healing-ointment-jar-xlsImpprod11821033\n\n#skincare #lamer #aquaphor #skincareingredients",
+ "tt_caption": "La Mer vs Aquaphor ingredients. Is La Mer worth it?\n\nPart 3 of La Mer vs the drugstore. Crème de la Mer, 2 oz: $390 (Bluemercury, regular price, Dec 12 2026). Aquaphor ointment (Advanced Therapy), 2.8 oz jar: $10.49 (Ulta list price). That's $195.00 an ounce vs $3.75, about 52x.\nAquaphor's whole label is 7 ingredients: petrolatum 41% (the active), mineral oil, ceresin, lanolin alcohol, panthenol, glycerin, bisabolol (aquaphorus.com). Five of them are on La Mer's 43-line list (Bluemercury): mineral oil No. 2, petrolatum No. 3, glycerin No. 4, lanolin alcohol No. 7, panthenol No. 33. Ceresin and bisabolol aren't. La Mer's list starts with algae (seaweed) extract and adds 37 more ingredients Aquaphor doesn't list, including lime extract, sesame seed oil, eucalyptus leaf oil, minerals, vitamins and fragrance.\nFair note: an ingredient list shows what's in a product, not how much of each one past the active, and it says nothing about how it works for you. One is a cream and one is an ointment, so they feel different. This compares labels and prices only. Worth 52x to you?\n\nSources:\n- La Mer price (2 oz) + full ingredients: https://bluemercury.com/collections/la-mer/products/la-mer-creme-de-la-mer\n- Aquaphor ingredients: https://www.aquaphorus.com/products/aquaphor-repairing-ointment/aquaphor-healing-ointment-14oz\n- Aquaphor 2.8 oz price: https://www.ulta.com/p/healing-ointment-jar-xlsImpprod11821033\n\n#skincare #skintok #lamer #aquaphor",
+ "starts": [
+  0.0,
+  3.3,
+  5.7,
+  9.74,
+  11.34,
+  12.94,
+  15.7,
+  18.78
+ ],
+ "b_word": "^aqua"
+}

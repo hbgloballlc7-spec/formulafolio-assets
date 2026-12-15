@@ -1,0 +1,142 @@
+{
+ "layout": "C",
+ "variant": "C3",
+ "format": "set receipt",
+ "researched": "2026-12-09",
+ "title": "Summer Fridays $44 Set vs '$71 Value': The Math",
+ "sents": [
+  "Summer Fridays: forty-four dollars, 'seventy-one value'?",
+  "Full size: cleanser, nine thirty-three.",
+  "Gel cream, thirty-eight.",
+  "One pad, a dollar forty.",
+  "Sunscreen, eleven forty.",
+  "Sixty. Twenty-seven percent off, not thirty-eight.",
+  "Gift the set, or buy full sizes?"
+ ],
+ "caps": [
+  "Summer Fridays: $44, \"$71 value\"?",
+  "Full size: cleanser, $9.33.",
+  "Gel cream, $38.",
+  "One pad, $1.40.",
+  "Sunscreen, $11.40.",
+  "$60. 27% off, not 38%.",
+  "Gift the set, or buy full sizes?"
+ ],
+ "keep": [
+  "Summer Fridays:",
+  "$9.33.",
+  "$11.40.",
+  "27% off,"
+ ],
+ "speed": 1.15,
+ "max_voice": 17.6,
+ "tail": 1.0,
+ "no_q_caption": true,
+ "set": {
+  "slug": "summerfridays-dewyskinset",
+  "price": "$44",
+  "claimed": "$71",
+  "paid_v": 44,
+  "claimed_v": 71,
+  "open_slug": "summerfridays-dewyskinset-tight"
+ },
+ "stake": [
+  "$44 SET.",
+  "\"$71 VALUE\" · REALLY?"
+ ],
+ "fan_title": "FULL-SIZE PRICES",
+ "fan_sub": "THE BRAND'S OWN PRICES",
+ "items": [
+  {
+   "slug": "summerfridays-pinkdewcleanser",
+   "name": "PINK DEW CLEANSER",
+   "inset": "50 ML",
+   "full": [
+    "FULL SIZE",
+    "$28 · 150 ML"
+   ],
+   "value": "$9.33",
+   "v": 9.3333,
+   "s": 1,
+   "word": "^cleanser",
+   "num_word": "^\\$?9\\b|^nine",
+   "row": "CLEANSER"
+  },
+  {
+   "slug": "summerfridays-clouddew",
+   "name": "CLOUD DEW GEL CREAM",
+   "inset": "50 ML",
+   "full": [
+    "FULL SIZE",
+    "$38 · 50 ML"
+   ],
+   "value": "$38.00",
+   "v": 38.0,
+   "s": 2,
+   "word": "^gel",
+   "num_word": "^\\$?38|^thirty",
+   "row": "GEL CREAM"
+  },
+  {
+   "slug": "summerfridays-gentlereset",
+   "name": "GENTLE RESET PADS",
+   "inset": "1 PAD",
+   "full": [
+    "FULL SIZE",
+    "$42 · 30 PADS"
+   ],
+   "value": "$1.40",
+   "v": 1.4,
+   "s": 3,
+   "word": "^one",
+   "num_word": "^\\$1\\b|^1$|^dollar",
+   "row": "1 PAD"
+  },
+  {
+   "slug": "summerfridays-shadedrops50",
+   "name": "SHADEDROPS SPF 50",
+   "inset": "15 ML",
+   "full": [
+    "FULL SIZE",
+    "$38 · 50 ML"
+   ],
+   "value": "$11.40",
+   "v": 11.4,
+   "s": 4,
+   "word": "^sunscreen",
+   "num_word": "^\\$?11|^eleven",
+   "row": "SPF 50"
+  }
+ ],
+ "total": {
+  "s": 5,
+  "v": 60.13,
+  "word_pct": "^27|^twenty",
+  "word_not": "^not",
+  "pct": "27%",
+  "not_pct": "38%"
+ },
+ "q_s": 6,
+ "question": "Gift the set, | or buy full sizes?",
+ "caveat": [
+  "Case not sold alone: $0",
+  "Brand's own prices, Dec 9"
+ ],
+ "credit": "Product images + prices: Summer Fridays (summerfridays.com), captured Dec 9 2026",
+ "fact": "$44 set = $60.13 at full-size prices · 27% off, not the 38% a '$71 value' implies",
+ "caption": "Summer Fridays Dewy Skin Set: $44, and the brand lists it as a \"$71 value\" (38% off). What's inside, per the set's own page: a 50 ml Pink Dew Gel Cleanser, a 50 ml Cloud Dew Gel Cream Moisturizer, one Gentle Reset Daily Exfoliating Pad, a 15 ml ShadeDrops SPF 50 Mineral Milk Sunscreen, and a mini vanity case.\nPriced at Summer Fridays' own full-size rates (summerfridays.com, Dec 9 2026):\n- Pink Dew Gel Cleanser: $28 / 150 ml, so 50 ml = $9.33\n- Cloud Dew Gel Cream: $38 / 50 ml (the set has the full size) = $38.00\n- Gentle Reset Pads: $42 / 30 pads, so 1 pad = $1.40\n- ShadeDrops SPF 50: $38 / 50 ml, so 15 ml = $11.40\nTotal: $60.13. The set saves you about 27%, not 38%. The vanity case isn't sold on its own, so we counted it at $0. Fair note: minis cost more per ml when sold alone (the 50 ml cleanser mini is $15), which is likely how a \"value\" adds up higher. Still a real discount if you'd use all four. Gift the set, or buy full sizes?\n\nSources:\n- Set: https://summerfridays.com/products/dewy-skin-set\n- Cleanser: https://summerfridays.com/products/pink-dew-gel-cleanser\n- Gel cream: https://summerfridays.com/products/cloud-dew-gel-cream-moisturizer\n- Pads: https://summerfridays.com/products/gentle-reset-daily-exfoliating-pads\n- SPF 50: https://summerfridays.com/products/shadedrops-broad-spectrum-spf-50-mineral-milk-sunscreen\n#skincare #giftsets #summerfridays #holidaygifts",
+ "review_notes": "All five images are Summer Fridays' own studio photos from summerfridays.com (same light, same backdrop), shown whole as photo cards. Every price and size was read on Dec 9 2026 from the brand's own product pages / Shopify product JSON: set $44 (compare-at $71), Pink Dew 150 ml $28 (50 ml mini $15), Cloud Dew Gel Cream 50 ml $38, Gentle Reset 30 pads $42, ShadeDrops SPF 50 50 ml $38. The set page lists the contents (50 ml cleanser, 50 ml gel cream, ONE pad, 15 ml SPF 50, vanity case). Math: 9.33 + 38.00 + 1.40 + 11.40 = 60.13; 1 - 44/60.13 = 26.8% -> 27%; 1 - 44/71 = 38.0%. The same method is applied to every item (the brand's own full-size $/unit). Vanity case is not sold separately, counted $0 and said on screen. New variant C3 (cream page, set X-ray with a receipt and a running-total bar = the receipt spine); C1 (Dec 5) and C2 (Dec 10) are different compositions. Length test #2 (~18 s). Footer lines are legal credits.",
+ "price_word": "^\\$?44|^forty",
+ "claim_word": "^\\$?71|^seventy",
+ "extra_rows": [
+  [
+   "CASE (NOT SOLD)",
+   "$0"
+  ]
+ ],
+ "post_gain": 1.6,
+ "yt_title": "Summer Fridays $44 Set: Really a $71 Value?",
+ "yt_desc": "Summer Fridays Dewy Skin Set holiday gift set: the real value at the brand's own full-size prices.\n\nSummer Fridays Dewy Skin Set: $44, and the brand lists it as a \"$71 value\" (38% off). What's inside, per the set's own page: a 50 ml Pink Dew Gel Cleanser, a 50 ml Cloud Dew Gel Cream Moisturizer, one Gentle Reset Daily Exfoliating Pad, a 15 ml ShadeDrops SPF 50 Mineral Milk Sunscreen, and a mini vanity case.\nPriced at Summer Fridays' own full-size rates (summerfridays.com, Dec 9 2026):\n- Pink Dew Gel Cleanser: $28 / 150 ml, so 50 ml = $9.33\n- Cloud Dew Gel Cream: $38 / 50 ml (the set has the full size) = $38.00\n- Gentle Reset Pads: $42 / 30 pads, so 1 pad = $1.40\n- ShadeDrops SPF 50: $38 / 50 ml, so 15 ml = $11.40\nTotal: $60.13. The set saves you about 27%, not 38%. The vanity case isn't sold on its own, so we counted it at $0. Fair note: minis cost more per ml when sold alone (the 50 ml cleanser mini is $15), which is likely how a \"value\" adds up higher. Still a real discount if you'd use all four. Gift the set, or buy full sizes?\n\nSources:\n- Set: https://summerfridays.com/products/dewy-skin-set\n- Cleanser: https://summerfridays.com/products/pink-dew-gel-cleanser\n- Gel cream: https://summerfridays.com/products/cloud-dew-gel-cream-moisturizer\n- Pads: https://summerfridays.com/products/gentle-reset-daily-exfoliating-pads\n- SPF 50: https://summerfridays.com/products/shadedrops-broad-spectrum-spf-50-mineral-milk-sunscreen\n\n#summerfridays #giftsets #holidaygifts",
+ "ig_caption": "Summer Fridays Dewy Skin Set holiday gift set: the real value at the brand's own full-size prices.\nSend this to whoever is still shopping for gifts.\n\nSummer Fridays Dewy Skin Set: $44, and the brand lists it as a \"$71 value\" (38% off). What's inside, per the set's own page: a 50 ml Pink Dew Gel Cleanser, a 50 ml Cloud Dew Gel Cream Moisturizer, one Gentle Reset Daily Exfoliating Pad, a 15 ml ShadeDrops SPF 50 Mineral Milk Sunscreen, and a mini vanity case.\nPriced at Summer Fridays' own full-size rates (summerfridays.com, Dec 9 2026):\n- Pink Dew Gel Cleanser: $28 / 150 ml, so 50 ml = $9.33\n- Cloud Dew Gel Cream: $38 / 50 ml (the set has the full size) = $38.00\n- Gentle Reset Pads: $42 / 30 pads, so 1 pad = $1.40\n- ShadeDrops SPF 50: $38 / 50 ml, so 15 ml = $11.40\nTotal: $60.13. The set saves you about 27%, not 38%. The vanity case isn't sold on its own, so we counted it at $0. Fair note: minis cost more per ml when sold alone (the 50 ml cleanser mini is $15), which is likely how a \"value\" adds up higher. Still a real discount if you'd use all four. Gift the set, or buy full sizes?\n\nSources:\n- Set: https://summerfridays.com/products/dewy-skin-set\n- Cleanser: https://summerfridays.com/products/pink-dew-gel-cleanser\n- Gel cream: https://summerfridays.com/products/cloud-dew-gel-cream-moisturizer\n- Pads: https://summerfridays.com/products/gentle-reset-daily-exfoliating-pads\n- SPF 50: https://summerfridays.com/products/shadedrops-broad-spectrum-spf-50-mineral-milk-sunscreen\n\n#skincare #giftsets #summerfridays #holidaygifts",
+ "tt_caption": "Summer Fridays Dewy Skin Set review: is the holiday gift set worth it?\n\nSummer Fridays Dewy Skin Set: $44, and the brand lists it as a \"$71 value\" (38% off). What's inside, per the set's own page: a 50 ml Pink Dew Gel Cleanser, a 50 ml Cloud Dew Gel Cream Moisturizer, one Gentle Reset Daily Exfoliating Pad, a 15 ml ShadeDrops SPF 50 Mineral Milk Sunscreen, and a mini vanity case.\nPriced at Summer Fridays' own full-size rates (summerfridays.com, Dec 9 2026):\n- Pink Dew Gel Cleanser: $28 / 150 ml, so 50 ml = $9.33\n- Cloud Dew Gel Cream: $38 / 50 ml (the set has the full size) = $38.00\n- Gentle Reset Pads: $42 / 30 pads, so 1 pad = $1.40\n- ShadeDrops SPF 50: $38 / 50 ml, so 15 ml = $11.40\nTotal: $60.13. The set saves you about 27%, not 38%. The vanity case isn't sold on its own, so we counted it at $0. Fair note: minis cost more per ml when sold alone (the 50 ml cleanser mini is $15), which is likely how a \"value\" adds up higher. Still a real discount if you'd use all four. Gift the set, or buy full sizes?\n\nSources:\n- Set: https://summerfridays.com/products/dewy-skin-set\n- Cleanser: https://summerfridays.com/products/pink-dew-gel-cleanser\n- Gel cream: https://summerfridays.com/products/cloud-dew-gel-cream-moisturizer\n- Pads: https://summerfridays.com/products/gentle-reset-daily-exfoliating-pads\n- SPF 50: https://summerfridays.com/products/shadedrops-broad-spectrum-spf-50-mineral-milk-sunscreen\n\n#skincare #skintok #summerfridays #giftsets"
+}
