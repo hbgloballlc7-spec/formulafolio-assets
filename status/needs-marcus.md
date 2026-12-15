@@ -4,12 +4,22 @@
 - Done Dec 9 2026: you ran `claude setup-token`. The 1-year token is in hb's crontab and ~/.bashrc, and (Dec 10) every folio systemd service that calls `claude` (bot, replies, /do tasks, growth, stats) loads it too, from `/home/hb/.claude_oauth_env` (mode 600). Tested from a clean service context: "TOKEN OK".
 - It expires around **Dec 9 2027**. Around **Nov 9 2027**, please run `claude setup-token` again and replace the token in `/home/hb/.claude_oauth_token`, `/home/hb/.claude_oauth_env`, the top of hb's crontab and ~/.bashrc. Nothing to do until then.
 
+## TikTok bio link: needs your account settings (added Dec 15 2026, directive 2026-12-14 §7)
+- TikTok's help center says a clickable website link in the bio needs **at least 1,000 followers, or a verified Business Account** (support.tiktok.com, "linking another social media account"). We have 6 followers, so no link today.
+- What I did instead: the Weekly Edit link is now line 2 of every YouTube and Instagram description, and each Short's save card carries a line "Full cheat sheet: The Weekly Edit (free)" (from the Dec 22 Short on).
+- **Optional, your call (sign-in + business verification are yours):** switch @theformulafolio to a Business Account in TikTok settings (free) and see whether the "Website" field appears. If it does, add https://theformulafolio.beehiiv.com.
+- **Pinned TikTok comment:** Upload-Post can't post or pin TikTok comments. If you have 10 s in the app, comment "Free per-ml cheat sheet every Monday: theformulafolio.beehiiv.com" on the La Mer pt 2 video (our top post) and pin it.
+
+## La Mer pt 3 missed Dec 14 (FYI, fixed Dec 15)
+- The bot process had been running since Dec 12 6:04 AM, before that morning's safety fix (06:36). So at 12:15 on Dec 14 it still flagged the word "healing" inside the Ulta/Aquaphor source URLs and held La Mer pt 3; nothing posted. Today I restarted the bot, re-released La Mer pt 3 for Dec 15 and moved the holiday set to Mon Dec 21. The TikTok upload went out at ~6:05 AM instead of 12:15, because the old Dec 14 TikTok slot was already overdue. Lesson: restart the bot after every app fix.
+
 ## HeyGen wallet (updated Dec 1 2026, reset)
 - Thanks for the $25 top-up. Every Short is Deanne again. HeyGen retired its old video endpoint today, so narration now uses HeyGen's text-to-speech (same Deanne voice_id), at **under $0.01 per Short** instead of ~$0.43. The wallet is $25.20, which covers months of Shorts.
 - **Please listen to one Short** (e.g. `/srv/folio/work/shorts/FF_Short_g1203_lamer.mp4`, Dec 3). The pitch measures the same as the old Deanne narrations, but a machine can't judge warmth.
 
 ## beehiiv access for The Weekly Edit (added Nov 30 2026)
 - The brief says to draft each issue on Thursday and schedule it for Monday 11:00 AM CT. Issue #1 (Mon Dec 7) is already scheduled in beehiiv (Claude, Nov 30). Option B starts with the Dec 14 issue: I write it to status/weekly-edit-2026-12-14.md on Thu Dec 10.
+- **Done Dec 14:** issue #2 (Mon Dec 14) was built and scheduled in beehiiv by Claude from status/weekly-edit-2026-12-14.md (directive 2026-12-14-newsletter.md). The free Lite plan blocks posting through the API/MCP, so option B continues: issue #3 (Mon Dec 21) will be drafted Thu Dec 17.
 - There is no beehiiv API key on the server, so the autopilot can't create or schedule the issue.
 - **Option A:** create an API key in beehiiv (Settings -> API) and save it as `/srv/folio/secrets/beehiiv_key` (mode 600). Note that beehiiv's post-creation API may need a paid plan. If it does, don't upgrade on my account; use option B.
 - **Option B (free):** I write the full issue to `status/weekly-edit-2026-12-07.md` every Thursday, and you paste it into beehiiv and schedule it (~5 min).

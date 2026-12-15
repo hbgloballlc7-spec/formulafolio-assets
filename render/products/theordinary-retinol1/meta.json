@@ -1,0 +1,18 @@
+{
+ "slug": "theordinary-retinol1",
+ "url": "https://theordinary.com/en-us/retinol-1-in-squalane-serum-100441.html",
+ "retailer": "The Ordinary",
+ "captured": "2026-12-15",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "theordinary.com JSON-LD image rdn-retinol-1pct-in-squalane-30ml.png (sw=2000, flattened on white)",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: The Ordinary, captured Dec 15 2026",
+ "price": "$9.90",
+ "size": "30 ml",
+ "price_source": "theordinary.com $9.90 USD, 30 ml",
+ "price_checked": "2026-12-15",
+ "retinoid_stated": "Retinol 1% in Squalane; page: \"1% retinol\"",
+ "card": true
+}

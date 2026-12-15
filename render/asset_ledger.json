@@ -224,6 +224,19 @@
     "products/aquaphor-healingointment-jar/packshot.png",
     "products/lamer-cremedelamer-2oz/packshot.png"
    ]
+  },
+  {
+   "short": "v3_retinol_elevator",
+   "date": "2026-12-22",
+   "status": "scheduled",
+   "layout": "E",
+   "variant": "E4",
+   "assets": [
+    "products/cerave-resurfacingretinol/packshot.png",
+    "products/paulaschoice-retinol1/packshot.png",
+    "products/skinceuticals-retinol10/packshot.png",
+    "products/theordinary-retinol1/packshot.png"
+   ]
   }
  ]
 }

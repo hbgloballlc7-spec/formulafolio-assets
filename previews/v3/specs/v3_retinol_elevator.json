@@ -1,0 +1,165 @@
+{
+ "layout": "E",
+ "variant": "E4",
+ "format": "tier_list",
+ "researched": "2026-12-15",
+ "title": "SkinCeuticals $102 vs The Ordinary $9.90: Same 1% Retinol?",
+ "sents": [
+  "SkinCeuticals, one-oh-two.",
+  "The Ordinary, nine-ninety.",
+  "Both say one percent retinol.",
+  "Paula's Choice, sixty-five: also one percent.",
+  "CeraVe, twenty-one ninety-nine: no percent on its page.",
+  "Same thirty mils each, so that's over ten times per mil.",
+  "Three-forty, versus thirty-three cents.",
+  "Same one percent.",
+  "Worth ten times?"
+ ],
+ "caps": [
+  "SkinCeuticals, $102.",
+  "The Ordinary, $9.90.",
+  "Both say 1% retinol.",
+  "Paula's Choice, $65: also 1%.",
+  "CeraVe, $21.99: no % on its page.",
+  "Same 30 ml each, so that's over 10× per ml.",
+  "$3.40 vs 33¢.",
+  "Same 1%.",
+  "Worth 10×?"
+ ],
+ "keep": [
+  "SkinCeuticals",
+  "The Ordinary",
+  "Paula's Choice",
+  "CeraVe",
+  "retinol"
+ ],
+ "speed": 1.15,
+ "max_voice": 20.0,
+ "tail": 1.6,
+ "no_q_caption": true,
+ "credit": "Images: Bluemercury · Paula's Choice · Ulta · The Ordinary, captured Dec 15 2026",
+ "stake": [
+  "$102 vs $9.90",
+  "BOTH SAY 1% RETINOL?"
+ ],
+ "cold_stamp": "SAYS 1%",
+ "cold_stamp_word": "^both|^say",
+ "prods": [
+  {
+   "slug": "skinceuticals-retinol10",
+   "brand": "SKINCEUTICALS",
+   "price": "$102",
+   "p": 102,
+   "size": "30 ml",
+   "per": 3.4,
+   "per_txt": "$3.40",
+   "says": "1%",
+   "says_col": "teal",
+   "word": "^skin",
+   "price_word": "102|^one|^hundred",
+   "s": 0
+  },
+  {
+   "slug": "paulaschoice-retinol1",
+   "brand": "PAULA'S CHOICE",
+   "price": "$65",
+   "p": 65,
+   "size": "30 ml",
+   "per": 2.17,
+   "per_txt": "$2.17",
+   "says": "1%",
+   "says_col": "teal",
+   "word": "^paula",
+   "price_word": "65|^sixty",
+   "stamp_word": "^also|^1|^one|percent",
+   "s": 3
+  },
+  {
+   "slug": "cerave-resurfacingretinol",
+   "brand": "CERAVE",
+   "price": "$21.99",
+   "p": 21.99,
+   "size": "30 ml",
+   "per": 0.73,
+   "per_txt": "$0.73",
+   "says": "NO %",
+   "says_col": "amber",
+   "word": "^cera|^sarah|^sera",
+   "price_word": "21|^twenty",
+   "stamp_word": "^no$|^percent",
+   "s": 4
+  },
+  {
+   "slug": "theordinary-retinol1",
+   "brand": "THE ORDINARY",
+   "price": "$9.90",
+   "p": 9.9,
+   "size": "30 ml",
+   "per": 0.33,
+   "per_txt": "$0.33",
+   "says": "1%",
+   "says_col": "teal",
+   "word": "^ordinary|^the$",
+   "price_word": "9|^nine",
+   "s": 0,
+   "cold_s": 1
+  }
+ ],
+ "a": 0,
+ "b": 3,
+ "s_turn": 5,
+ "s_per": 6,
+ "q_s": 7,
+ "rail_title": "SAME 30 ML · PRICE",
+ "rail_sub": "HIGHER = PRICIER",
+ "turn": {
+  "big": "10×",
+  "sub": "PER ML",
+  "word": "^10|^ten|^times|^over",
+  "kicker": "SAME 1% · SAME 30 ML",
+  "ml_word": "^30|^thirty"
+ },
+ "per_title": "PER ML",
+ "per_a_word": "^\\$?3|^three",
+ "per_b_word": "33|^thirty",
+ "ratio": "10.3× PER ML",
+ "question": "Same 1%.|Worth 10×?",
+ "end_title": "10.3× PER ML",
+ "end_lines": [
+  "3 LABELS SAY 1% RETINOL",
+  "CERAVE'S PAGE: NO %"
+ ],
+ "caveat": [
+  "Stated %, not lab-tested."
+ ],
+ "fact": "$3.40 vs $0.33 per ml · SkinCeuticals, Paula's Choice and The Ordinary all state 1% retinol",
+ "caption": "Retinol tier, part 2 of our vitamin C tier list: four 30 ml retinols, ranked by what the label states and the price per ml.\n\nSkinCeuticals Retinol 1.0, 30 ml / 1 fl oz: $102 (Bluemercury, regular price, Dec 15 2026). Page: \"1% pure retinol\". $3.40 per ml.\nPaula's Choice CLINICAL 1% Retinol Treatment, 1 fl oz: $65 (paulaschoice.com regular price; the 12DAYS sale price $48.75 is not used). $2.17 per ml.\nCeraVe Resurfacing Retinol Serum, 1 fl oz (30 ml): $21.99 (cerave.com + Ulta list price). Its page says \"encapsulated retinol\" and gives no percentage. $0.73 per ml.\nThe Ordinary Retinol 1% in Squalane, 30 ml: $9.90 (theordinary.com). Page: \"1% retinol\". $0.33 per ml.\nSame 30 ml, same stated 1%: SkinCeuticals costs about 10.3x The Ordinary per ml. Retinol sits at line 13 of 29 on SkinCeuticals' list, line 17 on Paula's Choice's, line 19 of 33 on CeraVe's and line 4 of 8 on The Ordinary's (a short list of oils, so the line number isn't a strength ranking).\nThis compares what each label states and the price, not results. The formulas, bases (cream, serum, oil), extra ingredients and packaging differ.\n\nSources (product pages, Dec 15 2026):\n- SkinCeuticals Retinol 1.0 (Bluemercury): https://bluemercury.com/products/skinceuticals-retinol-1-0\n- Paula's Choice CLINICAL 1% Retinol Treatment: https://www.paulaschoice.com/clinical-1pct-retinol-treatment/801.html\n- CeraVe Resurfacing Retinol Serum: https://www.cerave.com/skincare/facial-serums/resurfacing-retinol-serum\n- CeraVe size + list price (Ulta): https://www.ulta.com/p/resurfacing-retinol-serum-pimprod2012179\n- The Ordinary Retinol 1% in Squalane: https://theordinary.com/en-us/retinol-1-in-squalane-serum-100441.html\n#skincare #retinol #skinceuticals #theordinary",
+ "yt_title": "SkinCeuticals $102 vs The Ordinary $9.90: Same 1%?",
+ "yt_desc": "SkinCeuticals Retinol 1.0 vs The Ordinary Retinol 1% vs Paula's Choice 1% Retinol vs CeraVe: stated retinol % and price per ml.\n\nSkinCeuticals Retinol 1.0, 30 ml / 1 fl oz: $102 (Bluemercury, regular price, Dec 15 2026). Page: \"1% pure retinol\". $3.40 per ml.\nPaula's Choice CLINICAL 1% Retinol Treatment, 1 fl oz: $65 (paulaschoice.com regular price; the 12DAYS sale price $48.75 is not used). $2.17 per ml.\nCeraVe Resurfacing Retinol Serum, 1 fl oz (30 ml): $21.99 (cerave.com + Ulta list price). Its page says \"encapsulated retinol\" and gives no percentage. $0.73 per ml.\nThe Ordinary Retinol 1% in Squalane, 30 ml: $9.90 (theordinary.com). Page: \"1% retinol\". $0.33 per ml.\nSame 30 ml, same stated 1%: SkinCeuticals costs about 10.3x The Ordinary per ml. Retinol sits at line 13 of 29 on SkinCeuticals' list, line 17 on Paula's Choice's, line 19 of 33 on CeraVe's and line 4 of 8 on The Ordinary's (a short list of oils, so the line number isn't a strength ranking).\nThis compares what each label states and the price, not results. The formulas, bases (cream, serum, oil), extra ingredients and packaging differ.\n\nSources (product pages, Dec 15 2026):\n- SkinCeuticals Retinol 1.0 (Bluemercury): https://bluemercury.com/products/skinceuticals-retinol-1-0\n- Paula's Choice CLINICAL 1% Retinol Treatment: https://www.paulaschoice.com/clinical-1pct-retinol-treatment/801.html\n- CeraVe Resurfacing Retinol Serum: https://www.cerave.com/skincare/facial-serums/resurfacing-retinol-serum\n- CeraVe size + list price (Ulta): https://www.ulta.com/p/resurfacing-retinol-serum-pimprod2012179\n- The Ordinary Retinol 1% in Squalane: https://theordinary.com/en-us/retinol-1-in-squalane-serum-100441.html\n#retinol #skincare",
+ "ig_caption": "SkinCeuticals Retinol 1.0 vs The Ordinary Retinol 1%: same stated 1% retinol, price per ml.\nSend this to whoever just bought a $100 retinol.\n\nSkinCeuticals Retinol 1.0, 30 ml / 1 fl oz: $102 (Bluemercury, regular price, Dec 15 2026). Page: \"1% pure retinol\". $3.40 per ml.\nPaula's Choice CLINICAL 1% Retinol Treatment, 1 fl oz: $65 (paulaschoice.com regular price; the 12DAYS sale price $48.75 is not used). $2.17 per ml.\nCeraVe Resurfacing Retinol Serum, 1 fl oz (30 ml): $21.99 (cerave.com + Ulta list price). Its page says \"encapsulated retinol\" and gives no percentage. $0.73 per ml.\nThe Ordinary Retinol 1% in Squalane, 30 ml: $9.90 (theordinary.com). Page: \"1% retinol\". $0.33 per ml.\nSame 30 ml, same stated 1%: SkinCeuticals costs about 10.3x The Ordinary per ml. Retinol sits at line 13 of 29 on SkinCeuticals' list, line 17 on Paula's Choice's, line 19 of 33 on CeraVe's and line 4 of 8 on The Ordinary's (a short list of oils, so the line number isn't a strength ranking).\nThis compares what each label states and the price, not results. The formulas, bases (cream, serum, oil), extra ingredients and packaging differ.\n\nSources (product pages, Dec 15 2026):\n- SkinCeuticals Retinol 1.0 (Bluemercury): https://bluemercury.com/products/skinceuticals-retinol-1-0\n- Paula's Choice CLINICAL 1% Retinol Treatment: https://www.paulaschoice.com/clinical-1pct-retinol-treatment/801.html\n- CeraVe Resurfacing Retinol Serum: https://www.cerave.com/skincare/facial-serums/resurfacing-retinol-serum\n- CeraVe size + list price (Ulta): https://www.ulta.com/p/resurfacing-retinol-serum-pimprod2012179\n- The Ordinary Retinol 1% in Squalane: https://theordinary.com/en-us/retinol-1-in-squalane-serum-100441.html\n#retinol #skincare #skinceuticals #theordinary",
+ "tt_caption": "SkinCeuticals retinol vs The Ordinary retinol 1%. Is SkinCeuticals worth it?\n\nSkinCeuticals Retinol 1.0, 30 ml / 1 fl oz: $102 (Bluemercury, regular price, Dec 15 2026). Page: \"1% pure retinol\". $3.40 per ml.\nPaula's Choice CLINICAL 1% Retinol Treatment, 1 fl oz: $65 (paulaschoice.com regular price; the 12DAYS sale price $48.75 is not used). $2.17 per ml.\nCeraVe Resurfacing Retinol Serum, 1 fl oz (30 ml): $21.99 (cerave.com + Ulta list price). Its page says \"encapsulated retinol\" and gives no percentage. $0.73 per ml.\nThe Ordinary Retinol 1% in Squalane, 30 ml: $9.90 (theordinary.com). Page: \"1% retinol\". $0.33 per ml.\nSame 30 ml, same stated 1%: SkinCeuticals costs about 10.3x The Ordinary per ml. Retinol sits at line 13 of 29 on SkinCeuticals' list, line 17 on Paula's Choice's, line 19 of 33 on CeraVe's and line 4 of 8 on The Ordinary's (a short list of oils, so the line number isn't a strength ranking).\nThis compares what each label states and the price, not results. The formulas, bases (cream, serum, oil), extra ingredients and packaging differ.\n\nSources (product pages, Dec 15 2026):\n- SkinCeuticals Retinol 1.0 (Bluemercury): https://bluemercury.com/products/skinceuticals-retinol-1-0\n- Paula's Choice CLINICAL 1% Retinol Treatment: https://www.paulaschoice.com/clinical-1pct-retinol-treatment/801.html\n- CeraVe Resurfacing Retinol Serum: https://www.cerave.com/skincare/facial-serums/resurfacing-retinol-serum\n- CeraVe size + list price (Ulta): https://www.ulta.com/p/resurfacing-retinol-serum-pimprod2012179\n- The Ordinary Retinol 1% in Squalane: https://theordinary.com/en-us/retinol-1-in-squalane-serum-100441.html\n#skincare #skintok #skinceuticals #theordinary",
+ "review_notes": "Every image is a studio photo from the brand or retailer page, shown whole as a photo card (SkinCeuticals: Bluemercury; Paula's Choice + The Ordinary: brand sites; CeraVe: Ulta). All prices are regular list prices checked Dec 15 2026; every product is 30 ml / 1 fl oz (printed on each pack). '1%' is each brand's own stated figure (SkinCeuticals page: '1% pure retinol'; Paula's Choice product name 'CLINICAL 1% Retinol Treatment'; The Ordinary 'Retinol 1% in Squalane'); CeraVe's own page says 'encapsulated retinol' and states no percentage, shown as 'NO %'. Per ml = price / 30: $3.40, $2.17, $0.73, $0.33; 3.40/0.33 = 10.3x. This is part 2 of our vitamin C tier list (same 'same number on the label, different price' format), in a new composition E4 (rails: card height = price). The last 0.5 s returns to the frame-0 composition on purpose (loop rule). The footer (credit + disclaimer) is the legal line, exempt from #7. The amber line 'Full cheat sheet: The Weekly Edit (free)' on the save card is the newsletter line required by the channel's strategist. Frame 1.8-2.1 s is a deliberate label close-up of the SkinCeuticals tube showing its printed line 'WITH 1.0% PURE RETINOL' (the proof shot). Mid-video turn (#12): at ~13.9 s '10×' (300 px) + 'PER ML' (110 px) over both cards stamped '1% · 30 ML'. Sentence starts are pinned to the narration's word times (whisper hears 'three-forty' as '340'). Round 3: frame 0 names all four brands (two hero cards + the line '+ PAULA'S CHOICE $65 · CERAVE $21.99'); every non-footer text is 72 px or more; the save card (all four per-ml chips + the box with '10.3× PER ML') is complete by ~17.9 s and held to 21.1 s, then the 0.5 s loop.",
+ "close": [
+  0.5,
+  0.36
+ ],
+ "close_stamp": "ON THE TUBE: 1.0%",
+ "cold_stamp_s": 2,
+ "starts": [
+  0.0,
+  2.09,
+  3.91,
+  5.73,
+  8.45,
+  12.15,
+  15.03,
+  17.63,
+  18.35
+ ],
+ "cold_extra": "+ PAULA'S CHOICE $65 · CERAVE $21.99",
+ "carousel": [
+  0.3,
+  14.6,
+  19.8
+ ]
+}

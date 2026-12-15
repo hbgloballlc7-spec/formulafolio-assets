@@ -55,11 +55,16 @@ def run(key, video, spec, sheet, prev, ledger, extra=None, timeout=900):
     prompt = PROMPT.format(sheet=sheet, extra_frames=f"Extra frames: {', '.join(extra)}." if extra else '',
                            layout=spec['layout'], layout_name=NAMES.get(spec['layout'], ''), prev=prev, ledger=ledger,
                            script=script, checklist=CHECKLIST, notes=spec.get('review_notes', 'none'))
-    r = subprocess.run([CLAUDE, '-p', prompt, '--allowedTools', 'Read', '--output-format', 'text'],
-                       capture_output=True, text=True, timeout=timeout, cwd='/tmp')
-    m = re.search(r'\{.*\}', r.stdout, re.S)
-    if not m: raise RuntimeError(f"reviewer gave no JSON: {r.stdout[-400:]} {r.stderr[-400:]}")
-    res = json.loads(m.group(0))
+    for attempt in (1, 2):                      # one retry when the reply isn't valid JSON (e.g. an unescaped quote in a note)
+        r = subprocess.run([CLAUDE, '-p', prompt + ('' if attempt == 1 else '\n\nYour previous reply was not valid JSON. '
+                            'Reply with valid JSON only; escape any double quote inside a string as \\" or use single quotes.'),
+                            '--allowedTools', 'Read', '--output-format', 'text'], capture_output=True, text=True, timeout=timeout, cwd='/tmp')
+        m = re.search(r'\{.*\}', r.stdout, re.S)
+        try:
+            if not m: raise ValueError(f"reviewer gave no JSON: {r.stdout[-400:]} {r.stderr[-400:]}")
+            res = json.loads(m.group(0)); break
+        except ValueError as e:
+            if attempt == 2: raise RuntimeError(str(e))
     res['scores'] = {k: int(v) for k, v in res['scores'].items() if str(k).isdigit() and 1 <= int(k) <= 12}
     if len(res['scores']) != 12: raise RuntimeError(f"reviewer scored {len(res['scores'])} items, want 12")
     res['total'] = sum(res['scores'].values())
