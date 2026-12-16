@@ -3065,7 +3065,199 @@ def layout_E4(spec, tl):
     return f
 
 
-LAYOUTS = {'A': layout_A, 'B': layout_B, 'C': layout_C, 'D': layout_D, 'E': layout_E, 'F': layout_F}
+# ============================================================ layout G: 'Front vs Back' (directive 2026-12-14 §4)
+def _barcode(im, x0, y0, w, h, n, t, t0, t1, lit=None, dim_upto=0, a=1.0):
+    """one column per label line, filling left to right between t0 and t1; lit {line: (color, grow 0..1)}"""
+    lit = lit or {}; d = ImageDraw.Draw(im); cw = w / n; k = int(n * ease(clamp((t - t0) / max(0.01, t1 - t0)))) if t >= t0 else 0
+    for i in range(k):
+        ln = i + 1; col, g = lit.get(ln, (None, 0))
+        if col is None: col = (96, 96, 92) if ln > dim_upto else (150, 150, 142)
+        hh = h * (1 + 0.8 * g); x = x0 + i * cw
+        d.rectangle((x + 1, y0 + h - hh, x + cw - 2, y0 + h), fill=col + (int(255 * a),))
+
+
+def layout_G(spec, tl):
+    """G 'Front vs Back' (dark). One luxury jar: what its front + brand page say, then a hard flip to its own back label.
+    Cold open: the jar huge + price + stake ("WHERE'S THE X?") from frame 0; cut to the jar's name ringed on the
+    spoken name word; price sticker on the spoken price. Act 1 (FRONT, red X): the jar left, the name word stamped,
+    the brand's verbatim claim on a quote card, a red X + 'a label can't show this' on the claim word. Act 2 (BACK,
+    green check): the jar squash-flips; the whole label as a barcode (one column per line), count shown once filled;
+    the named ingredient's column lights + grows, 'No. n OF N'. Turn (#12): giant 'n-1 COME FIRST' + the spoken
+    lines as pills over their columns. Act 3: per-ml columns for every size (values only once settled), the posted
+    size highlighted. End: save card (jar, front quote vs back line, per ml, caveat, Weekly Edit line, highlight
+    cycle); the last 0.5 s returns to frame 0 so a replay loops.
+    spec: slug, brand, product, price, size_ml, stake [l1, l2], name_word, price_word, front {s, tag, word, claim,
+    claim_word, x_line, src}, back {s, total, total_word, hit, hit_name, hit_word, tag}, turn {s, big, sub, rows [{line,
+    name, word}]}, per {s, title, sizes [{size, price, per, per_txt, word?}], hot}, q_s, question 'l1|l2', end_lines,
+    caveat, credit"""
+    S = tl.s; end = tl.end; slug = spec['slug']; F, B, T, PE = spec['front'], spec['back'], spec['turn'], spec['per']
+    s_f, s_b, s_t, s_p, t_q = S(F['s']), S(B['s']), S(T['s']), S(PE['s']), S(spec['q_s'])
+    s_hit = S(B.get('hit_s', B['s'] + 1))
+    t_name = tl.word(spec.get('name_word', r'^caviar'), 0.25, 0.7, before=s_f)
+    t_price = max(t_name + 0.45, tl.word(spec.get('price_word', r'610|^six'), t_name + 0.1, t_name + 0.7, before=s_f))
+    t_fw = max(s_f + 0.05, tl.word(F.get('word', r'^caviar'), s_f, s_f + 0.4, before=s_b))
+    t_claim = max(t_fw + 0.5, tl.word(F.get('page_word', r'^page|^promis'), t_fw + 0.2, t_fw + 0.8, before=s_b))
+    t_x = max(t_claim + 0.5, tl.word(F.get('claim_word', r'^lift'), t_claim + 0.2, t_claim + 0.9, before=s_b) + 0.1)
+    t_flip = s_b; t_fill0 = s_b + 0.55
+    t_fill1 = max(t_fill0 + 0.7, tl.word(B.get('total_word', r'84|^eighty'), s_b + 0.3, s_b + 1.4, before=s_hit) + 0.05)
+    t_hit = max(s_hit + 0.1, tl.word(B.get('hit_word', r'19|^nineteen'), s_hit + 0.2, s_hit + 0.9, before=s_t) - 0.05)
+    t_big = s_t + 0.1; rows = T['rows']; rt = []; last = t_big + 0.2
+    for r in rows:
+        x = tl.word(r['word'], last + 0.05, -1.0, before=s_p); x = x if x > 0 else last + 0.45; rt.append(max(x, last + 0.3)); last = rt[-1]
+    sizes = PE['sizes']; t_pw = [max(s_p + 0.3 + 0.35 * k, tl.word(z['word'], s_p, s_p + 0.3 + 0.35 * k, before=t_q) if z.get('word') else s_p + 0.3 + 0.35 * k) for k, z in enumerate(sizes)]
+    loop_t = end - 0.5; N = B['total']; HIT = B['hit']
+    tl.fx(0.0, 'slam', 0.9); tl.fx(t_name, 'pop', 0.8); tl.fx(t_price, 'slam', 0.9); tl.fx(s_f - 0.05, 'whoosh'); tl.fx(t_fw, 'pop', 0.7)
+    tl.fx(t_claim, 'slam', 0.8); tl.fx(t_x, 'slam', 1.0); tl.fx(t_flip - 0.05, 'whoosh', 1.0)
+    for j in range(10): tl.fx(t_fill0 + (t_fill1 - t_fill0) * j / 10, 'tick', 0.45)
+    tl.fx(t_fill1, 'pop', 0.8); tl.fx(t_hit, 'slam', 1.0); tl.fx(s_t - 0.05, 'whoosh'); tl.fx(t_big, 'slam', 1.0)
+    for x in rt: tl.fx(x, 'pop', 0.8)
+    tl.fx(s_p - 0.05, 'whoosh')
+    for x in t_pw: tl.fx(x, 'pop', 0.7)
+    tl.fx(t_q - 0.05, 'whoosh'); tl.fx(t_q + 0.3, 'slam', 0.9); tl.fx(loop_t, 'whoosh', 0.6)
+    RED, GREEN = OX, (46, 158, 98)
+
+    def stake(im, t, y0=130):
+        text(im, spec['stake'][0], W / 2, y0, fit(spec['stake'][0], 140, 1000), WHITE)
+        text(im, spec['stake'][1], W / 2, y0 + 120, fit(spec['stake'][1], 100, 1000, 'sans:Bold'), AMBER, 'sans:Bold')
+
+    def cold(im, t, shot=None):
+        shot = shot or (1 if t < t_name - 0.03 else 2)
+        if shot == 1:                                     # frame 0: the jar huge, name + price + stake
+            z = 1 + 0.05 * t; place(im, slug, W / 2, 850, fh(slug, 900, 860) * z)
+            text(im, spec['brand'], W / 2, 1330, fit(spec['brand'], 96, 1000, 'sans:Bold'), WHITE, 'sans:Bold')
+            text(im, f"{spec['price']} · {spec['size_ml']} ML", W / 2, 1440, 96, AMBER)
+        else:                                             # close-up on the jar's name, ringed; price sticker on the word
+            lt_ = t - t_name; cz = spec.get('close', [0.5, 0.58]); hh = fh(slug, 1900, 2300) * (1 + 0.04 * lt_)
+            ww = hh * pack(slug).width / pack(slug).height
+            place(im, slug, W / 2 + (0.5 - cz[0]) * ww, 900 + (0.5 - cz[1]) * hh, hh, shadow=False)
+            rb = spec.get('ring_box', [190, 815, 890, 915]); ring(im, rb, t, t_name + 0.05, AMBER, 12)
+            if t >= t_price: sticker(im, f"{spec['price']} · {spec['size_ml']} ML", W / 2, 540, 110, t, t_price, OX, rot=-4)
+            ImageDraw.Draw(im).rectangle((0, 0, W, 330), fill=INK + (225,))
+        stake(im, t)
+
+    def tag(im, s, ok, cx, cy, t, t0):
+        if t < t0: return
+        p = P(t, t0, 0.25); col = GREEN if ok else RED
+        w = int(sans(72, 'Bold').getlength(s)) + 190; x0 = cx - w / 2
+        d = ImageDraw.Draw(im); d.rounded_rectangle((x0, cy - 60, x0 + w, cy + 60), radius=60, fill=col + (int(255 * min(1, p * 2)),))
+        (_check if ok else _cross)(im, x0 + 75, cy, 26, WHITE, p, 11)
+        text(im, s, x0 + 130, cy, 72, WHITE, 'sans:Bold', anchor='l', a=min(1, p * 2))
+
+    def act_front(im, t):
+        lt_ = t - s_f
+        tag(im, F.get('tag', 'THE FRONT SAYS'), False, W / 2, 120, t, s_f)
+        place(im, slug, 250, 560, fh(slug, 400, 380) * (1 + 0.03 * lt_), rot=-3)
+        stamp(im, F.get('name_stamp', '"CAVIAR"'), 770, 470, 104, t, t_fw, RED, rot=-6)
+        if t >= t_fw + 0.25: rise(im, F.get('name_sub', 'ON THE JAR'), 770, 640, 88, WHITE, t, t_fw + 0.25, 'sans:Bold')
+        t_card = s_f + 0.4
+        if t >= t_card:                                   # the brand's verbatim claim on a paper quote card
+            p = P(t, t_card, 0.3); y = 1080 + 60 * (1 - p); d = ImageDraw.Draw(im)
+            d.rounded_rectangle((50, y - 250, W - 50, y + 250), radius=28, fill=PAPERW + (int(255 * p),))
+            text(im, F.get('src', "LA PRAIRIE'S PAGE:"), 90, y - 175, 76, MUTED, 'sans:Bold', a=p, anchor='l')
+            if t >= t_claim: marker(im, (90, y - 120, W - 90, y + 120), t, t_claim, AMBER, 0.45, 90)
+            for k, ln in enumerate(F['claim']):
+                text(im, ln, W / 2, y - 55 + 128 * k, fit(ln, 104, 920), INK, a=p)
+            if t >= t_x:                                  # red X on the claim: a label can't show it
+                q = P(t, t_x, 0.3); _cross(im, W - 130, y - 175, 48, RED, q, 16)
+                d.rectangle((90, y + 150, W - 90, y + 160), fill=RED + (int(255 * q),))
+                slam(im, F.get('x_line', "A LABEL CAN'T SHOW A LIFT"), W / 2, y + 330, fit(F.get('x_line', "A LABEL CAN'T SHOW A LIFT"), 80, 1000, 'sans:Bold'), RED if False else (255, 120, 108), t, t_x + 0.1, 'sans:Bold')
+
+    BX, BW_, BY, BH = 50, W - 100, 760, 330
+    def act_back(im, t):
+        if t < t_flip + 0.5:                              # squash-turn: the jar spins to its back
+            p = clamp((t - t_flip) / 0.5); sq = abs(math.cos(p * math.pi)); h = int(fh(slug, 700, 700)) // 4 * 4
+            s_ = _scaled(slug, h); s_ = s_.resize((max(1, int(s_.width * max(0.06, sq))), s_.height), Image.BILINEAR)
+            if p > 0.5: s_ = s_.point(lambda v: v * 0.55)
+            _paste(im, s_, int(W / 2 - s_.width / 2), int(860 - s_.height / 2))
+            tag(im, B.get('tag', 'THE BACK LISTS'), True, W / 2, 120, t, t_flip + 0.25); return
+        tag(im, B.get('tag', 'THE BACK LISTS'), True, W / 2, 120, t, t_flip + 0.25)
+        place(im, slug, 170, 400, fh(slug, 250, 230), rot=-4, a=0.95)
+        hot = t >= t_hit
+        lit = {HIT: (AMBER, P(t, t_hit, 0.3))} if hot else {}
+        _barcode(im, BX, BY, BW_, BH, N, t, t_fill0, t_fill1, lit, dim_upto=0)
+        sc = 1 + 0.15 * (1 - P(t, t_fill1, 0.25)) if t >= t_fill1 else 1.0
+        text(im, f"{N}", 640, 390, 210, WHITE, scale=sc); text(im, B.get('total_sub', 'INGREDIENTS'), 640, 545, 80, WHITE, 'sans:Bold')
+        text(im, 'No. 1', BX, BY + BH + 60, 88, (190, 190, 182), 'sans:Bold', anchor='l')
+        text(im, f'No. {N}', BX + BW_, BY + BH + 60, 88, (190, 190, 182), 'sans:Bold', anchor='r')
+        if s_hit <= t < t_hit:                            # scanner sweeps from No. 1 looking for the named ingredient
+            cw = BW_ / N; q = ease(clamp((t - s_hit - 0.1) / max(0.3, t_hit - s_hit - 0.2))); xs = BX + (HIT - 0.5) * cw * q + 0.5 * cw * (1 - q)
+            ImageDraw.Draw(im).rectangle((xs - 3 * cw, BY - 40, xs + 3 * cw, BY + BH + 10), outline=WHITE + (255,), width=6)
+            slam(im, B.get('scan_line', 'LOOKING FOR CAVIAR...'), W / 2, 1290, fit(B.get('scan_line', 'LOOKING FOR CAVIAR...'), 96, 1000, 'sans:Bold'), WHITE, t, s_hit, 'sans:Bold')
+        if hot:
+            cw = BW_ / N; x = BX + (HIT - 0.5) * cw; d = ImageDraw.Draw(im)
+            d.rectangle((x - 1.5 * cw, BY - 0.8 * BH * P(t, t_hit, 0.3), x + 1.5 * cw, BY + BH), fill=AMBER + (255,))
+            d.line([(x, BY - 0.45 * BH * P(t, t_hit, 0.3)), (x, 1240)], fill=AMBER + (255,), width=4)
+            slam(im, B['hit_name'], W / 2, 1290, fit(B['hit_name'], 130, 1040), AMBER, t, t_hit)
+            stamp(im, f"No. {HIT} OF {N}", W / 2, 1425, 116, t, t_hit + 0.3, AMBER_D, rot=-3)
+
+    def act_turn(im, t):
+        lt_ = t - s_t
+        lit = {HIT: (AMBER, 1.0)}
+        for k, r in enumerate(rows):
+            if t >= rt[k]: lit[r['line']] = (TEAL, P(t, rt[k], 0.25) * 0.6)
+        _barcode(im, BX, 1100, BW_, 220, N, t, -1, -0.5, lit, dim_upto=HIT - 1)
+        cw = BW_ / N; d = ImageDraw.Draw(im)
+        d.rectangle((BX, 1335, BX + (HIT - 1) * cw, 1345), fill=TEAL + (255,))
+        text(im, f'No. {HIT}', BX + (HIT - 0.5) * cw + 40, 1405, 84, AMBER, 'sans:Bold')
+        slam(im, T['big'], W / 2, 250, 260, AMBER, t, t_big)
+        slam(im, T['sub'], W / 2, 430, fit(T['sub'], 104, 1000, 'sans:Bold'), WHITE, t, t_big + 0.2, 'sans:Bold')
+        for k, r in enumerate(rows):                      # each spoken line as a pill, stacked, linked to its column
+            if t < rt[k]: continue
+            y = 580 + 112 * k; s = f"No. {r['line']} · {r['name']}"
+            _pill(im, s, 460, y, 76 if P(t, rt[k], 0.2) >= 1 else int(76 * (1.3 - 0.3 * P(t, rt[k], 0.2))), TEAL)
+        place(im, slug, 970, 980, fh(slug, 180, 150) * (1 + 0.04 * lt_), rot=4, shadow=False)
+
+    def act_per(im, t):
+        ttl = PE.get('title', 'PER ML'); text(im, ttl, W / 2, 120, 130, WHITE)
+        sub = PE.get('sub', 'EVERY SIZE, LA PRAIRIE.COM'); text(im, sub, W / 2, 245, fit(sub, 88, 1000, 'sans:Bold'), (200, 200, 192), 'sans:Bold')
+        mx = max(z['per'] for z in sizes); base = 1150; d = ImageDraw.Draw(im); n = len(sizes)
+        for k, z in enumerate(sizes):
+            x = 200 + (W - 400) * k / max(1, n - 1); g = ease(clamp((t - t_pw[k] + 0.3) / 0.5)) if t >= t_pw[k] - 0.3 else 0
+            hb = max(16, 560 * z['per'] / mx * g); hot = k == PE.get('hot', 1)
+            d.rounded_rectangle((x - 105, base - hb, x + 105, base), radius=22, fill=(OX if hot else (88, 88, 84)) + (255,))
+            if g >= 1: text(im, z['per_txt'], x, base - hb - (78 if hot else 64), fit(z['per_txt'], 110 if hot else 84, 340, 'sans:Bold'), AMBER if hot else WHITE, 'sans:Bold', scale=1 + 0.15 * (1 - P(t, t_pw[k] + 0.2, 0.25)))
+            text(im, z['size'], x, base + 65, 84, WHITE if hot else (200, 200, 192), 'sans:Bold')
+            text(im, z['price'], x, base + 160, 84, AMBER if hot else (200, 200, 192), 'sans:Bold')
+        if t >= t_pw[min(PE.get('hot', 1), n - 1)] + 0.4:
+            stamp(im, PE.get('stamp', 'THE ONE WE PRICED'), 540, 365, 80, t, t_pw[min(PE.get('hot', 1), n - 1)] + 0.4, OX, rot=-3)
+
+    def endcard(im, t):
+        t0 = t_q; y = 100
+        for k, ln in enumerate(spec['question'].split('|')):
+            slam(im, ln.strip(), W / 2, y, fit(ln.strip(), 110, 1000), WHITE, t, t0 + 0.05 * k); y += 112
+        hl = int(max(0, t - t0 - 0.5) / 0.7) % 3 if t >= t0 + 0.5 else -1
+        place(im, slug, 200, 420, fh(slug, 280, 240) * (1 + 0.08 * (1 - P(t, t0, 0.2))) * (1.06 if hl == 0 else 1.0), rot=-3)
+        pm = f"{PE['sizes'][PE.get('hot', 1)]['per_txt']}/ML"; pl = f"{spec['price']} · {spec['size_ml']} ML"
+        text(im, pm, 690, 370, fit(pm, 130, 540), AMBER if hl == 2 else (232, 96, 84), a=P(t, t0, 0.15), scale=1.06 if hl == 2 else 1.0)
+        text(im, pl, 690, 490, fit(pl, 84, 540, 'sans:Bold'), WHITE, 'sans:Bold', a=P(t, t0 + 0.05, 0.15))
+        d = ImageDraw.Draw(im); top = 600
+        d.rounded_rectangle((30, top, W - 30, top + 840), radius=26, fill=(30, 32, 34, 255), outline=AMBER + (255,), width=4)
+        tag(im, 'FRONT', False, 270, top + 80, t, t0 + 0.08)
+        text(im, spec['end_front'], W / 2, top + 190, fit(spec['end_front'], 92, 960), (255, 140, 128) if hl == 0 else WHITE, a=P(t, t0 + 0.1, 0.15))
+        tag(im, 'BACK', True, 270, top + 310, t, t0 + 0.12)
+        eb = spec['end_back'] if isinstance(spec['end_back'], list) else [spec['end_back']]
+        for k, ln in enumerate(eb): text(im, ln, W / 2, top + 420 + 100 * k, fit(ln, 92, 960), AMBER if hl == 1 else WHITE, a=P(t, t0 + 0.14, 0.15))
+        yc = top + 420 + 100 * len(eb) + 5
+        for k, ln in enumerate(spec.get('caveat', [])):
+            text(im, ln, W / 2, yc + 84 * k, fit(ln, 80, 960, 'sans:Bold'), (205, 205, 197), 'sans:Bold', a=P(t, t0 + 0.2, 0.15))
+        yl = yc + 84 * len(spec.get('caveat', [])) + 10
+        for k, ln in enumerate(spec.get('cta_lines', ['Full cheat sheet: The Weekly Edit (free)'])):
+            text(im, ln, W / 2, yl + 82 * k, fit(ln, 76, 960, 'sans:Bold'), AMBER, 'sans:Bold', a=P(t, t0 + 0.25, 0.15))
+
+    def f(t):
+        im = bg(t, True)
+        if t >= loop_t: cold(im, 0.0, 1); footer(im, spec['credit'], True); return im
+        if t >= t_q: endcard(im, t)
+        elif t >= s_p: act_per(im, t)
+        elif t >= s_t: act_turn(im, t)
+        elif t >= s_b: act_back(im, t)
+        elif t >= s_f: act_front(im, t)
+        else: cold(im, t)
+        footer(im, spec['credit'], True); return im
+    return f
+
+
+LAYOUTS = {'A': layout_A, 'B': layout_B, 'C': layout_C, 'D': layout_D, 'E': layout_E, 'F': layout_F, 'G': layout_G}
 
 
 # ------------------------------------------------------------------ narration timing + captions
@@ -3177,7 +3369,7 @@ def render(spec, voice, out, tail=1.4, words=None):
     tl = TL(S, words, end)
     f = LAYOUTS[spec['layout']](spec, tl)
     with open(f'{work}/cap.ass', 'w') as fh:
-        fh.write(CAP + ''.join(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{x}\n" for a, b, x in (script_cues(spec['caps'], S, dur) if spec.get('caps') else cues(words))
+        fh.write(CAP.replace('Inter Display,80,', f"Inter Display,{spec.get('cap_size', 80)},") + ''.join(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{x}\n" for a, b, x in (script_cues(spec['caps'], S, dur) if spec.get('caps') else cues(words))
                          if not (spec.get('no_q_caption') and a >= S[-1] - 0.05)))
     sfx.mix(tl.ev, end, f'{work}/sfx.wav')
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",

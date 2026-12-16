@@ -1,0 +1,22 @@
+{
+ "slug": "laprairie-caviar-luxe",
+ "url": "https://www.laprairie.com/en-us/products/luxe-cream-mv0060",
+ "retailer": "La Prairie",
+ "captured": "2026-12-16",
+ "title": "Skin Caviar Luxe Cream | La Prairie",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://cdn.shopify.com/s/files/1/0907/7250/4920/files/95790-01379-45_SC_LuxeCream_50ml_packshot_C.png",
+  "packshot_px": [1800, 1800],
+  "ingredients_txt": "ingredients.txt",
+  "packshot_note": "brand's own transparent studio packshot (50 ml jar); alpha_cut drops its soft floor shadow"
+ },
+ "credit": "Product image: La Prairie, captured Dec 16 2026",
+ "price": "$610",
+ "size": "50 ml / 1.7 oz",
+ "price_source": "laprairie.com Shopify product JSON (luxe-cream-mv0060.js): 50 ml $610.00, 30 ml $385.00, 100 ml $1,100.00; no compare-at price",
+ "price_checked": "2026-12-16",
+ "claims_text": "Brand page (verbatim): 'Provides a visible lifting effect.' 'Day after day, firmness is returned, face appears lifted and smoothed.' 'an indulgent face cream infused with fragmented Caviar PDRN.'",
+ "ingredients_source": "laprairie.com product page, 'Ingredients:' block (84 entries; Caviar Extract = entry 19), Dec 16 2026",
+ "alpha_cut": 200
+}

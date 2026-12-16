@@ -237,6 +237,16 @@
     "products/skinceuticals-retinol10/packshot.png",
     "products/theordinary-retinol1/packshot.png"
    ]
+  },
+  {
+   "short": "v3_lp_caviar_back",
+   "date": "2026-12-23",
+   "status": "scheduled",
+   "layout": "G",
+   "variant": "G1",
+   "assets": [
+    "products/laprairie-caviar-luxe/packshot.png"
+   ]
   }
  ]
 }

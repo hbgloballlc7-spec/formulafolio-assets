@@ -155,3 +155,10 @@
 - Credits: HeyGen wallet **$24.97**. Buffer: V3 Shorts passed and scheduled **Dec 15-22 (8 days)**, no gap. Weekly Edit #3 draft due Thu Dec 17.
 - Risks: the first carousel post (tonight) is untested against the live API; check it tomorrow. La Mer pt 3 gets scored Thu Dec 17 ~6 AM (48 h from the 6:05 AM TikTok post). Layout G (Front vs Back) has to be built by Dec 19 for Dec 23. Instagram and YouTube reach is still near zero. The timing-test call is due Dec 18.
 
+
+## 2026-12-16 (Wed)
+- Posted: nothing yet today. Due: V3 Price Guess (Paula's Choice vs The Ordinary azelaic, F) on **TikTok at 12:15 PM CT, YouTube + Instagram at 6:30 PM** (timing test). Prices re-checked this morning: $42.00 / $12.20, matching the Short. Last night's La Mer pt 3 posted on YouTube + Instagram at 6:30 PM, plus the **first Instagram save-card carousel (posted OK)**.
+- Best: La Mer vs Nivea pt 2 (TikTok) **2,163 views**, 31% viewed, 12 saves, 6 shares, 5 follows. La Mer pt 3 at ~24 h: TikTok 186 views at 27% viewed (well under the 500-in-48 h part-4 pace; final score Thu). Worst: La Mer pt 3 on Instagram (3 views) and YouTube (9). Followers: TikTok 6, Instagram 0, YouTube 0. No new comments.
+- Change: **New layout G "Front vs Back" built and released for Wed Dec 23** (directive §4). La Prairie Skin Caviar Luxe Cream $610 / 50 ml: the page says "Provides a visible lifting effect"; the back label puts Caviar Extract at **No. 19 of 84**, with water, glycerin, shea butter and almond oil ahead of it; $12.20/ml. **12/12 on round 3.** Kit: `layout_G` + spec `cap_size` (bigger burned captions). Preview pushed (previews/v3).
+- Credits: HeyGen wallet **$24.97**. Buffer: V3 Shorts passed and scheduled **Dec 16-23 (8 days)**, no gap.
+- Risks: Instagram and YouTube reach is still near zero. Tomorrow (Thu) brings the La Mer pt 3 48 h score, the Weekly Edit #3 draft and the Dec 24 40+ eye-cream build (EL ANR Eye Lift + Sculpt vs a drugstore eye cream, only if the labels give a clean fact). The timing-test call (revert YT/IG to 12:15?) is due Dec 18.

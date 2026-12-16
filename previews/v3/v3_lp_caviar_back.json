@@ -1,0 +1,152 @@
+{
+ "layout": "G",
+ "variant": "G1",
+ "format": "front vs back",
+ "researched": "2026-12-16",
+ "title": "La Prairie $610 Skin Caviar: Where's the Caviar?",
+ "sents": [
+  "La Prairie Skin Caviar: six hundred ten dollars.",
+  "The front says caviar. The page promises a visible lifting effect.",
+  "Flip it: eighty-four ingredients on the back.",
+  "Caviar extract is number nineteen.",
+  "Eighteen come first: water, glycerin, shea butter, almond oil.",
+  "Fifty mils, so twelve-twenty per mil.",
+  "Worth it for line nineteen?"
+ ],
+ "caps": [
+  "La Prairie Skin Caviar: $610.",
+  "The front says caviar. The page promises a visible lifting effect.",
+  "Flip it: 84 ingredients on the back.",
+  "Caviar extract is No. 19.",
+  "18 come first: water, glycerin, shea butter, almond oil.",
+  "50 ml, so $12.20 per ml.",
+  "Worth it for line 19?"
+ ],
+ "keep": [
+  "La Prairie",
+  "Skin Caviar",
+  "caviar"
+ ],
+ "speed": 1.12,
+ "max_voice": 21.0,
+ "tail": 1.8,
+ "no_q_caption": true,
+ "credit": "Image, prices + ingredient list: laprairie.com, captured Dec 16 2026",
+ "slug": "laprairie-caviar-luxe",
+ "brand": "LA PRAIRIE SKIN CAVIAR",
+ "price": "$610",
+ "size_ml": 50,
+ "stake": [
+  "$610 \"CAVIAR\" CREAM",
+  "WHERE'S THE CAVIAR?"
+ ],
+ "name_word": "^caviar",
+ "price_word": "610|^six",
+ "front": {
+  "s": 1,
+  "tag": "THE FRONT SAYS",
+  "word": "^front",
+  "page_word": "^page|^promis",
+  "claim_word": "^lift",
+  "claim": [
+   "“Provides a visible",
+   "lifting effect.”"
+  ],
+  "src": "LA PRAIRIE'S PAGE:",
+  "name_stamp": "“CAVIAR”",
+  "name_sub": "ON THE JAR",
+  "x_line": "A LABEL CAN'T SHOW A LIFT"
+ },
+ "back": {
+  "s": 2,
+  "hit_s": 3,
+  "total": 84,
+  "total_word": "84|^eighty",
+  "hit": 19,
+  "hit_name": "CAVIAR EXTRACT",
+  "hit_word": "19|^nineteen",
+  "tag": "THE BACK LISTS"
+ },
+ "turn": {
+  "s": 4,
+  "big": "18",
+  "sub": "COME BEFORE THE CAVIAR",
+  "rows": [
+   {
+    "line": 1,
+    "name": "WATER",
+    "word": "^water"
+   },
+   {
+    "line": 2,
+    "name": "GLYCERIN",
+    "word": "^glycer"
+   },
+   {
+    "line": 6,
+    "name": "SHEA BUTTER",
+    "word": "^shea"
+   },
+   {
+    "line": 12,
+    "name": "ALMOND OIL",
+    "word": "^almond"
+   }
+  ]
+ },
+ "per": {
+  "s": 5,
+  "title": "PER ML",
+  "sub": "ALL 3 SIZES · LAPRAIRIE.COM",
+  "hot": 1,
+  "stamp": "THE 50 ML: $12.20/ML",
+  "sizes": [
+   {
+    "size": "30 ML",
+    "price": "$385",
+    "per": 12.83,
+    "per_txt": "$12.83"
+   },
+   {
+    "size": "50 ML",
+    "price": "$610",
+    "per": 12.2,
+    "per_txt": "$12.20",
+    "word": "^mil|^50|^fifty"
+   },
+   {
+    "size": "100 ML",
+    "price": "$1,100",
+    "per": 11.0,
+    "per_txt": "$11.00"
+   }
+  ]
+ },
+ "q_s": 6,
+ "question": "Worth $610|for line 19?",
+ "end_front": "“visible lifting effect”",
+ "end_back": [
+  "CAVIAR EXTRACT:",
+  "No. 19 OF 84"
+ ],
+ "caveat": [
+  "List order isn't amount."
+ ],
+ "cta_lines": [
+  "Full cheat sheet:",
+  "The Weekly Edit (free)"
+ ],
+ "fact": "La Prairie Skin Caviar Luxe Cream $610 / 50 ml ($12.20/ml): Caviar Extract is No. 19 of 84 on its own ingredient list",
+ "caption": "Front vs back: La Prairie Skin Caviar Luxe Cream. Where is the caviar on its own label?\nLa Prairie Skin Caviar Luxe Cream: 50 ml / 1.7 oz $610 (laprairie.com, regular price, Dec 16 2026). 30 ml $385, 100 ml $1,100. Per ml: $12.83 (30 ml), $12.20 (50 ml), $11.00 (100 ml).\nThe front of the jar says \"Skin Caviar\". La Prairie's page says the cream \"Provides a visible lifting effect.\"\nLa Prairie's own ingredient list has 84 entries. Caviar Extract is No. 19. The 18 before it include water (1), glycerin (2), shea butter (6) and sweet almond oil (12).\nList order shows rank, not amounts: US labels list ingredients above 1% from most to least, and those under 1% in any order. We don't judge how the cream works; this is only what the label and page say.\nWorth it for line 19?\n\nSources (checked Dec 16 2026):\n- La Prairie Skin Caviar Luxe Cream, price, sizes, claims + full ingredient list: https://www.laprairie.com/en-us/products/luxe-cream-mv0060\n- Ingredient order on US cosmetic labels (descending down to 1%, then any order): https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide\n#skincare #laprairie #ingredients",
+ "yt_title": "La Prairie $610 Skin Caviar: Where's the Caviar?",
+ "yt_desc": "La Prairie Skin Caviar Luxe Cream ingredients: where caviar extract sits on its own label, and the price per ml.\n\nLa Prairie Skin Caviar Luxe Cream: 50 ml / 1.7 oz $610 (laprairie.com, regular price, Dec 16 2026). 30 ml $385, 100 ml $1,100. Per ml: $12.83 (30 ml), $12.20 (50 ml), $11.00 (100 ml).\nThe front of the jar says \"Skin Caviar\". La Prairie's page says the cream \"Provides a visible lifting effect.\"\nLa Prairie's own ingredient list has 84 entries. Caviar Extract is No. 19. The 18 before it include water (1), glycerin (2), shea butter (6) and sweet almond oil (12).\nList order shows rank, not amounts: US labels list ingredients above 1% from most to least, and those under 1% in any order. We don't judge how the cream works; this is only what the label and page say.\n\nSources (checked Dec 16 2026):\n- La Prairie Skin Caviar Luxe Cream, price, sizes, claims + full ingredient list: https://www.laprairie.com/en-us/products/luxe-cream-mv0060\n- Ingredient order on US cosmetic labels (descending down to 1%, then any order): https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide\n#skincare #laprairie",
+ "ig_caption": "La Prairie Skin Caviar Luxe Cream ingredients, front vs back.\nSend this to whoever has a $610 jar on their wish list.\n\nLa Prairie Skin Caviar Luxe Cream: 50 ml / 1.7 oz $610 (laprairie.com, regular price, Dec 16 2026). 30 ml $385, 100 ml $1,100. Per ml: $12.83 (30 ml), $12.20 (50 ml), $11.00 (100 ml).\nThe front of the jar says \"Skin Caviar\". La Prairie's page says the cream \"Provides a visible lifting effect.\"\nLa Prairie's own ingredient list has 84 entries. Caviar Extract is No. 19. The 18 before it include water (1), glycerin (2), shea butter (6) and sweet almond oil (12).\nList order shows rank, not amounts: US labels list ingredients above 1% from most to least, and those under 1% in any order. We don't judge how the cream works; this is only what the label and page say.\n\nSources (checked Dec 16 2026):\n- La Prairie Skin Caviar Luxe Cream, price, sizes, claims + full ingredient list: https://www.laprairie.com/en-us/products/luxe-cream-mv0060\n- Ingredient order on US cosmetic labels (descending down to 1%, then any order): https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide\n#skincare #laprairie #skincareingredients #luxuryskincare",
+ "tt_caption": "La Prairie Skin Caviar ingredients: is La Prairie worth it? Front vs back of the $610 jar.\n\nLa Prairie Skin Caviar Luxe Cream: 50 ml / 1.7 oz $610 (laprairie.com, regular price, Dec 16 2026). 30 ml $385, 100 ml $1,100. Per ml: $12.83 (30 ml), $12.20 (50 ml), $11.00 (100 ml).\nThe front of the jar says \"Skin Caviar\". La Prairie's page says the cream \"Provides a visible lifting effect.\"\nLa Prairie's own ingredient list has 84 entries. Caviar Extract is No. 19. The 18 before it include water (1), glycerin (2), shea butter (6) and sweet almond oil (12).\nList order shows rank, not amounts: US labels list ingredients above 1% from most to least, and those under 1% in any order. We don't judge how the cream works; this is only what the label and page say.\n\nSources (checked Dec 16 2026):\n- La Prairie Skin Caviar Luxe Cream, price, sizes, claims + full ingredient list: https://www.laprairie.com/en-us/products/luxe-cream-mv0060\n- Ingredient order on US cosmetic labels (descending down to 1%, then any order): https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide\n#skincare #skintok #laprairie #skincaviar",
+ "review_notes": "One product only (front vs back of the same jar), by design. The image is La Prairie's own transparent studio packshot of the 50 ml jar from laprairie.com. Prices are La Prairie's regular prices from its own product JSON on Dec 16 2026 (30 ml $385, 50 ml $610, 100 ml $1,100; no sale). 'Provides a visible lifting effect.' is quoted verbatim from La Prairie's product page. The barcode has one column per entry of La Prairie's own 84-entry ingredient list; Caviar Extract is entry 19; water 1, glycerin 2, shea butter 6, sweet almond oil 12 (all verified). The red X and 'A label can't show a lift' mean only that an ingredient list can't show an effect; no efficacy verdict is made. Per ml = price / ml.",
+ "cap_size": 90,
+ "carousel": [
+  0.3,
+  12.4,
+  21.2
+ ]
+}
