@@ -1,5 +1,8 @@
 # Needs Marcus
 
+## Paste Weekly Edit #3 into beehiiv by Mon Dec 21, 11:00 AM CT (added Dec 17 2026)
+- The issue is ready in status/weekly-edit-2026-12-21.md (La Mer vs Aquaphor, the marula twins, and a holiday per-ounce cheat sheet). The Lite plan blocks API posting, so it needs a paste in beehiiv (~5 min), or Claude can build it in your browser as on Dec 14.
+
 ## Claude token renewal: due ~Nov 9 2027 (reminder; added Dec 10 2026)
 - Done Dec 9 2026: you ran `claude setup-token`. The 1-year token is in hb's crontab and ~/.bashrc, and (Dec 10) every folio systemd service that calls `claude` (bot, replies, /do tasks, growth, stats) loads it too, from `/home/hb/.claude_oauth_env` (mode 600). Tested from a clean service context: "TOKEN OK".
 - It expires around **Dec 9 2027**. Around **Nov 9 2027**, please run `claude setup-token` again and replace the token in `/home/hb/.claude_oauth_token`, `/home/hb/.claude_oauth_env`, the top of hb's crontab and ~/.bashrc. Nothing to do until then.
