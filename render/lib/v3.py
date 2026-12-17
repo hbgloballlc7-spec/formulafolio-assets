@@ -283,6 +283,7 @@ class TL:
 # ============================================================ layout A: VS duel
 def layout_A(spec, tl):
     if spec.get('variant') == 'A3': return layout_A3(spec, tl)
+    if spec.get('variant') == 'A4': return layout_A4(spec, tl)
     L, R = spec['left'], spec['right']; S = tl.s; end = tl.end
     # SFX plan
     tl.fx(0.0, 'slam', 0.9); tl.fx(0.35, 'pop', 0.7); _tn = tl.word(r'^nivea', 0.3, 1.3, before=S(1)); tl.fx(_tn, 'slam', 0.8); tl.fx(_tn + 0.9, 'pop', 0.8)
@@ -1424,6 +1425,7 @@ def layout_B4(spec, tl):
 # ============================================================ layout C: ingredient X-ray
 def layout_C(spec, tl):
     if spec.get('variant') == 'C3': return layout_C3(spec, tl)
+    if spec.get('variant') == 'C5': return layout_C5(spec, tl)
     if spec.get('variant') == 'C4': return layout_C4(spec, tl)
     S = tl.s; end = tl.end; L, R = dict(spec['left']), dict(spec['right'])
     L['hit_t'] = tl.word(L.get('hit_word', r'^10\b|^ten'), S(3), S(3) + 1.0, before=S(4))
@@ -3252,6 +3254,368 @@ def layout_G(spec, tl):
         elif t >= s_t: act_turn(im, t)
         elif t >= s_b: act_back(im, t)
         elif t >= s_f: act_front(im, t)
+        else: cold(im, t)
+        footer(im, spec['credit'], True); return im
+    return f
+
+
+# ============================================================ layout A, variant A4: 'peptide count' (dark duel, Dec 17)
+def layout_A4(spec, tl):
+    """A4 'peptide count' (VS-duel family, dark; the La Mer winner grammar). Luxury A vs budget B in the same size.
+    Cold open: both packs big with brand + price from frame 0 and the stake; punch-in on A's label on its name, A's
+    price sticker on the spoken price; hard cut to B on its name, B's price; side by side with '? PEPTIDES' stamps.
+    Act 1 (shared): the one ingredient both labels list, slammed between the two packs with connectors + each
+    label's line. Act 2 (count): both whole labels as barcodes (one column per line); each label's peptide lines light
+    on its spoken count, giant counters. Turn (#12): giant 'B vs A' count + sub-line, B big, A small. Act 3 (fairness):
+    what A adds that B's list doesn't have. Act 4: per-ml columns on the spoken per-ml prices (values once settled).
+    End: save card (both packs, counts, per ml, shared line, caveat, Weekly Edit line, highlight cycle); last 0.5 s
+    returns to frame 0 so a replay loops.
+    spec: a/b {slug, brand, price, size, per, per_txt, total, peps [lines], shared (line), word, price_word, count_word},
+    stake [l1, l2], s_q, s_shared, s_count, s_ca, s_cb, s_turn, s_extra, s_per, q_s, shared {name [l1, l2], word, title,
+    stamp}, count_title, turn {big, sub [..], kicker}, extra {title, rows [{name, line, word}], sub, note}, per {title,
+    sub, a_word, b_word, ratio}, question 'l1|l2', end_shared, caveat, cta_lines, credit"""
+    S = tl.s; end = tl.end; A, B = spec['a'], spec['b']; SH, TU, EX, PE = spec['shared'], spec['turn'], spec['extra'], spec['per']
+    s_q, s_sh, s_c, s_ca, s_cb, s_t, s_x, s_p, t_q = (S(spec[k]) for k in ('s_q', 's_shared', 's_count', 's_ca', 's_cb', 's_turn', 's_extra', 's_per', 'q_s'))
+    t_eye = tl.word(spec.get('a_name_word', r'^eye'), 0.25, 0.6, before=S(1))
+    t_ap = max(t_eye + 0.4, tl.word(A['price_word'], t_eye, t_eye + 0.6, before=S(1)))
+    t_bw = S(1); t_bp = max(t_bw + 0.35, tl.word(B['price_word'], t_bw + 0.1, t_bw + 0.5, before=s_q))
+    t_pep = max(s_q + 0.2, tl.word(r'^peptide', s_q + 0.1, s_q + 0.6, before=s_sh))
+    t_ac = max(s_sh + 0.15, tl.word(SH.get('word', r'^acetyl'), s_sh + 0.1, s_sh + 0.5, before=s_c))
+    t_fill0, t_fill1 = s_c + 0.15, s_c + 0.95
+    t_ca = max(s_ca + 0.1, tl.word(A['count_word'], s_ca + 0.2, s_ca + 0.6, before=s_cb))
+    t_cb = max(s_cb + 0.1, tl.word(B['count_word'], s_cb + 0.2, s_cb + 0.6, before=s_t))
+    t_big = s_t + 0.1
+    t_more = max(t_big + 0.7, tl.word(TU.get('more_word', r'^more'), s_t + 0.5, s_t + 1.2, before=s_x))
+    xr = EX['rows']; t_xr = []; last = s_x + 0.2
+    for r in xr:
+        x = tl.word(r['word'], last, -1.0, before=s_p); x = x if x > 0 else last + 0.6; t_xr.append(max(x, last)); last = t_xr[-1] + 0.3
+    t_note = max(t_xr[-1] + 0.6, s_p - 0.55)
+    t_pa = max(s_p + 0.3, tl.word(PE.get('a_word', r'^five|587'), s_p + 0.3, s_p + 0.9, before=t_q))
+    t_pb = max(t_pa + 0.5, tl.word(PE.get('b_word', r'^dollar|1\.07'), t_pa + 0.3, t_pa + 1.0, before=t_q + 0.3))
+    loop_t = end - 0.5
+    tl.fx(0.0, 'slam', 0.9); tl.fx(t_eye, 'whoosh', 0.6); tl.fx(t_ap, 'slam', 0.8); tl.fx(t_bw, 'whoosh', 0.8); tl.fx(t_bp, 'slam', 0.8)
+    tl.fx(s_q, 'pop', 0.7); tl.fx(t_pep, 'slam', 0.8); tl.fx(s_sh - 0.05, 'whoosh'); tl.fx(t_ac, 'slam', 1.0); tl.fx(t_ac + 0.45, 'pop', 0.7)
+    tl.fx(s_c - 0.05, 'whoosh')
+    for j in range(8): tl.fx(t_fill0 + (t_fill1 - t_fill0) * j / 8, 'tick', 0.4)
+    tl.fx(t_ca, 'slam', 0.9); tl.fx(t_cb, 'slam', 0.9); tl.fx(s_t - 0.05, 'whoosh'); tl.fx(t_big, 'slam', 1.0); tl.fx(t_more, 'pop', 0.9)
+    tl.fx(s_x - 0.05, 'whoosh')
+    for x in t_xr: tl.fx(x, 'pop', 0.8)
+    tl.fx(t_note, 'slam', 0.7); tl.fx(s_p - 0.05, 'whoosh'); tl.fx(t_pa, 'pop', 0.8); tl.fx(t_pb, 'pop', 0.8); tl.fx(t_pb + 0.45, 'slam', 0.8)
+    tl.fx(t_q - 0.05, 'whoosh'); tl.fx(t_q + 0.3, 'slam', 0.9); tl.fx(loop_t, 'whoosh', 0.6)
+    CA, CB, DIM = OX, TEAL, (200, 200, 192)
+
+    def stake(im, t, two=True):
+        text(im, spec['stake'][0], W / 2, 120, fit(spec['stake'][0], 150, 1000), WHITE)
+        if two: text(im, spec['stake'][1], W / 2, 245, fit(spec['stake'][1], 92, 1000, 'sans:Bold'), AMBER, 'sans:Bold')
+
+    def cold(im, t, shot=None):
+        shot = shot or (1 if t < t_eye else 2 if t < t_bw else 3 if t < s_q else 4)
+        if shot == 1:                                   # frame 0: both packs big, brand + price under each, the stake
+            stake(im, t); z = 1 + 0.04 * t
+            place(im, A['slug'], 285, 740, fh(A['slug'], 470, 780) * z, rot=-2)
+            place(im, B['slug'], 795, 740, fh(B['slug'], 470, 780) * z, rot=2)
+            for k, pr in enumerate((A, B)):
+                cx = 285 + 510 * k; bx = 290 if k == 0 else 810
+                text(im, pr['brand'], bx, 1200, fit(pr['brand'], 84, 560 if k == 0 else 440, 'sans:Bold'), WHITE, 'sans:Bold')
+                text(im, pr['price'], cx, 1330, 140, CA if k == 0 else CB)
+            ImageDraw.Draw(im).ellipse((W / 2 - 70, 670, W / 2 + 70, 810), fill=INK + (255,), outline=AMBER + (255,), width=5)
+            text(im, 'vs', W / 2, 735, 110, AMBER, 'bod:600-italic')
+        elif shot == 2:                                 # punch-in on A's label as its name is spoken; price sticker on the price
+            lt_ = t - t_eye; cz = spec.get('a_close', [0.5, 0.62])
+            hh = fh(A['slug'], 2000, 2300) * (1.0 + 0.05 * lt_); ww = hh * pack(A['slug']).width / pack(A['slug']).height
+            place(im, A['slug'], W / 2 + (0.5 - cz[0]) * ww, 900 + (0.5 - cz[1]) * hh, hh, shadow=False)
+            ImageDraw.Draw(im).rectangle((0, 0, W, 330), fill=INK + (230,)); stake(im, t)
+            if t >= t_ap: sticker(im, f"{A['price']} · {A['size']}", W / 2, 1400, 110, t, t_ap, CA, rot=-4)
+            else: text(im, A['brand'], W / 2, 1400, fit(A['brand'], 110, 1000), WHITE)
+        elif shot == 3:                                 # hard cut: B alone, big
+            stake(im, t); lt_ = t - t_bw
+            place(im, B['slug'], W / 2, 830, fh(B['slug'], 700, 980) * (1.03 + 0.06 * lt_), rot=1)
+            if t >= t_bp: sticker(im, f"{B['price']} · {B['size']}", W / 2, 1400, 110, t, t_bp, CB, rot=4)
+            else: text(im, B['brand'], W / 2, 1400, fit(B['brand'], 110, 1000), WHITE)
+        else:                                           # side by side; the question lands as a stamp on each pack
+            lt_ = t - s_q
+            text(im, spec['stake'][0], W / 2, 120, fit(spec['stake'][0], 150, 1000), WHITE)
+            slam(im, spec['stake'][1], W / 2, 250, fit(spec['stake'][1], 92, 1000, 'sans:Bold'), AMBER, t, s_q, 'sans:Bold')
+            for k, pr in enumerate((A, B)):
+                cx = 285 + 510 * k
+                place(im, pr['slug'], cx, 800, fh(pr['slug'], 430, 700) * (1 + 0.04 * lt_), rot=(-2 if k == 0 else 2))
+                stamp(im, '? PEPTIDES', cx, 1260, 80, t, t_pep + 0.12 * k, AMBER_D, rot=(-5 if k == 0 else 5))
+                text(im, pr['price'], cx, 1400, 96, CA if k == 0 else CB, a=P(t, s_q, 0.2))
+
+    def act_shared(im, t):
+        lt_ = t - s_sh
+        ttl = SH.get('title', 'BOTH LABELS LIST'); slam(im, ttl, W / 2, 120, fit(ttl, 100, 1000, 'sans:Bold'), WHITE, t, s_sh, 'sans:Bold')
+        for k, pr in enumerate((A, B)):
+            cx = 230 + 620 * k
+            place(im, pr['slug'], cx, 520, fh(pr['slug'], 360, 520) * (1 + 0.04 * lt_), rot=(-3 if k == 0 else 3))
+        if t >= t_ac:
+            p = P(t, t_ac, 0.3); d = ImageDraw.Draw(im)
+            for k in (0, 1):                            # connectors from each pack's line tag to the shared name
+                x0 = 230 + 620 * k; d.line([(x0, 960), (W / 2 + (-200 if k == 0 else 200), 1060)], fill=AMBER + (int(255 * p),), width=6)
+            d.rounded_rectangle((40, 1050, W - 40, 1330), radius=30, fill=(34, 36, 38, int(255 * p)), outline=AMBER + (int(255 * p),), width=5)
+            for j, ln in enumerate(SH['name']):
+                slam(im, ln, W / 2, 1125 + 125 * j, fit(ln, 120, 960), AMBER, t, t_ac + 0.08 * j)
+            for k, pr in enumerate((A, B)):
+                _pill_in(im, f"No. {pr['shared']} OF {pr['total']}", 230 + 620 * k, 920, 72, CA if k == 0 else CB, a=P(t, t_ac + 0.4, 0.2))
+        if t >= t_ac + 0.9: stamp(im, SH.get('stamp', 'ON BOTH LABELS'), W / 2, 1420, 76, t, t_ac + 0.9, OX, rot=-3)
+
+    ROWS = ((A, 300, CA, t_ca), (B, 860, CB, t_cb))
+    def act_count(im, t):
+        ttl = spec.get('count_title', 'PEPTIDES ON EACH LABEL'); text(im, ttl, W / 2, 110, fit(ttl, 84, 1000, 'sans:Bold'), WHITE, 'sans:Bold')
+        for pr, y0, col, tc in ROWS:
+            hot = t >= tc
+            place(im, pr['slug'], 115, y0 + 150, fh(pr['slug'], 170, 290) * (1.08 if hot and t < tc + 0.6 else 1.0), rot=-3, shadow=False)
+            text(im, pr['brand'], 230, y0 + 40, fit(pr['brand'], 76, 560, 'sans:Bold'), WHITE, 'sans:Bold', anchor='l')
+            text(im, f"{pr['total']} INGREDIENTS", 230, y0 + 125, 72, DIM, 'sans:Bold', anchor='l', a=P(t, t_fill1, 0.2))
+            lit = {ln: (col, 0.12 * P(t, tc, 0.3)) for ln in pr['peps']} if hot else {}
+            _barcode(im, 230, y0 + 190, 790, 210, pr['total'], t, t_fill0, t_fill1, lit)
+            if hot:
+                cw = 790 / pr['total']; q = P(t, tc, 0.25); dd = ImageDraw.Draw(im)
+                xa, xb = 230 + (min(pr['peps']) - 1) * cw - 8, 230 + max(pr['peps']) * cw + 8
+                dd.rectangle((xa, y0 + 176, xb, y0 + 412), outline=WHITE + (int(255 * q),), width=6)
+            if hot:
+                sc = 1 + 0.25 * (1 - P(t, tc, 0.3))
+                text(im, str(len(pr['peps'])), 930, y0 + 30, 200, AMBER, scale=sc)
+                lab = 'No. ' + ' · '.join(str(x) for x in pr['peps'])
+                rise(im, lab, 625, y0 + 470, fit(lab, 72, 780, 'sans:Bold'), col if col != CA else (232, 110, 98), t, tc + 0.15, 'sans:Bold')
+
+    def act_turn(im, t):
+        lt_ = t - s_t
+        kk = TU.get('kicker', 'PEPTIDES ON THE LABEL'); slam(im, kk, W / 2, 110, fit(kk, 84, 1000, 'sans:Bold'), WHITE, t, s_t, 'sans:Bold')
+        slam(im, TU['big'], W / 2, 330, 300, AMBER, t, t_big)
+        for j, ln in enumerate(TU['sub']):
+            if t >= t_big + 0.2 + 0.1 * j: rise(im, ln, W / 2, 560 + 120 * j, fit(ln, 104, 1000, 'sans:Bold'), WHITE, t, t_big + 0.2 + 0.1 * j, 'sans:Bold')
+        m = P(t, t_more, 0.3) if t >= t_more else 0
+        place(im, A['slug'], 270, 1110, fh(A['slug'], 300, 400) * (1 + 0.03 * lt_) * (1 - 0.12 * m), rot=-4, a=0.85 - 0.4 * m)
+        place(im, B['slug'], 760, 1080, fh(B['slug'], 420, 470) * (1 + 0.03 * lt_) * (1 + 0.08 * m), rot=3)
+        _pill_in(im, f"{len(A['peps'])} · {A['price']}", 250, 1400, 76, CA, a=P(t, t_big + 0.3, 0.2) * (1 - 0.35 * m))
+        _pill_in(im, f"{len(B['peps'])} · {B['price']}", 780, 1400, 84 if m <= 0 else int(84 + 20 * m), CB, a=P(t, t_big + 0.3, 0.2))
+        if m > 0: ImageDraw.Draw(im).rounded_rectangle((570, 790, 950, 1335), radius=28, outline=AMBER + (int(255 * m),), width=7)
+
+    def act_extra(im, t):
+        lt_ = t - s_x
+        ttl = EX.get('title', 'WHAT THE $88 ADDS'); slam(im, ttl, W / 2, 120, fit(ttl, 110, 1000), AMBER, t, s_x)
+        place(im, A['slug'], W / 2, 540, fh(A['slug'], 460, 640) * (1 + 0.04 * lt_))
+        for k, r in enumerate(xr):
+            if t < t_xr[k]: continue
+            y = 960 + 150 * k; pp = P(t, t_xr[k], 0.2); s_ = f"{r['name']} · No. {r['line']}"; z = 84
+            while z > 64 and sans(z, 'Bold').getlength(s_) + z > 990: z -= 2
+            _pill(im, s_, W / 2, y, z if pp >= 1 else int(z * (1.3 - 0.3 * pp)), AMBER_D)
+        if EX.get('sub') and len(t_xr) > 1 and t >= t_xr[1] + 0.2 and EX.get('show_sub'):
+            rise(im, EX['sub'], W / 2, 920 + 150 * (len(xr) - 1) + 95, fit(EX['sub'], 64, 1000, 'sans:Bold'), DIM, t, t_xr[1] + 0.2, 'sans:Bold')
+        if t >= t_note: stamp(im, EX.get('note', "NATURIUM: NEITHER"), W / 2, 1330, 80, t, t_note, OX, rot=-2)
+
+    def act_per(im, t):
+        text(im, PE.get('title', 'PER ML'), W / 2, 120, 130, WHITE)
+        sub = PE.get('sub', 'BOTH 15 ML'); text(im, sub, W / 2, 240, fit(sub, 84, 1000, 'sans:Bold'), DIM, 'sans:Bold')
+        d = ImageDraw.Draw(im); base = 1150; mx = max(A['per'], B['per'])
+        for k, (pr, tt, col) in enumerate(((A, t_pa, CA), (B, t_pb, CB))):
+            x = 330 + 420 * k; g = ease(clamp((t - (tt - 0.3)) / 0.5)) if t >= tt - 0.3 else 0
+            hb = max(16, 620 * pr['per'] / mx * g)
+            d.rounded_rectangle((x - 120, base - hb, x + 120, base), radius=24, fill=col + (255,))
+            if g >= 1: text(im, pr['per_txt'], x, base - hb - 70, 104, AMBER if k == 0 else WHITE, scale=1 + 0.15 * (1 - P(t, tt + 0.2, 0.25)))
+            h = fh(pr['slug'], 200, 230); place(im, pr['slug'], x, base + 40 + h / 2, h, shadow=False)
+        if t >= t_pb + 0.45: stamp(im, PE['ratio'], 770, 640, 88, t, t_pb + 0.45, OX, rot=-4)
+
+    def endcard(im, t):
+        t0 = t_q; y = 100
+        for k, ln in enumerate(spec['question'].split('|')):
+            slam(im, ln.strip(), W / 2, y, fit(ln.strip(), 110, 1000), WHITE, t, t0 + 0.05 * k); y += 118
+        hl = int(max(0, t - t0 - 0.5) / 0.7) % 2 if t >= t0 + 0.5 else -1
+        d = ImageDraw.Draw(im); top = 720
+        d.rounded_rectangle((30, top, W - 30, top + 740), radius=26, fill=(30, 32, 34, 255), outline=AMBER + (255,), width=4)
+        for k, (pr, col) in enumerate(((A, CA), (B, CB))):
+            cx = 285 + 510 * k; on = hl == k
+            place(im, pr['slug'], cx, 445, fh(pr['slug'], 300, 290) * (1 + 0.08 * (1 - P(t, t0, 0.2))) * (1.07 if on else 1.0), rot=(-2 if k == 0 else 2))
+            _pill(im, pr['price'], cx, 640, 76, col, a=P(t, t0 + 0.05, 0.15))
+            text(im, f"{len(pr['peps'])} PEPTIDES", cx, top + 75, 82, AMBER if on else WHITE, 'sans:Bold', a=P(t, t0 + 0.08, 0.15))
+            text(im, f"{pr['per_txt']}/ML", cx, top + 175, 84, AMBER if on else WHITE, 'sans:Bold', a=P(t, t0 + 0.1, 0.15))
+        d.line([(W / 2, top + 30), (W / 2, top + 220)], fill=(90, 90, 86, 255), width=3)
+        for k, ln in enumerate(spec.get('end_shared', ['ON BOTH LABELS:', 'ACETYL HEXAPEPTIDE-8'])):
+            text(im, ln, W / 2, top + 285 + 88 * k, fit(ln, 80, 980, 'sans:Bold' if k == 0 else 'bod:700-normal'), WHITE if k == 0 else AMBER, 'sans:Bold' if k == 0 else 'bod:700-normal', a=P(t, t0 + 0.12, 0.15))
+        cv = spec.get('caveat', "A list isn't an amount.")
+        text(im, cv, W / 2, top + 470, fit(cv, 76, 980, 'sans:Bold'), DIM, 'sans:Bold', a=P(t, t0 + 0.15, 0.15))
+        for k, ln in enumerate(spec.get('cta_lines', ['Full cheat sheet:', 'The Weekly Edit (free)'])):
+            text(im, ln, W / 2, top + 570 + 84 * k, fit(ln, 76, 980, 'sans:Bold'), AMBER, 'sans:Bold', a=P(t, t0 + 0.2, 0.15))
+
+    def f(t):
+        im = bg(t, True)
+        if t >= loop_t: cold(im, 0.0, 1); footer(im, spec['credit'], True); return im
+        if t >= t_q: endcard(im, t)
+        elif t >= s_p: act_per(im, t)
+        elif t >= s_x: act_extra(im, t)
+        elif t >= s_t: act_turn(im, t)
+        elif t >= s_c: act_count(im, t)
+        elif t >= s_sh: act_shared(im, t)
+        else: cold(im, t)
+        footer(im, spec['credit'], True); return im
+    return f
+
+
+def layout_C5(spec, tl):
+    """C5 'little vs big' (dark): is a gift set of minis a deal? Cold open: the open tray huge + '$86 SET · A DEAL?'
+    (frame 0), hard cut to the whole set at 0.6 s, price sticker on the spoken price. Act 1 (MINIS): the set's minis as
+    cards, each with its own single-mini price, the minis' total counting up on the spoken number, the spine bar with
+    SET / MINIS marks, 'SET SAVES $16'. Act 2 (BIG): the big sizes fan in. Act 3: one beat per spoken item: the mini
+    card (in the set) vs the big card (its price/size) and '= $x' at the big-size rate; the spine grows. Turn (#12):
+    giant big-size total + all three marks on one bar. Save card: three rows (minis / set / big), the two verdict stamps
+    on the spoken numbers, caveat, Weekly Edit line. End: question with a two-state highlight; the last 0.5 s returns to
+    frame 0 so a replay loops.
+    spec: set {slug, tight, price, price_v, minis_v, minis_txt, big_v, big_txt}, stake [l1, l2], cold_pill, price_word,
+    minis {s, title, word, save_txt}, big {s, title, sub}, items [{little, big, name, inset, big_txt, value, v, word,
+    mini_price}], turn {s, word, big, sub}, verdict {s, w1, w2, stamp1, stamp2}, q_s, question 'l1|l2', rows
+    [[label, value]], caveat, credit"""
+    S = tl.s; end = tl.end; st = spec['set']; its = spec['items']; M, B, T, V = spec['minis'], spec['big'], spec['turn'], spec['verdict']
+    s_m, s_b, s_i, s_t, s_v, t_q = S(M['s']), S(B['s']), S(B['s'] + 1), S(T['s']), S(V['s']), S(spec['q_s'])
+    t_price = tl.word(spec.get('price_word', r'86|^eighty'), 0.3, 0.8, before=s_m)
+    t_mt = max(s_m + 0.9, tl.word(M.get('word', r'102|^hundred'), s_m + 0.4, s_m + 1.4, before=s_b))
+    t_save = t_mt + 0.6
+    last = s_i - 0.1
+    for k, it in enumerate(its):
+        x = tl.word(it['word'], last + 0.05, -1.0, before=s_t)
+        it['t0'] = max(x - 0.05 if x > 0 else last + 0.55, last + 0.35 if k else s_i - 0.05); last = it['t0']
+    for k, it in enumerate(its): it['tv'] = it['t0'] + 0.22
+    t_big = max(s_t + 0.05, tl.word(T.get('word', r'62|^sixty'), s_t, s_t + 0.1, before=s_v) - 0.05)
+    t_v1 = max(s_v + 0.2, tl.word(V.get('w1', r'16|^sixteen'), s_v, s_v + 0.2, before=t_q))
+    t_v2 = max(t_v1 + 0.6, tl.word(V.get('w2', r'38|^thirty'), t_v1 + 0.3, t_v1 + 1.2, before=t_q))
+    loop_t = end - 0.5
+    tl.fx(0.0, 'slam', 0.9); tl.fx(0.6, 'whoosh', 0.7); tl.fx(t_price, 'slam', 0.9); tl.fx(s_m - 0.05, 'whoosh')
+    for k in range(len(its)): tl.fx(s_m + 0.1 + 0.12 * k, 'pop', 0.5)
+    tl.fx(t_mt, 'slam', 0.8); tl.fx(t_save, 'ding', 0.5); tl.fx(s_b - 0.05, 'whoosh')
+    for it in its: tl.fx(it['t0'], 'whoosh', 0.6); tl.fx(it['tv'], 'print', 0.8)
+    tl.fx(t_big, 'slam', 1.0); tl.fx(s_v - 0.05, 'whoosh'); tl.fx(t_v1, 'slam', 0.8); tl.fx(t_v2, 'slam', 0.9)
+    tl.fx(t_q - 0.05, 'whoosh'); tl.fx(loop_t, 'whoosh', 0.6)
+    GREY = (200, 200, 192); DIM = (60, 62, 64); GREEN = (46, 158, 98)
+    VMAX = spec.get('vmax', 115.0); BX0, BX1 = 80, W - 80
+    vx = lambda v: BX0 + (BX1 - BX0) * v / VMAX
+
+    def running(t):
+        return sum(it['v'] * ease(clamp((t - it['tv']) / 0.3)) for it in its)
+
+    def spine(im, t, y, v, col=TEAL, marks=('set', 'minis'), lab_big=False):
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((BX0, y, BX1, y + 48), radius=24, fill=DIM + (255,))
+        x = vx(v)
+        if x > BX0 + 8: _bar(im, BX0, y, x - BX0, 48, col)
+        mk = {'set': (st['price_v'], f"SET {st['price']}", AMBER, True), 'minis': (st['minis_v'], f"MINIS {st['minis_txt']}", GREY, False),
+              'big': (st['big_v'], f"BIG {st['big_txt']}", (120, 210, 196), False)}
+        for m in marks:
+            val, lab, c, up = mk[m]; mx = vx(val); d.rectangle((mx - 5, y - 28, mx + 5, y + 76), fill=c + (255,))
+            if m == 'big' and not lab_big: continue
+            if m == 'set': text(im, lab, mx - 30, y - 72, 76, c, 'sans:Bold', anchor='l')
+            elif m == 'big': text(im, lab, mx + 30, y - 72, 76, c, 'sans:Bold', anchor='r')
+            else: text(im, lab, min(mx + 30, W - 40), y + 128, 76, c, 'sans:Bold', anchor='r')
+
+    def stake(im, t, y0=150):
+        text(im, spec['stake'][0], W / 2, y0, fit(spec['stake'][0], 130, 1000), WHITE, scale=1 + 0.06 * (1 - P(t, 0, 0.25)))
+        text(im, spec['stake'][1], W / 2, y0 + 135, fit(spec['stake'][1], 104, 1000, 'sans:Bold'), AMBER, 'sans:Bold')
+
+    def cold(im, t, shot=None):
+        shot = shot or (1 if t < 0.6 else 2)
+        if shot == 1:
+            place(im, st['tight'], W / 2, 860, fh(st['tight'], 980, 960) * (1 + 0.05 * t))
+        else:
+            lt_ = t - 0.6; place(im, st['slug'], W / 2, 860, fh(st['slug'], 900, 940) * (1 + 0.03 * lt_) * (1 + 0.05 * (1 - P(t, t_price, 0.25)) * (t >= t_price)))
+            if t >= t_price: sticker(im, st['price'], 830, 1250, 150, t, t_price, OX, rot=-6)
+        _pill(im, spec.get('cold_pill', '5 MINIS IN A GIFT BOX'), W / 2, 1400, 80, TEAL)
+        stake(im, t)
+
+    def card_row(im, t, slugs, y, h, t0, step=0.12, labels=None, hot=-1, lab_col=WHITE):
+        n = len(slugs); gap = (W - 80) / n
+        for k, sl in enumerate(slugs):
+            ts_ = t0 + step * k
+            if t < ts_: continue
+            p = ease_back(clamp((t - ts_) / 0.3)); cx = 40 + gap * (k + 0.5)
+            place(im, sl, cx, y + 40 * (1 - p), fh(sl, gap - 18, h) * (0.6 + 0.4 * p) * (1.12 if k == hot else 1.0), rot=(-2 if k % 2 else 2))
+            if labels: text(im, labels[k], cx, y + h / 2 + 62, 72, AMBER if k == hot else lab_col, 'sans:Bold', a=min(1, p))
+
+    def card_grid(im, t, slugs, y0, h, t0, step=0.12, labels=None, lab_col=WHITE):
+        pos = [(200, y0), (540, y0), (880, y0), (370, y0 + h + 130), (710, y0 + h + 130)]
+        for k, sl in enumerate(slugs):
+            ts_ = t0 + step * k
+            if t < ts_: continue
+            p = ease_back(clamp((t - ts_) / 0.3)); cx, cy = pos[k]
+            place(im, sl, cx, cy + 40 * (1 - p), fh(sl, 310, h) * (0.6 + 0.4 * p) * (1 + 0.03 * (t - ts_)), rot=(-2 if k % 2 else 2))
+            if labels: text(im, labels[k], cx, cy + h / 2 + 58, 80, lab_col, 'sans:Bold', a=min(1, p))
+
+    def act_minis(im, t):
+        slam(im, M.get('title', 'BOUGHT AS 5 MINIS'), W / 2, 140, fit(M.get('title', 'BOUGHT AS 5 MINIS'), 120, 1000), WHITE, t, s_m)
+        card_grid(im, t, [it['little'] for it in its], 440, 320, s_m + 0.1, labels=[it['mini_price'] for it in its])
+        if t >= t_mt - 0.05:
+            slam(im, f"= {st['minis_txt']}", W / 2, 1235, 170, WHITE, t, t_mt - 0.05)
+        if t >= t_save: _pill(im, M.get('save_txt', 'THE SET SAVES $16'), W / 2, 1395, 84, TEAL, a=P(t, t_save, 0.2))
+
+    def act_big(im, t):
+        lt_ = t - s_b
+        slam(im, B.get('title', 'SAME OUNCES, BIG SIZES'), W / 2, 140, fit(B.get('title', 'SAME OUNCES, BIG SIZES'), 112, 1000), WHITE, t, s_b)
+        rise(im, B.get('sub', "RHODE'S OWN BIG-SIZE PRICES"), W / 2, 270, fit(B.get('sub', "RHODE'S OWN BIG-SIZE PRICES"), 76, 1000, 'sans:Bold'), AMBER, t, s_b + 0.15, 'sans:Bold')
+        card_grid(im, t, [it['big'] for it in its], 500, 330, s_b + 0.1, step=0.1, labels=[it['big_price'] for it in its])
+        if t >= s_b + 0.8: _pill(im, B.get('ask', 'TOTAL AT BIG-SIZE PRICES: ?'), W / 2, 1360, 76, (88, 88, 84), a=P(t, s_b + 0.8, 0.2))
+
+    def act_items(im, t):
+        k = max(i for i, it in enumerate(its) if t >= it['t0'] or i == 0); it = its[k]; lt_ = t - it['t0']
+        slam(im, it['name'], W / 2, 120, fit(it['name'], 110, 1000), WHITE, t, it['t0'])
+        pin = ease(clamp(lt_ / 0.2))
+        place(im, it['little'], 270 - 200 * (1 - pin), 520, fh(it['little'], 400, 470), rot=-2)
+        place(im, it['big'], 790 + 200 * (1 - pin), 520, fh(it['big'], 440, 520), rot=2)
+        text(im, 'IN THE SET', 270, 830, 72, GREY, 'sans:Bold'); _pill(im, it['inset'], 270, 925, 76, TEAL)
+        text(im, 'BIG SIZE', 790, 830, 72, GREY, 'sans:Bold'); _pill(im, it['big_txt'], 790, 925, 76, (88, 88, 84))
+        if t >= it['tv']: stamp(im, '= ' + it['value'], W / 2, 1075, 116, t, it['tv'], OX, rot=-3)
+        for j, x in enumerate(its):                     # progress dots: which item of 5
+            ImageDraw.Draw(im).ellipse((W / 2 - 130 + 65 * j - 14, 236, W / 2 - 130 + 65 * j + 14, 264), fill=(AMBER if j <= k else DIM) + (255,))
+        spine(im, t, 1250, running(t), TEAL, ('set', 'minis', 'big'))
+
+    def act_turn(im, t):
+        lt_ = t - s_t; v = counter(t, s_t, 0.3, running(s_t), st['big_v'])
+        if t >= t_big: slam(im, T.get('big', '$62'), W / 2, 330, 300, (120, 210, 196), t, t_big)
+        else: text(im, f"${v:.0f}", W / 2, 330, 300, (120, 210, 196))
+        slam(im, T.get('sub', 'SAME OUNCES IN BIG SIZES'), W / 2, 560, fit(T.get('sub', 'SAME OUNCES IN BIG SIZES'), 100, 1000, 'sans:Bold'), WHITE, t, t_big + 0.15, 'sans:Bold')
+        card_row(im, t, [it['big'] for it in its], 800, 240 * (1 + 0.03 * lt_), s_t - 1, step=0)
+        spine(im, t, 1150, st['big_v'], TEAL, ('set', 'minis', 'big'), lab_big=True)
+
+    def rows_card(im, t, t0, top, hl=-1, stamps=True):
+        d = ImageDraw.Draw(im); rows = spec['rows']; RH = 120
+        d.rounded_rectangle((40, top, W - 40, top + 40 + RH * len(rows)), radius=24, fill=(30, 32, 34, 255), outline=AMBER + (255,), width=4)
+        for j, (lab, val) in enumerate(rows):
+            y = top + 20 + RH * j + RH / 2; hot = j == hl or (hl < 0 and j == 1)
+            if hot: d.rounded_rectangle((56, y - 52, W - 56, y + 52), radius=16, fill=(64, 52, 36, 255))
+            c = AMBER if hot else WHITE
+            text(im, lab, 84, y, 80, c, 'sans:Bold', anchor='l', a=P(t, t0 + 0.06 * j, 0.15))
+            text(im, val, W - 84, y, 88, c, 'sans:Bold', anchor='r', a=P(t, t0 + 0.06 * j, 0.15))
+
+    def act_verdict(im, t):
+        place(im, st['slug'], 190, 230, fh(st['slug'], 260, 300) * (1 + 0.03 * (t - s_v)), rot=-3)
+        text(im, spec.get('save_title', 'rhode winter skin set'), 650, 175, fit(spec.get('save_title', 'rhode winter skin set'), 84, 680), WHITE)
+        text(im, spec.get('save_sub', 'SAME 5 MINIS, 3 PRICES'), 650, 290, fit(spec.get('save_sub', 'SAME 5 MINIS, 3 PRICES'), 72, 680, 'sans:Bold'), AMBER, 'sans:Bold')
+        rows_card(im, t, s_v, 430)
+        if t >= t_v1: stamp(im, V['stamp1'], W / 2, 905, 100, t, t_v1, TEAL, rot=-3)
+        if t >= t_v2: stamp(im, V['stamp2'], W / 2, 1035, 100, t, t_v2, OX, rot=2)
+        for k, ln in enumerate(spec.get('caveat', [])):
+            rise(im, ln, W / 2, 1160 + 80 * k, fit(ln, 72, 1000, 'sans:Bold'), GREY, t, s_v + 0.4 + 0.1 * k, 'sans:Bold')
+        cta_line(im, 1160 + 80 * len(spec.get('caveat', [])) + 20, t, s_v + 0.6, True)
+
+    def endcard(im, t):
+        t0 = t_q; y = 130
+        for k, ln in enumerate(spec['question'].split('|')):
+            slam(im, ln.strip(), W / 2, y, fit(ln.strip(), 120, 1000), WHITE, t, t0 + 0.06 * k); y += 140
+        hl = int(max(0, t - t0 - 0.6) / 0.7) % 3 if t >= t0 + 0.6 else 1
+        if t < t0 + 1.4:                                   # part 1: the set, big
+            place(im, st['slug'], W / 2, 860, fh(st['slug'], 700, 680) * (1 + 0.04 * (t - t0)))
+            _pill(im, f"{st['price']} · 5 MINIS · GIFT BOX", W / 2, 1300, 80, OX)
+        else:                                              # part 2: the three prices, lit in turn
+            card_row(im, t, [it['big'] for it in its], 520, 260, t0 + 1.4, step=0.05)
+            rows_card(im, t, t0 + 1.4, 760, hl)
+            cta_line(im, 1300, t, t0 + 1.5, True)
+
+    def f(t):
+        im = bg(t, True)
+        if t >= loop_t: cold(im, 0.0, 1); footer(im, spec['credit'], True); return im
+        if t >= t_q: endcard(im, t)
+        elif t >= s_v: act_verdict(im, t)
+        elif t >= s_t: act_turn(im, t)
+        elif t >= s_i: act_items(im, t)
+        elif t >= s_b: act_big(im, t)
+        elif t >= s_m: act_minis(im, t)
         else: cold(im, t)
         footer(im, spec['credit'], True); return im
     return f

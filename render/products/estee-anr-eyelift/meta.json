@@ -1,0 +1,18 @@
+{
+ "slug": "estee-anr-eyelift",
+ "url": "https://www.ulta.com/p/advanced-night-repair-eye-lift-sculpt-eye-cream-pimprod2053086",
+ "retailer": "Ulta",
+ "captured": "2026-12-17",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2639835?w=2000&h=2000&fmt=png (Ulta transparent studio packshot)",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Ulta, captured Dec 17 2026",
+ "price": "$88",
+ "size": "0.5 oz / 15 ml",
+ "price_source": "Ulta product page $88.00, size 0.5 oz (regular; the CHEER $15-off-$75 code not used). Bloomingdale's lists $85 (page denied headless).",
+ "price_checked": "2026-12-17",
+ "claims_text": "Ulta page (brand copy, verbatim): 'Sculpting Hexapeptide-8 helps this eye firming formula visibly lift the eye area.' 'Exclusive Night Peptide helps optimize skin's natural rhythm of renewal.' '2HA Volume Filler ... two types of Hyaluronic Acid'. How to use: 'this eye firming, Eye Lift anti-aging eye cream'.",
+ "ingredients_source": "Ulta product page 'Ingredients' block (58 entries; Tripeptide-32 = 12, Acetyl Hexapeptide-8 = 13, Hexapeptide-9 = 14, Sodium Hyaluronate = 17, Caffeine = 24), Dec 17 2026. esteelauder.com returns 403 to headless."
+}

@@ -203,7 +203,7 @@
   {
    "short": "v3_holiday_set",
    "date": "2026-12-21",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "C",
    "variant": "C3",
    "assets": [
@@ -212,7 +212,8 @@
     "products/summerfridays-gentlereset/packshot.png",
     "products/summerfridays-pinkdewcleanser/packshot.png",
     "products/summerfridays-shadedrops50/packshot.png"
-   ]
+   ],
+   "note": "held Dec 17: Summer Fridays Dewy Skin Set delisted (404); never posted"
   },
   {
    "short": "v3_lamer_aquaphor",
@@ -246,6 +247,27 @@
    "variant": "G1",
    "assets": [
     "products/laprairie-caviar-luxe/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_rhode_winterset",
+   "date": "2026-12-21",
+   "status": "preview",
+   "layout": "C",
+   "variant": "C5",
+   "assets": [
+    "products/rhode-winterset/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_eyecream_peptides",
+   "date": "2026-12-24",
+   "status": "scheduled",
+   "layout": "A",
+   "variant": "A4",
+   "assets": [
+    "products/estee-anr-eyelift/packshot.png",
+    "products/naturium-multipeptide-eye/packshot.png"
    ]
   }
  ]

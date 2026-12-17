@@ -1,0 +1,58 @@
+1. Water\Aqua\Eau
+2. Dimethicone
+3. Glycerin
+4. Butylene Glycol
+5. Isohexadecane
+6. Bis-PEG-18 Methyl Ether Dimethyl Silane
+7. PEG-10 Dimethicone
+8. Disteardimonium Hectorite
+9. Bifida Ferment Filtrate
+10. Isopropyl Isostearate
+11. PPG-15 Stearyl Ether
+12. Tripeptide-32
+13. Acetyl Hexapeptide-8
+14. Hexapeptide-9
+15. Bifida Ferment Lysate
+16. Adansonia Digitata Seed Extract
+17. Sodium Hyaluronate
+18. Lactobacillus Ferment
+19. Yeast Extract\Faex\Extrait De Levure
+20. Aminopropyl Ascorbyl Phosphate
+21. Laminaria Digitata Extract
+22. Tocopherol
+23. Tocopheryl Acetate
+24. Caffeine
+25. Algae Extract
+26. Hydrolyzed Algin
+27. Whey Protein\Lactis Protein\Protéine Du Petit-Lait
+28. Helianthus Annuus (Sunflower) Seed Extract
+29. Citrullus Lanatus (Watermelon) Fruit Extract
+30. Lens Esculenta (Lentil) Fruit Extract
+31. Pyrus Malus (Apple) Fruit Extract
+32. Hordeum Vulgare Extract\Extrait D'Orge
+33. Glycine Soja (Soybean) Seed Extract
+34. Cucumis Sativus (Cucumber) Fruit Extract
+35. Anthemis Nobilis (Chamomile) Flower Extract
+36. Betula Alba Bark Extract
+37. Propylene Glycol Dicaprate
+38. Sodium Polyaspartate
+39. Sodium Lactate
+40. Sodium Rna
+41. Sodium Pca
+42. Ethylhexylglycerin
+43. Glucose
+44. Sucrose
+45. Fructose
+46. Polyacrylate Crosspolymer-6
+47. 1,2-Hexanediol
+48. Propylene Carbonate
+49. Polysilicone-11
+50. Hydroxyacetophenone
+51. Lecithin
+52. Bht
+53. Disodium Edta
+54. Phenoxyethanol
+55. Sodium Dehydroacetate
+56. Potassium Sorbate
+57. Sodium Benzoate
+58. Iron Oxides (Ci 77491)

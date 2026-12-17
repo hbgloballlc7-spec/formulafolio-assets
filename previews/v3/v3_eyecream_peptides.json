@@ -1,0 +1,151 @@
+{
+ "layout": "A",
+ "variant": "A4",
+ "format": "peptide count",
+ "researched": "2026-12-17",
+ "title": "$88 vs $16 Eye Cream: Who Lists More Peptides?",
+ "sents": [
+  "Estée Lauder's eye cream: eighty-eight dollars.",
+  "Naturium's: sixteen.",
+  "Which one lists more peptides?",
+  "Both list acetyl hexapeptide-eight.",
+  "Count them: Estée Lauder, three.",
+  "Naturium, four.",
+  "The sixteen-dollar tube lists more.",
+  "Estée Lauder adds caffeine and a vitamin C form.",
+  "Per mil: five eighty-seven versus a dollar seven.",
+  "Which would you buy?"
+ ],
+ "caps": [
+  "Estée Lauder's eye cream: $88.",
+  "Naturium's: $16.",
+  "Which one lists more peptides?",
+  "Both list acetyl hexapeptide-8.",
+  "Count them: Estée Lauder, 3.",
+  "Naturium, 4.",
+  "The $16 tube lists more.",
+  "Estée Lauder adds caffeine and a vitamin C form.",
+  "Per ml: $5.87 vs $1.07.",
+  "Which would you buy?"
+ ],
+ "keep": [
+  "Estée Lauder",
+  "hexapeptide-8"
+ ],
+ "speed": 1.12,
+ "tail": 1.8,
+ "no_q_caption": true,
+ "cap_size": 90,
+ "credit": "Images: Ulta · Prices: Ulta, naturium.com · Ingredient lists: Ulta, naturium.com · Dec 17 2026",
+ "a": {
+  "slug": "estee-anr-eyelift",
+  "brand": "ESTÉE LAUDER",
+  "price": "$88",
+  "size": "15 ML",
+  "per": 5.867,
+  "per_txt": "$5.87",
+  "total": 58,
+  "peps": [
+   12,
+   13,
+   14
+  ],
+  "shared": 13,
+  "price_word": "88|^eight",
+  "count_word": "^\\$?3|^three"
+ },
+ "b": {
+  "slug": "naturium-multipeptide-eye",
+  "brand": "NATURIUM",
+  "price": "$16",
+  "size": "15 ML",
+  "per": 1.067,
+  "per_txt": "$1.07",
+  "total": 39,
+  "peps": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "shared": 10,
+  "price_word": "16|^sixteen",
+  "count_word": "^\\$?4|^four"
+ },
+ "stake": [
+  "$88 vs $16 EYE CREAM",
+  "MORE PEPTIDES?"
+ ],
+ "s_q": 2,
+ "s_shared": 3,
+ "s_count": 4,
+ "s_ca": 4,
+ "s_cb": 5,
+ "s_turn": 6,
+ "s_extra": 7,
+ "s_per": 8,
+ "q_s": 9,
+ "shared": {
+  "title": "BOTH LABELS LIST",
+  "name": [
+   "ACETYL",
+   "HEXAPEPTIDE-8"
+  ],
+  "word": "^acetyl",
+  "stamp": "ON BOTH LABELS"
+ },
+ "count_title": "PEPTIDES ON EACH LABEL",
+ "turn": {
+  "kicker": "PEPTIDES ON THE LABEL",
+  "big": "4 vs 3",
+  "sub": [
+   "THE $16 TUBE",
+   "LISTS MORE"
+  ]
+ },
+ "extra": {
+  "title": "WHAT THE $88 ADDS",
+  "rows": [
+   {
+    "name": "CAFFEINE",
+    "line": 24,
+    "word": "^caff"
+   },
+   {
+    "name": "VITAMIN C FORM",
+    "line": 20,
+    "word": "^vitam"
+   }
+  ],
+  "note": "NATURIUM: NEITHER"
+ },
+ "per": {
+  "title": "PER ML",
+  "sub": "BOTH 15 ML · 0.5 OZ",
+  "a_word": "^\\$?5|^five",
+  "b_word": "^dollar|1\\.07|^\\$1",
+  "ratio": "5.5× PER ML"
+ },
+ "question": "Which would|you buy?",
+ "end_shared": [
+  "ON BOTH LABELS:",
+  "ACETYL HEXAPEPTIDE-8"
+ ],
+ "caveat": "A list isn't an amount.",
+ "cta_lines": [
+  "Full cheat sheet:",
+  "The Weekly Edit (free)"
+ ],
+ "fact": "Estée Lauder ANR Eye Lift + Sculpt $88 / 15 ml lists 3 peptides; Naturium Multi-Peptide Eye Cream $16 / 15 ml lists 4; both list acetyl hexapeptide-8; $5.87 vs $1.07 per ml (5.5x)",
+ "caption": "$88 vs $16 eye cream: who lists more peptides? Estée Lauder Advanced Night Repair Eye Lift + Sculpt vs Naturium Multi-Peptide Eye Cream.\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\n\nEstée Lauder Advanced Night Repair Eye Lift + Sculpt: $88 / 0.5 oz (15 ml), Ulta, regular price, Dec 17 2026. Naturium Multi-Peptide Eye Cream: $16 / 0.5 fl oz (15 ml), naturium.com, regular price, Dec 17 2026 (Ulta $15.99).\nBoth ingredient lists include acetyl hexapeptide-8: No. 13 of 58 on Estée Lauder's list, No. 10 of 39 on Naturium's.\nPeptides on each label: Estée Lauder lists 3 (tripeptide-32, acetyl hexapeptide-8, hexapeptide-9). Naturium lists 4 (acetyl hexapeptide-8, palmitoyl tetrapeptide-7, palmitoyl tripeptide-1, palmitoyl tripeptide-5).\nEstée Lauder's list also has caffeine (No. 24) and aminopropyl ascorbyl phosphate, a vitamin C derivative (No. 20); neither is on Naturium's list.\nPer ml: $5.87 vs $1.07, 5.5x. An ingredient list shows what is in a product, not how much, and a count of peptides says nothing about results.\nWhich would you buy?\n\nSources:\n- Estée Lauder ANR Eye Lift + Sculpt (Ulta, price + ingredient list): https://www.ulta.com/p/advanced-night-repair-eye-lift-sculpt-eye-cream-pimprod2053086\n- Naturium Multi-Peptide Eye Cream (brand, price + ingredient list): https://naturium.com/products/multi-peptide-eye-cream\n\n#skincare #eyecream #esteelauder #naturium\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "yt_title": "$88 vs $16 Eye Cream: Who Lists More Peptides?",
+ "yt_desc": "Estée Lauder Eye Lift + Sculpt vs Naturium Multi-Peptide Eye Cream: peptides on each ingredient list and the price per ml.\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\n\nEstée Lauder Advanced Night Repair Eye Lift + Sculpt: $88 / 0.5 oz (15 ml), Ulta, regular price, Dec 17 2026. Naturium Multi-Peptide Eye Cream: $16 / 0.5 fl oz (15 ml), naturium.com, regular price, Dec 17 2026 (Ulta $15.99).\nBoth ingredient lists include acetyl hexapeptide-8: No. 13 of 58 on Estée Lauder's list, No. 10 of 39 on Naturium's.\nPeptides on each label: Estée Lauder lists 3 (tripeptide-32, acetyl hexapeptide-8, hexapeptide-9). Naturium lists 4 (acetyl hexapeptide-8, palmitoyl tetrapeptide-7, palmitoyl tripeptide-1, palmitoyl tripeptide-5).\nEstée Lauder's list also has caffeine (No. 24) and aminopropyl ascorbyl phosphate, a vitamin C derivative (No. 20); neither is on Naturium's list.\nPer ml: $5.87 vs $1.07, 5.5x. An ingredient list shows what is in a product, not how much, and a count of peptides says nothing about results.\nWhich would you buy?\n\nSources:\n- Estée Lauder ANR Eye Lift + Sculpt (Ulta, price + ingredient list): https://www.ulta.com/p/advanced-night-repair-eye-lift-sculpt-eye-cream-pimprod2053086\n- Naturium Multi-Peptide Eye Cream (brand, price + ingredient list): https://naturium.com/products/multi-peptide-eye-cream\n\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "ig_caption": "Estée Lauder vs Naturium eye cream: every peptide on each label.\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\nSend this to whoever is shopping for an eye cream.\n\nEstée Lauder Advanced Night Repair Eye Lift + Sculpt: $88 / 0.5 oz (15 ml), Ulta, regular price, Dec 17 2026. Naturium Multi-Peptide Eye Cream: $16 / 0.5 fl oz (15 ml), naturium.com, regular price, Dec 17 2026 (Ulta $15.99).\nBoth ingredient lists include acetyl hexapeptide-8: No. 13 of 58 on Estée Lauder's list, No. 10 of 39 on Naturium's.\nPeptides on each label: Estée Lauder lists 3 (tripeptide-32, acetyl hexapeptide-8, hexapeptide-9). Naturium lists 4 (acetyl hexapeptide-8, palmitoyl tetrapeptide-7, palmitoyl tripeptide-1, palmitoyl tripeptide-5).\nEstée Lauder's list also has caffeine (No. 24) and aminopropyl ascorbyl phosphate, a vitamin C derivative (No. 20); neither is on Naturium's list.\nPer ml: $5.87 vs $1.07, 5.5x. An ingredient list shows what is in a product, not how much, and a count of peptides says nothing about results.\nWhich would you buy?\n\nSources:\n- Estée Lauder ANR Eye Lift + Sculpt (Ulta, price + ingredient list): https://www.ulta.com/p/advanced-night-repair-eye-lift-sculpt-eye-cream-pimprod2053086\n- Naturium Multi-Peptide Eye Cream (brand, price + ingredient list): https://naturium.com/products/multi-peptide-eye-cream\n\n#skincare #eyecream #esteelauder #naturium #antiaging\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "tt_caption": "Estée Lauder vs Naturium eye cream: best peptide eye cream for 40+? $88 vs $16, what each label lists.\n\nEstée Lauder Advanced Night Repair Eye Lift + Sculpt: $88 / 0.5 oz (15 ml), Ulta, regular price, Dec 17 2026. Naturium Multi-Peptide Eye Cream: $16 / 0.5 fl oz (15 ml), naturium.com, regular price, Dec 17 2026 (Ulta $15.99).\nBoth ingredient lists include acetyl hexapeptide-8: No. 13 of 58 on Estée Lauder's list, No. 10 of 39 on Naturium's.\nPeptides on each label: Estée Lauder lists 3 (tripeptide-32, acetyl hexapeptide-8, hexapeptide-9). Naturium lists 4 (acetyl hexapeptide-8, palmitoyl tetrapeptide-7, palmitoyl tripeptide-1, palmitoyl tripeptide-5).\nEstée Lauder's list also has caffeine (No. 24) and aminopropyl ascorbyl phosphate, a vitamin C derivative (No. 20); neither is on Naturium's list.\nPer ml: $5.87 vs $1.07, 5.5x. An ingredient list shows what is in a product, not how much, and a count of peptides says nothing about results.\nWhich would you buy?\n\nSources:\n- Estée Lauder ANR Eye Lift + Sculpt (Ulta, price + ingredient list): https://www.ulta.com/p/advanced-night-repair-eye-lift-sculpt-eye-cream-pimprod2053086\n- Naturium Multi-Peptide Eye Cream (brand, price + ingredient list): https://naturium.com/products/multi-peptide-eye-cream\n\n#skincare #skintok #eyecream #esteelauder #naturium\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "review_notes": "40+ anti-aging slot (strategist directive 2026-12-14 §5), new variant A4 'peptide count' in the dark duel grammar of our best post (La Mer vs Nivea). Both images are Ulta's own transparent studio packshots (same source, same style). Prices: Ulta $88.00 for EL 0.5 oz (regular; no code applied), naturium.com $16.00 (regular, Ulta $15.99), both checked Dec 17 2026. Ingredient lists: Ulta's EL page (58 entries) and naturium.com (39 entries, identical to Ulta's). Peptides counted = every entry with 'peptide' in its INCI name: EL tripeptide-32 (12), acetyl hexapeptide-8 (13), hexapeptide-9 (14); Naturium acetyl hexapeptide-8 (10), palmitoyl tetrapeptide-7 (11), palmitoyl tripeptide-1 (12), palmitoyl tripeptide-5 (13). Fairness: the same count is applied to both labels, and a whole beat shows what EL adds that Naturium's list lacks (caffeine No. 24, aminopropyl ascorbyl phosphate No. 20, a vitamin C derivative). No efficacy claim: the caveat 'A list isn't an amount.' is on the save card. The last 0.5 s returns to the frame-0 composition on purpose (loop rule, directive 2026-12-11 §4). The burned captions use cap_size 90.",
+ "carousel": [
+  0.3,
+  11.0,
+  21.0
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "slug": "naturium-multipeptide-eye",
+ "url": "https://naturium.com/products/multi-peptide-eye-cream",
+ "retailer": "Ulta / Naturium",
+ "captured": "2026-12-17",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2627352?w=2000&h=2000&fmt=png (Ulta transparent studio packshot)",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Ulta, captured Dec 17 2026",
+ "price": "$15.99",
+ "size": "0.5 fl oz / 15 ml",
+ "price_source": "Ulta product page $15.99 / 0.5 oz; naturium.com Shopify JSON $16.00 (no sale).",
+ "price_checked": "2026-12-17",
+ "claims_text": "naturium.com (verbatim): 'Our silky and lightweight eye cream is formulated with peptides, including Argireline\u00ae Amplified peptide, to help smooth and improve the look of fine lines and wrinkles'",
+ "ingredients_source": "naturium.com product page INGREDIENTS block = Ulta page (39 entries; Acetyl Hexapeptide-8 = 10, Palmitoyl Tetrapeptide-7 = 11, Palmitoyl Tripeptide-1 = 12, Palmitoyl Tripeptide-5 = 13, Sodium Hyaluronate = 16), Dec 17 2026."
+}
