@@ -1,0 +1,18 @@
+{
+ "slug": "rhode-glazingmilk-big",
+ "url": "https://www.rhodeskin.com/products/glazing-milk",
+ "retailer": "rhode",
+ "captured": "2026-12-17",
+ "title": "glazing milk",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "rhodeskin.com Shopify product JSON image (milk_big)",
+  "packshot_note": "rhode's own transparent studio PNG placed on a plain studio backdrop (same for every rhode card)"
+ },
+ "credit": "Product images: rhode (rhodeskin.com), captured Dec 17 2026",
+ "price": "$32",
+ "size": "4.2 oz",
+ "card": true,
+ "price_source": "rhodeskin.com (Shopify product JSON, regular price, no compare-at)",
+ "price_checked": "2026-12-17"
+}

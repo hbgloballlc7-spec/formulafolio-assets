@@ -1,0 +1,18 @@
+{
+ "slug": "rhode-glazingmist-little",
+ "url": "https://www.rhodeskin.com/products/glazing-mist",
+ "retailer": "rhode",
+ "captured": "2026-12-17",
+ "title": "glazing mist",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "rhodeskin.com Shopify product JSON image (mist_lit)",
+  "packshot_note": "rhode's own transparent studio PNG placed on a plain studio backdrop (same for every rhode card)"
+ },
+ "credit": "Product images: rhode (rhodeskin.com), captured Dec 17 2026",
+ "price": "$20",
+ "size": "1.0 oz / 30 ml",
+ "card": true,
+ "price_source": "rhodeskin.com (Shopify product JSON, regular price, no compare-at)",
+ "price_checked": "2026-12-17"
+}

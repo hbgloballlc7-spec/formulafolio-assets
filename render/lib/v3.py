@@ -3502,20 +3502,21 @@ def layout_C5(spec, tl):
         for m in marks:
             val, lab, c, up = mk[m]; mx = vx(val); d.rectangle((mx - 5, y - 28, mx + 5, y + 76), fill=c + (255,))
             if m == 'big' and not lab_big: continue
-            if m == 'set': text(im, lab, mx - 30, y - 72, 76, c, 'sans:Bold', anchor='l')
-            elif m == 'big': text(im, lab, mx + 30, y - 72, 76, c, 'sans:Bold', anchor='r')
-            else: text(im, lab, min(mx + 30, W - 40), y + 128, 76, c, 'sans:Bold', anchor='r')
+            if m == 'set': text(im, lab, min(mx - 30, W - 40 - sans(100, 'Bold').getlength(lab)), y - 84, 100, c, 'sans:Bold', anchor='l')
+            elif m == 'big': text(im, lab, mx + 30, y - 84, 100, c, 'sans:Bold', anchor='r')
+            else: text(im, lab, min(mx + 30, W - 40), y + 136, 100, c, 'sans:Bold', anchor='r')
 
     def stake(im, t, y0=150):
         text(im, spec['stake'][0], W / 2, y0, fit(spec['stake'][0], 130, 1000), WHITE, scale=1 + 0.06 * (1 - P(t, 0, 0.25)))
-        text(im, spec['stake'][1], W / 2, y0 + 135, fit(spec['stake'][1], 104, 1000, 'sans:Bold'), AMBER, 'sans:Bold')
+        text(im, spec['stake'][1], W / 2, y0 + 140, fit(spec['stake'][1], 112, 1020, 'sans:Bold'), AMBER, 'sans:Bold')
 
     def cold(im, t, shot=None):
         shot = shot or (1 if t < 0.6 else 2)
         if shot == 1:
             place(im, st['tight'], W / 2, 860, fh(st['tight'], 980, 960) * (1 + 0.05 * t))
         else:
-            lt_ = t - 0.6; place(im, st['slug'], W / 2, 860, fh(st['slug'], 900, 940) * (1 + 0.03 * lt_) * (1 + 0.05 * (1 - P(t, t_price, 0.25)) * (t >= t_price)))
+            lt_ = t - 0.6; place(im, st['slug'], 900, 520, fh(st['slug'], 260, 300), rot=6)
+            place(im, st['tight'], W / 2 - 40, 900, fh(st['tight'], 900, 860) * (1 + 0.03 * lt_) * (1 + 0.05 * (1 - P(t, t_price, 0.25)) * (t >= t_price)), rot=-3)
             if t >= t_price: sticker(im, st['price'], 830, 1250, 150, t, t_price, OX, rot=-6)
         _pill(im, spec.get('cold_pill', '5 MINIS IN A GIFT BOX'), W / 2, 1400, 80, TEAL)
         stake(im, t)
@@ -3547,10 +3548,10 @@ def layout_C5(spec, tl):
 
     def act_big(im, t):
         lt_ = t - s_b
-        slam(im, B.get('title', 'SAME OUNCES, BIG SIZES'), W / 2, 140, fit(B.get('title', 'SAME OUNCES, BIG SIZES'), 112, 1000), WHITE, t, s_b)
-        rise(im, B.get('sub', "RHODE'S OWN BIG-SIZE PRICES"), W / 2, 270, fit(B.get('sub', "RHODE'S OWN BIG-SIZE PRICES"), 76, 1000, 'sans:Bold'), AMBER, t, s_b + 0.15, 'sans:Bold')
+        slam(im, B.get('title', 'SAME OUNCES, BIG SIZES'), W / 2, 140, fit(B.get('title', 'SAME OUNCES, BIG SIZES'), 140, 1000), WHITE, t, s_b)
+        rise(im, B.get('sub', "RHODE'S OWN BIG-SIZE PRICES"), W / 2, 270, fit(B.get('sub', "RHODE'S OWN BIG-SIZE PRICES"), 110, 1020, 'sans:Bold'), AMBER, t, s_b + 0.15, 'sans:Bold')
         card_grid(im, t, [it['big'] for it in its], 500, 330, s_b + 0.1, step=0.1, labels=[it['big_price'] for it in its])
-        if t >= s_b + 0.8: _pill(im, B.get('ask', 'TOTAL AT BIG-SIZE PRICES: ?'), W / 2, 1360, 76, (88, 88, 84), a=P(t, s_b + 0.8, 0.2))
+        if t >= s_b + 0.8: _pill(im, B.get('ask', 'BIG-SIZE TOTAL: ?'), W / 2, 1360, 84, (88, 88, 84), a=P(t, s_b + 0.8, 0.2))
 
     def act_items(im, t):
         k = max(i for i, it in enumerate(its) if t >= it['t0'] or i == 0); it = its[k]; lt_ = t - it['t0']
@@ -3558,18 +3559,19 @@ def layout_C5(spec, tl):
         pin = ease(clamp(lt_ / 0.2))
         place(im, it['little'], 270 - 200 * (1 - pin), 520, fh(it['little'], 400, 470), rot=-2)
         place(im, it['big'], 790 + 200 * (1 - pin), 520, fh(it['big'], 440, 520), rot=2)
-        text(im, 'IN THE SET', 270, 830, 72, GREY, 'sans:Bold'); _pill(im, it['inset'], 270, 925, 76, TEAL)
-        text(im, 'BIG SIZE', 790, 830, 72, GREY, 'sans:Bold'); _pill(im, it['big_txt'], 790, 925, 76, (88, 88, 84))
-        if t >= it['tv']: stamp(im, '= ' + it['value'], W / 2, 1075, 116, t, it['tv'], OX, rot=-3)
+        text(im, 'IN SET', 270, 815, 100, GREY, 'sans:Bold'); _pill(im, it['inset'], 270, 935, 100, TEAL)
+        text(im, 'BIG SIZE', 790, 815, 100, GREY, 'sans:Bold'); _pill(im, it['big_txt'].split(' · ')[-1], 790, 935, 100, (88, 88, 84))
+        sticker(im, it['big_price'], 930, 330, 120, t, it['t0'] + 0.1, OX, rot=6)
+        if t >= it['tv']: stamp(im, '= ' + it['value'], W / 2, 1065, 112, t, it['tv'], OX, rot=-3)
         for j, x in enumerate(its):                     # progress dots: which item of 5
             ImageDraw.Draw(im).ellipse((W / 2 - 130 + 65 * j - 14, 236, W / 2 - 130 + 65 * j + 14, 264), fill=(AMBER if j <= k else DIM) + (255,))
-        spine(im, t, 1250, running(t), TEAL, ('set', 'minis', 'big'))
+        spine(im, t, 1300, running(t), TEAL, ('set', 'minis', 'big'))
 
     def act_turn(im, t):
         lt_ = t - s_t; v = counter(t, s_t, 0.3, running(s_t), st['big_v'])
         if t >= t_big: slam(im, T.get('big', '$62'), W / 2, 330, 300, (120, 210, 196), t, t_big)
         else: text(im, f"${v:.0f}", W / 2, 330, 300, (120, 210, 196))
-        slam(im, T.get('sub', 'SAME OUNCES IN BIG SIZES'), W / 2, 560, fit(T.get('sub', 'SAME OUNCES IN BIG SIZES'), 100, 1000, 'sans:Bold'), WHITE, t, t_big + 0.15, 'sans:Bold')
+        slam(im, T.get('sub', 'SAME OUNCES IN BIG SIZES'), W / 2, 570, fit(T.get('sub', 'SAME OUNCES IN BIG SIZES'), 120, 1020, 'sans:Bold'), WHITE, t, t_big + 0.15, 'sans:Bold')
         card_row(im, t, [it['big'] for it in its], 800, 240 * (1 + 0.03 * lt_), s_t - 1, step=0)
         spine(im, t, 1150, st['big_v'], TEAL, ('set', 'minis', 'big'), lab_big=True)
 
@@ -3580,19 +3582,20 @@ def layout_C5(spec, tl):
             y = top + 20 + RH * j + RH / 2; hot = j == hl or (hl < 0 and j == 1)
             if hot: d.rounded_rectangle((56, y - 52, W - 56, y + 52), radius=16, fill=(64, 52, 36, 255))
             c = AMBER if hot else WHITE
-            text(im, lab, 84, y, 80, c, 'sans:Bold', anchor='l', a=P(t, t0 + 0.06 * j, 0.15))
-            text(im, val, W - 84, y, 88, c, 'sans:Bold', anchor='r', a=P(t, t0 + 0.06 * j, 0.15))
+            text(im, lab, 84, y, 92, c, 'sans:Bold', anchor='l', a=P(t, t0 + 0.06 * j, 0.15))
+            text(im, val, W - 84, y, 96, c, 'sans:Bold', anchor='r', a=P(t, t0 + 0.06 * j, 0.15))
 
     def act_verdict(im, t):
-        place(im, st['slug'], 190, 230, fh(st['slug'], 260, 300) * (1 + 0.03 * (t - s_v)), rot=-3)
-        text(im, spec.get('save_title', 'rhode winter skin set'), 650, 175, fit(spec.get('save_title', 'rhode winter skin set'), 84, 680), WHITE)
-        text(im, spec.get('save_sub', 'SAME 5 MINIS, 3 PRICES'), 650, 290, fit(spec.get('save_sub', 'SAME 5 MINIS, 3 PRICES'), 72, 680, 'sans:Bold'), AMBER, 'sans:Bold')
-        rows_card(im, t, s_v, 430)
-        if t >= t_v1: stamp(im, V['stamp1'], W / 2, 905, 100, t, t_v1, TEAL, rot=-3)
-        if t >= t_v2: stamp(im, V['stamp2'], W / 2, 1035, 100, t, t_v2, OX, rot=2)
+        slam(im, spec.get('save_title', 'rhode winter set'), W / 2, 120, fit(spec.get('save_title', 'rhode winter set'), 120, 1000), WHITE, t, s_v)
+        text(im, spec.get('save_sub', 'SAME OUNCES, 3 PRICES'), W / 2, 250, fit(spec.get('save_sub', 'SAME OUNCES, 3 PRICES'), 104, 1020, 'sans:Bold'), AMBER, 'sans:Bold')
+        rows_card(im, t, s_v, 340)
+        if t >= t_v1: stamp(im, V['stamp1'], W / 2, 880, 124, t, t_v1, TEAL, rot=-3)
+        if t >= t_v2: stamp(im, V['stamp2'], W / 2, 1040, 124, t, t_v2, OX, rot=2)
         for k, ln in enumerate(spec.get('caveat', [])):
-            rise(im, ln, W / 2, 1160 + 80 * k, fit(ln, 72, 1000, 'sans:Bold'), GREY, t, s_v + 0.4 + 0.1 * k, 'sans:Bold')
-        cta_line(im, 1160 + 80 * len(spec.get('caveat', [])) + 20, t, s_v + 0.6, True)
+            rise(im, ln, W / 2, 1185 + 96 * k, fit(ln, 96, 1020, 'sans:Bold'), GREY, t, s_v + 0.4 + 0.1 * k, 'sans:Bold')
+        yl = 1185 + 96 * len(spec.get('caveat', []))
+        for k, ln in enumerate(spec.get('cta_lines', ['Full cheat sheet: The Weekly Edit (free)'])):
+            rise(im, ln, W / 2, yl + 88 * k, fit(ln, 88, 1000, 'sans:Bold'), AMBER, t, s_v + 0.6, 'sans:Bold')
 
     def endcard(im, t):
         t0 = t_q; y = 130
@@ -3603,9 +3606,12 @@ def layout_C5(spec, tl):
             place(im, st['slug'], W / 2, 860, fh(st['slug'], 700, 680) * (1 + 0.04 * (t - t0)))
             _pill(im, f"{st['price']} · 5 MINIS · GIFT BOX", W / 2, 1300, 80, OX)
         else:                                              # part 2: the three prices, lit in turn
-            card_row(im, t, [it['big'] for it in its], 520, 260, t0 + 1.4, step=0.05)
-            rows_card(im, t, t0 + 1.4, 760, hl)
-            cta_line(im, 1300, t, t0 + 1.5, True)
+            card_row(im, t, [it['big'] for it in its], 470, 220, t0 + 1.4, step=0.05)
+            rows_card(im, t, t0 + 1.4, 640, hl)
+            _pill(im, V['stamp1'], W / 2, 1100, 100, TEAL, a=P(t, t0 + 1.5, 0.15))
+            _pill(im, V['stamp2'], W / 2, 1245, 100, OX, a=P(t, t0 + 1.55, 0.15))
+            for k, ln in enumerate(spec.get('cta_lines', ['Full cheat sheet: The Weekly Edit (free)'])):
+                text(im, ln, W / 2, 1365 + 92 * k, fit(ln, 88, 1000, 'sans:Bold'), AMBER, 'sans:Bold', a=P(t, t0 + 1.6, 0.15))
 
     def f(t):
         im = bg(t, True)

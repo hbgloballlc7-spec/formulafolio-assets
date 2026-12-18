@@ -1,0 +1,18 @@
+{
+ "slug": "rhode-winterset-tray",
+ "url": "https://www.rhodeskin.com/products/the-winter-skin-set",
+ "retailer": "rhode",
+ "captured": "2026-12-17",
+ "title": "the winter skin set",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "rhodeskin.com Shopify product JSON image (set)",
+  "packshot_note": "rhode's own transparent studio PNG placed on a plain studio backdrop (same for every rhode card); cropped to the open tray"
+ },
+ "credit": "Product images: rhode (rhodeskin.com), captured Dec 17 2026",
+ "price": "$86",
+ "size": "5 minis",
+ "card": true,
+ "price_source": "rhodeskin.com (Shopify product JSON, regular price, no compare-at)",
+ "price_checked": "2026-12-17"
+}
