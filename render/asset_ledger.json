@@ -250,16 +250,6 @@
    ]
   },
   {
-   "short": "v3_rhode_winterset",
-   "date": "2026-12-21",
-   "status": "preview",
-   "layout": "C",
-   "variant": "C5",
-   "assets": [
-    "products/rhode-winterset/packshot.png"
-   ]
-  },
-  {
    "short": "v3_eyecream_peptides",
    "date": "2026-12-24",
    "status": "scheduled",
@@ -268,6 +258,16 @@
    "assets": [
     "products/estee-anr-eyelift/packshot.png",
     "products/naturium-multipeptide-eye/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_rhode_winterset",
+   "date": "2026-12-21",
+   "status": "scheduled",
+   "layout": "C",
+   "variant": "C5",
+   "assets": [
+    "products/rhode-winterset/packshot.png"
    ]
   }
  ]

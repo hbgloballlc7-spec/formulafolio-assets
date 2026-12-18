@@ -1,0 +1,187 @@
+{
+ "layout": "C",
+ "variant": "C5",
+ "format": "little vs big (gift set)",
+ "researched": "2026-12-17",
+ "title": "rhode's $86 Winter Set vs Big Sizes: The Math",
+ "sents": [
+  "Rhode's winter skin set: eighty-six dollars.",
+  "Five minis bought alone: a hundred and two.",
+  "Now the same ounces in big sizes.",
+  "Caffeine Reset. Cleanser. Mist. Milk. Butter.",
+  "Sixty-two dollars.",
+  "Sixteen less than minis, thirty-eight percent more than big.",
+  "Gift it, or buy big?"
+ ],
+ "caps": [
+  "rhode winter skin set: $86.",
+  "5 minis bought alone: $102.",
+  "Now the same ounces in big sizes.",
+  "Caffeine Reset. Cleanser. Mist. Milk. Butter.",
+  "$62.",
+  "$16 less than minis, 38% more than big.",
+  "Gift it, or buy big?"
+ ],
+ "keep": [
+  "rhode",
+  "$102.",
+  "$62.",
+  "38%"
+ ],
+ "speed": 1.12,
+ "max_voice": 17.6,
+ "tail": 3.0,
+ "no_q_caption": true,
+ "cap_size": 112,
+ "credit": "Images + prices: rhode (rhodeskin.com), captured Dec 17 2026",
+ "set": {
+  "slug": "rhode-winterset",
+  "tight": "rhode-winterset-tray",
+  "price": "$86",
+  "price_v": 86,
+  "minis_v": 102,
+  "minis_txt": "$102",
+  "big_v": 62.1,
+  "big_txt": "$62"
+ },
+ "stake": [
+  "rhode winter set: $86",
+  "MINIS: $102. A DEAL?"
+ ],
+ "cold_pill": "5 MINIS · GIFT BOX",
+ "price_word": "86|^eighty",
+ "minis": {
+  "s": 1,
+  "title": "BOUGHT AS 5 MINIS",
+  "word": "102|^hundred",
+  "save_txt": "THE SET SAVES $16"
+ },
+ "big": {
+  "s": 2,
+  "title": "BIG SIZES",
+  "sub": "SAME OUNCES"
+ },
+ "items": [
+  {
+   "little": "rhode-caffeinereset-little",
+   "big": "rhode-caffeinereset-big",
+   "name": "CAFFEINE RESET",
+   "inset": "0.7 OZ",
+   "big_txt": "$38 · 1.7 OZ",
+   "big_price": "$38",
+   "mini_price": "$22",
+   "value": "$15.65",
+   "v": 15.65,
+   "word": "^caffein"
+  },
+  {
+   "little": "rhode-pineapplerefresh-little",
+   "big": "rhode-pineapplerefresh-big",
+   "name": "PINEAPPLE REFRESH",
+   "inset": "1.35 OZ",
+   "big_txt": "$30 · 5 OZ",
+   "big_price": "$30",
+   "mini_price": "$18",
+   "value": "$8.10",
+   "v": 8.1,
+   "word": "^cleans"
+  },
+  {
+   "little": "rhode-glazingmist-little",
+   "big": "rhode-glazingmist-big",
+   "name": "GLAZING MIST",
+   "inset": "1.0 OZ",
+   "big_txt": "$30 · 2.7 OZ",
+   "big_price": "$30",
+   "mini_price": "$20",
+   "value": "$11.11",
+   "v": 11.11,
+   "word": "^mist"
+  },
+  {
+   "little": "rhode-glazingmilk-little",
+   "big": "rhode-glazingmilk-big",
+   "name": "GLAZING MILK",
+   "inset": "1.7 OZ",
+   "big_txt": "$32 · 4.2 OZ",
+   "big_price": "$32",
+   "mini_price": "$20",
+   "value": "$12.95",
+   "v": 12.95,
+   "word": "^milk"
+  },
+  {
+   "little": "rhode-barrierbutter-little",
+   "big": "rhode-barrierbutter-big",
+   "name": "BARRIER BUTTER",
+   "inset": "1.35 OZ",
+   "big_txt": "$36 · 3.4 OZ",
+   "big_price": "$36",
+   "mini_price": "$22",
+   "value": "$14.29",
+   "v": 14.29,
+   "word": "^butter"
+  }
+ ],
+ "turn": {
+  "s": 4,
+  "word": "62|^sixty",
+  "big": "$62.10",
+  "sub": "IN BIG SIZES"
+ },
+ "verdict": {
+  "s": 5,
+  "w1": "16|^sixteen",
+  "w2": "38|^thirty",
+  "stamp1": "-$16 VS MINIS",
+  "stamp2": "+38% VS BIG"
+ },
+ "q_s": 6,
+ "question": "Gift it,|or buy big?",
+ "rows": [
+  [
+   "5 MINIS",
+   "$102"
+  ],
+  [
+   "THE SET",
+   "$86"
+  ],
+  [
+   "BIG SIZES",
+   "$62.10"
+  ]
+ ],
+ "save_title": "rhode winter set",
+ "save_sub": "SAME OZ, 3 PRICES",
+ "caveat": [
+  "BIG SIZES COST",
+  "$166 UP FRONT"
+ ],
+ "fact": "rhode winter skin set $86: the same 5 minis bought alone = $102; the same ounces at rhode's big-size prices = $62.10 (38% less)",
+ "caption": "rhode the winter skin set: $86 (rhodeskin.com, regular price, Dec 17 2026). Inside, per the set's own page: Caffeine Reset 20 ml / 0.7 fl oz, Pineapple Refresh 40 ml / 1.35 oz, Glazing Mist 30 ml / 1.0 oz, Glazing Milk 50 ml / 1.7 oz, Barrier Butter 40 ml / 1.35 oz.\nBought as the same 5 \"little\" sizes on rhode's site: $22 + $18 + $20 + $20 + $22 = $102. The set saves $16.\nThe same ounces at rhode's own big-size prices:\n- Caffeine Reset: $38 / 1.7 fl oz, so 0.7 fl oz = $15.65\n- Pineapple Refresh: $30 / 5 oz, so 1.35 oz = $8.10\n- Glazing Mist: $30 / 2.7 oz, so 1.0 oz = $11.11\n- Glazing Milk: $32 / 4.2 oz, so 1.7 oz = $12.95\n- Barrier Butter: $36 / 3.4 oz, so 1.35 oz = $14.29\nTotal: $62.10. So the set costs about 38% more than the same amount in big sizes.\nFair note: buying all five big sizes costs $166 up front and gets you much more product; the set gives you minis, a gift box and a lower price than the minis bought one by one. This compares prices only, not the formulas. Gift it, or buy big?\n\nSources (rhode's own pages, regular prices, Dec 17 2026):\n- Set: https://www.rhodeskin.com/products/the-winter-skin-set\n- Caffeine Reset: https://www.rhodeskin.com/products/caffeine-reset\n- Pineapple Refresh: https://www.rhodeskin.com/products/pineapple-refresh-cleanser\n- Glazing Mist: https://www.rhodeskin.com/products/glazing-mist\n- Glazing Milk: https://www.rhodeskin.com/products/glazing-milk\n- Barrier Butter: https://www.rhodeskin.com/products/barrier-butter",
+ "review_notes": "Every image is rhode's own transparent studio PNG from rhodeskin.com's product JSON (same studio light), each placed on the same plain studio backdrop as a photo card; the set and its open tray are rhode's own set photo. Every price/size read Dec 17 2026 from rhode's Shopify product JSON (regular prices; the set has no compare-at price). Set contents and sizes from the set's own page. Little sizes match the set's minis exactly (0.7 fl oz, 1.35 oz, 1.0 oz, 1.7 oz, 1.35 oz): 22+18+20+20+22 = 102. Big-size rate applied the same way to every item: 38/1.7*0.7=15.65, 30/5*1.35=8.10, 30/2.7*1.0=11.11, 32/4.2*1.7=12.95, 36/3.4*1.35=14.29; sum 62.10; 86/62.10 = 1.385 -> 38% more. Fairness on screen: big sizes cost $166 up front. No claim about the formulas. New variant C5 (dark, little-vs-big cards + a 3-mark price spine); C3 (Dec 21 holiday set) was never posted.",
+ "yt_title": "rhode $86 Winter Set vs Big Sizes: The Math",
+ "yt_desc": "rhode winter skin set review: is the holiday gift set a deal? The math at rhode's own prices.\n\nrhode the winter skin set: $86 (rhodeskin.com, regular price, Dec 17 2026). Inside, per the set's own page: Caffeine Reset 20 ml / 0.7 fl oz, Pineapple Refresh 40 ml / 1.35 oz, Glazing Mist 30 ml / 1.0 oz, Glazing Milk 50 ml / 1.7 oz, Barrier Butter 40 ml / 1.35 oz.\nBought as the same 5 \"little\" sizes on rhode's site: $22 + $18 + $20 + $20 + $22 = $102. The set saves $16.\nThe same ounces at rhode's own big-size prices:\n- Caffeine Reset: $38 / 1.7 fl oz, so 0.7 fl oz = $15.65\n- Pineapple Refresh: $30 / 5 oz, so 1.35 oz = $8.10\n- Glazing Mist: $30 / 2.7 oz, so 1.0 oz = $11.11\n- Glazing Milk: $32 / 4.2 oz, so 1.7 oz = $12.95\n- Barrier Butter: $36 / 3.4 oz, so 1.35 oz = $14.29\nTotal: $62.10. So the set costs about 38% more than the same amount in big sizes.\nFair note: buying all five big sizes costs $166 up front and gets you much more product; the set gives you minis, a gift box and a lower price than the minis bought one by one. This compares prices only, not the formulas. Gift it, or buy big?\n\nSources (rhode's own pages, regular prices, Dec 17 2026):\n- Set: https://www.rhodeskin.com/products/the-winter-skin-set\n- Caffeine Reset: https://www.rhodeskin.com/products/caffeine-reset\n- Pineapple Refresh: https://www.rhodeskin.com/products/pineapple-refresh-cleanser\n- Glazing Mist: https://www.rhodeskin.com/products/glazing-mist\n- Glazing Milk: https://www.rhodeskin.com/products/glazing-milk\n- Barrier Butter: https://www.rhodeskin.com/products/barrier-butter\n\n#rhode #giftsets #holidaygifts\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "ig_caption": "rhode winter skin set: is the $86 holiday gift set a deal? The math at rhode's own prices.\nSend this to whoever has rhode on their wish list.\n\nrhode the winter skin set: $86 (rhodeskin.com, regular price, Dec 17 2026). Inside, per the set's own page: Caffeine Reset 20 ml / 0.7 fl oz, Pineapple Refresh 40 ml / 1.35 oz, Glazing Mist 30 ml / 1.0 oz, Glazing Milk 50 ml / 1.7 oz, Barrier Butter 40 ml / 1.35 oz.\nBought as the same 5 \"little\" sizes on rhode's site: $22 + $18 + $20 + $20 + $22 = $102. The set saves $16.\nThe same ounces at rhode's own big-size prices:\n- Caffeine Reset: $38 / 1.7 fl oz, so 0.7 fl oz = $15.65\n- Pineapple Refresh: $30 / 5 oz, so 1.35 oz = $8.10\n- Glazing Mist: $30 / 2.7 oz, so 1.0 oz = $11.11\n- Glazing Milk: $32 / 4.2 oz, so 1.7 oz = $12.95\n- Barrier Butter: $36 / 3.4 oz, so 1.35 oz = $14.29\nTotal: $62.10. So the set costs about 38% more than the same amount in big sizes.\nFair note: buying all five big sizes costs $166 up front and gets you much more product; the set gives you minis, a gift box and a lower price than the minis bought one by one. This compares prices only, not the formulas. Gift it, or buy big?\n\nSources (rhode's own pages, regular prices, Dec 17 2026):\n- Set: https://www.rhodeskin.com/products/the-winter-skin-set\n- Caffeine Reset: https://www.rhodeskin.com/products/caffeine-reset\n- Pineapple Refresh: https://www.rhodeskin.com/products/pineapple-refresh-cleanser\n- Glazing Mist: https://www.rhodeskin.com/products/glazing-mist\n- Glazing Milk: https://www.rhodeskin.com/products/glazing-milk\n- Barrier Butter: https://www.rhodeskin.com/products/barrier-butter\n\n#skincare #rhode #giftsets #holidaygifts\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "tt_caption": "rhode winter skin set review: is the rhode holiday gift set worth it? Minis vs big sizes.\n\nrhode the winter skin set: $86 (rhodeskin.com, regular price, Dec 17 2026). Inside, per the set's own page: Caffeine Reset 20 ml / 0.7 fl oz, Pineapple Refresh 40 ml / 1.35 oz, Glazing Mist 30 ml / 1.0 oz, Glazing Milk 50 ml / 1.7 oz, Barrier Butter 40 ml / 1.35 oz.\nBought as the same 5 \"little\" sizes on rhode's site: $22 + $18 + $20 + $20 + $22 = $102. The set saves $16.\nThe same ounces at rhode's own big-size prices:\n- Caffeine Reset: $38 / 1.7 fl oz, so 0.7 fl oz = $15.65\n- Pineapple Refresh: $30 / 5 oz, so 1.35 oz = $8.10\n- Glazing Mist: $30 / 2.7 oz, so 1.0 oz = $11.11\n- Glazing Milk: $32 / 4.2 oz, so 1.7 oz = $12.95\n- Barrier Butter: $36 / 3.4 oz, so 1.35 oz = $14.29\nTotal: $62.10. So the set costs about 38% more than the same amount in big sizes.\nFair note: buying all five big sizes costs $166 up front and gets you much more product; the set gives you minis, a gift box and a lower price than the minis bought one by one. This compares prices only, not the formulas. Gift it, or buy big?\n\nSources (rhode's own pages, regular prices, Dec 17 2026):\n- Set: https://www.rhodeskin.com/products/the-winter-skin-set\n- Caffeine Reset: https://www.rhodeskin.com/products/caffeine-reset\n- Pineapple Refresh: https://www.rhodeskin.com/products/pineapple-refresh-cleanser\n- Glazing Mist: https://www.rhodeskin.com/products/glazing-mist\n- Glazing Milk: https://www.rhodeskin.com/products/glazing-milk\n- Barrier Butter: https://www.rhodeskin.com/products/barrier-butter\n\n#skincare #skintok #rhode #giftsets\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "starts": [
+  0.0,
+  2.72,
+  5.36,
+  7.58,
+  11.5,
+  12.7,
+  16.16
+ ],
+ "cta_lines": [
+  "Full cheat sheet:",
+  "The Weekly Edit (free)"
+ ],
+ "carousel": [
+  0.3,
+  12.3,
+  19.8
+ ],
+ "verdict_cta": false
+}

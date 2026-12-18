@@ -872,3 +872,11 @@ Separate `claude -p` reviewer run per render (directive 2026-12-03 §4). Checkli
 - fix: Set the 'Full cheat sheet: The Weekly Edit (free)' CTA at 64 px or larger on the end card, or turn it into one shorter line such as 'Cheat sheet: The Weekly Edit'.
 - fix: Optional, for the 'product is the star' goal: on the 18–20 s end card, make the five product thumbnails larger so the rhode label shows on each, or bring back the open set tray photo next to the 3-price table.
 - fix: Optional: at 16 s, make the '+38% VS BIG' stamp at least as big as the '$62.10' reveal at 12 s. It is the real turn of the video and should land with the same weight.
+
+## 2026-12-18 06:11 CT · v3_rhode_winterset · layout C (prev layout A (v3_skii_cosrx, 2026-12-20)) · **12/12 PASS**
+- File: `v3_rhode_winterset.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1
+- fix: 8 s and 10 s: the '= $15.65' and '= $11.11' stamps cover the bottom of the '0.7 OZ' and '1.0 OZ' size pills, and at 10 s the 'BIG SIZE' label runs over the big-size card. Move the stamp below the pills (or shrink the cards) so nothing overlaps.
+- fix: 8 s and 10 s: the red '$38' and '$30' price badges sit on top of the big-size product photo and hide part of the rhode label. Move the badge to the card's top corner, off the product.
+- fix: 0.3-2.0 s: the hook is one set photo with a small tilt and then a badge. Add a quick push-in on a single labeled mini (e.g. the Barrier Butter tube, with its label readable) at about 1.2 s, so the opening frames show the product up close instead of the same box shot three times.
+- fix: 4 s and 6 s: the minis grid and the big-sizes grid use the same scattered-card arrangement, so they read as one frame. Give the big sizes a visibly larger card scale or a left-to-right row, so the size jump shows on screen.
+- fix: 18-20 s end card: it shows the names and numbers but no per-ounce figure. Add one line such as 'SET ≈ $1.39 per $1 of big-size value', or name the best-value item, so the save-worthy end card carries one more concrete number beyond the three totals.
