@@ -1,0 +1,153 @@
+{
+ "layout": "H",
+ "variant": "H1",
+ "format": "gift tag",
+ "researched": "2026-12-20",
+ "title": "$74 Tatcha vs $19.99 CeraVe: Gold or Ceramides?",
+ "sents": [
+  "Tatcha: seventy-four dollars.",
+  "CeraVe: nineteen ninety-nine.",
+  "Which label lists ceramides?",
+  "Tatcha's lists gold, at number twenty-six.",
+  "CeraVe's lists three ceramides.",
+  "The seventy-four-dollar jar? Zero.",
+  "Per ounce: forty-three fifty versus six sixty-six.",
+  "Six and a half times.",
+  "Which goes under the tree?"
+ ],
+ "caps": [
+  "Tatcha: $74.",
+  "CeraVe: $19.99.",
+  "Which label lists ceramides?",
+  "Tatcha's lists gold, at No. 26.",
+  "CeraVe's lists 3 ceramides.",
+  "The $74 jar? Zero.",
+  "Per ounce: $43.53 vs $6.66.",
+  "6.5 times.",
+  "Which goes under the tree?"
+ ],
+ "keep": [
+  "No. 26"
+ ],
+ "speed": 1.12,
+ "tail": 1.8,
+ "no_q_caption": true,
+ "cap_size": 90,
+ "credit": "Images: Ulta · Prices: Ulta, tatcha.com, cerave.com · Ingredient lists: tatcha.com, cerave.com · Dec 20 2026",
+ "a": {
+  "slug": "tatcha-dewyskin",
+  "brand": "TATCHA",
+  "price": "$74",
+  "size": "1.7 OZ",
+  "per": 43.53,
+  "per_txt": "$43.53",
+  "total": 47,
+  "line": 26,
+  "price_word": "74|^seventy",
+  "word": "^gold"
+ },
+ "b": {
+  "slug": "cerave-pmlotion",
+  "brand": "CERAVE",
+  "price": "$19.99",
+  "size": "3 OZ",
+  "per": 6.663,
+  "per_txt": "$6.66",
+  "total": 24,
+  "lines": [
+   7,
+   8,
+   9
+  ],
+  "price_word": "19|^nineteen",
+  "word": "^\\$?3|^three"
+ },
+ "stake": [
+  "$74 vs $19.99",
+  "ONLY ONE LISTS",
+  "CERAMIDES"
+ ],
+ "q_head": [
+  "WHICH LABEL",
+  "LISTS CERAMIDES?"
+ ],
+ "s_b": 1,
+ "s_q": 2,
+ "s_a": 3,
+ "s_bf": 4,
+ "s_turn": 5,
+ "s_per": 6,
+ "s_ratio": 7,
+ "q_s": 8,
+ "fact_a": {
+  "name": "GOLD",
+  "num_word": "26|^twenty"
+ },
+ "fact_b": {
+  "name": "CERAMIDES",
+  "label": "NP · AP · EOP",
+  "sub": "No. 7, 8, 9 OF 24"
+ },
+ "turn": {
+  "kicker": "THE $74 LABEL",
+  "big": "0",
+  "sub": "CERAMIDES",
+  "word": "^zero|^0"
+ },
+ "tally": [
+  [
+   "GOLD",
+   "1",
+   "0"
+  ],
+  [
+   "CERAMIDES",
+   "0",
+   "3"
+  ]
+ ],
+ "per": {
+  "title": "PER OUNCE",
+  "sub": "1.7 OZ vs 3 OZ",
+  "a_word": "43|^forty",
+  "b_word": "6\\.66|^six|^\\$6"
+ },
+ "ratio": {
+  "big": "6.5×",
+  "sub": "PER OUNCE",
+  "word": "6\\.5|^six"
+ },
+ "question": "Which goes|under the tree?",
+ "end_facts": [
+  [
+   "GOLD · No. 26",
+   "0 CERAMIDES"
+  ],
+  [
+   "3 CERAMIDES",
+   "NO GOLD"
+  ]
+ ],
+ "caveat_lines": [
+  "Label check only.",
+  "A list isn't an amount."
+ ],
+ "cta_lines": [
+  "Full cheat sheet:",
+  "The Weekly Edit (free)"
+ ],
+ "fact": "TATCHA The Dewy Skin Cream $74 / 1.7 oz lists gold at No. 26 of 47 and no ceramide; CeraVe PM Facial Moisturizing Lotion $19.99 / 3 oz lists ceramides NP, AP, EOP at No. 7-9 of 24 and no gold; $43.53 vs $6.66 per oz (6.5x)",
+ "caption": "$74 Tatcha vs $19.99 CeraVe: one label lists gold, the other lists 3 ceramides.\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\n\nTATCHA The Dewy Skin Cream: $74 / 1.7 fl oz (50 ml), Ulta and tatcha.com, regular price, Dec 20 2026. CeraVe PM Facial Moisturizing Lotion: $19.99 / 3 fl oz (89 ml), Ulta and cerave.com, regular price, Dec 20 2026.\nTatcha's ingredient list (47 entries) includes gold at No. 26, right after sodium hyaluronate (No. 25). It lists no ceramide.\nCeraVe's list (24 entries) includes ceramide NP, ceramide AP and ceramide EOP at No. 7, 8 and 9, and niacinamide at No. 4. It lists no gold.\nBoth lists include water, glycerin, dimethicone, sodium hyaluronate, phenoxyethanol and ethylhexylglycerin.\nPer ounce: $43.53 vs $6.66, about 6.5x. Fair note: an ingredient list shows what is in a product, not how much, and this compares labels and prices only, not how either one works for your skin.\nWhich goes under the tree?\n\nSources:\n- TATCHA The Dewy Skin Cream (price + size): https://www.ulta.com/p/dewy-skin-cream-line-plumping-moisturizer-pimprod2049087?sku=2634098\n- Tatcha ingredient list + sizes ($74 / 50 ml): https://tatcha.com/products/the-dewy-skin-cream\n- CeraVe PM Facial Moisturizing Lotion (price + size): https://www.ulta.com/p/pm-facial-moisturizing-lotion-xlsImpprod5140067?sku=2254422\n- CeraVe ingredient list ($19.99): https://www.cerave.com/skincare/moisturizers/pm-facial-moisturizing-lotion\n\n#skincare #tatcha #cerave #giftideas\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "yt_title": "$74 Tatcha vs $19.99 CeraVe: Gold or Ceramides?",
+ "yt_desc": "Tatcha Dewy Skin Cream vs CeraVe PM lotion: what each ingredient list includes, and the price per ounce.\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\n\nTATCHA The Dewy Skin Cream: $74 / 1.7 fl oz (50 ml), Ulta and tatcha.com, regular price, Dec 20 2026. CeraVe PM Facial Moisturizing Lotion: $19.99 / 3 fl oz (89 ml), Ulta and cerave.com, regular price, Dec 20 2026.\nTatcha's ingredient list (47 entries) includes gold at No. 26, right after sodium hyaluronate (No. 25). It lists no ceramide.\nCeraVe's list (24 entries) includes ceramide NP, ceramide AP and ceramide EOP at No. 7, 8 and 9, and niacinamide at No. 4. It lists no gold.\nBoth lists include water, glycerin, dimethicone, sodium hyaluronate, phenoxyethanol and ethylhexylglycerin.\nPer ounce: $43.53 vs $6.66, about 6.5x. Fair note: an ingredient list shows what is in a product, not how much, and this compares labels and prices only, not how either one works for your skin.\nWhich goes under the tree?\n\nSources:\n- TATCHA The Dewy Skin Cream (price + size): https://www.ulta.com/p/dewy-skin-cream-line-plumping-moisturizer-pimprod2049087?sku=2634098\n- Tatcha ingredient list + sizes ($74 / 50 ml): https://tatcha.com/products/the-dewy-skin-cream\n- CeraVe PM Facial Moisturizing Lotion (price + size): https://www.ulta.com/p/pm-facial-moisturizing-lotion-xlsImpprod5140067?sku=2254422\n- CeraVe ingredient list ($19.99): https://www.cerave.com/skincare/moisturizers/pm-facial-moisturizing-lotion\n\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "ig_caption": "Tatcha vs CeraVe: gold on one label, 3 ceramides on the other.\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\nSave this for your gift list.\n\nTATCHA The Dewy Skin Cream: $74 / 1.7 fl oz (50 ml), Ulta and tatcha.com, regular price, Dec 20 2026. CeraVe PM Facial Moisturizing Lotion: $19.99 / 3 fl oz (89 ml), Ulta and cerave.com, regular price, Dec 20 2026.\nTatcha's ingredient list (47 entries) includes gold at No. 26, right after sodium hyaluronate (No. 25). It lists no ceramide.\nCeraVe's list (24 entries) includes ceramide NP, ceramide AP and ceramide EOP at No. 7, 8 and 9, and niacinamide at No. 4. It lists no gold.\nBoth lists include water, glycerin, dimethicone, sodium hyaluronate, phenoxyethanol and ethylhexylglycerin.\nPer ounce: $43.53 vs $6.66, about 6.5x. Fair note: an ingredient list shows what is in a product, not how much, and this compares labels and prices only, not how either one works for your skin.\nWhich goes under the tree?\n\nSources:\n- TATCHA The Dewy Skin Cream (price + size): https://www.ulta.com/p/dewy-skin-cream-line-plumping-moisturizer-pimprod2049087?sku=2634098\n- Tatcha ingredient list + sizes ($74 / 50 ml): https://tatcha.com/products/the-dewy-skin-cream\n- CeraVe PM Facial Moisturizing Lotion (price + size): https://www.ulta.com/p/pm-facial-moisturizing-lotion-xlsImpprod5140067?sku=2254422\n- CeraVe ingredient list ($19.99): https://www.cerave.com/skincare/moisturizers/pm-facial-moisturizing-lotion\n\n#skincare #tatcha #cerave #giftideas #moisturizer\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "tt_caption": "Tatcha Dewy Skin Cream vs CeraVe PM lotion: is the $74 moisturizer worth it as a gift? What each label lists.\n\nTATCHA The Dewy Skin Cream: $74 / 1.7 fl oz (50 ml), Ulta and tatcha.com, regular price, Dec 20 2026. CeraVe PM Facial Moisturizing Lotion: $19.99 / 3 fl oz (89 ml), Ulta and cerave.com, regular price, Dec 20 2026.\nTatcha's ingredient list (47 entries) includes gold at No. 26, right after sodium hyaluronate (No. 25). It lists no ceramide.\nCeraVe's list (24 entries) includes ceramide NP, ceramide AP and ceramide EOP at No. 7, 8 and 9, and niacinamide at No. 4. It lists no gold.\nBoth lists include water, glycerin, dimethicone, sodium hyaluronate, phenoxyethanol and ethylhexylglycerin.\nPer ounce: $43.53 vs $6.66, about 6.5x. Fair note: an ingredient list shows what is in a product, not how much, and this compares labels and prices only, not how either one works for your skin.\nWhich goes under the tree?\n\nSources:\n- TATCHA The Dewy Skin Cream (price + size): https://www.ulta.com/p/dewy-skin-cream-line-plumping-moisturizer-pimprod2049087?sku=2634098\n- Tatcha ingredient list + sizes ($74 / 50 ml): https://tatcha.com/products/the-dewy-skin-cream\n- CeraVe PM Facial Moisturizing Lotion (price + size): https://www.ulta.com/p/pm-facial-moisturizing-lotion-xlsImpprod5140067?sku=2254422\n- CeraVe ingredient list ($19.99): https://www.cerave.com/skincare/moisturizers/pm-facial-moisturizing-lotion\n\n#skincare #skintok #tatcha #cerave #giftideas\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "review_notes": "Christmas Day slot; new layout H 'Gift Tag' (this week's format experiment) in the dark duel grammar of our best post (La Mer vs Nivea): both real packs giant with brand gift tags + the stake at frame 0, price tags that swing in on the spoken prices, gold-ribbon wipes on cuts. Both images are Ulta's own transparent studio packshots (same source, same style). Prices checked Dec 20 2026: Tatcha $74.00 / 1.7 oz (Ulta; tatcha.com Shopify JSON 50 ml $74, regular, no compare-at), CeraVe $19.99 / 3.0 oz (Ulta; cerave.com $19.99). Ingredient lists: tatcha.com full-ingredients drawer (47 entries, identical to Ulta): Gold = No. 26, Sodium Hyaluronate = No. 25, no ceramide anywhere; cerave.com (24 entries): Ceramide NP 7, AP 8, EOP 9, no gold. Fairness: the same check is applied both ways (gold: 1 vs 0; ceramides: 0 vs 3), shown as a tally, and the save card says 'Label check only. A list isn't an amount.' No efficacy claim. Per ounce: 74/1.7 = $43.53, 19.99/3 = $6.66, 6.5x. The last 0.5 s returns to the frame-0 composition on purpose (loop). Burned captions use cap_size 90.",
+ "carousel": [
+  0.3,
+  11.0,
+  19.5
+ ],
+ "a_z0": 0.8,
+ "a_close_pan": 0.18
+}

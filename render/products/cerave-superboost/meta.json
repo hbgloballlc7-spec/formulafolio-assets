@@ -1,0 +1,25 @@
+{
+ "slug": "cerave-superboost",
+ "url": "https://www.ulta.com/p/skin-renewing-super-boost-serum-pimprod2061836?sku=2662901",
+ "retailer": "Ulta",
+ "captured": "2026-12-20",
+ "title": "CeraVe - Skin Renewing Super Boost Serum | Ulta Beauty",
+ "price_text": "$29.99",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2662901?w=2000&h=2000&fmt=png",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients": "ingredients.png",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Ulta, captured Dec 20 2026",
+ "price": "$29.99",
+ "size": "1.7 oz / 50 ml",
+ "price_source": "Ulta product page sku 2662901: $29.99, size 1.7 oz (only size; regular). cerave.com product URL 404 headless.",
+ "price_checked": "2026-12-20",
+ "ingredients_source": "Ulta product page 'Ingredients' block, 43 entries (Water 1, Niacinamide 2, Glycerin 4, Propanediol 5, Ceramide NP 8, Ceramide AP 9, Ceramide EOP 11, Carbomer 12, Sodium Hyaluronate 22, Phenoxyethanol 25, Caprylyl Glycol 34, Xanthan Gum 37, Acetyl Dipeptide-1 Cetyl Ester 39), Dec 20 2026."
+}

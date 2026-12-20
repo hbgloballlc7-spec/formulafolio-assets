@@ -284,6 +284,8 @@ class TL:
 def layout_A(spec, tl):
     if spec.get('variant') == 'A3': return layout_A3(spec, tl)
     if spec.get('variant') == 'A4': return layout_A4(spec, tl)
+    if spec.get('variant') == 'A5':                  # Dec 20: 'line two' (kit/lib/v3_a5.py)
+        from v3_a5 import layout_A5; return layout_A5(spec, tl, globals())
     L, R = spec['left'], spec['right']; S = tl.s; end = tl.end
     # SFX plan
     tl.fx(0.0, 'slam', 0.9); tl.fx(0.35, 'pop', 0.7); _tn = tl.word(r'^nivea', 0.3, 1.3, before=S(1)); tl.fx(_tn, 'slam', 0.8); tl.fx(_tn + 0.9, 'pop', 0.8)
@@ -3627,7 +3629,258 @@ def layout_C5(spec, tl):
     return f
 
 
+def _gtag(im, lines, cx, cy, bgc, rot=0.0, a=1.0, scale=1.0, string_to=None, pad=34, minw=0):
+    """gift tag (Dec 20, layout H): a card with a notched left end, a punched hole and a string to string_to.
+    lines = [(text, size, font, color)]; the tag sizes itself to the text."""
+    if a <= 0.01: return
+    fonts = [(bod(z, f[4:]) if f.startswith('bod:') else sans(z, f[5:])) for (_, z, f, _) in lines]
+    ws = [fo.getlength(s) for fo, (s, _, _, _) in zip(fonts, lines)]
+    hs = [z * 1.18 for (_, z, _, _) in lines]
+    notch = 90; w = int(max(max(ws) + 2 * pad, minw)) + notch; h = int(sum(hs) + 2 * pad - 10)
+    tag = Image.new('RGBA', (w + 8, h + 8), (0, 0, 0, 0)); d = ImageDraw.Draw(tag)
+    poly = [(4 + notch, 4), (w + 4, 4), (w + 4, h + 4), (4 + notch, h + 4), (4, h / 2 + 4)]
+    d.polygon(poly, fill=bgc + (255,)); d.line(poly + [poly[0]], fill=AMBER + (255,), width=5)
+    hx, hy = 4 + notch * 0.62, h / 2 + 4
+    d.ellipse((hx - 15, hy - 15, hx + 15, hy + 15), fill=(0, 0, 0, 0), outline=AMBER + (255,), width=5)
+    d.ellipse((hx - 10, hy - 10, hx + 10, hy + 10), fill=(0, 0, 0, 0))
+    y = 4 + pad - 6
+    for fo, (s, z, f, col), wd, hh in zip(fonts, lines, ws, hs):
+        d.text((4 + notch + (w - notch) / 2, y + hh / 2), s, font=fo, fill=col + (255,), anchor='mm'); y += hh
+    if scale != 1: tag = tag.resize((max(1, int(tag.width * scale)), max(1, int(tag.height * scale))), Image.BILINEAR)
+    # pivot = the hole: rotate about it, then place the hole near (cx - w/2 + notch*0.6, cy)
+    tag = tag.rotate(rot, expand=True, resample=Image.BICUBIC)
+    if a < 1: tag.putalpha(tag.split()[3].point(lambda v: int(v * a)))
+    if string_to:
+        r = math.radians(-rot); ox, oy = (hx - (w + 8) / 2) * scale, (hy - (h + 8) / 2) * scale
+        px, py = cx + ox * math.cos(r) - oy * math.sin(r), cy + ox * math.sin(r) + oy * math.cos(r)
+        ImageDraw.Draw(im).line([string_to, (px, py)], fill=AMBER + (int(230 * a),), width=4)
+    _paste(im, tag, int(cx - tag.width / 2), int(cy - tag.height / 2))
+
+
+def _swing(t, t0, r0=0.0, amp=11.0):
+    """tag swing: damped oscillation after it lands"""
+    if t < t0: return r0
+    x = t - t0; return r0 + amp * math.exp(-3.2 * x) * math.sin(10 * x + 1.2)
+
+
+def _ribbon(im, t, cuts, col=AMBER):
+    """gift-ribbon wipe across the frame on each cut (diagonal satin band, 0.36 s)"""
+    for c in cuts:
+        if not (c - 0.08 <= t < c + 0.18): continue
+        p = ease(clamp((t - (c - 0.08)) / 0.26)); x = -700 + 2500 * p; d = ImageDraw.Draw(im)
+        d.polygon([(x, -50), (x + 300, -50), (x - 400, H + 50), (x - 700, H + 50)], fill=col + (235,))
+        d.polygon([(x + 110, -50), (x + 190, -50), (x - 510, H + 50), (x - 590, H + 50)], fill=AMBER_D + (255,))
+
+
+def _sparkle(im, cx, cy, r, a=1.0, col=(255, 236, 190)):
+    if a <= 0.01 or r < 2: return
+    pts = []
+    for k in range(8):
+        rr = r if k % 2 == 0 else r * 0.22; th = k * math.pi / 4
+        pts.append((cx + rr * math.cos(th), cy + rr * math.sin(th)))
+    ImageDraw.Draw(im).polygon(pts, fill=col + (int(255 * a),))
+
+
+def layout_H(spec, tl):
+    """H 'gift tag' (dark; the La Mer duel grammar, holiday dressing). Luxury A vs budget B, one label fact each way.
+    Cold open: both packs giant with brand gift tags + the stake; punch-in on A with its price tag swinging in on the
+    spoken price; hard cut to B, its price tag. Question: both tags flip to 'CERAMIDES?'. Act A: A's whole label as a
+    ribbon barcode, the luxury line (gold) lit on its word, sparkles, 'No. n OF N'. Act B: B's label barcode, its
+    count lines lit, giant counter. Turn (#12): A's tag flips to a giant '0' on the spoken zero + the 2-row tally
+    (gold 1/0, ceramides 0/3). Per-oz columns (values only once settled), then the ratio slam. End: save card (both
+    packs, prices, per oz, both facts, caveat, Weekly Edit line, highlight cycle); last 0.5 s returns to frame 0.
+    Ribbon wipes on every scene cut. spec: a/b {slug, brand, price, size, per, per_txt, total, lines [..], price_word,
+    word}, stake [l1, l2], s_b, s_q, s_a, s_bf, s_turn, s_per, s_ratio, q_s, fact_a {name, label}, fact_b {name, label,
+    count}, turn {kicker, big, sub, word}, tally [[label, a, b], ..], per {title, sub, a_word, b_word}, ratio {big, sub,
+    word}, question 'l1|l2', caveat, cta_lines, credit"""
+    S = tl.s; end = tl.end; A, B = spec['a'], spec['b']; FA, FB, TU, PE, RA = spec['fact_a'], spec['fact_b'], spec['turn'], spec['per'], spec['ratio']
+    s_b, s_q, s_a, s_bf, s_t, s_p, s_r, t_q = (S(spec[k]) for k in ('s_b', 's_q', 's_a', 's_bf', 's_turn', 's_per', 's_ratio', 'q_s'))
+    t_ap = max(0.45, tl.word(A['price_word'], 0.2, 0.55, before=s_b))
+    t_bp = max(s_b + 0.35, tl.word(B['price_word'], s_b + 0.1, s_b + 0.5, before=s_q))
+    t_qw = max(s_q + 0.25, tl.word(spec.get('q_word', r'^ceram'), s_q + 0.1, s_q + 0.6, before=s_a))
+    t_fa = max(s_a + 0.3, tl.word(A['word'], s_a + 0.1, s_a + 0.7, before=s_bf))
+    t_fan = max(t_fa + 0.4, tl.word(FA.get('num_word', r'26|^twenty'), t_fa + 0.1, t_fa + 0.7, before=s_bf))
+    t_fb = max(s_bf + 0.3, tl.word(B['word'], s_bf + 0.1, s_bf + 0.6, before=s_t))
+    t_zw = max(s_t + 0.9, tl.word(TU.get('word', r'^zero|^0'), s_t + 0.3, s_t + 1.2, before=s_p))
+    t_zero = s_t + 0.4                              # the '0' lands early so a sampled frame catches the turn
+    t_tally = t_zw
+    t_pa = max(s_p + 0.35, tl.word(PE.get('a_word', r'43|^forty'), s_p + 0.3, s_p + 0.9, before=s_r))
+    t_pb = max(t_pa + 0.5, tl.word(PE.get('b_word', r'6\.66|^six|^\$6'), t_pa + 0.3, t_pa + 1.0, before=s_r + 0.2))
+    t_rw = max(s_r + 0.05, tl.word(RA.get('word', r'6\.5|^six'), s_r, s_r + 0.2, before=t_q))
+    loop_t = end - 0.5
+    cuts = [s_q, s_a, s_bf, s_t, s_p, s_r, t_q]
+    tl.fx(0.0, 'slam', 0.9); tl.fx(t_ap - 0.05, 'whoosh', 0.6); tl.fx(t_ap, 'slam', 0.8); tl.fx(s_b - 0.05, 'whoosh', 0.8); tl.fx(t_bp, 'slam', 0.8)
+    for c in cuts: tl.fx(c - 0.12, 'whoosh', 0.7)
+    tl.fx(t_qw, 'pop', 0.8); tl.fx(t_qw + 0.12, 'pop', 0.7)
+    for j in range(6): tl.fx(s_a + 0.15 + 0.12 * j, 'tick', 0.35)
+    tl.fx(t_fa, 'ding', 0.7); tl.fx(t_fan, 'pop', 0.8)
+    for j in range(5): tl.fx(s_bf + 0.15 + 0.1 * j, 'tick', 0.35)
+    tl.fx(t_fb, 'slam', 0.9); tl.fx(t_zero, 'slam', 1.0); tl.fx(t_tally, 'pop', 0.8); tl.fx(t_tally + 0.25, 'pop', 0.8)
+    tl.fx(t_pa, 'pop', 0.8); tl.fx(t_pb, 'pop', 0.8); tl.fx(t_rw + 0.05, 'slam', 1.0); tl.fx(t_q + 0.3, 'slam', 0.8); tl.fx(loop_t, 'whoosh', 0.6)
+    CA, CB, DIM, GOLD = OX, TEAL, (200, 200, 192), (226, 186, 96)
+    BF = 'bod:700-normal'; SB = 'sans:Bold'
+
+    def stake(im, t, t0=None):
+        l1, rest = spec['stake'][0], spec['stake'][1:]
+        text(im, l1, W / 2, 120, fit(l1, 150, 1000), WHITE)
+        for j, ln in enumerate(rest):
+            text(im, ln, W / 2, 250 + 108 * j, fit(ln, 100, 1000, SB), AMBER, SB)
+
+    def cold(im, t, shot=None):
+        shot = shot or (1 if t < t_ap else 2 if t < s_b else 3)
+        if shot == 1:                                     # frame 0: both packs big, brand tags, the stake
+            stake(im, t); z = 1 + 0.05 * t
+            place(im, A['slug'], 300, 880, fh(A['slug'], 620, 640) * z * spec.get('a_z0', 1.0), rot=spec.get('a_rot0', -2))
+            place(im, B['slug'], 850, 830, fh(B['slug'], 420, 790) * z, rot=2)
+            _gtag(im, [(A['brand'], 92, SB, WHITE)], spec.get('a_tag0', [270, 1340])[0], spec.get('a_tag0', [270, 1340])[1], CA, rot=_swing(t, 0.0, -4, 6), string_to=(300, 1150))
+            _gtag(im, [(B['brand'], 92, SB, WHITE)], 820, 1350, CB, rot=_swing(t, 0.05, 4, 6), string_to=(850, 1230))
+        elif shot == 2:                                   # punch-in on A, price tag swings in on the spoken price
+            lt_ = t - t_ap
+            cz = spec.get('a_close', [0.5, 0.55]); zc = spec.get('a_close_h', 1250)
+            cz = [cz[0], cz[1] + spec.get('a_close_pan', 0.0) * P(t, t_ap + 0.35, max(0.3, s_b - t_ap - 0.5))]   # label punch-in (whole-jar close-ups trip the frame check)
+            hh = zc * (1.0 + 0.05 * lt_); ww = hh * pack(A['slug']).width / pack(A['slug']).height
+            place(im, A['slug'], W / 2 + (0.5 - cz[0]) * ww, 860 + (0.5 - cz[1]) * hh, hh, shadow=False)
+            ImageDraw.Draw(im).rectangle((0, 0, W, 420), fill=INK + (235,))
+            stake(im, t)
+            _gtag(im, [(A['price'], 150, BF, WHITE), (A['size'], 100, SB, (255, 214, 206))], W / 2 + 30, 1330, CA,
+                  rot=_swing(t, t_ap, -5), scale=1 + 0.5 * (1 - P(t, t_ap, 0.2)), string_to=(W / 2 - 40, 1150))
+        else:                                             # hard cut: B alone, tall, price tag
+            lt_ = t - s_b
+            place(im, B['slug'], W / 2 - 150, 920, fh(B['slug'], 700, 1000) * (1.03 + 0.05 * lt_), rot=1)
+            stake(im, t)
+            if t >= t_bp:
+                _gtag(im, [(B['price'], 150, BF, WHITE), (B['size'], 100, SB, (206, 240, 232))], 770, 1130, CB,
+                      rot=_swing(t, t_bp, 6), scale=1 + 0.5 * (1 - P(t, t_bp, 0.2)), string_to=(560, 660))
+            else:
+                _gtag(im, [(B['brand'], 110, SB, WHITE)], 770, 1130, CB, rot=4, string_to=(560, 660))
+
+    def act_q(im, t):                                     # both tags flip to the question
+        lt_ = t - s_q
+        for j, ln in enumerate(spec['q_head']):
+            slam(im, ln, W / 2, 120 + 125 * j, fit(ln, 110, 1000, SB), WHITE if j == 0 else AMBER, t, s_q + 0.08 * j, SB)
+        for k, pr in enumerate((A, B)):
+            cx = 290 + 520 * k
+            place(im, pr['slug'], cx, 760, (fh(A['slug'], 500, 560) if k == 0 else fh(B['slug'], 380, 720)) * (1 + 0.04 * lt_), rot=(-3 if k == 0 else 3))
+            tt = t_qw + 0.14 * k; fl = abs(math.cos(math.pi * P(t, tt - 0.2, 0.4))) if t >= tt - 0.2 else 1
+            lab = [(pr['brand'], 92, SB, WHITE)] if t < tt else [('?', 180, BF, WHITE)]
+            _gtag(im, lab, cx, 1290, CA if k == 0 else CB, rot=_swing(t, tt, 4 * (1 if k else -1), 8), scale=max(0.05, fl), string_to=(cx, 1120))
+
+    def act_a(im, t):                                     # A's label as a barcode, the gold line
+        lt_ = t - s_a
+        text(im, f"{A['brand']}'S LABEL", W / 2, 120, fit(f"{A['brand']}'S LABEL", 100, 1000, SB), WHITE, SB)
+        text(im, f"{A['total']} INGREDIENTS", W / 2, 230, 92, DIM, SB)
+        place(im, A['slug'], W / 2, 560, fh(A['slug'], 640, 420) * (1 + 0.04 * lt_))
+        hot = t >= t_fa
+        lit = {A['line']: (GOLD, P(t, t_fa, 0.3))} if hot else {}
+        _barcode(im, 60, 830, 960, 200, A['total'], t, s_a - 0.15, s_a + 0.6, lit)
+        if hot:
+            cw = 960 / A['total']; x = 60 + (A['line'] - 0.5) * cw
+            ImageDraw.Draw(im).line([(x, 800), (x, 1080)], fill=GOLD + (255,), width=4)
+            slam(im, FA['name'], W / 2, 1180, 190, GOLD, t, t_fa)
+            for j in range(5):
+                ph = (t - t_fa) * 3 + j * 1.3; r = 26 + 16 * math.sin(ph)
+                _sparkle(im, W / 2 + 330 * math.cos(j * 1.25 + 0.4), 520 + 210 * math.sin(j * 1.9), r, P(t, t_fa + 0.05 * j, 0.2))
+        if t >= t_fan: _pill(im, f"No. {A['line']} OF {A['total']}", W / 2, 1360, 92, AMBER_D, a=P(t, t_fan, 0.15))
+
+    def act_b(im, t):
+        lt_ = t - s_bf
+        text(im, f"{B['brand']}'S LABEL", W / 2, 120, fit(f"{B['brand']}'S LABEL", 100, 1000, SB), WHITE, SB)
+        text(im, f"{B['total']} INGREDIENTS", W / 2, 230, 92, DIM, SB, a=P(t, s_bf + 0.3, 0.2))
+        place(im, B['slug'], 200, 640, fh(B['slug'], 300, 640) * (1 + 0.04 * lt_), rot=-2)
+        hot = t >= t_fb
+        lit = {ln: (CB, P(t, t_fb, 0.3)) for ln in B['lines']} if hot else {}
+        _barcode(im, 400, 520, 620, 200, B['total'], t, s_bf + 0.1, s_bf + 0.6, lit)
+        if hot:
+            cw = 620 / B['total']; dd = ImageDraw.Draw(im)
+            xa, xb = 400 + (min(B['lines']) - 1) * cw - 8, 400 + max(B['lines']) * cw + 8
+            dd.rectangle((xa, 340, xb, 732), outline=WHITE + (int(255 * P(t, t_fb, 0.25)),), width=6)
+            slam(im, str(len(B['lines'])), 710, 880, 260, (120, 214, 196), t, t_fb)
+            rise(im, FB['name'], 710, 1060, fit(FB['name'], 110, 640, BF), WHITE, t, t_fb + 0.15)
+            rise(im, FB['label'], 710, 1190, fit(FB['label'], 100, 640, SB), (150, 226, 212), t, t_fb + 0.3, SB)
+            rise(im, FB.get('sub', ''), W / 2, 1350, fit(FB.get('sub', ''), 100, 1000, SB), DIM, t, t_fb + 0.45, SB)
+
+    def act_turn(im, t):
+        lt_ = t - s_t
+        kk = TU['kicker']; slam(im, kk, W / 2, 115, fit(kk, 110, 1000, SB), WHITE, t, s_t, SB)
+        place(im, A['slug'], 330, 560, fh(A['slug'], 560, 420) * (1 + 0.03 * lt_), rot=-2)
+        if t < t_zero:
+            _gtag(im, [('?', 200, BF, WHITE)], 800, 560, CA, rot=_swing(t, s_t, 6, 6), string_to=(560, 470))
+        else:
+            _gtag(im, [(TU['big'], 300, BF, WHITE)], 800, 560, CA, rot=_swing(t, t_zero, 6, 12),
+                  scale=1 + 0.5 * (1 - P(t, t_zero, 0.2)), string_to=(560, 470))
+            rise(im, TU['sub'], W / 2, 880, fit(TU['sub'], 130, 1000, BF), AMBER, t, t_zero + 0.1, BF)
+        if t >= t_tally:                                   # 2-row tally: what each label lists
+            d = ImageDraw.Draw(im); q = P(t, t_tally, 0.2)
+            d.rounded_rectangle((40, 980, W - 40, 1420), radius=28, fill=(30, 32, 34, int(255 * q)), outline=AMBER + (int(255 * q),), width=4)
+            for k, pr in enumerate((A, B)):            # column headers = the packs themselves (no small brand text)
+                place(im, pr['slug'], 790 + 180 * k, 1060, (fh(A['slug'], 160, 100) if k == 0 else fh(B['slug'], 90, 130)) * (0.6 + 0.4 * q), shadow=False)
+            for j, (lab, va, vb) in enumerate(spec['tally']):
+                y = 1210 + 135 * j; tt = t_tally + 0.25 * j
+                if t < tt: continue
+                text(im, lab, 80, y, fit(lab, 96, 590, SB), WHITE, SB, anchor='l', a=P(t, tt, 0.15))
+                for k, v in enumerate((va, vb)):
+                    win = (v != '0')
+                    text(im, v, 790 + 180 * k, y, 120, GOLD if win else (120, 120, 114), BF, scale=1 + 0.3 * (1 - P(t, tt, 0.2)))
+
+    def act_per(im, t):
+        text(im, PE.get('title', 'PER OUNCE'), W / 2, 120, 130, WHITE)
+        sub = PE.get('sub', ''); text(im, sub, W / 2, 240, fit(sub, 92, 1000, SB), DIM, SB)
+        d = ImageDraw.Draw(im); base = 1130; mx = max(A['per'], B['per'])
+        for k, (pr, tt, col) in enumerate(((A, t_pa, CA), (B, t_pb, CB))):
+            x = 310 + 460 * k; g = ease(clamp((t - (tt - 0.3)) / 0.5)) if t >= tt - 0.3 else 0
+            hb = max(16, 600 * pr['per'] / mx * g)
+            d.rounded_rectangle((x - 130, base - hb, x + 130, base), radius=24, fill=col + (255,))
+            if g >= 1: text(im, pr['per_txt'], x, base - hb - 75, 110, AMBER if k == 0 else WHITE, scale=1 + 0.15 * (1 - P(t, tt + 0.2, 0.25)))
+            h = fh(pr['slug'], 260, 250); place(im, pr['slug'], x, base + 30 + h / 2, h, shadow=False)
+
+    def act_ratio(im, t):
+        lt_ = t - s_r
+        place(im, A['slug'], 290, 1080, fh(A['slug'], 480, 400) * (1 + 0.05 * lt_), rot=-3)
+        place(im, B['slug'], 820, 1060, fh(B['slug'], 300, 560) * (1 + 0.05 * lt_), rot=3)
+        slam(im, RA['big'], W / 2, 420, 330, GOLD, t, t_rw)
+        rise(im, RA['sub'], W / 2, 690, fit(RA['sub'], 110, 1000, SB), WHITE, t, t_rw + 0.15, SB)
+        for j in range(4):
+            _sparkle(im, 140 + 270 * j, 230 + 420 * (j % 2), 24 + 12 * math.sin((t - t_rw) * 4 + j), P(t, t_rw + 0.1 * j, 0.2))
+
+    def endcard(im, t):
+        t0 = t_q; y = 105
+        for k, ln in enumerate(spec['question'].split('|')):
+            slam(im, ln.strip(), W / 2, y, fit(ln.strip(), 120, 1000), WHITE, t, t0 + 0.05 * k); y += 125
+        hl = int(max(0, t - t0 - 0.5) / 0.7) % 2 if t >= t0 + 0.5 else -1
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((30, 310, W - 30, 1250), radius=26, fill=(30, 32, 34, 255), outline=AMBER + (255,), width=4)
+        d.line([(70, 780), (W - 70, 780)], fill=(90, 90, 86, 255), width=3)
+        for k, (pr, col, fx) in enumerate(((A, CA, spec['end_facts'][0]), (B, CB, spec['end_facts'][1]))):
+            y0 = 330 + 450 * k; on = hl == k
+            hh = fh(A['slug'], 300, 250) if k == 0 else fh(B['slug'], 200, 330)
+            place(im, pr['slug'], 195, y0 + 175, hh * (1 + 0.08 * (1 - P(t, t0, 0.2))) * (1.07 if on else 1.0), rot=(-2 if k == 0 else 2))
+            text(im, pr['price'], 370, y0 + 70, 110, (232, 110, 98) if k == 0 else (120, 214, 196), BF, anchor='l', a=P(t, t0 + 0.05, 0.15))
+            for j, ln in enumerate([pr['per_txt'] + '/OZ'] + fx):
+                c = (AMBER if on else WHITE) if j == 0 else (GOLD if ln[:1] not in '0N' else DIM)
+                text(im, ln, 370, y0 + 175 + 98 * j, fit(ln, 92, 660, SB), c, SB, anchor='l', a=P(t, t0 + 0.08 + 0.03 * j, 0.15))
+        for k, ln in enumerate(spec.get('caveat_lines', ['Label check only.', "A list isn't an amount."])):
+            text(im, ln, W / 2, 1340 + 105 * k, fit(ln, 96, 1000, SB), DIM, SB, a=P(t, t0 + 0.15, 0.15))
+        for k, ln in enumerate(spec.get('cta_lines', ['Full cheat sheet:', 'The Weekly Edit (free)'])):
+            text(im, ln, W / 2, 1570 + 100 * k, fit(ln, 92, 1000, SB), AMBER, SB, a=P(t, t0 + 0.2, 0.15))
+
+    def f(t):
+        im = bg(t, True)
+        if t >= loop_t: cold(im, 0.0, 1); footer(im, spec['credit'], True); return im
+        if t >= t_q: endcard(im, t)
+        elif t >= s_r: act_ratio(im, t)
+        elif t >= s_p: act_per(im, t)
+        elif t >= s_t: act_turn(im, t)
+        elif t >= s_bf: act_b(im, t)
+        elif t >= s_a: act_a(im, t)
+        elif t >= s_q: act_q(im, t)
+        else: cold(im, t)
+        _ribbon(im, t, cuts)
+        footer(im, spec['credit'], True); return im
+    return f
+
+
 LAYOUTS = {'A': layout_A, 'B': layout_B, 'C': layout_C, 'D': layout_D, 'E': layout_E, 'F': layout_F, 'G': layout_G}
+LAYOUTS['H'] = layout_H      # Dec 20: 'gift tag'
 
 
 # ------------------------------------------------------------------ narration timing + captions

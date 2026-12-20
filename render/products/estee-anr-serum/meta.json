@@ -1,0 +1,25 @@
+{
+ "slug": "estee-anr-serum",
+ "url": "https://www.ulta.com/p/advanced-night-repair-multi-recovery-complex-serum-with-hyaluronic-acid-peptides-pimprod2016818?sku=2568521",
+ "retailer": "Ulta",
+ "captured": "2026-12-20",
+ "title": "Est\u00e9e Lauder - 1.7 oz Advanced Night Repair Multi-Recovery Complex Serum with Hyaluronic Acid & Peptides | Ulta Beauty",
+ "price_text": "$135.00",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2568523?w=2000&h=2000&fmt=png",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients": "ingredients.png",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Ulta, captured Dec 20 2026",
+ "price": "$135",
+ "size": "1.7 oz / 50 ml",
+ "price_source": "Ulta product page sku 2568521: 1.7 oz $135.00 (regular; CHEER code not used). Other sizes on the same page: 0.24 oz $20, 0.67 oz $55, 1.0 oz $88, 3.9 oz $258. esteelauder.com returns 403 to headless.",
+ "price_checked": "2026-12-20",
+ "ingredients_source": "Ulta product page 'Ingredients' block, 43 entries (Water 1, Bifida Ferment Lysate 2, Propanediol 4, Tripeptide-32 11, Sodium Hyaluronate 12, Caffeine 19, Glycerin 24, Caprylyl Glycol 26, Carbomer 34, Xanthan Gum 38, Phenoxyethanol 41), Dec 20 2026."
+}

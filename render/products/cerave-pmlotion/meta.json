@@ -1,0 +1,25 @@
+{
+ "slug": "cerave-pmlotion",
+ "url": "https://www.ulta.com/p/pm-facial-moisturizing-lotion-xlsImpprod5140067?sku=2254422",
+ "retailer": "Ulta",
+ "captured": "2026-12-19",
+ "title": "CeraVe - 3.0 oz PM Facial Moisturizing Lotion | Ulta Beauty",
+ "price_text": "$19.99",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2254422?w=2000&h=2000&fmt=png",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients": "ingredients.png",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Ulta, captured Dec 19 2026",
+ "price": "$19.99",
+ "size": "3 fl oz / 89 ml",
+ "price_source": "Ulta product page $19.99 (3.0 oz); cerave.com lists $19.99",
+ "price_checked": "2026-12-20",
+ "ingredients_source": "cerave.com ingredient list (24 entries): Water 1, Glycerin 2, Niacinamide 4, Ceramide NP 7, Ceramide AP 8, Ceramide EOP 9, Dimethicone 11, Sodium Hyaluronate 15, Phenoxyethanol 17, Ethylhexylglycerin 24; Dec 20 2026"
+}

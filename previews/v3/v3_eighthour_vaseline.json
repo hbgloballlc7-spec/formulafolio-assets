@@ -1,0 +1,158 @@
+{
+ "layout": "A",
+ "variant": "A5",
+ "format": "line two",
+ "researched": "2026-12-20",
+ "title": "$135 vs $29.99 Serum: How Many Lines Match?",
+ "sents": [
+  "Estée Lauder, one thirty-five. CeraVe, twenty-nine ninety-nine.",
+  "Same serum?",
+  "Line two: ferment, versus niacinamide.",
+  "Forty-three lines each. Eight match.",
+  "Thirty-five don't.",
+  "Estée adds caffeine. CeraVe, ceramides.",
+  "Per ounce: seventy-nine, versus seventeen sixty-four.",
+  "Which line two would you pick?"
+ ],
+ "caps": [
+  "Estée Lauder, $135. CeraVe, $29.99.",
+  "Same serum?",
+  "Line 2: ferment vs niacinamide.",
+  "43 lines each. 8 match.",
+  "35 don't.",
+  "Estée adds caffeine. CeraVe, ceramides.",
+  "Per ounce: $79.41 vs $17.64.",
+  "Which line 2 would you pick?"
+ ],
+ "keep": [
+  "Estée Lauder",
+  "$29.99",
+  "$79.41",
+  "$17.64"
+ ],
+ "speed": 1.15,
+ "tail": 2.6,
+ "no_q_caption": true,
+ "cap_size": 90,
+ "credit": "Images, prices + ingredient lists: Ulta · Dec 20 2026",
+ "a": {
+  "slug": "estee-anr-serum",
+  "brand": "ESTÉE LAUDER",
+  "name": "ADVANCED NIGHT REPAIR",
+  "price": "$135",
+  "size": "1.7 OZ",
+  "per": 79.41,
+  "per_txt": "$79.41",
+  "total": 43,
+  "line2": [
+   "BIFIDA",
+   "FERMENT",
+   "LYSATE"
+  ],
+  "l2_short": "FERMENT",
+  "l2_word": "^ferment",
+  "price_word": "135|^one|^thirty",
+  "shared": [
+   1,
+   4,
+   12,
+   24,
+   26,
+   34,
+   38,
+   41
+  ],
+  "adds": {
+   "word": "^caff",
+   "name": "CAFFEINE",
+   "lines": "No. 19"
+  },
+  "short": "ESTÉE",
+  "brand_lines": [
+   "ESTÉE",
+   "LAUDER"
+  ]
+ },
+ "b": {
+  "slug": "cerave-superboost",
+  "brand": "CERAVE",
+  "name": "SUPER BOOST SERUM",
+  "price": "$29.99",
+  "size": "1.7 OZ",
+  "per": 17.64,
+  "per_txt": "$17.64",
+  "total": 43,
+  "line2": [
+   "NIACINAMIDE"
+  ],
+  "l2_short": "NIACINAMIDE",
+  "l2_word": "^niac",
+  "price_word": "29|^twenty",
+  "name_word": "^cera",
+  "shared": [
+   1,
+   5,
+   22,
+   4,
+   34,
+   12,
+   37,
+   25
+  ],
+  "adds": {
+   "word": "^ceramides",
+   "name": "3 CERAMIDES",
+   "lines": "No. 8 · 9 · 11"
+  },
+  "short": "CERAVE"
+ },
+ "stake": [
+  "SAME 1.7 OZ",
+  "SAME SERUM?"
+ ],
+ "s_q": 1,
+ "s_line": 2,
+ "s_count": 3,
+ "s_turn": 4,
+ "s_extra": 5,
+ "s_per": 6,
+ "q_s": 7,
+ "match_word": "^eight|^8",
+ "turn": {
+  "big": "35",
+  "l1": "OF 43 LINES",
+  "l2": "DON'T MATCH",
+  "word": "^don"
+ },
+ "per": {
+  "title": "PER OUNCE",
+  "sub": "BOTH 1.7 OZ",
+  "a_word": "^seventy|79",
+  "b_word": "^seventeen|17",
+  "ratio": "4.5× PER OZ"
+ },
+ "question": "Which line 2|would you pick?",
+ "match_line": "8 OF 43 MATCH",
+ "caveat": "A list isn't an amount.",
+ "cta_lines": [
+  "Full cheat sheet:",
+  "The Weekly Edit (free)"
+ ],
+ "carousel": [
+  0.3,
+  10.0,
+  20.0
+ ],
+ "max_voice": 19.0,
+ "a_close2": [
+  0.5,
+  0.22
+ ],
+ "caption": "$135 vs $29.99 serum, same 1.7 oz: how many ingredient lines match?\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\n\nEstée Lauder Advanced Night Repair Multi-Recovery Complex Serum: $135 / 1.7 oz (50 ml), Ulta, regular price, Dec 20 2026. CeraVe Skin Renewing Super Boost Serum: $29.99 / 1.7 oz (50 ml), Ulta, regular price, Dec 20 2026.\nBoth ingredient lists (as printed on Ulta's product pages) have 43 lines. Line 1 on both is water. Line 2 splits: Estée Lauder's is bifida ferment lysate; CeraVe's is niacinamide. Neither is on the other's list.\n8 of the 43 names appear on both lists: water, propanediol, glycerin, sodium hyaluronate, carbomer, caprylyl glycol, xanthan gum, phenoxyethanol. The other 35 lines on each list don't match.\nEstée Lauder's list has caffeine (No. 19), which CeraVe's doesn't. CeraVe's has 3 ceramides (ceramide NP, AP, EOP: No. 8, 9, 11), which Estée Lauder's doesn't. Both list a peptide (tripeptide-32 vs acetyl dipeptide-1 cetyl ester) and a vitamin E form.\nPer ounce: $79.41 vs $17.64, 4.5x. The 3.9 oz Estée Lauder bottle ($258) is $66.15 per oz, about 3.7x.\nFair note: an ingredient list shows what is in a product, in descending order down to 1%, not how much or how well it works. This compares labels and prices only. Which line 2 would you pick?\n\nSources:\n- Estée Lauder ANR serum (Ulta, all sizes, prices + ingredient list): https://www.ulta.com/p/advanced-night-repair-multi-recovery-complex-serum-with-hyaluronic-acid-peptides-pimprod2016818?sku=2568521\n- CeraVe Skin Renewing Super Boost Serum (Ulta, price + ingredient list): https://www.ulta.com/p/skin-renewing-super-boost-serum-pimprod2061836?sku=2662901\n- FDA, cosmetics labeling (ingredient order): https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide\n\n#skincare #esteelauder #cerave\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "yt_title": "$135 vs $29.99 Serum: Only 8 of 43 Lines Match",
+ "yt_desc": "Estée Lauder Advanced Night Repair vs CeraVe Super Boost Serum: line by line, and the price per ounce.\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\n\nEstée Lauder Advanced Night Repair Multi-Recovery Complex Serum: $135 / 1.7 oz (50 ml), Ulta, regular price, Dec 20 2026. CeraVe Skin Renewing Super Boost Serum: $29.99 / 1.7 oz (50 ml), Ulta, regular price, Dec 20 2026.\nBoth ingredient lists (as printed on Ulta's product pages) have 43 lines. Line 1 on both is water. Line 2 splits: Estée Lauder's is bifida ferment lysate; CeraVe's is niacinamide. Neither is on the other's list.\n8 of the 43 names appear on both lists: water, propanediol, glycerin, sodium hyaluronate, carbomer, caprylyl glycol, xanthan gum, phenoxyethanol. The other 35 lines on each list don't match.\nEstée Lauder's list has caffeine (No. 19), which CeraVe's doesn't. CeraVe's has 3 ceramides (ceramide NP, AP, EOP: No. 8, 9, 11), which Estée Lauder's doesn't. Both list a peptide (tripeptide-32 vs acetyl dipeptide-1 cetyl ester) and a vitamin E form.\nPer ounce: $79.41 vs $17.64, 4.5x. The 3.9 oz Estée Lauder bottle ($258) is $66.15 per oz, about 3.7x.\nFair note: an ingredient list shows what is in a product, in descending order down to 1%, not how much or how well it works. This compares labels and prices only. Which line 2 would you pick?\n\nSources:\n- Estée Lauder ANR serum (Ulta, all sizes, prices + ingredient list): https://www.ulta.com/p/advanced-night-repair-multi-recovery-complex-serum-with-hyaluronic-acid-peptides-pimprod2016818?sku=2568521\n- CeraVe Skin Renewing Super Boost Serum (Ulta, price + ingredient list): https://www.ulta.com/p/skin-renewing-super-boost-serum-pimprod2061836?sku=2662901\n- FDA, cosmetics labeling (ingredient order): https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide\n\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "ig_caption": "Estée Lauder ANR vs CeraVe Super Boost: same size, 43 lines each, 8 match.\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\nSave this before your next serum restock.\n\nEstée Lauder Advanced Night Repair Multi-Recovery Complex Serum: $135 / 1.7 oz (50 ml), Ulta, regular price, Dec 20 2026. CeraVe Skin Renewing Super Boost Serum: $29.99 / 1.7 oz (50 ml), Ulta, regular price, Dec 20 2026.\nBoth ingredient lists (as printed on Ulta's product pages) have 43 lines. Line 1 on both is water. Line 2 splits: Estée Lauder's is bifida ferment lysate; CeraVe's is niacinamide. Neither is on the other's list.\n8 of the 43 names appear on both lists: water, propanediol, glycerin, sodium hyaluronate, carbomer, caprylyl glycol, xanthan gum, phenoxyethanol. The other 35 lines on each list don't match.\nEstée Lauder's list has caffeine (No. 19), which CeraVe's doesn't. CeraVe's has 3 ceramides (ceramide NP, AP, EOP: No. 8, 9, 11), which Estée Lauder's doesn't. Both list a peptide (tripeptide-32 vs acetyl dipeptide-1 cetyl ester) and a vitamin E form.\nPer ounce: $79.41 vs $17.64, 4.5x. The 3.9 oz Estée Lauder bottle ($258) is $66.15 per oz, about 3.7x.\nFair note: an ingredient list shows what is in a product, in descending order down to 1%, not how much or how well it works. This compares labels and prices only. Which line 2 would you pick?\n\nSources:\n- Estée Lauder ANR serum (Ulta, all sizes, prices + ingredient list): https://www.ulta.com/p/advanced-night-repair-multi-recovery-complex-serum-with-hyaluronic-acid-peptides-pimprod2016818?sku=2568521\n- CeraVe Skin Renewing Super Boost Serum (Ulta, price + ingredient list): https://www.ulta.com/p/skin-renewing-super-boost-serum-pimprod2061836?sku=2662901\n- FDA, cosmetics labeling (ingredient order): https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide\n\n#skincare #esteelauder #cerave #serum #skincareingredients\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "tt_caption": "Estée Lauder Advanced Night Repair vs CeraVe Super Boost Serum: is the $29.99 one the same serum? Line 2 says no.\n\nEstée Lauder Advanced Night Repair Multi-Recovery Complex Serum: $135 / 1.7 oz (50 ml), Ulta, regular price, Dec 20 2026. CeraVe Skin Renewing Super Boost Serum: $29.99 / 1.7 oz (50 ml), Ulta, regular price, Dec 20 2026.\nBoth ingredient lists (as printed on Ulta's product pages) have 43 lines. Line 1 on both is water. Line 2 splits: Estée Lauder's is bifida ferment lysate; CeraVe's is niacinamide. Neither is on the other's list.\n8 of the 43 names appear on both lists: water, propanediol, glycerin, sodium hyaluronate, carbomer, caprylyl glycol, xanthan gum, phenoxyethanol. The other 35 lines on each list don't match.\nEstée Lauder's list has caffeine (No. 19), which CeraVe's doesn't. CeraVe's has 3 ceramides (ceramide NP, AP, EOP: No. 8, 9, 11), which Estée Lauder's doesn't. Both list a peptide (tripeptide-32 vs acetyl dipeptide-1 cetyl ester) and a vitamin E form.\nPer ounce: $79.41 vs $17.64, 4.5x. The 3.9 oz Estée Lauder bottle ($258) is $66.15 per oz, about 3.7x.\nFair note: an ingredient list shows what is in a product, in descending order down to 1%, not how much or how well it works. This compares labels and prices only. Which line 2 would you pick?\n\nSources:\n- Estée Lauder ANR serum (Ulta, all sizes, prices + ingredient list): https://www.ulta.com/p/advanced-night-repair-multi-recovery-complex-serum-with-hyaluronic-acid-peptides-pimprod2016818?sku=2568521\n- CeraVe Skin Renewing Super Boost Serum (Ulta, price + ingredient list): https://www.ulta.com/p/skin-renewing-super-boost-serum-pimprod2061836?sku=2662901\n- FDA, cosmetics labeling (ingredient order): https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide\n\n#skincare #skintok #esteelauder #cerave #serum\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "fact": "Estée Lauder ANR serum $135 / 1.7 oz vs CeraVe Skin Renewing Super Boost Serum $29.99 / 1.7 oz (Ulta): both lists 43 lines, 8 names shared; line 2 bifida ferment lysate vs niacinamide; $79.41 vs $17.64 per oz (4.5x)",
+ "review_notes": "Fallback pair from the strategist's directive 2026-12-14 §3 (Estée Lauder ANR vs CeraVe Skin Renewing Super Boost, gap >= 4.5x with a checkable shared label fact); the Eight Hour vs Vaseline pair was dropped because Eight Hour is out of stock on elizabetharden.com and Ulta only sells the Cocoa Butter Vaseline jelly. New variant A5 'line two' in the dark duel grammar of our best post (La Mer vs Nivea): two tinted half-panels at frame 0, punch-ins, label tiles, barcodes with connectors, a 380 px turn, horizontal per-oz bars, a question card then a save card. Both images are Ulta's own transparent studio packshots (same source and style). Prices: Ulta, Dec 20 2026, regular (no code applied): ANR 1.7 oz $135.00 (also 0.24 oz $20, 0.67 oz $55, 1.0 oz $88, 3.9 oz $258); CeraVe 1.7 oz $29.99 (only size). Same size, so per oz = price / 1.7: $79.41 vs $17.64 = 4.50x. Ingredient lists: Ulta's 'Ingredients' block on each page, 43 entries each (esteelauder.com 403s headless; cerave.com's product URL 404s). Shared names (8, compared by INCI name): water (1/1), propanediol (4/5), sodium hyaluronate (12/22), glycerin (24/4), caprylyl glycol (26/34), carbomer (34/12), xanthan gum (38/37), phenoxyethanol (41/25); the connectors join those positions. Tocopheryl acetate (ANR) vs tocopherol (CeraVe) are different INCI names and are NOT counted as a match (the description notes both have a vitamin E form, and both list a peptide). Line 2: ANR bifida ferment lysate, CeraVe niacinamide; neither name is on the other list. Caffeine = ANR No. 19 (not on CeraVe's); ceramide NP/AP/EOP = CeraVe No. 8/9/11 (not on ANR's). Fairness: the same test applies to both, each gets an 'adds' beat, and the save card says 'A list isn't an amount.' No efficacy claim. The last 0.5 s returns to the frame-0 composition on purpose (loop rule, directive 2026-12-11 §4). Burned captions use cap_size 90."
+}

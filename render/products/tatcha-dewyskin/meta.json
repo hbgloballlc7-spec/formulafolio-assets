@@ -1,0 +1,25 @@
+{
+ "slug": "tatcha-dewyskin",
+ "url": "https://www.ulta.com/p/dewy-skin-cream-line-plumping-moisturizer-pimprod2049087?sku=2634098",
+ "retailer": "Ulta",
+ "captured": "2026-12-19",
+ "title": "TATCHA - 1.7 oz The Dewy Skin Cream Line-Plumping Moisturizer | Ulta Beauty",
+ "price_text": "$74.00",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2634098?w=2000&h=2000&fmt=png",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients": "ingredients.png",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Ulta, captured Dec 19 2026",
+ "price": "$74",
+ "size": "1.7 fl oz / 50 ml",
+ "price_source": "Ulta product page $74.00 (1.7 oz); tatcha.com Shopify JSON: 50 ml / 1.7 fl oz $74 (regular, no compare-at; 75 ml $93, 15 ml $25)",
+ "price_checked": "2026-12-20",
+ "ingredients_source": "tatcha.com 'Full Ingredients' drawer (47 entries, matches Ulta): Water 1, Glycerin 3, Dimethicone 5, Sodium Hyaluronate 25, Gold 26, Phenoxyethanol 40, Ethylhexylglycerin 37; no ceramide; Dec 20 2026"
+}

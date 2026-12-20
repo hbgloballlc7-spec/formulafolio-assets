@@ -880,3 +880,53 @@ Separate `claude -p` reviewer run per render (directive 2026-12-03 §4). Checkli
 - fix: 0.3-2.0 s: the hook is one set photo with a small tilt and then a badge. Add a quick push-in on a single labeled mini (e.g. the Barrier Butter tube, with its label readable) at about 1.2 s, so the opening frames show the product up close instead of the same box shot three times.
 - fix: 4 s and 6 s: the minis grid and the big-sizes grid use the same scattered-card arrangement, so they read as one frame. Give the big sizes a visibly larger card scale or a left-to-right row, so the size jump shows on screen.
 - fix: 18-20 s end card: it shows the names and numbers but no per-ounce figure. Add one line such as 'SET ≈ $1.39 per $1 of big-size value', or name the best-value item, so the save-worthy end card carries one more concrete number beyond the three totals.
+
+## 2026-12-20 06:15 CT · v3_tatcha_cerave · layout H (prev layout A (v3_eyecream_peptides, 2026-12-24)) · **12/12 PASS**
+- File: `v3_tatcha_cerave.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1
+- fix: The spoken line 'Six and a half times' is not visible in any sampled frame, and the end card leaves out the multiple. Put a giant '6.5x' (at least 150 px) on the per-ounce screen at about 16-17 s. Also add '6.5x per oz' to the end card so the saved frame carries the headline number.
+- fix: Caption chunking splits the gold line into 'Tatcha's lists gold,' / 'at No.', and 'at No.' reads as a broken fragment. Re-chunk it as 'Tatcha's lists gold' / 'at No. 26.'
+- fix: The 1.0 s and 2.0 s frames are nearly identical: only the caption changes, on a slow push-in on the Tatcha jar. Swing the $74 tag in harder, or cut to a tighter crop at about 1.5 s, so the second beat reads as a visual change too.
+- fix: On a phone, the smallest secondary lines are close to the 64 px floor: 'No. 7, 8, 9 OF 24', 'NP · AP · EOP', the '1.7 OZ' and '3 OZ' tag sublines, and the end-card rows. Bump them about 10% so they stay safely above it after YouTube compression.
+- fix: The gold-ribbon wipe at 4 s covers the CeraVe headline and the 'ONLY ONE LISTS CERAMIDES' text mid-read. Time the wipe to cross after the stake text has cleared, or run it behind the headline layer.
+
+## 2026-12-20 06:23 CT · v3_tatcha_cerave · layout H (prev layout A (v3_eyecream_peptides, 2026-12-24)) · **12/12 PASS**
+- File: `v3_tatcha_cerave.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1
+- #1: Met, but only just. Both packs stand between y=430 and y=1200, so they cover more than a third of the frame's height but only about 21% of its area. The CeraVe label reads clearly. The TATCHA wordmark on the jar is pale gold on lavender and barely shows; the red TATCHA tag is what makes the brand legible.
+- #6: Met. The 1.0 s to 2.0 s change is mostly a slow zoom-out on the same Tatcha close-up, and only the caption changes ("Tatcha:" to "$74."). Every other 2 s gap has a cut or a new element. The repeat at 18 s and 20 s is the end-card hold, which is allowed.
+- #7: Met, but close to the limit. Measured from the 1/3-scale sheet, the end-card rows ("$43.53/OZ", "GOLD · No. 26", "0 CERAMIDES") and the "No. 26 OF 47" pill have capitals about 66 px tall at full size. That is only just above the 64 px minimum.
+- #9: Met. The narration says "Six and a half times" (line 8), but 6.5x appears on screen in none of the sampled frames. The payoff still rests on $43.53/oz vs $6.66/oz, which the end card shows.
+- fix: Add a 6.5x beat at about 16.5–17.5 s in type at least 140 px tall, for example a gold "6.5×" tag swinging between the two per-ounce bars, so the spoken multiple also appears on screen. Also add "6.5× per oz" as a line on the end card.
+- fix: Make the end-card rows and the "No. 26 OF 47" pill at least 10–15% bigger, so their capitals clearly clear 64 px instead of measuring about 66 px.
+- fix: Make both packs about 15–20% bigger at frame 0 so they fill closer to 30% of the frame's area. The tags can overlap the bottom of the packs. That is still a luxury-editorial look.
+- fix: Bring out the Tatcha wordmark on the jar in the close-ups (1–2 s, 6–8 s, 12 s), for example with a slight local contrast or exposure lift. At the moment the gold-on-lavender TATCHA almost disappears.
+- fix: Hold back the $74 price tag until "seventy-four" is spoken. At 1.0 s the tag is already in place while the caption still reads "Tatcha:". Swinging it in on the word gives the 1–2 s stretch real motion instead of just a zoom.
+- fix: Replace the plain grey barcode strip at 6.0 s with something that has content, such as a few readable ingredient names or a number-26 marker that is already moving. That 2 s currently looks empty.
+
+## 2026-12-20 06:24 CT · v3_eighthour_vaseline · layout A (prev layout H (v3_tatcha_cerave, 2026-12-25)) · **11/12 PASS**
+- File: `v3_eighthour_vaseline.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:0 10:1 11:1 12:1
+- #9: The payoff number is real: $79.41/OZ vs $17.64/OZ and 8 OF 43 MATCH on the save card. Two problems remain. First, the question ('Which line 2 would you pick?') is on a separate card at 18 s, not on the save card. Second, the save card appears in only one sampled frame (20 s). The question card is still on screen at 18 s, there is no 22 s frame, and the last 0.5 s returns to the frame-0 layout. So the save card could be on screen for well under 1.5 s, and I can't confirm it is held for 1.5 s from the sheet. I could not open the video to measure its length.
+- fix: Put the question on the save card, for example a 'Which would you pick?' line above 'A list isn't an amount.' Or keep the per-oz numbers on the question card. Either way, one card should show the products, the number and the question together.
+- fix: Hold the save card for at least 2.0 s before the 0.5 s loop-back. Extend the video or shorten the question card, and add a frame at 21 s to the contact sheet so the hold can be checked.
+- fix: At 4.0 s the '$135' is dim red on the maroon panel and hard to read. Use the gold or white from frame 0 so both prices stay readable.
+- fix: At 14 s both per-oz bars are thin stubs, so the 4.5x gap doesn't show yet. Grow the Estée bar to about 4.5x the CeraVe bar's length in the same beat, and put a '4.5x' tag (at least 96 px) on it.
+- fix: At 10 s the giant '35' has no word next to it. Add 'DON'T MATCH' (or 'OF 43 DIFFER') under it on screen so the turn works with the sound off.
+- fix: The file is named v3_eighthour_vaseline, but the video is Estée Lauder ANR vs CeraVe, and Eight Hour vs Vaseline was the dropped pair. Rename the render and its ledger entry (for example v3_anr_cerave) so future 14-day asset checks match the right products.
+
+## 2026-12-20 06:28 CT · v3_eighthour_vaseline · layout A (prev layout H (v3_tatcha_cerave, 2026-12-25)) · **11/12 PASS**
+- File: `v3_eighthour_vaseline.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:0 10:1 11:1 12:1
+- #9: The payoff works: $79.41/OZ vs $17.64/OZ and 8 OF 43 MATCH, with the products and a question on the save card. But the save card shows up in only one frame, at 20.0 s. The question card is still on screen at 18.0 s, and the last 0.5 s goes back to the frame-0 split. So I can't confirm the save card stays up for at least 1.5 s. I couldn't measure the length because reading the video folder was blocked.
+- fix: Hold the save card at least 2.0 s before the 0.5 s loop return, for example by starting it at about 18.5 s. Also add a 20.5 s frame to the contact sheet so the hold can be checked.
+- fix: Put the 4.5x multiple in big type, at least 96 px, on the 16 s per-ounce bar frame or on the save card ('4.5x THE PRICE PER OZ'). It's the sharpest number in the piece and right now it's only implied.
+- fix: The 14.0 s frame is mostly empty: the bars have barely started and the middle of the frame is dark. Start the bars partly filled, or show the $79.41 figure counting up, so the frame isn't dead.
+- fix: The 4.0 s frame shrinks the frame-0 split and loses the big brand names. Use it for a new beat instead, like the barcode connectors, so it doesn't feel like a repeat.
+- fix: Make the 'No. 19' pill and the 'BOTH 1.7 OZ' subhead a bit bigger. They look close to 64 px and could slip under it after re-encoding.
+- fix: Rename the working files from 'eighthour_vaseline' to match the ANR vs CeraVe pair, so the ledger and later reviews aren't confused.
+
+## 2026-12-20 06:32 CT · v3_eighthour_vaseline · layout A (prev layout H (v3_tatcha_cerave, 2026-12-25)) · **12/12 PASS**
+- File: `v3_eighthour_vaseline.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1
+- fix: At 10 s, change '35 OF 43 LINES' to '35 OF 43 DON'T MATCH'. Muted, the current card reads as a plain count, and the turn only works if the caption '35 don't.' is heard.
+- fix: Make the smallest on-screen labels bigger: 'ESTÉE · No. 2' / 'CERAVE · No. 2' (6 s), 'ESTÉE ADDS' / 'CERAVE ADDS' (12 s) and 'Full cheat sheet: The Weekly Edit (free)' (18–20 s). On the sheet they look like they are only just at 64 px, with no margin.
+- fix: Make the on-screen question match the spoken line: use 'Which line two would you pick?' on the save card, or cut 'line two' from the narration.
+- fix: At 14–16 s, start the CeraVe per-oz bar at a visible width, or label both bars as they grow. Right now it shows as a small teal stub with no number until the $79.41 is revealed.
+- fix: On the save card, change the 'FERMENT' / 'NIACINAMIDE' labels to 'LINE 2: FERMENT' / 'LINE 2: NIACINAMIDE'. As written they read like the main identity of each product rather than one ingredient position.
+- fix: Rename the working files from 'eighthour_vaseline' to 'anr_cerave' before scheduling. The asset ledger and the 14-day reuse check should record the pair that actually shipped, not the one that was dropped.

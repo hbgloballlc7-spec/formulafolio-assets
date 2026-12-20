@@ -269,6 +269,28 @@
    "assets": [
     "products/rhode-winterset/packshot.png"
    ]
+  },
+  {
+   "short": "v3_tatcha_cerave",
+   "date": "2026-12-25",
+   "status": "scheduled",
+   "layout": "H",
+   "variant": "H1",
+   "assets": [
+    "products/cerave-pmlotion/packshot.png",
+    "products/tatcha-dewyskin/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_eighthour_vaseline",
+   "date": "2026-12-26",
+   "status": "scheduled",
+   "layout": "A",
+   "variant": "A5",
+   "assets": [
+    "products/cerave-superboost/packshot.png",
+    "products/estee-anr-serum/packshot.png"
+   ]
   }
  ]
 }
