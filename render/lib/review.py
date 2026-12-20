@@ -17,11 +17,11 @@ CHECKLIST = """1. A real recognizable product is in the first frame, filling at 
 4. Layout differs from the previous post.
 5. No asset reused within 14 days.
 6. Something changes every <=1.5 s.
-7. Text is legible on a phone: every text element except the small legal footer (credit + disclaimer) is at least 64 px tall on a 1080x1920 frame. This is mandatory; when a list row, label or caption looks smaller than 64 px, score 0.
+7. Text is legible on a phone: every text element except the small legal footer (credit + disclaimer) is at least 72 px tall on a 1080x1920 frame. This is mandatory; when a list row, label, pill or caption looks smaller than 72 px, score 0.
 8. Captions are spelled correctly.
 9. A clear payoff that lands on a concrete number (price per ml, a %, a count) and a question at the end, on a save-worthy end card (the products + the number) held at least 1.5 s.
 10. Would a beauty editor share this?
-11. The first 0-2 s state a concrete stake (a number + tension, e.g. "$21 pad. $37 liquid. One has 4x the acid.") that the ending resolves. A title-only or label-only open ("BRAND vs BRAND") fails.
+11. The first 0-2 s state a concrete stake (a number + tension, e.g. "$21 pad. $37 liquid. One has 4x the acid.") that the ending resolves, and the 0.3 s frame already shows that stake on screen (both prices or the key number, plus the tension line, in type at least 96 px). A title-only or label-only open ("BRAND vs BRAND"), or a stake that only appears after the first second, fails.
 12. Mid-video turn: in a frame between 8 s and 16 s, one beat reverses or sharpens the stake (a shock multiple, a missing ingredient, a crossed-out claim) in type at least 96 px tall. A list building up row by row does not count."""
 
 PROMPT = """You are an independent creative reviewer for The Formula Folio, a luxury-editorial skincare Shorts channel.
@@ -70,7 +70,7 @@ def run(key, video, spec, sheet, prev, ledger, extra=None, timeout=900):
     res['total'] = sum(res['scores'].values())
     # go directive (2026-12-03-v3-go.md) + strategist review 2026-12-07 §2: 10/11 AND #6 (motion), #10 (editor would
     # share) and #11 (0-2 s stake the ending resolves) must all pass
-    # strategist review 2026-12-14 §2: 11/12 AND #6, #7 (64 px), #10, #11, #12 (mid-video turn) must all pass
+    # strategist review 2026-12-14 §2: 11/12 AND #6, #7 (72 px since Dec 20), #10, #11, #12 (mid-video turn) must all pass
     res['max'] = 12
     res['verdict'] = 'pass' if res['total'] >= 11 and all(res['scores'].get(k) == 1 for k in ('6', '7', '10', '11', '12')) else 'block'
     return res
