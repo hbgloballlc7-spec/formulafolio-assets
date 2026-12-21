@@ -1,14 +1,14 @@
-# Shorts scorecard - Sun Dec 20 2026 20:01 CST
+# Shorts scorecard - Sun Dec 20 2026 21:01 CST
 
 Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs swiped away" is not in the API: read it in YouTube Studio > Content > Shorts.
 
 | Posted | Item | Platform | Views | Swipe-away | Avg viewed | Shares | Saves | Follows | Bar |
 |---|---|---|---|---|---|---|---|---|---|
-| Dec 20 | v3-v3_skii_cosrx | instagram | 34 | 69% | 29% | 0 | 1 | n/a | below |
-| Dec 20 | v3-v3_skii_cosrx | tiktok | 67 | n/a | 12% | 0 | 0 | 0 | below |
+| Dec 20 | v3-v3_skii_cosrx | instagram | 43 | 69% | 29% | 0 | 1 | n/a | below |
+| Dec 20 | v3-v3_skii_cosrx | tiktok | 68 | n/a | 12% | 0 | 0 | 0 | below |
 | Dec 19 | v3-v3_b5_label | instagram | 139 | 78% | 35% | 0 | 3 | n/a | below |
 | Dec 19 | v3-v3_b5_label | youtube | 21 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 19 | v3-v3_b5_label | tiktok | 202 | n/a | 20% | 0 | 3 | 0 | below |
+| Dec 19 | v3-v3_b5_label | tiktok | 206 | n/a | 20% | 0 | 3 | 0 | below |
 | Dec 18 | v3-v3_marula_receipt | instagram | 5 | 33% | 79% | 0 | 0 | n/a | n/a |
 | Dec 18 | v3-v3_marula_receipt | youtube | 2 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 18 | v3-v3_marula_receipt | tiktok | 94 | n/a | 20% | 0 | 1 | 2 | below |
@@ -38,7 +38,7 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 | Dec 09 | v3-v3_bumbum_receipt | tiktok | 121 | n/a | 11% | 0 | 0 | 0 | below |
 | Dec 08 | v3-v3_lamer_nivea | youtube | 15 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 08 | v3-v3_lamer_nivea | instagram | 6 | 60% | 28% | 0 | 0 | n/a | n/a |
-| Dec 08 | v3-v3_lamer_nivea | tiktok | 2605 | n/a | 30% | 12 | 13 | 5 | below |
+| Dec 08 | v3-v3_lamer_nivea | tiktok | 2608 | n/a | 30% | 12 | 13 | 5 | below |
 | Dec 07 | v3-v3_vitc_tier | youtube | 9 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 07 | v3-v3_vitc_tier | tiktok | 363 | n/a | 52% | 1 | 1 | 1 | below |
 | Dec 07 | v3-v3_vitc_tier | instagram | 6 | 80% | 27% | 0 | 0 | n/a | n/a |
