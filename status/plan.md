@@ -20,7 +20,17 @@ How to make a V3 Short (one per day, nearest day first, no two layouts in a row,
 5. After the go/no-go: `python -m folio.v3 release <key>`, then `/resume` once the nearest days are released.
 
 # Formula Folio living plan
-_Last updated: Sun Dec 20 2026, ~7 AM CT (autopilot). Steering now: directives/2026-12-14-review.md (strategist, covers Dec 15-21; no newer directive yet) + 2026-12-14-newsletter.md, on top of the V3 standard._
+_Last updated: Mon Dec 21 2026, ~7:30 AM CT (autopilot). Steering now: directives/2026-12-14-review.md (strategist, covers Dec 15-21; no newer directive yet) + 2026-12-14-newsletter.md, on top of the V3 standard._
+
+## Dec 21 (Mon): Dec 27 + Dec 28 built (12/12 each), buffer Dec 21-28
+- **Data (6 AM scorecard):** La Mer vs Nivea pt 2 TikTok **2,624** / 30%. B5 label (Dec 19) TikTok 228 / 21% (**B5 keep**), IG 143. SK-II A3 (Dec 20, ~18 h): TikTok 75 / 15%, IG 110, YouTube 1. Marula B5 TikTok 94 / 20%. Followers TikTok 9, IG 4, YouTube 0. No new comments.
+- **Variant keep/drop (TikTok % viewed at 48 h, keep >= 20%):** B4 25% keep; B5 21% keep; F 19% (watch); C4 21% keep; E3 13%; A3 score Tue.
+- **Dec 27: `v3_magiccream_elf`, new variant B6 "label receipt"** (dark thermal receipt). CT Magic Cream $105 / 50 ml (charlottetilbury.com, now loads headless) vs e.l.f. Holy Hydration $13 / 50 g (elfcosmetics.com). Lists of 47 vs 35, ectoin at No. 24 on CT and none on e.l.f.; niacinamide at No. 7 + peptides at 17-18 on e.l.f. and none on CT; 10 names match. Units differ (ml vs g), so jar prices only. 12/12 r2. Re-check prices on Dec 27.
+- **Dec 28: `v3_lala_cerave`, new variant C6 "ceramide ladder"** (cream cold open, vertical INCI ladders). DE Lala Retro $68 / 50 ml (drunkelephant.com) vs CeraVe Moisturizing Cream $19.99 / 16 oz (Ulta list price; INCI from cerave.com). Ceramides AP/EOP/NP at DE lines 19/20/22 and NP/AP/EOP at CeraVe 9/10/11; 16 of CeraVe's 24 lines appear on both; DE adds 5 African oils (12-16), CeraVe adds petrolatum (7). 12/12 r3. Re-check prices on Dec 28.
+- **Next builds (Dec 22-23): Dec 29 and Dec 30.** January-reset lane continues (barrier-first, 3-step). No back-to-back layout after C (Dec 28). Candidates: Kiehl's Ultra Facial vs Vanicream; Augustinus Bader Rich Cream vs CeraVe (new composition); Medicube Zero Pore Pads part 2; a "3-step reset: what $30 vs $300 buys" E/H-family stack. NIVEA has no checkable price source (Target/Walmart challenge, Ulta doesn't stock it).
+- **Weekly Edit #3** is due in beehiiv today 11:00 (Marcus paste). Weekly Edit #4 draft is due Thu Dec 24 (lead: best of Dec 21-24).
+- **Trend radar Dec 21 (thin):** no dated December list again. Barrier-first, 3-step, ceramide/lipid repair, and longevity language lead the 2026 roundups; Medicube pads remain Amazon's top seller. MoCRA: nothing after the Oct 22 recall guidance.
+- **Price check today (Dec 21 Short, rhode winter set C5):** set $86; littles $22/$18/$20/$20/$22; bigs $38/$30/$30/$32/$36 (rhodeskin.com .js, all available). OK to post.
 
 ## Dec 20 (Sun): Dec 25 + Dec 26 built (12/12 each), buffer Dec 20-26; checklist raised; Dec 19 cycle incomplete
 - **Dec 19 cycle was cut short:** it measured, checked prices and posted normally (the B5 Short went out on all 3 platforms), but its Dec 25 build ran as a background fork and was killed when the session ended, so there was no log/plan entry and no Dec 25 Short. **Rule: run builds as foreground agents in the cron session.**
