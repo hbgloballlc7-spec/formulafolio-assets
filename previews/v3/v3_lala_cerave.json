@@ -1,0 +1,254 @@
+{
+ "layout": "C",
+ "variant": "C6",
+ "format": "ceramide ladder",
+ "researched": "2026-12-21",
+ "title": "$68 vs $19.99 Cream: Same 3 Ceramides?",
+ "sents": [
+  "Drunk Elephant, sixty-eight.",
+  "CeraVe, nineteen ninety-nine.",
+  "Both jars say three ceramides.",
+  "CeraVe's sit at lines nine, ten, eleven.",
+  "Drunk Elephant's: nineteen, twenty, twenty-two.",
+  "Same three.",
+  "And sixteen of CeraVe's twenty-four lines match.",
+  "Drunk Elephant adds five African oils.",
+  "CeraVe, petrolatum.",
+  "Which jar would you pick?"
+ ],
+ "caps": [
+  "Drunk Elephant, $68.",
+  "CeraVe, $19.99.",
+  "Both jars say 3 ceramides.",
+  "CeraVe's sit at lines 9 · 10 · 11.",
+  "Drunk Elephant's: 19 · 20 · 22.",
+  "Same 3.",
+  "And 16 of CeraVe's 24 lines match.",
+  "Drunk Elephant adds 5 African oils.",
+  "CeraVe, petrolatum.",
+  "Which jar would you pick?"
+ ],
+ "keep": [
+  "Drunk Elephant",
+  "$19.99",
+  "5 African",
+  "African oils"
+ ],
+ "speed": 1.15,
+ "tail": 2.6,
+ "max_voice": 19.5,
+ "no_q_caption": true,
+ "cap_size": 100,
+ "credit": "Images, prices + ingredient lists: drunkelephant.com · Ulta · cerave.com · Dec 21 2026",
+ "a": {
+  "slug": "drunkelephant-lalaretro",
+  "label": {
+   "slug": "drunkelephant-lalaretro-label",
+   "quote": "“TRIPLE-CERAMIDE|BLEND”",
+   "short_q": "SAME CLAIM"
+  },
+  "brand": "DRUNK ELEPHANT",
+  "brand_lines": [
+   "DRUNK",
+   "ELEPHANT"
+  ],
+  "short": "DRUNK ELEPHANT",
+  "price": "$68",
+  "size": "50 ML",
+  "total": 35,
+  "hits": [
+   19,
+   20,
+   22
+  ],
+  "hit_words": [
+   "^nineteen|19",
+   "^twenty$|^20",
+   "^twenty-two|^22|two"
+  ],
+  "hit_names": [
+   "CERAMIDE AP",
+   "CERAMIDE EOP",
+   "CERAMIDE NP"
+  ],
+  "price_word": "68|^sixty",
+  "adds": {
+   "word": "^five|^5|^african",
+   "name": [
+    "5 AFRICAN",
+    "OILS"
+   ],
+   "lines": [
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "tag": "Nos. 12–16"
+  },
+  "q_tag": "Nos. 19·20·22",
+  "save_line": "Nos. 19 · 20 · 22",
+  "pill": "DRUNK ELEPHANT"
+ },
+ "b": {
+  "slug": "cerave-moistcream",
+  "label": {
+   "slug": "cerave-moistcream-label",
+   "quote": "“3 ESSENTIAL|CERAMIDES”"
+  },
+  "brand": "CERAVE",
+  "brand_lines": [
+   "CERAVE"
+  ],
+  "short": "CERAVE",
+  "price": "$19.99",
+  "size": "16 OZ",
+  "total": 24,
+  "hits": [
+   9,
+   10,
+   11
+  ],
+  "hit_words": [
+   "^nine$|^9",
+   "^ten|^10",
+   "^eleven|^11"
+  ],
+  "hit_names": [
+   "CERAMIDE NP",
+   "CERAMIDE AP",
+   "CERAMIDE EOP"
+  ],
+  "price_word": "19|^nineteen",
+  "name_word": "^cera",
+  "adds": {
+   "word": "^petro",
+   "name": [
+    "PETROLATUM"
+   ],
+   "lines": [
+    7
+   ],
+   "tag": "No. 7"
+  },
+  "q_tag": "Nos. 9·10·11",
+  "save_line": "Nos. 9 · 10 · 11",
+  "pill": "CERAVE"
+ },
+ "shared": [
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   6,
+   24
+  ],
+  [
+   9,
+   22
+  ],
+  [
+   10,
+   19
+  ],
+  [
+   11,
+   20
+  ],
+  [
+   12,
+   30
+  ],
+  [
+   15,
+   27
+  ],
+  [
+   17,
+   18
+  ],
+  [
+   18,
+   34
+  ],
+  [
+   21,
+   26
+  ],
+  [
+   22,
+   23
+  ],
+  [
+   23,
+   31
+  ],
+  [
+   24,
+   35
+  ]
+ ],
+ "stake": [
+  "$68 vs $19.99",
+  "SAME 3 CERAMIDES?"
+ ],
+ "claim_title": "BOTH JARS SAY",
+ "claim_big": "3 = 3",
+ "claim_word": "^three|^3",
+ "s_say": 2,
+ "s_b": 3,
+ "s_a": 4,
+ "s_turn": 5,
+ "s_add": 7,
+ "q_s": 9,
+ "q_card": 1.3,
+ "turn": {
+  "big": "16",
+  "l1": "OF CERAVE'S",
+  "l1b": "24 LINES",
+  "l2": "ON BOTH|LISTS",
+  "word": "^sixteen|^16",
+  "word2": "^match|^lines",
+  "same": "SAME 3",
+  "same2": "NAMES",
+  "head": "LINE BY LINE"
+ },
+ "question": "Which jar|would you pick?",
+ "save_head": "THE 3 CERAMIDES",
+ "save_mid": "SAME 3 CERAMIDES",
+ "match_line": "16 OF CERAVE'S 24|LINES ON BOTH LISTS",
+ "save_q": "Which jar|would you pick?",
+ "caveat": "A list isn't an amount.",
+ "cta_lines": [
+  "Full cheat sheet:",
+  "The Weekly Edit (free)"
+ ],
+ "carousel": [
+  0.3,
+  11.0,
+  20.5
+ ],
+ "caption": "$68 vs $19.99 cream: do they have the same 3 ceramides?\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\n\nDrunk Elephant Lala Retro Whipped Cream: $68 for 50 ml / 1.69 fl oz (drunkelephant.com, regular price, Dec 21 2026). CeraVe Moisturizing Cream: $19.99 for a 16 oz (453 g) jar (Ulta list price, Dec 21 2026).\nBoth jars make the same claim: Lala Retro's says \"Triple-Ceramide Blend\", CeraVe's says \"3 Essential Ceramides\".\nOn each brand's own ingredient list, the three ceramides have the same names: ceramide NP, ceramide AP and ceramide EOP. CeraVe lists them at No. 9, 10 and 11 (of 24 lines). Drunk Elephant lists them at No. 19, 20 and 22 (of 35 lines). Cholesterol (CeraVe No. 17, Drunk Elephant No. 18) and phytosphingosine (No. 22 vs No. 23) are on both lists too.\n16 of CeraVe's 24 ingredient names also appear on Lala Retro's list (water, glycerin, cetearyl alcohol, caprylic/capric triglyceride, ceteareth-20, the 3 ceramides, carbomer, sodium lauroyl lactylate, cholesterol, phenoxyethanol, tocopherol, phytosphingosine, xanthan gum, ethylhexylglycerin).\nWhat each adds: Lala Retro lists 5 African oils (baobab, watermelon, passion fruit, mongongo and marula seed/kernel oils, No. 12-16) and a ferment filtrate (No. 5); CeraVe lists petrolatum (No. 7), dimethicone and sodium hyaluronate, which Lala Retro's list doesn't.\nFair note: an ingredient list is in descending order only down to 1%; below that, ingredients may be listed in any order, so a line number doesn't tell you how much ceramide is in either jar, or how well it works. This compares labels and prices only. The sizes are in different units (fluid ounces vs net weight), so there is no per-ounce multiple here. Which jar would you pick?\n\nSources:\n- Drunk Elephant Lala Retro (price, size, full ingredient list): https://www.drunkelephant.com/collections/moisturizers/lala-retro-nourishing-whipped-refillable-moisturizer-999DE00000115.html\n- CeraVe Moisturizing Cream (Ulta, price, sizes, ingredient list): https://www.ulta.com/p/moisturizing-cream-body-face-moisturizer-xlsImpprod3530069?sku=2234849\n- CeraVe Moisturizing Cream (brand page, ingredient list): https://www.cerave.com/skincare/moisturizers/moisturizing-cream\n- FDA, cosmetics labeling (ingredient order): https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide\n\n#skincare #drunkelephant #cerave\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "yt_title": "$68 vs $19.99 Cream: Same 3 Ceramides?",
+ "yt_desc": "Drunk Elephant Lala Retro vs CeraVe Moisturizing Cream: where each label puts its 3 ceramides, line by line.\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\n\nDrunk Elephant Lala Retro Whipped Cream: $68 for 50 ml / 1.69 fl oz (drunkelephant.com, regular price, Dec 21 2026). CeraVe Moisturizing Cream: $19.99 for a 16 oz (453 g) jar (Ulta list price, Dec 21 2026).\nBoth jars make the same claim: Lala Retro's says \"Triple-Ceramide Blend\", CeraVe's says \"3 Essential Ceramides\".\nOn each brand's own ingredient list, the three ceramides have the same names: ceramide NP, ceramide AP and ceramide EOP. CeraVe lists them at No. 9, 10 and 11 (of 24 lines). Drunk Elephant lists them at No. 19, 20 and 22 (of 35 lines). Cholesterol (CeraVe No. 17, Drunk Elephant No. 18) and phytosphingosine (No. 22 vs No. 23) are on both lists too.\n16 of CeraVe's 24 ingredient names also appear on Lala Retro's list (water, glycerin, cetearyl alcohol, caprylic/capric triglyceride, ceteareth-20, the 3 ceramides, carbomer, sodium lauroyl lactylate, cholesterol, phenoxyethanol, tocopherol, phytosphingosine, xanthan gum, ethylhexylglycerin).\nWhat each adds: Lala Retro lists 5 African oils (baobab, watermelon, passion fruit, mongongo and marula seed/kernel oils, No. 12-16) and a ferment filtrate (No. 5); CeraVe lists petrolatum (No. 7), dimethicone and sodium hyaluronate, which Lala Retro's list doesn't.\nFair note: an ingredient list is in descending order only down to 1%; below that, ingredients may be listed in any order, so a line number doesn't tell you how much ceramide is in either jar, or how well it works. This compares labels and prices only. The sizes are in different units (fluid ounces vs net weight), so there is no per-ounce multiple here. Which jar would you pick?\n\nSources:\n- Drunk Elephant Lala Retro (price, size, full ingredient list): https://www.drunkelephant.com/collections/moisturizers/lala-retro-nourishing-whipped-refillable-moisturizer-999DE00000115.html\n- CeraVe Moisturizing Cream (Ulta, price, sizes, ingredient list): https://www.ulta.com/p/moisturizing-cream-body-face-moisturizer-xlsImpprod3530069?sku=2234849\n- CeraVe Moisturizing Cream (brand page, ingredient list): https://www.cerave.com/skincare/moisturizers/moisturizing-cream\n- FDA, cosmetics labeling (ingredient order): https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide\n\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "ig_caption": "Drunk Elephant Lala Retro vs CeraVe Moisturizing Cream: both say 3 ceramides. Same 3 names, and 16 of CeraVe's 24 lines are on both lists.\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\nSave this for your January reset.\n\nDrunk Elephant Lala Retro Whipped Cream: $68 for 50 ml / 1.69 fl oz (drunkelephant.com, regular price, Dec 21 2026). CeraVe Moisturizing Cream: $19.99 for a 16 oz (453 g) jar (Ulta list price, Dec 21 2026).\nBoth jars make the same claim: Lala Retro's says \"Triple-Ceramide Blend\", CeraVe's says \"3 Essential Ceramides\".\nOn each brand's own ingredient list, the three ceramides have the same names: ceramide NP, ceramide AP and ceramide EOP. CeraVe lists them at No. 9, 10 and 11 (of 24 lines). Drunk Elephant lists them at No. 19, 20 and 22 (of 35 lines). Cholesterol (CeraVe No. 17, Drunk Elephant No. 18) and phytosphingosine (No. 22 vs No. 23) are on both lists too.\n16 of CeraVe's 24 ingredient names also appear on Lala Retro's list (water, glycerin, cetearyl alcohol, caprylic/capric triglyceride, ceteareth-20, the 3 ceramides, carbomer, sodium lauroyl lactylate, cholesterol, phenoxyethanol, tocopherol, phytosphingosine, xanthan gum, ethylhexylglycerin).\nWhat each adds: Lala Retro lists 5 African oils (baobab, watermelon, passion fruit, mongongo and marula seed/kernel oils, No. 12-16) and a ferment filtrate (No. 5); CeraVe lists petrolatum (No. 7), dimethicone and sodium hyaluronate, which Lala Retro's list doesn't.\nFair note: an ingredient list is in descending order only down to 1%; below that, ingredients may be listed in any order, so a line number doesn't tell you how much ceramide is in either jar, or how well it works. This compares labels and prices only. The sizes are in different units (fluid ounces vs net weight), so there is no per-ounce multiple here. Which jar would you pick?\n\nSources:\n- Drunk Elephant Lala Retro (price, size, full ingredient list): https://www.drunkelephant.com/collections/moisturizers/lala-retro-nourishing-whipped-refillable-moisturizer-999DE00000115.html\n- CeraVe Moisturizing Cream (Ulta, price, sizes, ingredient list): https://www.ulta.com/p/moisturizing-cream-body-face-moisturizer-xlsImpprod3530069?sku=2234849\n- CeraVe Moisturizing Cream (brand page, ingredient list): https://www.cerave.com/skincare/moisturizers/moisturizing-cream\n- FDA, cosmetics labeling (ingredient order): https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide\n\n#skincare #drunkelephant #cerave #ceramides #skincareingredients\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "tt_caption": "Drunk Elephant Lala Retro ($68) vs CeraVe Moisturizing Cream ($19.99): both jars say 3 ceramides. Here is where each label lists them.\n\nDrunk Elephant Lala Retro Whipped Cream: $68 for 50 ml / 1.69 fl oz (drunkelephant.com, regular price, Dec 21 2026). CeraVe Moisturizing Cream: $19.99 for a 16 oz (453 g) jar (Ulta list price, Dec 21 2026).\nBoth jars make the same claim: Lala Retro's says \"Triple-Ceramide Blend\", CeraVe's says \"3 Essential Ceramides\".\nOn each brand's own ingredient list, the three ceramides have the same names: ceramide NP, ceramide AP and ceramide EOP. CeraVe lists them at No. 9, 10 and 11 (of 24 lines). Drunk Elephant lists them at No. 19, 20 and 22 (of 35 lines). Cholesterol (CeraVe No. 17, Drunk Elephant No. 18) and phytosphingosine (No. 22 vs No. 23) are on both lists too.\n16 of CeraVe's 24 ingredient names also appear on Lala Retro's list (water, glycerin, cetearyl alcohol, caprylic/capric triglyceride, ceteareth-20, the 3 ceramides, carbomer, sodium lauroyl lactylate, cholesterol, phenoxyethanol, tocopherol, phytosphingosine, xanthan gum, ethylhexylglycerin).\nWhat each adds: Lala Retro lists 5 African oils (baobab, watermelon, passion fruit, mongongo and marula seed/kernel oils, No. 12-16) and a ferment filtrate (No. 5); CeraVe lists petrolatum (No. 7), dimethicone and sodium hyaluronate, which Lala Retro's list doesn't.\nFair note: an ingredient list is in descending order only down to 1%; below that, ingredients may be listed in any order, so a line number doesn't tell you how much ceramide is in either jar, or how well it works. This compares labels and prices only. The sizes are in different units (fluid ounces vs net weight), so there is no per-ounce multiple here. Which jar would you pick?\n\nSources:\n- Drunk Elephant Lala Retro (price, size, full ingredient list): https://www.drunkelephant.com/collections/moisturizers/lala-retro-nourishing-whipped-refillable-moisturizer-999DE00000115.html\n- CeraVe Moisturizing Cream (Ulta, price, sizes, ingredient list): https://www.ulta.com/p/moisturizing-cream-body-face-moisturizer-xlsImpprod3530069?sku=2234849\n- CeraVe Moisturizing Cream (brand page, ingredient list): https://www.cerave.com/skincare/moisturizers/moisturizing-cream\n- FDA, cosmetics labeling (ingredient order): https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide\n\n#skincare #skintok #drunkelephant #cerave #ceramides\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "fact": "Drunk Elephant Lala Retro $68 / 50 ml vs CeraVe Moisturizing Cream $19.99 / 16 oz: both claim 3 ceramides; same names (NP, AP, EOP) at Nos. 19/20/22 of 35 vs 9/10/11 of 24; 16 of CeraVe's 24 ingredient names are on both lists",
+ "review_notes": "Barrier-first 'January reset' pick (expansion of the ceramide angle). Dr. Jart+ Ceramidin was the first choice but can't be sourced headless (drjart.com 403, Sephora/Kohl's deny, not on Ulta/Dermstore/Bluemercury). New variant C6 'ceramide ladder' (label X-ray family): cream cold open with both jars, brand + price + stake from frame 0; each brand's own label line ('Triple-Ceramide Blend' / '3 Essential Ceramides') as a close-up; then each full ingredient list as a vertical ladder (one rung per line) with the 3 ceramide lines lit on the spoken numbers; turn = the same names joined across the ladders, giant '16 OF CERAVE'S 24 LINES ON BOTH LISTS'; what each adds lit on the ladders; question card, then a save card. Both images are the brands' own studio photos shown whole as rounded photo cards (Drunk Elephant's 2026 hero shot from drunkelephant.com; CeraVe's Ulta packshot flattened on white); the two label close-ups are crops of those same photos. Prices Dec 21 2026: Lala Retro Standard 50 ml $68.00 on drunkelephant.com (no strike price; in stock); CeraVe Moisturizing Cream 16 oz $19.99 Ulta list price (Replenish & Save $18.99 not used). Ingredient lists: drunkelephant.com 'Full list of ingredients' (35 entries) and cerave.com (24 entries, identical to Ulta's). Ceramides: CeraVe NP 9, AP 10, EOP 11; Lala Retro AP 19, EOP 20, NP 22. Shared names by exact INCI (water/aqua normalized): 16 of CeraVe's 24. Adds: Lala Retro's 5 African oils = Nos. 12-16; CeraVe's petrolatum = No. 7 (not on Lala's list). Fairness: the same check for both brands, each gets an 'adds' beat, and the save card says 'A list isn't an amount.' (the description explains the 1% rule). No per-oz multiple because the sizes are in different units (fl oz vs net wt). No efficacy claim. The last 0.5 s returns to frame 0 on purpose (loop rule).",
+ "save_mid2": "SAME 3 NAMES",
+ "claim_sub": "CERAMIDES"
+}

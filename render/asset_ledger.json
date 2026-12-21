@@ -291,6 +291,30 @@
     "products/cerave-superboost/packshot.png",
     "products/estee-anr-serum/packshot.png"
    ]
+  },
+  {
+   "short": "v3_magiccream_elf",
+   "date": "2026-12-27",
+   "status": "scheduled",
+   "layout": "B",
+   "variant": "B6",
+   "assets": [
+    "products/charlottetilbury-magiccream/packshot.png",
+    "products/elf-holyhydration/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_lala_cerave",
+   "date": "2026-12-28",
+   "status": "scheduled",
+   "layout": "C",
+   "variant": "C6",
+   "assets": [
+    "products/cerave-moistcream-label/packshot.png",
+    "products/cerave-moistcream/packshot.png",
+    "products/drunkelephant-lalaretro-label/packshot.png",
+    "products/drunkelephant-lalaretro/packshot.png"
+   ]
   }
  ]
 }

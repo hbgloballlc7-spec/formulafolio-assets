@@ -1,0 +1,23 @@
+{
+ "slug": "charlottetilbury-magiccream",
+ "url": "https://www.charlottetilbury.com/us/product/charlottes-magic-cream",
+ "retailer": "Charlotte Tilbury",
+ "captured": "2026-12-21",
+ "title": "Charlotte's Magic Cream 50 ml Moisturiser | Charlotte Tilbury",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://images.ctfassets.net/wlke2cbybljx/23rB75ulm58tirnkCOX995/538a58394c515e05b4932d46ff2c0e28/MC-50ml.png?fm=png&w=2000",
+  "packshot_px": [
+   1000,
+   1000
+  ],
+  "ingredients_txt": "ingredients.txt"
+ },
+ "alpha_cut": 200,
+ "credit": "Product image: Charlotte Tilbury, captured Dec 21 2026",
+ "price": "$105",
+ "size": "50 ml / 1.6 fl oz",
+ "price_source": "charlottetilbury.com product page: 'CHARLOTTE'S MAGIC CREAM 50 ML MOISTURISER $105.00' (regular; DARLING15 first-order code not used); Bluemercury Shopify JSON: 1.6 fl oz $105 (30 ml $69 on CT, 1 fl oz $69 BM)",
+ "price_checked": "2026-12-21",
+ "ingredients_source": "charlottetilbury.com Ingredients drawer, 47 entries (reformulated March 2026): Water 1, Butylene Glycol 4, Dimethicone 7, Glycerin 9, botanicals 13-23 (oat, viola, nasturtium/watercress, shea butter, Gigartina red algae, camellia oil, rosehip oil, rose, michelia leaf oil, jasmine, aloe), Ectoin 24, Sodium Hyaluronate 25; no niacinamide; Dec 21 2026"
+}

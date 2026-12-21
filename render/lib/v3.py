@@ -653,6 +653,8 @@ def layout_B(spec, tl):
     if spec.get('variant') == 'B3': return layout_B3(spec, tl)
     if spec.get('variant') == 'B4': return layout_B4(spec, tl)
     if spec.get('variant') == 'B5': return layout_B5(spec, tl)
+    if spec.get('variant') == 'B6':                  # Dec 21: 'label receipt' (kit/lib/v3_b6.py)
+        from v3_b6 import layout_B6; return layout_B6(spec, tl, globals())
     S = tl.s; end = tl.end; hero = spec['hero']; side = spec.get('side'); cs = spec['cold_side']
     items = []
     for it in spec['lines']:
@@ -1429,6 +1431,8 @@ def layout_C(spec, tl):
     if spec.get('variant') == 'C3': return layout_C3(spec, tl)
     if spec.get('variant') == 'C5': return layout_C5(spec, tl)
     if spec.get('variant') == 'C4': return layout_C4(spec, tl)
+    if spec.get('variant') == 'C6':                  # Dec 21: 'ceramide ladder' (kit/lib/v3_c6.py)
+        from v3_c6 import layout_C6; return layout_C6(spec, tl, globals())
     S = tl.s; end = tl.end; L, R = dict(spec['left']), dict(spec['right'])
     L['hit_t'] = tl.word(L.get('hit_word', r'^10\b|^ten'), S(3), S(3) + 1.0, before=S(4))
     R['hit_t'] = tl.word(R.get('hit_word', r'^4\b|^four'), S(4) + R.get('hit_after', 1.5), S(4) + 3.0, before=S(5))

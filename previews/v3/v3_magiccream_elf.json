@@ -1,0 +1,234 @@
+{
+ "layout": "B",
+ "variant": "B6",
+ "format": "label receipt",
+ "researched": "2026-12-21",
+ "title": "$105 Magic Cream vs $13 e.l.f.: What's Extra?",
+ "sents": [
+  "Charlotte Tilbury Magic Cream: one-oh-five. Elf: thirteen.",
+  "Ninety-two more: what's extra?",
+  "Charlotte's: eleven botanicals, then ectoin.",
+  "Elf's: niacinamide at seven, plus two peptides.",
+  "Niacinamide on Charlotte's list? Zero.",
+  "Ectoin on Elf's? Zero.",
+  "Ten names match.",
+  "Which receipt would you pay for?"
+ ],
+ "caps": [
+  "Charlotte Tilbury Magic Cream: $105. e.l.f.: $13.",
+  "$92 more: what's extra?",
+  "Charlotte's: 11 botanicals, then ectoin.",
+  "e.l.f.'s: niacinamide at No. 7, plus 2 peptides.",
+  "Niacinamide on Charlotte's list? Zero.",
+  "Ectoin on e.l.f.'s? Zero.",
+  "10 names match.",
+  "Which receipt would you pay for?"
+ ],
+ "keep": [
+  "Magic Cream:",
+  "No. 7,",
+  "2 peptides."
+ ],
+ "speed": 1.15,
+ "tail": 3.6,
+ "no_q_caption": true,
+ "cap_size": 112,
+ "credit": "Images, prices + ingredient lists: charlottetilbury.com · elfcosmetics.com · Dec 21 2026",
+ "a": {
+  "slug": "charlottetilbury-magiccream",
+  "brand": "CHARLOTTE TILBURY",
+  "brand_lines": [
+   "CHARLOTTE",
+   "TILBURY"
+  ],
+  "short": "CHARLOTTE",
+  "name": "MAGIC CREAM",
+  "price": "$105",
+  "size": "50 ML",
+  "total": 47,
+  "price_word": "105|^one",
+  "close": [
+   0.5,
+   0.3
+  ],
+  "rows": [
+   [
+    "01–12",
+    null
+   ],
+   [
+    13,
+    "OAT"
+   ],
+   [
+    14,
+    "VIOLA"
+   ],
+   [
+    15,
+    "WATERCRESS"
+   ],
+   [
+    16,
+    "SHEA BUTTER"
+   ],
+   [
+    17,
+    "RED ALGAE"
+   ],
+   [
+    18,
+    "CAMELLIA OIL"
+   ],
+   [
+    19,
+    "ROSEHIP OIL"
+   ],
+   [
+    20,
+    "ROSE"
+   ],
+   [
+    21,
+    "MICHELIA OIL"
+   ],
+   [
+    22,
+    "JASMINE"
+   ],
+   [
+    23,
+    "ALOE"
+   ],
+   [
+    24,
+    "ECTOIN"
+   ]
+  ],
+  "count_rows": [
+   13,
+   23
+  ],
+  "count_label": "BOTANICALS",
+  "hit": 24,
+  "hit_word": "^ecto",
+  "hit_name": "ECTOIN"
+ },
+ "b": {
+  "slug": "elf-holyhydration",
+  "brand": "e.l.f. SKIN",
+  "brand_lines": [
+   "e.l.f.",
+   "SKIN"
+  ],
+  "short": "e.l.f.",
+  "name": "HOLY HYDRATION!",
+  "price": "$13",
+  "size": "50 G",
+  "total": 35,
+  "price_word": "13|^thirteen",
+  "name_word": "^elf|^e\\.?l",
+  "close": [
+   0.62,
+   0.66
+  ],
+  "rows": [
+   [
+    "01–06",
+    null
+   ],
+   [
+    7,
+    "NIACINAMIDE"
+   ],
+   [
+    "08–16",
+    null
+   ],
+   [
+    17,
+    "PEPTIDE"
+   ],
+   [
+    18,
+    "PEPTIDE"
+   ]
+  ],
+  "hits": {
+   "7": "^niac",
+   "17": "^pept",
+   "18": "^pept"
+  },
+  "hit_name": "NIACINAMIDE"
+ },
+ "stake": [
+  "$105 vs $13",
+  "+$92 FOR WHAT?"
+ ],
+ "s_q": 1,
+ "s_a": 2,
+ "s_b": 3,
+ "s_turn": 4,
+ "s_turn2": 5,
+ "s_match": 6,
+ "q_s": 7,
+ "diff_word": "92|^ninety",
+ "label_word": "^extra",
+ "turn": {
+  "name": "NIACINAMIDE",
+  "sub": "ON THE $105 LIST?",
+  "word": "^zero|^0"
+ },
+ "turn2": {
+  "name": "ECTOIN",
+  "sub": "ON THE $13 LIST?",
+  "word": "^zero|^0"
+ },
+ "match": {
+  "n": 10,
+  "word": "^ten|^10",
+  "a_only": 37,
+  "b_only": 25
+ },
+ "question": "Which receipt|would you pay for?",
+ "save_q": "Pay $105 or $13?",
+ "end_facts": [
+  [
+   "11 BOTANICALS",
+   "+ ECTOIN"
+  ],
+  [
+   "NIACINAMIDE",
+   "+ 2 PEPTIDES"
+  ]
+ ],
+ "match_line": "10 NAMES MATCH",
+ "caveat": "A list isn't an amount.",
+ "cta_lines": [
+  "Full cheat sheet:",
+  "The Weekly Edit (free)"
+ ],
+ "q_card": 0.6,
+ "carousel": [
+  0.3,
+  11.0,
+  19.5
+ ],
+ "starts": [
+  0.0,
+  4.05,
+  5.99,
+  8.75,
+  12.13,
+  14.45,
+  16.5,
+  17.81
+ ],
+ "caption": "$105 Charlotte Tilbury vs $13 e.l.f.: what each label lists that the other doesn't.\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\n\nCharlotte's Magic Cream: $105 / 50 ml (1.6 fl oz), charlottetilbury.com regular price (Bluemercury also lists 1.6 fl oz at $105), Dec 21 2026. e.l.f. SKIN Holy Hydration! Face Cream: $13 / 1.7 oz (50 g), elfcosmetics.com one-time price, Dec 21 2026. One jar is sold by volume and one by weight, so this compares jar prices, not price per unit.\nCharlotte Tilbury's ingredient list (47 entries, reformulated March 2026) runs 11 botanicals in a row at No. 13 to 23: oat kernel extract, viola extract, nasturtium (watercress) extract, shea butter, Gigartina red algae extract, camellia seed oil, rosehip oil, rose extract, michelia leaf oil, jasmine extract and aloe. Then ectoin at No. 24. It lists no niacinamide.\ne.l.f.'s list (35 entries) has niacinamide at No. 7 and two peptides, palmitoyl tripeptide-1 and palmitoyl tetrapeptide-7, at No. 17 and 18. It lists no ectoin.\n10 names appear on both lists: water, butylene glycol, dimethicone, glycerin, sodium hyaluronate, carbomer, caprylyl glycol, ethylhexylglycerin, linalool and geraniol.\nFair note: an ingredient list shows what is in a product, not how much or how well it works, and a price also pays for things a label can't show. Label check only.\nWhich receipt would you pay for?\n\nSources:\n- Charlotte Tilbury (price, ingredient list): https://www.charlottetilbury.com/us/product/charlottes-magic-cream\n- Bluemercury (1.6 fl oz price): https://bluemercury.com/products/charlotte-tilbury-charlottes-magic-cream-1\n- e.l.f. Cosmetics (price, ingredient list): https://www.elfcosmetics.com/products/holy-hydration-face-cream\n\n#skincare #charlottetilbury #elfcosmetics #moisturizer\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "yt_title": "$105 Magic Cream vs $13 e.l.f.: What's Extra?",
+ "yt_desc": "Charlotte's Magic Cream vs e.l.f. Holy Hydration!: what each ingredient list includes that the other doesn't.\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\n\nCharlotte's Magic Cream: $105 / 50 ml (1.6 fl oz), charlottetilbury.com regular price (Bluemercury also lists 1.6 fl oz at $105), Dec 21 2026. e.l.f. SKIN Holy Hydration! Face Cream: $13 / 1.7 oz (50 g), elfcosmetics.com one-time price, Dec 21 2026. One jar is sold by volume and one by weight, so this compares jar prices, not price per unit.\nCharlotte Tilbury's ingredient list (47 entries, reformulated March 2026) runs 11 botanicals in a row at No. 13 to 23: oat kernel extract, viola extract, nasturtium (watercress) extract, shea butter, Gigartina red algae extract, camellia seed oil, rosehip oil, rose extract, michelia leaf oil, jasmine extract and aloe. Then ectoin at No. 24. It lists no niacinamide.\ne.l.f.'s list (35 entries) has niacinamide at No. 7 and two peptides, palmitoyl tripeptide-1 and palmitoyl tetrapeptide-7, at No. 17 and 18. It lists no ectoin.\n10 names appear on both lists: water, butylene glycol, dimethicone, glycerin, sodium hyaluronate, carbomer, caprylyl glycol, ethylhexylglycerin, linalool and geraniol.\nFair note: an ingredient list shows what is in a product, not how much or how well it works, and a price also pays for things a label can't show. Label check only.\nWhich receipt would you pay for?\n\nSources:\n- Charlotte Tilbury (price, ingredient list): https://www.charlottetilbury.com/us/product/charlottes-magic-cream\n- Bluemercury (1.6 fl oz price): https://bluemercury.com/products/charlotte-tilbury-charlottes-magic-cream-1\n- e.l.f. Cosmetics (price, ingredient list): https://www.elfcosmetics.com/products/holy-hydration-face-cream\n\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "ig_caption": "Magic Cream vs Holy Hydration!: 11 botanicals + ectoin on one label, niacinamide + 2 peptides on the other.\nFree per-ml cheat sheet every Monday: https://theformulafolio.beehiiv.com\nSave this before your next moisturizer run.\n\nCharlotte's Magic Cream: $105 / 50 ml (1.6 fl oz), charlottetilbury.com regular price (Bluemercury also lists 1.6 fl oz at $105), Dec 21 2026. e.l.f. SKIN Holy Hydration! Face Cream: $13 / 1.7 oz (50 g), elfcosmetics.com one-time price, Dec 21 2026. One jar is sold by volume and one by weight, so this compares jar prices, not price per unit.\nCharlotte Tilbury's ingredient list (47 entries, reformulated March 2026) runs 11 botanicals in a row at No. 13 to 23: oat kernel extract, viola extract, nasturtium (watercress) extract, shea butter, Gigartina red algae extract, camellia seed oil, rosehip oil, rose extract, michelia leaf oil, jasmine extract and aloe. Then ectoin at No. 24. It lists no niacinamide.\ne.l.f.'s list (35 entries) has niacinamide at No. 7 and two peptides, palmitoyl tripeptide-1 and palmitoyl tetrapeptide-7, at No. 17 and 18. It lists no ectoin.\n10 names appear on both lists: water, butylene glycol, dimethicone, glycerin, sodium hyaluronate, carbomer, caprylyl glycol, ethylhexylglycerin, linalool and geraniol.\nFair note: an ingredient list shows what is in a product, not how much or how well it works, and a price also pays for things a label can't show. Label check only.\nWhich receipt would you pay for?\n\nSources:\n- Charlotte Tilbury (price, ingredient list): https://www.charlottetilbury.com/us/product/charlottes-magic-cream\n- Bluemercury (1.6 fl oz price): https://bluemercury.com/products/charlotte-tilbury-charlottes-magic-cream-1\n- e.l.f. Cosmetics (price, ingredient list): https://www.elfcosmetics.com/products/holy-hydration-face-cream\n\n#skincare #charlottetilbury #elfcosmetics #moisturizer #skincaretips\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "tt_caption": "$105 vs $13 moisturizer: what's actually extra on the label?\n\nCharlotte's Magic Cream: $105 / 50 ml (1.6 fl oz), charlottetilbury.com regular price (Bluemercury also lists 1.6 fl oz at $105), Dec 21 2026. e.l.f. SKIN Holy Hydration! Face Cream: $13 / 1.7 oz (50 g), elfcosmetics.com one-time price, Dec 21 2026. One jar is sold by volume and one by weight, so this compares jar prices, not price per unit.\nCharlotte Tilbury's ingredient list (47 entries, reformulated March 2026) runs 11 botanicals in a row at No. 13 to 23: oat kernel extract, viola extract, nasturtium (watercress) extract, shea butter, Gigartina red algae extract, camellia seed oil, rosehip oil, rose extract, michelia leaf oil, jasmine extract and aloe. Then ectoin at No. 24. It lists no niacinamide.\ne.l.f.'s list (35 entries) has niacinamide at No. 7 and two peptides, palmitoyl tripeptide-1 and palmitoyl tetrapeptide-7, at No. 17 and 18. It lists no ectoin.\n10 names appear on both lists: water, butylene glycol, dimethicone, glycerin, sodium hyaluronate, carbomer, caprylyl glycol, ethylhexylglycerin, linalool and geraniol.\nFair note: an ingredient list shows what is in a product, not how much or how well it works, and a price also pays for things a label can't show. Label check only.\nWhich receipt would you pay for?\n\nSources:\n- Charlotte Tilbury (price, ingredient list): https://www.charlottetilbury.com/us/product/charlottes-magic-cream\n- Bluemercury (1.6 fl oz price): https://bluemercury.com/products/charlotte-tilbury-charlottes-magic-cream-1\n- e.l.f. Cosmetics (price, ingredient list): https://www.elfcosmetics.com/products/holy-hydration-face-cream\n\n#skincare #skintok #charlottetilbury #elfcosmetics #moisturizer\nNarration is an AI voice (Deanne). This is skincare education, not medical advice.",
+ "fact": "Charlotte's Magic Cream $105 / 50 ml lists 11 botanicals at No. 13-23 + ectoin No. 24, no niacinamide (47 lines); e.l.f. Holy Hydration! $13 / 50 g lists niacinamide No. 7 + 2 peptides No. 17-18, no ectoin (35 lines); 10 names on both",
+ "review_notes": "New variant B6 'label receipt' (receipt family; B4/B5 aired Dec 15/18, so a new composition). Both images are the brands' own transparent studio packshots (charlottetilbury.com MC-50ml.png; elfcosmetics.com jar PNG, its flat grey drop shadow keyed out). Prices checked Dec 21 2026: CT Magic Cream 50 ml $105 regular on charlottetilbury.com (first-order code not used; Bluemercury 1.6 fl oz $105); e.l.f. Holy Hydration! 1.7 oz / 50 g $13 one-time (subscribe price not used). CT is sold by volume and e.l.f. by weight, so there is deliberately NO per-unit comparison: only jar prices and the $92 difference. Ingredient lists are the brands' own (CT drawer, 47 entries; e.l.f. 'Full Ingredient List', 35). Botanicals No. 13-23 on CT = oat, viola, nasturtium (watercress), shea butter, Gigartina (red algae), camellia oil, rosehip oil, rose, michelia leaf oil, jasmine, aloe; ectoin No. 24; no niacinamide anywhere. e.l.f.: niacinamide No. 7, palmitoyl tripeptide-1 No. 17, palmitoyl tetrapeptide-7 No. 18; no ectoin. Exact shared names = 10 (water, butylene glycol, dimethicone, glycerin, sodium hyaluronate, carbomer, caprylyl glycol, ethylhexylglycerin, linalool, geraniol), so 37 only on CT, 25 only on e.l.f. Fairness: the same check is run both ways (niacinamide on the $105 list: 0; ectoin on the $13 list: 0), the 'No. 01-12' / 'No. 01-06' rows are collapsed lines of the same lists, and the save card says 'A list isn't an amount.' The stake '+$92 FOR WHAT?' is answered on the save card (what each label adds). The 'ON ITS OWN FRONT' close-up is e.l.f.'s own jar front ('niacinamide + hyaluronic acid and peptides'). The last 0.5 s returns to frame 0 on purpose (loop). Burned captions use cap_size 90."
+}

@@ -1,0 +1,32 @@
+{
+ "slug": "cerave-moistcream-label",
+ "url": "https://www.ulta.com/p/moisturizing-cream-body-face-moisturizer-xlsImpprod3530069?sku=2234849",
+ "retailer": "Ulta",
+ "captured": "2026-12-21",
+ "title": "CeraVe - 16.0 oz Moisturizing Cream Body and Face Moisturizer | Ulta Beauty",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2234849?w=4000&h=4000&fmt=png (flattened on white; crop of the claim pill)",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients": "ingredients.png",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Ulta, captured Dec 21 2026",
+ "price": "$19.99",
+ "size": "16 oz (453 g)",
+ "price_source": "Ulta product page sku 2234849: list price $19.99 for 16.0 oz (Replenish & Save $18.99 not used); in stock. cerave.com lists $14.99 without a size, not used.",
+ "price_checked": "2026-12-21",
+ "card": true,
+ "trim": [
+  0.262,
+  0.787,
+  0.37,
+  0.152
+ ],
+ "ingredients_source": "cerave.com/skincare/moisturizers/moisturizing-cream ingredient list (24 entries; Ulta's list is identical): Ceramide NP 9, AP 10, EOP 11, Cholesterol 17, Phytosphingosine 22; Petrolatum 7. Dec 21 2026.",
+ "claims": "Jar + cerave.com: '3 essential ceramides'; Ulta: 'three essential ceramides (1, 3, 6-II)'."
+}

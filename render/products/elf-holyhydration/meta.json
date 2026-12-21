@@ -1,0 +1,24 @@
+{
+ "slug": "elf-holyhydration",
+ "url": "https://www.elfcosmetics.com/products/holy-hydration-face-cream?Size=Regular+1.7+oz+%2F+50+g",
+ "retailer": "e.l.f. Cosmetics",
+ "captured": "2026-12-21",
+ "title": "Holy Hydration! Face Cream | e.l.f. Cosmetics",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://cdn.shopify.com/s/files/1/0661/2251/4520/files/82829_CLOSED_v2_R_e8e7f370-4e67-4cff-9594-a88fcaad45c6.png?v=1778587559",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients_txt": "ingredients.txt",
+  "packshot_note": "brand PNG with its opaque grey drop shadow removed (neutral-grey components keyed out); original: packshot_src.png"
+ },
+ "alpha_cut": 200,
+ "credit": "Product image: e.l.f. Cosmetics, captured Dec 21 2026",
+ "price": "$13",
+ "size": "1.7 oz / 50 g",
+ "price_source": "elfcosmetics.com product page + JSON-LD offer: Regular 1.7 oz / 50 g, one-time purchase $13, InStock (Subscribe & Save $11.05 not used)",
+ "price_checked": "2026-12-21",
+ "ingredients_source": "elfcosmetics.com 'Full Ingredient List', 35 entries: Water 1, Glycerin 4, Butylene Glycol 5, Niacinamide 7, Squalane 10, Dimethicone 11, Sodium Hyaluronate 16, Palmitoyl Tripeptide-1 17, Palmitoyl Tetrapeptide-7 18; no ectoin; Dec 21 2026"
+}
