@@ -2887,10 +2887,21 @@ def layout_E3(spec, tl):
 
 
 # ============================================================ layout E, variant E4: price elevator (dark)
+CTA_LINES = ('Free per-ml cheat sheet:', 'link in bio')    # directive 2026-12-21 §7 (replaces 'Full cheat sheet: The Weekly Edit (free)')
+
+
 def cta_line(im, cy, t, t0, dark=True, s=None):
-    """Weekly Edit line on save cards (directive 2026-12-14 §7): text only, >= 64 px, never over the products"""
-    s = s or 'Full cheat sheet: The Weekly Edit (free)'
+    """Weekly Edit line on save cards (directive 2026-12-14 §7): text only, never over the products.
+    One line shrinks to ~50 px and fails the #7 size audit: prefer cta_block()."""
+    s = s or ' '.join(CTA_LINES)
     rise(im, s, W / 2, cy, fit(s, 64, 1000, 'sans:Bold'), AMBER if dark else AMBER_D, t, t0, 'sans:Bold')
+
+
+def cta_block(im, cy, t, t0, dark=True, lines=CTA_LINES, size=92):
+    """the save-card CTA on 2 lines at >= 92 px (glyph ~67 px, clears the 64 px audit floor); cy = centre of the block"""
+    col = AMBER if dark else AMBER_D
+    for i, s in enumerate(lines):
+        rise(im, s, W / 2, cy + (i - (len(lines) - 1) / 2) * size * 1.12, max(88, fit(s, size, 1000, 'sans:Bold')), col, t, t0 + 0.08 * i, 'sans:Bold')
 
 
 def _pill_in(im, s, cx, cy, size, bgc, fg=WHITE, a=1.0):
