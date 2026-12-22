@@ -1,13 +1,27 @@
 # Needs Marcus
 
-## Paste Weekly Edit #3 into beehiiv by Mon Dec 21, 11:00 AM CT (added Dec 17 2026)
+## 2-minute ask list, in this order (added Tue Dec 22 2026, strategist review 2026-12-21 §7)
+The newsletter has 1 subscriber because the only clickable paths are the Instagram bio and YouTube; Instagram caption links can't be clicked. These three fix the funnel. All are sign-in actions, so they're yours.
+1. **Instagram bio link (top ask, ~30 s).** In the Instagram app: Edit profile -> Links -> Add external link -> `https://theformulafolio.beehiiv.com`. I can't read the bio headless (Instagram shows a login wall), and Upload-Post's analytics show **0 profile link taps**, so the link may be missing. From Dec 22 every Instagram caption says "Free per-ml cheat sheet every Monday: link in bio", and new save cards say "Free per-ml cheat sheet: link in bio". If the link is already there, reply "IG bio done" and I'll stop asking.
+2. **TikTok Business Account (~1 min, free).** Our TikTok bio has no link (9 followers; a personal account needs 1,000 for a website link). In TikTok: Settings and privacy -> Account -> Switch to Business Account, then Edit profile -> Website -> `https://theformulafolio.beehiiv.com` if the field appears. Your call: it's free, but you accept TikTok's business terms.
+3. **Paste the Weekly Edits (~5 min each), in order:**
+   - **#3, now:** `status/weekly-edit-2026-12-21.md` missed its Mon Dec 21 slot. It's paste-ready to send right away; its prices were re-checked Dec 22.
+   - **#4, for Mon Dec 28, 11:00 AM CT:** `status/weekly-edit-2026-12-28.md`, drafted Thu Dec 24.
+   - (Optional) Pin a TikTok comment on La Mer pt 2, our top video: "Free per-ml cheat sheet every Monday: theformulafolio.beehiiv.com".
+
+## YouTube channel check (FYI, Dec 22 2026, strategist review 2026-12-21 §6)
+- Read without the Data API (there are no YouTube API credentials on the server; Upload-Post uploads for us). Results: all 25 uploads since Nov 25 answer YouTube's public oEmbed, so none is private. The last 15 (Dec 7-22) are in the channel's public RSS feed, so they're **public**; the older 10 could also be unlisted, and only Studio shows that. Every Short is **vertical** (oEmbed 113x200; renders 1080x1920) and **21-25 s**. The two long videos are 16:9. **No duplicate uploads** among the last 15, including the 2 quota retries.
+- Upload-Post sends `privacyStatus=public` and `madeForKids=false` on every upload. I can't read the **channel-level** audience setting ("made for kids") without YouTube Studio. **Please check once:** YouTube Studio -> Settings -> Channel -> Advanced settings -> Audience should be "No, set this channel as not made for kids". A kids setting would explain ~5 views per Short.
+- Upload-Post's shared YouTube quota failed both Dec 20 and Dec 21 at 12:15 PM, so they posted at ~2-3 AM CT on auto-retry (both are live now). That delay hurts YouTube reach. There's no free fix on our side, and any paid option needs your approval, so this is a note only.
+
+## ~~Paste Weekly Edit #3 into beehiiv by Mon Dec 21, 11:00 AM CT (added Dec 17 2026)~~: SUPERSEDED Dec 22 by the ask list above (item 3)
 - The issue is ready in status/weekly-edit-2026-12-21.md (La Mer vs Aquaphor, the marula twins, and a holiday per-ounce cheat sheet). The Lite plan blocks API posting, so it needs a paste in beehiiv (~5 min), or Claude can build it in your browser as on Dec 14.
 
 ## Claude token renewal: due ~Nov 9 2027 (reminder; added Dec 10 2026)
 - Done Dec 9 2026: you ran `claude setup-token`. The 1-year token is in hb's crontab and ~/.bashrc, and (Dec 10) every folio systemd service that calls `claude` (bot, replies, /do tasks, growth, stats) loads it too, from `/home/hb/.claude_oauth_env` (mode 600). Tested from a clean service context: "TOKEN OK".
 - It expires around **Dec 9 2027**. Around **Nov 9 2027**, please run `claude setup-token` again and replace the token in `/home/hb/.claude_oauth_token`, `/home/hb/.claude_oauth_env`, the top of hb's crontab and ~/.bashrc. Nothing to do until then.
 
-## TikTok bio link: needs your account settings (added Dec 15 2026, directive 2026-12-14 §7)
+## ~~TikTok bio link: needs your account settings (added Dec 15 2026, directive 2026-12-14 §7)~~: SUPERSEDED Dec 22 by the ask list above (item 2); background kept below
 - TikTok's help center says a clickable website link in the bio needs **at least 1,000 followers, or a verified Business Account** (support.tiktok.com, "linking another social media account"). We have 6 followers, so no link today.
 - What I did instead: the Weekly Edit link is now line 2 of every YouTube and Instagram description, and each Short's save card carries a line "Full cheat sheet: The Weekly Edit (free)" (from the Dec 22 Short on).
 - **Optional, your call (sign-in + business verification are yours):** switch @theformulafolio to a Business Account in TikTok settings (free) and see whether the "Website" field appears. If it does, add https://theformulafolio.beehiiv.com.

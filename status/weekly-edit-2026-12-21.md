@@ -1,6 +1,6 @@
-# The Weekly Edit, issue #3: Mon Dec 21 2026, 11:00 AM CT
+# The Weekly Edit, issue #3 (missed its Mon Dec 21 slot): send as soon as it's pasted
 
-_Option B (needs-marcus.md; the beehiiv Lite plan blocks API posting): paste everything below the line into beehiiv and schedule it for **Mon Dec 21, 11:00 AM CT** (email + web, byline "The Formula Folio"). Written Thu Dec 17 by the autopilot. Every price was re-checked on Dec 17 on the brand's own site or the named retailer (regular prices, not sale prices). The cheat sheet is a list because tables don't paste. No Amazon links. Business address only._
+_Option B (needs-marcus.md; the beehiiv Lite plan blocks API posting): paste everything below the line into beehiiv and **send it right away** (email + web, byline "The Formula Folio"); it missed Mon Dec 21. Send #3 before #4 (status/weekly-edit-2026-12-28.md, Mon Dec 28). Written Thu Dec 17; made paste-ready Tue Dec 22 by the autopilot. Re-checked Dec 22 (unchanged): La Mer jar sizes (Bluemercury), Aquaphor $10.49 (Ulta), both marula oils, rhode winter set $86. The Glow Recipe and Summer Fridays lines are from the Dec 17 check (regular prices, not sale prices); if you send after Dec 24, the autopilot re-checks them first. The cheat sheet is a list because tables don't paste. No Amazon links. Business address only._
 
 **Subject:** The $390 jar shares 5 of 7 ingredients with a $10 one
 **Preview text:** Plus: why the gift set can cost more per ounce than the full size.
@@ -13,8 +13,8 @@ Hi, it's The Formula Folio. Every week we take famous products, read the labels 
 
 ### This week's decode: La Mer vs Aquaphor
 
-**Crème de la Mer, 2 oz: $390** (Bluemercury, Dec 17). That's **$195 an ounce**.
-**Aquaphor ointment (Advanced Therapy), 2.8 oz jar: $10.49** (Ulta, Dec 17). That's **$3.75 an ounce**, about **52x less**.
+**Crème de la Mer, 2 oz: $390** (Bluemercury, Dec 22). That's **$195 an ounce**.
+**Aquaphor ointment (Advanced Therapy), 2.8 oz jar: $10.49** (Ulta, Dec 22). That's **$3.75 an ounce**, about **52x less**.
 
 Aquaphor's whole label is 7 ingredients. Here is where each one sits on La Mer's own 43-line list:
 
@@ -33,8 +33,8 @@ Fair note: an ingredient list tells you what's in a jar, not how much of each in
 
 ### Runner-up: the one-ingredient twins
 
-- **Drunk Elephant Virgin Marula Luxury Face Oil: $72 / 30 ml = $2.40 per ml** (drunkelephant.com, Dec 17). Full ingredient list: one line, unrefined marula kernel oil.
-- **The Ordinary 100% Cold-Pressed Virgin Marula Oil: $11.40 / 30 ml = $0.38 per ml** (theordinary.com, Dec 17). Full ingredient list: one line, marula seed oil.
+- **Drunk Elephant Virgin Marula Luxury Face Oil: $72 / 30 ml = $2.40 per ml** (drunkelephant.com, Dec 22). Full ingredient list: one line, unrefined marula kernel oil.
+- **The Ordinary 100% Cold-Pressed Virgin Marula Oil: $11.40 / 30 ml = $0.38 per ml** (theordinary.com, Dec 22). Full ingredient list: one line, marula seed oil.
 
 Same plant, one ingredient each, **6.3x per ml**. The brands describe it differently (unrefined kernel oil vs cold-pressed virgin seed oil), and sourcing, processing and packaging can differ. But both receipts are one line long.
 
@@ -42,7 +42,7 @@ Same plant, one ingredient each, **6.3x per ml**. The brands describe it differe
 
 _Exclusive to subscribers. Screenshot it before you shop._
 
-The rule this week: **gift sets and minis usually cost more per ounce than the full size.** Here's the math from the brands' own sites, all checked Dec 17:
+The rule this week: **gift sets and minis usually cost more per ounce than the full size.** Here's the math from the brands' own sites (rhode and La Mer re-checked Dec 22, the rest Dec 17):
 
 - **rhode the winter skin set: $86** for 5 minis (6.1 oz in total), or **$14.10 an ounce**. Bought singly in the same little sizes, the 5 would cost **$102**, so the set saves you $16. Bought as the same ounces at rhode's own **big-size** rates, they'd cost about **$62**.
 - **rhode caffeine reset:** little 0.7 fl oz $22 (**$31.43/oz**) vs big 1.7 fl oz $38 (**$22.35/oz**).
@@ -55,8 +55,9 @@ How to use it: a set is a good gift when the box, the minis and trying several p
 
 ### Coming up on the channel
 
-- **Tue Dec 22: the retinol price elevator.** SkinCeuticals ($102), Paula's Choice ($65) and The Ordinary ($9.90) all state **1% retinol** on the label, in the same 30 ml. One more famous serum states no % at all. Up to **10x per ml** for the same stated 1%.
-- **Wed Dec 23: Front vs Back.** A $610 luxury cream's front says "caviar". We read its own back label to find where the caviar actually sits on an 84-ingredient list.
+- **Out now: the retinol price elevator.** SkinCeuticals ($102), Paula's Choice ($65) and The Ordinary ($9.90) all state **1% retinol** on the label, in the same 30 ml. One more famous serum states no % at all. Up to **10x per ml** for the same stated 1%.
+- **Front vs Back.** A $610 luxury cream's front says "caviar". We read its own back label to find where the caviar actually sits on an 84-ingredient list.
+- **The 40+ eye-cream check.** An $88 eye cream and a $16 one, same 15 ml: which label lists more peptides?
 
 All on YouTube, Instagram and TikTok: **@theformulafolio**.
 

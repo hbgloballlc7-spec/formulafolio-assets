@@ -1,0 +1,30 @@
+{
+ "slug": "anua-pdrn-capsule",
+ "url": "https://anua.us/products/pdrn-hyaluronic-acid-capsule-100-serum",
+ "retailer": "Anua",
+ "captured": "2026-12-22",
+ "title": "PDRN Hyaluronic Acid Capsule 100 Serum",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-ampoule-serum-pdrn-hyaluronic-acid-capsule-100-serum-1239193734.jpg",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Anua, captured Dec 22 2026",
+ "price": "$30",
+ "size": "30 ml / 1.01 fl oz",
+ "price_source": "anua.us product page: $30.00 (no strike price), in stock; size from the bottle: 30 ML / 1.01 FL. OZ. (Dec 22 2026)",
+ "price_checked": "2026-12-22",
+ "card": true,
+ "trim": [
+  0.24,
+  0.12,
+  0.24,
+  0.06
+ ],
+ "ingredients_source": "anua.us ingredient list (34 entries): Sodium DNA (the ingredient name used for PDRN) 21; Niacinamide 7; hyaluronic acid forms 5, 15, 23-28. Dec 22 2026.",
+ "claims": "Bottle front: \"PDRN + HYALURON\"; name \"PDRN Hyaluronic Acid Capsule 100 Serum\"."
+}

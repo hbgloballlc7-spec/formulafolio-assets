@@ -172,9 +172,10 @@ def layout_B6(spec, tl, G):
             stamp(im, f"No. {A['hit']}", 750, 400, 130, t, t_ah, OX, rot=-5)
             text(im, f"OF {A['total']}", 750, 580, 100, WHITE, 'sans:Bold', a=P(t, t_ah + 0.15, 0.2))
         else:
-            text(im, A['count_label'], 750, 300, fit(A['count_label'], 100, 640, 'sans:Bold'), DIM, 'sans:Bold')
-            if shown: text(im, f"{len(shown)}", 750, 450, 200, WHITE, scale=1 + 0.12 * (1 - P(t, (AT[len(shown)] + 0.12) if len(shown) < len(AT) else t, 0.25)))
-            text(im, f"LINES {c0}–{c1}", 750, 600, 100, AMBER, 'sans:Bold', a=P(t, AT[1] if len(AT) > 1 else s_a, 0.2))
+            text(im, A['count_label'], 750, 285, fit(A['count_label'], 100, 640, 'sans:Bold'), DIM, 'sans:Bold')
+            # #14: the count is the final value from its first frame (never a running tally)
+            text(im, f"{c1 - c0 + 1}", 750, 462, 200, WHITE, scale=1 + 0.12 * (1 - P(t, s_a + 0.1, 0.25)))
+            text(im, f"LINES {c0}–{c1}", 750, 600, 100, AMBER, 'sans:Bold', a=P(t, s_a + 0.15, 0.2))
         receipt(im, A, AT, t, 30, 760, W - 60, vis=4, rh=136, col=CA, hot=(A['hit'],) if hot else ())
 
     def act_b(im, t):
@@ -203,7 +204,7 @@ def layout_B6(spec, tl, G):
             if a < 1: c2.putalpha(c2.split()[3].point(lambda v: int(v * a)))
             _paste(im, c2, int(W / 2 - cr.width / 2), int(y - cr.height / 2 + 40 * (1 - a)))
             ImageDraw.Draw(im).rounded_rectangle((W / 2 - cr.width / 2, y - cr.height / 2, W / 2 + cr.width / 2, y + cr.height / 2), radius=26, outline=AMBER + (255,), width=5)
-            _pill(im, 'ON ITS OWN FRONT', W / 2, y - cr.height / 2 - 10, 72, CB)
+            _pill(im, 'ON ITS OWN FRONT', W / 2, y - cr.height / 2 - 20, 92, CB)
 
     def turn(im, t, pr, tu, t0, tz, col):
         lt_ = t - t0
@@ -215,11 +216,11 @@ def layout_B6(spec, tl, G):
             slam(im, '0', 770, 620, 400, col, t, tz)
         else:                                           # scanning
             text(im, 'SCANNING', W / 2, 960, 100, DIM, 'sans:Bold', a=0.6 + 0.4 * math.sin(t * 12) ** 2)
-        _barcode(im, 60, 1080, W - 120, 220, pr['total'], t, t0 + 0.1, tz - 0.1, {}, dim_upto=pr['total'])
+        _barcode(im, 60, 1080, W - 120, 220, pr['total'], t, t0 - 1.0, t0 - 0.9, {}, dim_upto=pr['total'])   # whole label at once (#14)
         k = int(pr['total'] * ease(clamp((t - t0 - 0.1) / max(0.01, tz - 0.2 - t0)))) if t < tz else pr['total']
         if t < tz and k > 0:
             x = 60 + (W - 120) * k / pr['total']; ImageDraw.Draw(im).rectangle((x - 3, 1050, x + 3, 1330), fill=AMBER + (255,))
-        lab = f"OF {pr['total']} LINES" if on else f"LINE {max(1, k)}"
+        lab = f"OF {pr['total']} LINES" if on else f"{pr['total']} LINES"   # #14: no running line counter
         text(im, lab, W / 2, 1400, 100, AMBER if on else WHITE, 'sans:Bold')
 
     def match(im, t):
@@ -267,7 +268,7 @@ def layout_B6(spec, tl, G):
         text(im, ml, W / 2, 1265, fit(ml, 110, 980), AMBER)
         cv = spec.get('caveat', "A list isn't an amount.")
         text(im, cv, W / 2, 1385, fit(cv, 96, 1000, 'sans:Bold'), DIM, 'sans:Bold')
-        for k, ln in enumerate(spec.get('cta_lines', ['Full cheat sheet:', 'The Weekly Edit (free)'])):
+        for k, ln in enumerate(spec.get('cta_lines') or CTA_LINES):
             text(im, ln, W / 2, 1500 + 100 * k, fit(ln, 96, 1000, 'sans:Bold'), AMBER, 'sans:Bold')
 
     def f(t):

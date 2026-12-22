@@ -1,0 +1,30 @@
+{
+ "slug": "inkey-ectoin",
+ "url": "https://www.theinkeylist.com/products/ectoin-hydro-barrier-serum",
+ "retailer": "The INKEY List",
+ "captured": "2026-12-22",
+ "title": "Ectoin Hydro-Barrier Serum",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://cdn.shopify.com/s/files/1/0370/9111/5143/files/Ectoin-Globals_Hero-Still-life_6b0e8967-c42c-4811-a232-6fa4d92a6e14.jpg",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: The INKEY List, captured Dec 22 2026",
+ "price": "$17",
+ "size": "30 ml / 1.0 fl oz",
+ "price_source": "theinkeylist.com product page: \"$17.00 / 30ml\", in stock (Dec 22 2026)",
+ "price_checked": "2026-12-22",
+ "card": true,
+ "trim": [
+  0.2,
+  0.04,
+  0.2,
+  0.05
+ ],
+ "ingredients_source": "theinkeylist.com ingredient list (40 entries): Ectoin 5; Ceramide NP 30, Ceramide AP 32, Cholesterol 33, Phytosphingosine 34, Ceramide EOP 40. Dec 22 2026.",
+ "claims": "Bottle: \"ECTOIN HYDRO-BARRIER SERUM\"; page: \"Formulated with 2% Ectoin\"."
+}

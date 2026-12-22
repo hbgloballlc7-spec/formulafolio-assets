@@ -56,7 +56,7 @@ def layout_C6(spec, tl, G):
     # ------------------------------------------------------------ cold open (cream)
     def heads(im, t, top=True):
         text(im, spec['stake'][0], W / 2, 120, fit(spec['stake'][0], 140, 1000), INK)
-        text(im, spec['stake'][1], W / 2, 250, fit(spec['stake'][1], 104, 1000, 'sans:Bold'), OX, 'sans:Bold')
+        text(im, spec['stake'][1], W / 2, 252, fit(spec['stake'][1], 108, 1064, 'sans:Bold'), OX, 'sans:Bold')
 
     def cold(im, t, shot=None):
         shot = shot or (1 if t < t_ap else 2 if t < t_bw else 3)
@@ -124,7 +124,7 @@ def layout_C6(spec, tl, G):
 
     def ladder(im, pr, x0, x1, t, t0, lit, a=1.0, head=True, col=AMBER):
         """one rung per label line, drawn top-down from t0; lit {line: color}"""
-        d = ImageDraw.Draw(im); n = pr['total']; k = int(n * ease(clamp((t - t0) / 0.6))) if t >= t0 else 0
+        d = ImageDraw.Draw(im); n = pr['total']; k = n if t >= t0 else 0          # whole ladder at once (#14: no partial state)
         for i in range(k):
             ln = i + 1; c = lit.get(ln); y = rung_y(ln)
             if c: d.rounded_rectangle((x0 - 8, y - RH / 2 + 2, x1 + 8, y + RH / 2 - 2), radius=6, fill=c + (int(255 * a),))
@@ -132,7 +132,9 @@ def layout_C6(spec, tl, G):
         d.line([(x0 - 14, Y0 - 6), (x0 - 14, Y0 + n * RH)], fill=DIM + (int(200 * a),), width=4)
         d.line([(x1 + 14, Y0 - 6), (x1 + 14, Y0 + n * RH)], fill=DIM + (int(200 * a),), width=4)
         if head:
-            place(im, pr['slug'], (x0 + x1) / 2, Y0 - 150, fh(pr['slug'], x1 - x0 + 60, 200), a=a, shadow=False)
+            # the real jar stays the star (#13: >= 180 px wide in every frame): ~300 px, clamped inside the frame
+            cx_ = min(max((x0 + x1) / 2, 195), W - 195)
+            place(im, pr['slug'], cx_, Y0 - 152, fh(pr['slug'], 380, 290), a=a, shadow=False)
 
     def act_list(im, t, pr, s0, ts, side, col):
         """one brand's ladder (left or right), the claimed lines light on the spoken numbers, with big callouts"""
@@ -198,6 +200,9 @@ def layout_C6(spec, tl, G):
         for k, (pr, tt, col, yc, x_l) in enumerate(((A, t_xa, CA, 600, XA[0] - 20), (B, t_xb, CB, 1180, XB[1] + 20))):
             hot = t >= tt
             box = (215, yc - 220, 865, yc + 220) if k == 0 else (110, yc - 220, 970, yc + 220)
+            if not hot:                                  # the real jar waits in its slot (no '?' placeholder box)
+                place(im, pr['slug'], W / 2, yc, fh(pr['slug'], 560, 420) * (1 + 0.03 * (t - s_x)), rot=(-2 if k == 0 else 2))
+                continue
             d.rounded_rectangle(box, radius=28, fill=(col if hot else (40, 42, 44)) + (255,), outline=(AMBER if hot else (90, 90, 86)) + (255,), width=5)
             hd = pr['adds'].get('head', f"{pr['price']} ADDS")
             text(im, hd, W / 2, yc - 145, fit(hd, 100, box[2] - box[0] - 60, 'sans:Bold'), AMBER if hot else DIM, 'sans:Bold')
@@ -235,7 +240,7 @@ def layout_C6(spec, tl, G):
             l1 = f"{pr['price']} · {pr['size']}"
             text(im, l1, 680, y - 75, fit(l1, 104, 680), AMBER if on else WHITE)
             l2 = pr['save_line']
-            text(im, l2, 680, y + 60, fit(l2, 104, 680, 'sans:Bold'), WHITE, 'sans:Bold')
+            text(im, l2, 690, y + 60, fit(l2, 104, 730, 'sans:Bold'), WHITE, 'sans:Bold')
         d.line([(80, 712), (W - 80, 712)], fill=(90, 90, 86, 255), width=3)
         sl = spec.get('save_mid2', 'SAME 3 NAMES')
         text(im, sl, W / 2, 1090, fit(sl, 110, 980), AMBER)
@@ -243,7 +248,7 @@ def layout_C6(spec, tl, G):
             text(im, qq, W / 2, 1260 + 108 * k, fit(qq, 104, 1000), WHITE)
         cv = spec.get('caveat', "A list isn't an amount.")
         text(im, cv, W / 2, 1475, fit(cv, 92, 1000, 'sans:Bold'), DIM, 'sans:Bold')
-        for k, ln in enumerate(spec.get('cta_lines', ['Full cheat sheet:', 'The Weekly Edit (free)'])):
+        for k, ln in enumerate(spec.get('cta_lines') or CTA_LINES):
             text(im, ln, W / 2, 1570 + 95 * k, fit(ln, 92, 1000, 'sans:Bold'), AMBER, 'sans:Bold')
 
     def f(t):

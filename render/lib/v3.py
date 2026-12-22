@@ -2887,7 +2887,7 @@ def layout_E3(spec, tl):
 
 
 # ============================================================ layout E, variant E4: price elevator (dark)
-CTA_LINES = ('Free per-ml cheat sheet:', 'link in bio')    # directive 2026-12-21 §7 (replaces 'Full cheat sheet: The Weekly Edit (free)')
+CTA_LINES = ('Free per-ml cheat', 'sheet: link in bio')    # directive 2026-12-21 §7 (replaces 'Full cheat sheet: The Weekly Edit (free)')
 
 
 def cta_line(im, cy, t, t0, dark=True, s=None):
@@ -3896,6 +3896,7 @@ def layout_H(spec, tl):
 
 LAYOUTS = {'A': layout_A, 'B': layout_B, 'C': layout_C, 'D': layout_D, 'E': layout_E, 'F': layout_F, 'G': layout_G}
 LAYOUTS['H'] = layout_H      # Dec 20: 'gift tag'
+LAYOUTS['I'] = lambda spec, tl: __import__('v3_i').layout_I(spec, tl, globals())   # Dec 22: 'hype check' (kit/lib/v3_i.py)
 
 
 # ------------------------------------------------------------------ narration timing + captions

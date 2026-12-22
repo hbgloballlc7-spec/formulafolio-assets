@@ -293,6 +293,19 @@
    ]
   },
   {
+   "short": "v3_lala_cerave",
+   "date": "2026-12-28",
+   "status": "scheduled",
+   "layout": "C",
+   "variant": "C6",
+   "assets": [
+    "products/cerave-moistcream-label/packshot.png",
+    "products/cerave-moistcream/packshot.png",
+    "products/drunkelephant-lalaretro-label/packshot.png",
+    "products/drunkelephant-lalaretro/packshot.png"
+   ]
+  },
+  {
    "short": "v3_magiccream_elf",
    "date": "2026-12-27",
    "status": "scheduled",
@@ -304,16 +317,17 @@
    ]
   },
   {
-   "short": "v3_lala_cerave",
-   "date": "2026-12-28",
+   "short": "v3_hype_check",
+   "date": "2026-12-29",
    "status": "scheduled",
-   "layout": "C",
-   "variant": "C6",
+   "layout": "I",
+   "variant": "I1",
    "assets": [
-    "products/cerave-moistcream-label/packshot.png",
-    "products/cerave-moistcream/packshot.png",
-    "products/drunkelephant-lalaretro-label/packshot.png",
-    "products/drunkelephant-lalaretro/packshot.png"
+    "products/aestura-atobarrier365/packshot.png",
+    "products/anua-pdrn-capsule/packshot.png",
+    "products/inkey-ectoin/packshot.png",
+    "products/medicube-zeropore-jar/packshot.png",
+    "products/rhode-peptidelip-unscented/packshot.png"
    ]
   }
  ]

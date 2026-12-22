@@ -20,7 +20,18 @@ How to make a V3 Short (one per day, nearest day first, no two layouts in a row,
 5. After the go/no-go: `python -m folio.v3 release <key>`, then `/resume` once the nearest days are released.
 
 # Formula Folio living plan
-_Last updated: Mon Dec 21 2026, ~7:30 AM CT (autopilot). Steering now: directives/2026-12-14-review.md (strategist, covers Dec 15-21; no newer directive yet) + 2026-12-14-newsletter.md, on top of the V3 standard._
+_Last updated: Tue Dec 22 2026 (autopilot). Steering now: directives/2026-12-14-review.md (strategist, covers Dec 15-21; no newer directive yet) + 2026-12-14-newsletter.md, on top of the V3 standard._
+
+## Dec 22 (Tue): gate 13/14 live; Lala + Magic Cream fixed; layout I built for Dec 29; buffer Dec 22-29
+- **Steering:** directives/2026-12-21-review.md (covers Dec 22-28). Gate = 13/14 with #6/#7/#10/#11/#12/#13/#14. #7 is machine-measured by `kit/lib/sizeaudit.py` (glyph = capital-H ink px; floor 64, about a 92 px font; captions need `cap_size` >= ~108; use 112). review.py runs the audit itself; no audit means #7 scores 0.
+- **Data (6 AM):** retinol E4 airs today. A3 is **dropped** (SK-II 15% at 48 h, 2nd try under the bar). C5 rhode set 12% at 18 h (1st try). E3 is dropped (directive). Keep: B4, B5, C4, F (19%, watch).
+- **Hooks:** the Dec 22-29 posts' titles and first caption lines are bold claims (`hook_type: claim` in the specs). Dec 29-Jan 3 builds need >= 4 of 6 claim opens in >= 96 px. Weekly.md compares TikTok % viewed at 48 h by hook type.
+- **Dec 29: `v3_hype_check`**, layout I (63.9 s, `long_format: true`; QA allows 55-66 s). Facts: medicube pads $31 (lactic No. 4, salicylic No. 9 of 47; "zero pore" is a promise, not an ingredient); Anua PDRN $30 / 30 ml (sodium DNA No. 21 of 34); rhode peptide lip $20 / 10 ml (palmitoyl tripeptide-1 No. 17 of 27); INKEY Ectoin $17 / 30 ml (ectoin No. 5 of 40, ceramides NP/AP/EOP 30/32/40); AESTURA Atobarrier365 $32 / 80 ml (no INCI named ceramide; pseudo-ceramides at No. 11/14). **Re-check all 5 prices on Dec 29** (INKEY .js said $16 vs $17 shown). Score at 48 h against the 20 s median.
+- **Next builds:** Dec 30 = **Price Guess pt 2** (F family, new composition): Augustinus Bader The Rich Cream $315 / 50 ml (augustinusbader.com, 36 lines, no ceramide, palmitoyl tripeptide-8 last) vs a drugstore cream that is **not CeraVe** (CeraVe airs Dec 25/26/28; 14-day rule), e.g. Vanicream, Aveeno, La Roche-Posay Toleriane. Dec 31 = C4 label-barcode pt 2 (needs a luxury product with a very short first-party INCI; none found yet). Both open on a bold claim. Aldi Lacura dupe: **dropped** (UK only, no US INCI/price).
+- **Score Thu Dec 24:** retinol E4 at 48 h. If TikTok % viewed >= 35%, the tier/elevator family gets a 3rd entry by Jan 3.
+- **YouTube check (§6):** no Data API credentials on the server. Via oEmbed/RSS, all uploads are public, vertical, 21-25 s, with no duplicates. upload.py sends public + madeForKids=false. The channel-level "made for kids" setting is unread (needs-marcus). Upload-Post's shared quota is now failing at 12:15 too, so uploads land at ~2-3 AM CT.
+- **Funnel:** needs-marcus has the 2-minute ask list at the top. Weekly Edit #3 is paste-ready. **Draft #4 Thu Dec 24** for Mon Dec 28.
+- **Trend radar (thin, no dated December list):** barrier-first 3-step, January reset, Medicube pads still the top seller, azelaic/PDRN/exosome 2027 forecasts, "GLP-1 skincare" as repackaging (fits a label check). MoCRA: nothing new.
 
 ## Dec 21 (Mon): Dec 27 + Dec 28 built (12/12 each), buffer Dec 21-28
 - **Data (6 AM scorecard):** La Mer vs Nivea pt 2 TikTok **2,624** / 30%. C4 label barcode (Dec 19, `v3_b5_label`) TikTok 228 / 21%, IG 143. SK-II A3 (Dec 20, ~18 h): TikTok 75 / 15%, IG 110, YouTube 1. Marula B5 TikTok 94 / 20%. Followers TikTok 9, IG 4, YouTube 0. No new comments.
