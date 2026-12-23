@@ -1,0 +1,21 @@
+{
+ "slug": "vanicream-dailyfacial",
+ "url": "https://www.ulta.com/p/daily-facial-moisturizer-with-hyaluronic-acid-ceramides-pimprod2042403?sku=2619671",
+ "retailer": "Ulta",
+ "captured": "2026-12-23",
+ "title": "Vanicream Daily Facial Moisturizer with Hyaluronic Acid and Ceramides | Ulta Beauty",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2619671?w=2000&h=2000&fmt=png",
+  "packshot_px": [2000, 2000],
+  "ingredients_txt": "ingredients.txt",
+  "packshot_note": "Ulta's transparent studio packshot (the brand's tube, 3 fl oz / 89 mL printed on it), cropped to its alpha bbox; alpha_cut drops the soft shadow"
+ },
+ "credit": "Product image: Ulta Beauty, captured Dec 23 2026",
+ "price": "$18.99",
+ "size": "3 fl oz / 89 mL",
+ "price_source": "Ulta product page: $18.99, Size 3.0 oz (tube prints 3 fl oz (89 mL)); ships (store pickup unavailable); vanicream.com lists no price",
+ "price_checked": "2026-12-23",
+ "ingredients_source": "vanicream.com product page (https://www.vanicream.com/product/vanicream-daily-facial-moisturizer), 'Ingredients' block (19 entries), Dec 23 2026",
+ "alpha_cut": 200
+}

@@ -1,0 +1,20 @@
+{
+ "slug": "drsturm-hyaluronic",
+ "url": "https://www.drsturm.com/hyaluronic-serum/",
+ "retailer": "Dr. Barbara Sturm",
+ "title": "Dr. Barbara Sturm Hyaluronic Serum (30 ml / 1 fl oz)",
+ "captured": "2026-12-23",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://static.thcdn.com/productimg/original/13316951-7815328496313832.jpg (Dermstore 2000 px studio photo of the 30 ml bottle; the brand's own gallery images carry badges/text)",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Dermstore, captured Dec 23 2026",
+ "price": "$325",
+ "size": "30 ml / 1 fl oz",
+ "price_source": "drsturm.com product JSON-LD offers: 10 ml $110 (in stock), 30 ml $325 (in stock, default), 100 ml $800 (out of stock); Dermstore 30 ml $325.00 one-time, in stock; the brand's box photo reads '30 ml net 1 fl. oz.'",
+ "price_checked": "2026-12-23",
+ "ingredients_source": "drsturm.com product page, 'FULL LIST OF INGREDIENTS' (8 entries), Dec 23 2026",
+ "card": true,
+ "trim": [0.225, 0.0, 0.225, 0.0]
+}

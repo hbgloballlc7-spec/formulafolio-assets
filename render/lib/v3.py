@@ -1433,6 +1433,8 @@ def layout_C(spec, tl):
     if spec.get('variant') == 'C4': return layout_C4(spec, tl)
     if spec.get('variant') == 'C6':                  # Dec 21: 'ceramide ladder' (kit/lib/v3_c6.py)
         from v3_c6 import layout_C6; return layout_C6(spec, tl, globals())
+    if spec.get('variant') == 'C7':                  # Dec 23: 'index card' (kit/lib/v3_c7.py)
+        from v3_c7 import layout_C7; return layout_C7(spec, tl, globals())
     S = tl.s; end = tl.end; L, R = dict(spec['left']), dict(spec['right'])
     L['hit_t'] = tl.word(L.get('hit_word', r'^10\b|^ten'), S(3), S(3) + 1.0, before=S(4))
     R['hit_t'] = tl.word(R.get('hit_word', r'^4\b|^four'), S(4) + R.get('hit_after', 1.5), S(4) + 3.0, before=S(5))
@@ -2578,6 +2580,8 @@ def layout_F(spec, tl):
     spec: prods [{slug, name, price, v_ml, ml_txt, col}] (left, right), stake [l1, l2], guess_price, guess_word,
           clues [{s, title, word?, kind: same|rank|extras, ...}], reveal {s, words [w_left, w_right]},
           perml {s, word, mult}, q_s, question, credit."""
+    if spec.get('variant') == 'F2':                  # Dec 23: 'the lineup' (kit/lib/v3_f2.py)
+        from v3_f2 import layout_F2; return layout_F2(spec, tl, globals())
     S = tl.s; end = tl.end; t_q = S(spec['q_s']); cl = spec['clues']
     COLS = {'OX': OX, 'TEAL': TEAL, 'INK': INK, 'AMBER_D': AMBER_D}
     L, R = [dict(pr, col=COLS[pr.get('col', 'INK')]) for pr in spec['prods']]

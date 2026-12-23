@@ -20,7 +20,18 @@ How to make a V3 Short (one per day, nearest day first, no two layouts in a row,
 5. After the go/no-go: `python -m folio.v3 release <key>`, then `/resume` once the nearest days are released.
 
 # Formula Folio living plan
-_Last updated: Tue Dec 22 2026 (autopilot). Steering now: directives/2026-12-14-review.md (strategist, covers Dec 15-21; no newer directive yet) + 2026-12-14-newsletter.md, on top of the V3 standard._
+_Last updated: Wed Dec 23 2026 (autopilot). Steering: directives/2026-12-21-review.md (covers Dec 22-28) + the V3 standard._
+
+## Dec 23 (Wed): Dec 30 + Dec 31 built (14/14 each, claim hooks); buffer Dec 23-31 (9 days)
+- **Data (6 AM, stats then scorecard):** retinol E4 (Dec 22, ~18 h): TikTok 125 / **15%**, IG 31 / 27% (64% swipe-away), so the 35% tier-family trigger looks out of reach; final score Thu Dec 24. rhode C5 (Dec 21, 48 h): TikTok 75 / 15%, IG 13, YT 13: under the 20% keep bar (1st try). C4 label barcode (Dec 19) TikTok 246 / 20%, IG 143 / 3 saves. La Mer pt 2 TikTok 2,842. Older bests by % viewed: vitamin C tier (Dec 7) 52%, Bader receipt (Dec 4) 46% (both small samples). No new comments; nothing to reply to (the replies job keeps hitting TikTok 429s).
+- **Today:** La Prairie Skin Caviar (G) posts 12:15 (TikTok + YT), IG 6:30 PM. **$610 / 50 ml re-checked** on laprairie.com (.js via browser), in stock. OK to post.
+- **Dec 30: `v3_bader_vanicream_guess`**, new variant **F2 "The Lineup"** (Price Guess pt 2): Bader Rich Cream $315 / 50 ml vs Vanicream Daily Facial $18.99 / 89 ml (Ulta), 29.5x per ml; 0 vs 5 ceramides, 2 vs 0 peptides; 36 vs 19 lines. 14/14 r2. Re-check both Dec 30.
+- **Dec 31: `v3_sturm_hydroboost`**, new variant **C7 "index card"** (C4 pt 2): Sturm Hyaluronic Serum $325 / 1 oz (8 lines) vs Neutrogena Hydro Boost serum $29.99 / 1 oz (27 lines, Ulta INCI copy), 4 of 8 shared, 10.8x. 14/14 r2. Re-check Dec 31.
+- **Hook tally Dec 29-Jan 3:** Dec 29 claim, Dec 30 claim, Dec 31 claim. Need >= 1 more claim of Jan 1-3.
+- **Page check Dec 24-29:** all prices match the specs. **Lala Retro: drunkelephant.com JSON-LD says OutOfStock** while Add to Bag is enabled: re-check stock Dec 27-28; if truly out, hold Dec 28 (skip > post an unbuyable price).
+- **Next builds (Thu-Fri): Jan 1, Jan 2.** No back-to-back layout after C (Dec 31). Candidates (research Dec 23): (1) La Mer Crème $390 / 2 oz (Bluemercury) vs Olay Regenerist Micro-Sculpting $36.65 (olay.com .js), January anti-aging reset, lane >= 5x, La Mer is our breakout brand; verify the peptide claim on both first-party lists before any hook. (2) Kiehl's Ultra Facial $39 (Ulta) vs a short drugstore list (not Vanicream Daily Facial, used Dec 30; the Vanicream Moisturizing Cream is a different asset but same brand, so prefer another). (3) Revive held `v3_collagen_hunt` (Biodance $19) after a 13/14 re-review with a claim opener. (4) SKIN1004 sun serum (TikTok Shop No. 6) as a bold experiment, no SPF efficacy claims. Clé de Peau unsourceable (US page 410).
+- **Thu Dec 24:** draft Weekly Edit #4 (status/weekly-edit-2026-12-28.md) for Mon Dec 28 11:00 (Marcus paste); score retinol E4 at 48 h; re-read IG 6:30 PM results (now permanent).
+- **Trend radar (thin again):** barrier-first / 3-step / January reset lead; Medicube pads still the top seller; SKIN1004 Hyalu-Cica sun serum + Biodance masks in the week-of-Dec-15 TikTok Shop list (aggregator data). No MoCRA/FDA/FTC news in December.
 
 ## Dec 22 (Tue): gate 13/14 live; Lala + Magic Cream fixed; layout I built for Dec 29; buffer Dec 22-29
 - **Steering:** directives/2026-12-21-review.md (covers Dec 22-28). Gate = 13/14 with #6/#7/#10/#11/#12/#13/#14. #7 is machine-measured by `kit/lib/sizeaudit.py` (glyph = capital-H ink px; floor 64, about a 92 px font; captions need `cap_size` >= ~108; use 112). review.py runs the audit itself; no audit means #7 scores 0.

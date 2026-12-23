@@ -329,6 +329,28 @@
     "products/medicube-zeropore-jar/packshot.png",
     "products/rhode-peptidelip-unscented/packshot.png"
    ]
+  },
+  {
+   "short": "v3_bader_vanicream_guess",
+   "date": "2026-12-30",
+   "status": "scheduled",
+   "layout": "F",
+   "variant": "F2",
+   "assets": [
+    "products/augustinusbader-richcream-pump/packshot.png",
+    "products/vanicream-dailyfacial/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_sturm_hydroboost",
+   "date": "2026-12-31",
+   "status": "scheduled",
+   "layout": "C",
+   "variant": "C7",
+   "assets": [
+    "products/drsturm-hyaluronic/packshot.png",
+    "products/neutrogena-hydroboost-serum/packshot.png"
+   ]
   }
  ]
 }

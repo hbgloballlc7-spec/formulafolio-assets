@@ -1,0 +1,20 @@
+{
+ "slug": "augustinusbader-richcream-pump",
+ "url": "https://augustinusbader.com/en-us/products/the-rich-cream",
+ "retailer": "Augustinus Bader",
+ "captured": "2026-12-23",
+ "title": "The Rich Cream: Clinically Proven Luxury Moisturizer – Augustinus Bader",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://cdn.shopify.com/s/files/1/1009/4605/1398/files/TheRichCream50PrimaryNEWLOGOwithstar_square_ea9140fa-4bb5-4888-8a89-6eaa35253947.png",
+  "packshot_px": [4800, 4800],
+  "ingredients_txt": "ingredients.txt",
+  "packshot_note": "brand's own transparent studio packshot of the 50 ml bottle (new logo), cropped to its alpha bbox, 525x2000"
+ },
+ "credit": "Product image: Augustinus Bader, captured Dec 23 2026",
+ "price": "$315",
+ "size": "50 ml / 1.7 fl oz",
+ "price_source": "augustinusbader.com Shopify product JSON (the-rich-cream.js): 15 ml $99, 30 ml $195, 50 ml $315.00, 100 ml $565; no compare-at price; all available",
+ "price_checked": "2026-12-23",
+ "ingredients_source": "augustinusbader.com product page, 'All Ingredients' block (36 entries), Dec 23 2026"
+}

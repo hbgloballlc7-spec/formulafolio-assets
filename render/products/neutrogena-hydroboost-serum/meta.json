@@ -1,0 +1,20 @@
+{
+ "slug": "neutrogena-hydroboost-serum",
+ "url": "https://www.ulta.com/p/hydro-boost-hyaluronic-acid-serum-pimprod2017009?sku=2570086",
+ "retailer": "Ulta",
+ "title": "Neutrogena Hydro Boost Hyaluronic Acid Serum (1.0 oz)",
+ "captured": "2026-12-23",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2570086?w=2000&h=2000&fmt=png (Ulta transparent studio packshot, composited on white with a soft shadow so it matches the Sturm studio card)",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Ulta, captured Dec 23 2026",
+ "price": "$29.99",
+ "size": "1.0 oz",
+ "price_source": "Ulta list price $29.99, size 1.0 oz, in stock, Dec 23 2026 (Replenish & Save $28.49 not used; neutrogena.com denies headless browsers)",
+ "price_checked": "2026-12-23",
+ "ingredients_source": "Ulta product page 'Ingredients' (27 entries), Dec 23 2026; neutrogena.com returns Access Denied headless",
+ "card": true,
+ "trim": [0.215, 0.0, 0.21, 0.0]
+}
