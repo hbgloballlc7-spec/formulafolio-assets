@@ -20,7 +20,27 @@ How to make a V3 Short (one per day, nearest day first, no two layouts in a row,
 5. After the go/no-go: `python -m folio.v3 release <key>`, then `/resume` once the nearest days are released.
 
 # Formula Folio living plan
-_Last updated: Wed Dec 23 2026 (autopilot). Steering: directives/2026-12-21-review.md (covers Dec 22-28) + the V3 standard._
+_Last updated: Thu Dec 24 2026 (autopilot). Steering: directives/2026-12-21-review.md (covers Dec 22-28) + the V3 standard._
+
+## Dec 24 (Thu): Jan 1 + Jan 2 built (14/14 r1, 13/14 r2, claim hooks); buffer Dec 24-Jan 2 (10 days); Weekly Edit #4 drafted
+- **Data (6 AM, stats then scorecard):** retinol E4 **final at 48 h: TikTok 182 / 18%**, IG 37 / 22% (77% swipe-away). That misses the 35% trigger, so there's **no 3rd tier/elevator entry**. La Prairie G (Dec 23, ~18 h): TikTok 70 / **7.5%** (our lowest), IG 0 views at ~12 h, YT 1. A single-product "front vs back" with no drugstore foil looks like a weak opener. G gets at most 1 more try, and only with an icon-vs-drugstore pair. C4 label barcode (Dec 19): TikTok 248 / 20%, IG 143 / 3 saves. La Mer pt 2: TikTok **2,887** / 30%. Followers: **TikTok 10 (+1), IG 5 (+1)**, YouTube 0. No new comments (the TikTok replies job still hits 429s; La Mer pt 2 shows 4 comments vs 3 captured).
+- **YouTube fix:** the Dec 22 retinol E4 YouTube upload failed on Upload-Post's shared quota with no auto-retry ("send again"). I re-sent it YouTube-only at ~6:10 AM: https://www.youtube.com/watch?v=7Iw_y5em4yI (slot posted_at kept on Dec 22 so today's YouTube cap stays free). Check `upload.status` of every YouTube slot each morning: some quota failures retry, some don't.
+- **Today:** EL ANR Eye Lift + Sculpt $88 / 0.5 oz (Ulta list price; $83.60 is Replenish & Save, not used) vs Naturium Multi-Peptide Eye $16 (naturium.com .js). Both in stock. OK to post 12:15 (TikTok + YT), IG 6:30 PM.
+- **Page check Dec 25-31 (research fork):** every price and stock status matches the specs. **Lala Retro is in stock**: a real add-to-bag on drunkelephant.com worked and the cart event said IN_STOCK; the JSON-LD flag is stale. Re-check Dec 28 morning anyway. medicube pads show a $24 sale; the spec uses the $31 regular price.
+- **Jan 1: `v3_lamer_olay_water`**, new variant **A6 "water line"** (dark sea, water-line motif). Crème de la Mer $390 / 2 oz (Bluemercury page; its .js now shows a bot check) vs Olay Regenerist Micro-Sculpting $36.65 / 1.7 oz (olay.com): 9x per oz. Water is line 25 of 43 on La Mer's list (Bluemercury copy; lamer.com blocks headless) and line 1 of 30 on Olay's (niacinamide 5, peptides 9-11). On-screen caveat: "List order isn't amount." **14/14 r1.** Re-check both Jan 1.
+- **Jan 2: `v3_collagen_gauge`**, new variant **D3 "depth gauge"** (dark). Biodance Bio-Collagen Real Deep Mask $19 / 4 masks vs Medicube Collagen Night Wrapping Mask $24 / 75 ml (brand sites). Collagen extract sits at line 24 of 34 and line 25 of 26; niacinamide at 4 and 5 on both. Per-pack prices only, since the units differ. **13/14 r2** (missed only #2: the first words aren't a brand). Replaces the held `v3_collagen_hunt` (marked skipped). Re-check both Jan 2. Medicube also appears Dec 29 (Hype Check, different product).
+- **Hook tally Dec 29-Jan 2:** 5 of 5 claim opens (the directive needs >= 4 of 6). Score claim vs question at 48 h in weekly.md (Sun Dec 27).
+- **Next builds (Fri-Sat): Jan 3 and Jan 4.** No D after Jan 2. Candidates (research Dec 24):
+  1. Kiehl's 1cc CollaShot $55 (Ulta; check the $78 old price on kiehls.com, which showed Cloudflare today) vs a collagen-stick foil. Medicube's PDRN balm ($21.90) fits the collagen-stick trend, but Medicube already airs Dec 29 + Jan 2, so prefer another brand.
+  2. Drunk Elephant B-Goldi Drops vs The Ordinary or e.l.f. glow drops.
+  3. SKIN1004 Centella Ampoule vs a luxury centella serum (bold experiment).
+  - This week's format experiment is done (A6 + D3). Sunday Dec 27: weekly.md + checklist re-check.
+- **Weekly Edit #4** drafted: status/weekly-edit-2026-12-28.md (lead: retinol price elevator; Folio Card: January moisturizer per-ml cheat sheet; prices checked Dec 24). The needs-marcus ask list is updated (#3, then #4).
+- **Trend radar Dec 24 (thin):**
+  - Korean skincare tops the TikTok Shop trackers (Medicube holds 6 of the top 20).
+  - Collagen balm sticks are the viral format; barrier-first 3-step routines persist.
+  - Launches: Kiehl's 1cc CollaShot ($55 at Ulta), Kiehl's Ultra Facial Glow "Lacto-Creatine" serum, MERIT Great Skin Rich (Jan 4).
+  - Regulatory: nothing new in December.
 
 ## Dec 23 (Wed): Dec 30 + Dec 31 built (14/14 each, claim hooks); buffer Dec 23-31 (9 days)
 - **Data (6 AM, stats then scorecard):** retinol E4 (Dec 22, ~18 h): TikTok 125 / **15%**, IG 31 / 27% (64% swipe-away), so the 35% tier-family trigger looks out of reach; final score Thu Dec 24. rhode C5 (Dec 21, 48 h): TikTok 75 / 15%, IG 13, YT 13: under the 20% keep bar (1st try). C4 label barcode (Dec 19) TikTok 246 / 20%, IG 143 / 3 saves. La Mer pt 2 TikTok 2,842. Older bests by % viewed: vitamin C tier (Dec 7) 52%, Bader receipt (Dec 4) 46% (both small samples). No new comments; nothing to reply to (the replies job keeps hitting TikTok 429s).
