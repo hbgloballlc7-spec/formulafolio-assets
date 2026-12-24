@@ -1,41 +1,44 @@
-# Shorts scorecard - Wed Dec 23 2026 06:01 CST
+# Shorts scorecard - Wed Dec 23 2026 21:01 CST
 
 Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs swiped away" is not in the API: read it in YouTube Studio > Content > Shorts.
 
 | Posted | Item | Platform | Views | Swipe-away | Avg viewed | Shares | Saves | Follows | Bar |
 |---|---|---|---|---|---|---|---|---|---|
-| Dec 22 | v3-v3_retinol_elevator | instagram | 31 | 64% | 27% | 0 | 0 | n/a | below |
-| Dec 22 | v3-v3_retinol_elevator | tiktok | 125 | n/a | 15% | 0 | 1 | 0 | below |
+| Dec 23 | v3-v3_lp_caviar_back | instagram | 0 | 0% | n/a | 0 | 0 | n/a | n/a |
+| Dec 23 | v3-v3_lp_caviar_back | youtube | 0 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 23 | v3-v3_lp_caviar_back | tiktok | 47 | n/a | 7% | 0 | 0 | 0 | below |
+| Dec 22 | v3-v3_retinol_elevator | instagram | 37 | 77% | 22% | 0 | 0 | n/a | below |
+| Dec 22 | v3-v3_retinol_elevator | tiktok | 167 | n/a | 18% | 0 | 1 | 0 | below |
 | Dec 21 | v3-v3_rhode_winterset | instagram | 13 | 58% | 26% | 0 | 0 | n/a | n/a |
-| Dec 21 | v3-v3_rhode_winterset | tiktok | 75 | n/a | 15% | 0 | 0 | 0 | below |
-| Dec 21 | v3-v3_rhode_winterset | youtube | 13 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 20 | v3-v3_skii_cosrx | instagram | 124 | 77% | 26% | 0 | 1 | n/a | below |
-| Dec 20 | v3-v3_skii_cosrx | tiktok | 86 | n/a | 16% | 0 | 0 | 0 | below |
-| Dec 20 | v3-v3_skii_cosrx | youtube | 12 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 21 | v3-v3_rhode_winterset | tiktok | 79 | n/a | 14% | 0 | 0 | 0 | below |
+| Dec 21 | v3-v3_rhode_winterset | youtube | 15 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 20 | v3-v3_skii_cosrx | instagram | 125 | 77% | 26% | 0 | 1 | n/a | below |
+| Dec 20 | v3-v3_skii_cosrx | tiktok | 87 | n/a | 16% | 0 | 0 | 0 | below |
+| Dec 20 | v3-v3_skii_cosrx | youtube | 13 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 19 | v3-v3_b5_label | instagram | 143 | 78% | 35% | 0 | 3 | n/a | below |
 | Dec 19 | v3-v3_b5_label | youtube | 24 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 19 | v3-v3_b5_label | tiktok | 246 | n/a | 20% | 0 | 3 | 0 | below |
+| Dec 19 | v3-v3_b5_label | tiktok | 248 | n/a | 20% | 0 | 3 | 0 | below |
 | Dec 18 | v3-v3_marula_receipt | instagram | 7 | 25% | 84% | 0 | 0 | n/a | n/a |
-| Dec 18 | v3-v3_marula_receipt | youtube | 5 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 18 | v3-v3_marula_receipt | youtube | 6 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 18 | v3-v3_marula_receipt | tiktok | 96 | n/a | 20% | 0 | 1 | 2 | below |
 | Dec 17 | v3-v3_shade_ladder | instagram | 31 | 70% | 18% | 0 | 1 | n/a | below |
 | Dec 17 | v3-v3_shade_ladder | youtube | 5 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 17 | v3-v3_shade_ladder | tiktok | 94 | n/a | 13% | 0 | 0 | 0 | below |
 | Dec 16 | v3-v3_azelaic_guess | instagram | 133 | 73% | 31% | 0 | 0 | n/a | below |
 | Dec 16 | v3-v3_azelaic_guess | youtube | 41 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 16 | v3-v3_azelaic_guess | tiktok | 251 | n/a | 18% | 1 | 0 | 0 | below |
+| Dec 16 | v3-v3_azelaic_guess | tiktok | 252 | n/a | 18% | 1 | 0 | 0 | below |
 | Dec 15 | v3-v3_lamer_aquaphor | youtube | 18 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 15 | v3-v3_lamer_aquaphor | instagram | 6 | 33% | 52% | 0 | 0 | n/a | n/a |
+| Dec 15 | v3-v3_lamer_aquaphor | instagram | 7 | 43% | 45% | 0 | 0 | n/a | n/a |
 | Dec 15 | v3-v3_lamer_aquaphor | tiktok | 239 | n/a | 25% | 0 | 0 | 0 | below |
 | Dec 13 | v3-v3_pdrn | youtube | 7 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 13 | v3-v3_pdrn | instagram | 21 | 74% | 23% | 0 | 0 | n/a | below |
-| Dec 13 | v3-v3_pdrn | tiktok | 200 | n/a | 22% | 0 | 0 | 0 | below |
+| Dec 13 | v3-v3_pdrn | tiktok | 202 | n/a | 22% | 0 | 0 | 0 | below |
 | Dec 12 | v3-v3_lip_ladder | youtube | 5 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 12 | v3-v3_lip_ladder | instagram | 22 | 68% | 23% | 0 | 0 | n/a | below |
 | Dec 12 | v3-v3_lip_ladder | tiktok | 122 | n/a | 10% | 0 | 0 | 0 | below |
-| Dec 11 | v3-v3_zeropore_fineprint | youtube | 34 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 11 | v3-v3_zeropore_fineprint | youtube | 36 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 11 | v3-v3_zeropore_fineprint | instagram | 17 | 73% | 26% | 0 | 0 | n/a | n/a |
-| Dec 11 | v3-v3_zeropore_fineprint | tiktok | 147 | n/a | 24% | 0 | 1 | 0 | below |
+| Dec 11 | v3-v3_zeropore_fineprint | tiktok | 147 | n/a | 23% | 0 | 1 | 0 | below |
 | Dec 10 | v3-v3_niacinamide_xray | youtube | 26 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 10 | v3-v3_niacinamide_xray | tiktok | 118 | n/a | 15% | 0 | 0 | 1 | below |
 | Dec 10 | v3-v3_niacinamide_xray | instagram | 21 | 88% | 23% | 0 | 0 | n/a | below |
@@ -44,7 +47,7 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 | Dec 09 | v3-v3_bumbum_receipt | tiktok | 122 | n/a | 11% | 0 | 0 | 0 | below |
 | Dec 08 | v3-v3_lamer_nivea | youtube | 15 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 08 | v3-v3_lamer_nivea | instagram | 7 | 50% | 29% | 0 | 0 | n/a | n/a |
-| Dec 08 | v3-v3_lamer_nivea | tiktok | 2842 | n/a | 30% | 13 | 14 | 5 | below |
+| Dec 08 | v3-v3_lamer_nivea | tiktok | 2887 | n/a | 30% | 13 | 15 | 5 | below |
 | Dec 07 | v3-v3_vitc_tier | youtube | 9 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 07 | v3-v3_vitc_tier | tiktok | 363 | n/a | 52% | 1 | 1 | 1 | below |
 | Dec 07 | v3-v3_vitc_tier | instagram | 7 | 67% | 28% | 0 | 0 | n/a | n/a |
@@ -59,10 +62,10 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 | Dec 04 | v3-v3_bader_receipt | instagram | 4 | 75% | 16% | 0 | 0 | n/a | n/a |
 | Dec 03 | g-g1203_lamer | youtube | 6 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 03 | g-g1203_lamer | instagram | 3 | 100% | 6% | 0 | 0 | n/a | n/a |
-| Dec 03 | g-g1203_lamer | tiktok | 105 | n/a | 12% | 0 | 0 | 0 | below |
+| Dec 03 | g-g1203_lamer | tiktok | 106 | n/a | 12% | 0 | 0 | 0 | below |
 | Dec 02 | c-c_v1_10years | youtube | 7 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 02 | g-g1202_pdrn2 | youtube | 2 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 02 | g-g1202_pdrn2 | tiktok | 105 | n/a | 16% | 0 | 0 | 0 | below |
+| Dec 02 | g-g1202_pdrn2 | tiktok | 105 | n/a | 15% | 0 | 0 | 0 | below |
 | Dec 02 | g-g1202_pdrn2 | instagram | 5 | 100% | 18% | 0 | 0 | n/a | n/a |
 | Dec 01 | g-g1201_hypoallergenic | youtube | 5 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 01 | g-g1201_hypoallergenic | tiktok | 107 | n/a | 7% | 0 | 0 | 0 | below |
