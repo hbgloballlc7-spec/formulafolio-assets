@@ -351,6 +351,28 @@
     "products/drsturm-hyaluronic/packshot.png",
     "products/neutrogena-hydroboost-serum/packshot.png"
    ]
+  },
+  {
+   "short": "v3_lamer_olay_water",
+   "date": "2027-01-01",
+   "status": "scheduled",
+   "layout": "A",
+   "variant": "A6",
+   "assets": [
+    "products/lamer-cremedelamer-2oz/packshot.png",
+    "products/olay-regenerist-msc/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_collagen_gauge",
+   "date": "2027-01-02",
+   "status": "scheduled",
+   "layout": "D",
+   "variant": "D3",
+   "assets": [
+    "products/biodance-collagenrealdeepmask/packshot.png",
+    "products/medicube-collagennightwrapping/packshot.png"
+   ]
   }
  ]
 }

@@ -1081,3 +1081,29 @@ Separate `claude -p` reviewer run per render (directive 2026-12-03 §4). Checkli
 - fix: At 12.0 s the 'ON BOTH LISTS' stack shows an empty fourth slot before phenoxyethanol arrives, which reads as a placeholder in a screenshot. Draw the fourth tile frame only when its name lands, or show all four tiles at once.
 - fix: The 27-cell number grid at 8.0 s has numbers only and no names, so it looks abstract next to Sturm's typeset card. Faint ingredient names in each cell, or a caption such as 'one cell = one ingredient', would make the contrast in list length easier to read.
 - fix: The 20 s per-ounce frame puts the Sturm photo card inside the $325 tower, where it is partly hidden. Placing both product cards above their towers at equal size would make that screenshot cleaner to save.
+
+## 2026-12-24 06:23 CT · v3_collagen_gauge · layout D (prev layout C (v3_sturm_hydroboost, 2026-12-31)) · **13/14 BLOCK**
+- File: `v3_collagen_gauge.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:0 11:1 12:1 13:1 14:1
+- #10: The hook has a visible collision between the burned captions and the drawn type. In the 0.3 s cover frame, the caption word 'Two' sits wedged between '$19' and '$24' and nearly touches both prices, so the price row reads '$19 Two $24'. At 2.0 s the 'Two' caption is printed over the drawn 'BIODANCE' label and clips it to roughly 'BIOD^NCE'. That is the brand name, in the first 2 s, on the frame used as the cover. At 12.0 s the '2ND TO LAST' sticker also overlaps the COLLAGEN tag, so the Medicube beat looks crowded. The concept is strong and editorial, but an editor would not share a hook where the caption crashes into the brand and the prices.
+- fix: Keep the burned captions out of the brand/price block. Either move the caption baseline below the price row (for example, caption top at y >= 1480 when the price row ends around y 1440) or give the drawn brand/price stack a no-caption zone from 0 to 5.25 s. Then re-check the 0.3 s, 1 s and 2 s frames so that 'BIODANCE', '$19' and '$24' are not touched.
+- fix: Split the first caption so 'Two' never appears alone: show 'Two viral collagen masks:' as one centred line or two balanced lines below the prices, not a lone word between them.
+- fix: At 2.0-2.5 s, when the punch-in label 'BIODANCE' (110 px) is drawn, either drop the caption for that beat or move the label above the card so the two never share the same y band.
+- fix: At 11.25-12.0 s, offset the '2ND TO LAST' sticker so it doesn't cover the COLLAGEN tag. For example, place it to the left of the gauge marker for line 25, or put it under 'OF 26'.
+- fix: Optional (item 2 is already scored 1): open the narration on a brand name, e.g. 'Biodance, nineteen dollars. Medicube, twenty-four. Two viral collagen masks…', so the first spoken word is a brand.
+- fix: Optional: confirm that the Medicube line-25 marker in the vertical gauge sits clearly one bar above the bottom bar (line 26). At contact-sheet size it reads as almost the last bar, which could look like line 26 in a screenshot.
+
+## 2026-12-24 06:23 CT · v3_lamer_olay_water · layout A (prev layout C (v3_sturm_hydroboost, 2026-12-31)) · **14/14 PASS**
+- File: `v3_lamer_olay_water.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1 13:1 14:1
+- fix: Optional: at 4.0 s the header reads 'LINES 1-3' and at 6-8 s 'LINES 1-4', but only one row is visible. A screenshot could look like a whole list with lines missing. Bring the header in with each new row ('LINE 1' → 'LINES 1-2' …), or start all rows as dim placeholders so the header always matches what's on screen.
+- fix: Optional: at 0.3 s the Olay card covers the right end of La Mer's label ('moisturizing c…'). Nudge the Olay card down or right by about 40 px so the La Mer jar's whole front label shows in the cover.
+- fix: Optional: at 4.0 s the Olay card sits small above a mostly empty lower half. Make the card bigger, or show lines 2-3 as dim placeholders, so the frame looks less empty.
+- fix: Optional: at 18.0 s both per-oz tubes are mostly empty and show no values yet. Start the fill a little earlier so the 2 s frame already shows the La Mer tube clearly taller.
+- fix: Optional: the 22 s and 24 s end-card frames differ only in the header ('SAVE THIS' → '9x PER OZ'). Add a small motion, like a water-line shimmer or the 9x stamp landing, so the hold doesn't look frozen.
+
+## 2026-12-24 06:29 CT · v3_collagen_gauge · layout D (prev layout A (v3_lamer_olay_water, 2027-01-01)) · **13/14 PASS**
+- File: `v3_collagen_gauge.mp4` · scores 1:1 2:0 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1 13:1 14:1
+- #2: Both brand names are on screen in frame 0, but the first spoken words are 'Two viral collagen masks'. The captions at 0.3 s and 1.0 s both read 'Two viral collagen', so 'Biodance' is not heard until about 2 s and 'Medicube' until about 4 s. The brands are not the first spoken words.
+- fix: Open the narration with the brands: 'Biodance, nineteen dollars. Medicube, twenty-four. Two viral collagen masks.' Then the 0.3 s caption says BIODANCE while the packs and the 'LINES 24 + 25' claim are on screen.
+- fix: 'ON BOTH LISTS' is only on screen from 15.00 to 15.25 s, a single quarter-second flash. Hold it for at least 0.75 s, or keep it as a subline under the NIACINAMIDE pill until '20 LINES' lands. The sharpest fact in the turn can't be read at that length.
+- fix: The save-card CTA 'Free per-ml cheat sheet' clashes with this episode: Biodance is sold as 4 sheet masks, not by the ml, and the video deliberately makes no per-unit comparison. Change it to something like 'Full line-by-line lists: link in bio' so the screenshot can't be read as promising a per-ml comparison of these two.
+- fix: Optional: on the 14 s and 16 s horizontal-gauge frames the packs are small corner cards (about 210-270 px wide). Enlarge them toward 300 px or more so the product stays clearly the star during the turn.

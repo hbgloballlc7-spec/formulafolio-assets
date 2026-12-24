@@ -1,4 +1,4 @@
-# Shorts scorecard - Thu Dec 24 2026 06:01 CST
+# Shorts scorecard - Thu Dec 24 2026 06:02 CST
 
 Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs swiped away" is not in the API: read it in YouTube Studio > Content > Shorts.
 

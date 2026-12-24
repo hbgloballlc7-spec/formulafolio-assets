@@ -1,0 +1,20 @@
+{
+ "slug": "olay-regenerist-msc",
+ "url": "https://www.olay.com/products/regenerist-micro-sculpting-cream-moisturizer",
+ "retailer": "Olay (olay.com)",
+ "captured": "2026-12-24",
+ "title": "Olay Regenerist Micro-Sculpting Cream Moisturizer",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://cdn.shopify.com/s/files/1/0661/4391/1979/files/Olay_Regnerist_MSC_MOI_Swipe_125750163.jpg (olay.com product image 1, 2000 px studio photo)",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Olay, captured Dec 24 2026",
+ "price": "$36.65",
+ "size": "1.7 oz",
+ "price_source": "olay.com Shopify product JSON + page: Full Size 1.7 oz $36.65 one-time ($21.56/oz shown by Olay); compare-at $36.65 (no sale); Trial 0.5 oz $13.32. Subscribe & Save 5% and member 25% not used.",
+ "price_checked": "2026-12-24",
+ "ingredients_source": "olay.com product page INGREDIENTS block (30 entries: water 1, glycerin 2, isohexadecane 3, niacinamide 5, panthenol 8, palmitoyl dipeptide-7 9, palmitoyl pentapeptide-4 10, tripeptide-3 11, fragrance 28), Dec 24 2026.",
+ "card": true,
+ "trim": [0.12, 0.1, 0.12, 0.13]
+}

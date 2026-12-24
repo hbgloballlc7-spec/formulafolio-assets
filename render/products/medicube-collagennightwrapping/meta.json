@@ -27,13 +27,14 @@
  "card": true,
  "price": "$24",
  "size": "75 ml",
- "price_source": "medicube.us product page (SINGLE, regular; compare-at equals price)",
- "price_checked": "2026-12-08",
+ "price_source": "medicube.us product page (SINGLE $24.00, regular: compare-at = price; in stock), Dec 24 2026",
+ "price_checked": "2026-12-24",
  "inci_source": "medicube.us product page, 'View full ingredients' popup (26 ingredients; Collagen Extract No. 25, Niacinamide No. 5)",
  "trim": [
   0.17,
   0,
   0.17,
   0
- ]
+ ],
+ "ingredients_source": "medicube.us product page full ingredient list (26 entries; Polyvinyl Alcohol = 2, Niacinamide = 5, Ceramide NP = 22, Collagen Extract = 25), Dec 24 2026"
 }

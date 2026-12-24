@@ -286,6 +286,8 @@ def layout_A(spec, tl):
     if spec.get('variant') == 'A4': return layout_A4(spec, tl)
     if spec.get('variant') == 'A5':                  # Dec 20: 'line two' (kit/lib/v3_a5.py)
         from v3_a5 import layout_A5; return layout_A5(spec, tl, globals())
+    if spec.get('variant') == 'A6':                  # Dec 24: 'water line' (kit/lib/v3_a6.py)
+        from v3_a6 import layout_A6; return layout_A6(spec, tl, globals())
     L, R = spec['left'], spec['right']; S = tl.s; end = tl.end
     # SFX plan
     tl.fx(0.0, 'slam', 0.9); tl.fx(0.35, 'pop', 0.7); _tn = tl.word(r'^nivea', 0.3, 1.3, before=S(1)); tl.fx(_tn, 'slam', 0.8); tl.fx(_tn + 0.9, 'pop', 0.8)
@@ -1961,6 +1963,8 @@ def layout_D(spec, tl):
     spec: cold {slugs, brands 'A|B', claim}, shots [{s, slug, brand, quote}], strike {s, word, sub, stamp},
     reveal {s, big, line, source}, q_s, question."""
     if spec.get('variant') == 'D2': return layout_D2(spec, tl)
+    if spec.get('variant') == 'D3':                  # Dec 24: 'depth gauge' (kit/lib/v3_d3.py)
+        from v3_d3 import layout_D3; return layout_D3(spec, tl, globals())
     S = tl.s; end = tl.end; cold = spec['cold']; shots = spec['shots']; st = spec['strike']; rv = spec['reveal']
     names = [tl.word('^' + re.escape(b.split()[0][:5]), 0.0, 0.6 * k, before=S(1)) for k, b in enumerate(spec['cold']['names'])]
     tl.fx(0.0, 'slam', 0.9)

@@ -12,13 +12,14 @@
  "credit": "Product image: Bluemercury, captured Dec 12 2026",
  "price": "$390",
  "size": "2 oz",
- "price_source": "Bluemercury 2 oz variant (regular; 1 oz $200, 0.5 oz $100, 3.4 oz $645)",
- "price_checked": "2026-12-12",
+ "price_source": "Bluemercury 2 oz variant $390 (regular; 0.5 oz $100, 1 oz $200, 3.4 oz $645, 16.5 oz $3,030), page re-checked Dec 24 2026",
+ "price_checked": "2026-12-24",
  "card": true,
  "trim": [
   0.117,
   0.1,
   0.117,
   0.091
- ]
+ ],
+ "ingredients_source": "Bluemercury product page ingredient list (43 entries; algae (seaweed) extract 1, mineral oil 2, petrolatum 3, glycerin 4, isohexadecane 5, water 25), re-checked Dec 24 2026. lamer.com returns 403 to headless."
 }

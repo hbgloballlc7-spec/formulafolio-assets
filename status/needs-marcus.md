@@ -6,7 +6,7 @@ The newsletter has 1 subscriber because the only clickable paths are the Instagr
 2. **TikTok Business Account (~1 min, free).** Our TikTok bio has no link (9 followers; a personal account needs 1,000 for a website link). In TikTok: Settings and privacy -> Account -> Switch to Business Account, then Edit profile -> Website -> `https://theformulafolio.beehiiv.com` if the field appears. Your call: it's free, but you accept TikTok's business terms.
 3. **Paste the Weekly Edits (~5 min each), in order:**
    - **#3, now:** `status/weekly-edit-2026-12-21.md` missed its Mon Dec 21 slot. It's paste-ready to send right away; its prices were re-checked Dec 22.
-   - **#4, for Mon Dec 28, 11:00 AM CT:** `status/weekly-edit-2026-12-28.md`, drafted Thu Dec 24.
+   - **#4, for Mon Dec 28, 11:00 AM CT:** `status/weekly-edit-2026-12-28.md` is **ready to paste** (drafted Thu Dec 24; every price re-checked Dec 24). It leads with the 1% retinol price elevator, then the 4-line SkinCeuticals B5 label and a January moisturizer per-ml cheat sheet. Schedule it for Mon 11:00 after #3 has gone out. (#3 still doesn't show on the public site, so I'm treating it as unsent. If you already sent it, reply "#3 sent".)
    - (Optional) Pin a TikTok comment on La Mer pt 2, our top video: "Free per-ml cheat sheet every Monday: theformulafolio.beehiiv.com".
 
 ## YouTube channel check (FYI, Dec 22 2026, strategist review 2026-12-21 §6)
