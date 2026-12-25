@@ -1,23 +1,23 @@
-# Shorts scorecard - Thu Dec 24 2026 21:01 CST
+# Shorts scorecard - Fri Dec 25 2026 06:01 CST
 
 Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs swiped away" is not in the API: read it in YouTube Studio > Content > Shorts.
 
 | Posted | Item | Platform | Views | Swipe-away | Avg viewed | Shares | Saves | Follows | Bar |
 |---|---|---|---|---|---|---|---|---|---|
-| Dec 24 | v3-v3_eyecream_peptides | instagram | 2 | 50% | 15% | 0 | 0 | n/a | n/a |
+| Dec 24 | v3-v3_eyecream_peptides | instagram | 5 | 50% | 13% | 0 | 0 | n/a | n/a |
 | Dec 24 | v3-v3_eyecream_peptides | youtube | 1 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 24 | v3-v3_eyecream_peptides | tiktok | 45 | n/a | 11% | 0 | 1 | 0 | below |
+| Dec 24 | v3-v3_eyecream_peptides | tiktok | 63 | n/a | 11% | 0 | 1 | 0 | below |
 | Dec 23 | v3-v3_lp_caviar_back | instagram | 5 | 75% | 8% | 0 | 0 | n/a | n/a |
 | Dec 23 | v3-v3_lp_caviar_back | youtube | 1 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 23 | v3-v3_lp_caviar_back | tiktok | 71 | n/a | 8% | 0 | 0 | 0 | below |
 | Dec 22 | v3-v3_retinol_elevator | instagram | 37 | 77% | 22% | 0 | 0 | n/a | below |
-| Dec 22 | v3-v3_retinol_elevator | youtube | 10 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 22 | v3-v3_retinol_elevator | tiktok | 193 | n/a | 19% | 0 | 1 | 0 | below |
+| Dec 22 | v3-v3_retinol_elevator | youtube | 15 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 22 | v3-v3_retinol_elevator | tiktok | 194 | n/a | 19% | 0 | 1 | 0 | below |
 | Dec 21 | v3-v3_rhode_winterset | instagram | 13 | 58% | 26% | 0 | 0 | n/a | n/a |
-| Dec 21 | v3-v3_rhode_winterset | tiktok | 82 | n/a | 15% | 0 | 0 | 0 | below |
-| Dec 21 | v3-v3_rhode_winterset | youtube | 18 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 21 | v3-v3_rhode_winterset | tiktok | 83 | n/a | 15% | 0 | 0 | 0 | below |
+| Dec 21 | v3-v3_rhode_winterset | youtube | 19 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 20 | v3-v3_skii_cosrx | instagram | 125 | 77% | 26% | 0 | 1 | n/a | below |
-| Dec 20 | v3-v3_skii_cosrx | tiktok | 87 | n/a | 16% | 0 | 0 | 0 | below |
+| Dec 20 | v3-v3_skii_cosrx | tiktok | 88 | n/a | 15% | 0 | 0 | 0 | below |
 | Dec 20 | v3-v3_skii_cosrx | youtube | 13 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 19 | v3-v3_b5_label | instagram | 143 | 78% | 35% | 0 | 3 | n/a | below |
 | Dec 19 | v3-v3_b5_label | youtube | 24 | n/a | n/a | n/a | 0 | n/a | n/a |
@@ -36,7 +36,7 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 | Dec 15 | v3-v3_lamer_aquaphor | tiktok | 239 | n/a | 24% | 0 | 0 | 0 | below |
 | Dec 13 | v3-v3_pdrn | youtube | 7 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 13 | v3-v3_pdrn | instagram | 21 | 74% | 23% | 0 | 0 | n/a | below |
-| Dec 13 | v3-v3_pdrn | tiktok | 206 | n/a | 22% | 0 | 0 | 0 | below |
+| Dec 13 | v3-v3_pdrn | tiktok | 207 | n/a | 22% | 0 | 0 | 0 | below |
 | Dec 12 | v3-v3_lip_ladder | youtube | 5 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 12 | v3-v3_lip_ladder | instagram | 22 | 68% | 23% | 0 | 0 | n/a | below |
 | Dec 12 | v3-v3_lip_ladder | tiktok | 122 | n/a | 10% | 0 | 0 | 0 | below |
@@ -51,9 +51,9 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 | Dec 09 | v3-v3_bumbum_receipt | tiktok | 122 | n/a | 11% | 0 | 0 | 0 | below |
 | Dec 08 | v3-v3_lamer_nivea | youtube | 15 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 08 | v3-v3_lamer_nivea | instagram | 7 | 50% | 29% | 0 | 0 | n/a | n/a |
-| Dec 08 | v3-v3_lamer_nivea | tiktok | 2976 | n/a | 30% | 15 | 15 | 6 | below |
+| Dec 08 | v3-v3_lamer_nivea | tiktok | 3012 | n/a | 30% | 16 | 15 | 6 | below |
 | Dec 07 | v3-v3_vitc_tier | youtube | 9 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 07 | v3-v3_vitc_tier | tiktok | 363 | n/a | 52% | 1 | 1 | 1 | below |
+| Dec 07 | v3-v3_vitc_tier | tiktok | 364 | n/a | 52% | 1 | 1 | 1 | below |
 | Dec 07 | v3-v3_vitc_tier | instagram | 7 | 67% | 28% | 0 | 0 | n/a | n/a |
 | Dec 06 | v3-v3_hypoallergenic | youtube | 2 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 06 | v3-v3_hypoallergenic | instagram | 5 | 50% | 14% | 0 | 0 | n/a | n/a |
