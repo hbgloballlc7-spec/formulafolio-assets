@@ -1,0 +1,14 @@
+{
+ "slug": "lancome-genifique-serum-3p4",
+ "url": "https://www.ulta.com/p/advanced-genifique-radiance-boosting-face-serum-pimprod2056240?sku=2638732",
+ "retailer": "Ulta Beauty",
+ "captured": "2026-12-25",
+ "title": "Lancôme Advanced Génifique Radiance Boosting Face Serum 3.4 oz",
+ "files": {"packshot": "packshot.png", "packshot_src": "https://media.ulta.com/i/ulta/2638732?w=2000&h=2000&fmt=png (Ulta product image 1, transparent studio packshot; separate dropper cropped off)", "ingredients_txt": "ingredients.txt"},
+ "credit": "Product image: Lancôme via Ulta, captured Dec 25 2026",
+ "price": "$220",
+ "size": "3.4 oz",
+ "price_source": "Ulta product page: list $220.00, sale null, only size 3.4 oz, JSON-LD availability InStock (Dec 25 2026). lancome-usa.com shows a Cloudflare check headless (not bypassed).",
+ "price_checked": "2026-12-25",
+ "ingredients_source": "Ulta page Ingredients block (24 entries: water 1, bifida ferment lysate 2, glycerin 3, HEPES 6, ascorbyl glucoside 7, sodium hyaluronate 8, phenoxyethanol 11, adenosine 12, yeast extract 13, PEG-60 hydrogenated castor oil 15, disodium EDTA 21, fragrance 24), Dec 25 2026."
+}

@@ -2309,6 +2309,8 @@ def layout_E(spec, tl):
     if spec.get('variant') == 'E2': return layout_E2(spec, tl)
     if spec.get('variant') == 'E3': return layout_E3(spec, tl)
     if spec.get('variant') == 'E4': return layout_E4(spec, tl)
+    if spec.get('variant') == 'E5':                  # Dec 25: 'percent pour' (kit/lib/v3_e5.py)
+        from v3_e5 import layout_E5; return layout_E5(spec, tl, globals())
     S = tl.s; end = tl.end; items = []
     for it in spec['items']:
         at = tl.word(it['word'], S(it['s'])) if it.get('word') else S(it['s']) + it.get('dt', 0.05)
@@ -3905,6 +3907,7 @@ def layout_H(spec, tl):
 LAYOUTS = {'A': layout_A, 'B': layout_B, 'C': layout_C, 'D': layout_D, 'E': layout_E, 'F': layout_F, 'G': layout_G}
 LAYOUTS['H'] = layout_H      # Dec 20: 'gift tag'
 LAYOUTS['I'] = lambda spec, tl: __import__('v3_i').layout_I(spec, tl, globals())   # Dec 22: 'hype check' (kit/lib/v3_i.py)
+LAYOUTS['J'] = lambda spec, tl: __import__('v3_j').layout_J(spec, tl, globals())   # Dec 25: 'family tree' (kit/lib/v3_j.py)
 
 
 # ------------------------------------------------------------------ narration timing + captions

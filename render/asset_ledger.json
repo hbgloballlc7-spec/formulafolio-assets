@@ -373,6 +373,28 @@
     "products/biodance-collagenrealdeepmask/packshot.png",
     "products/medicube-collagennightwrapping/packshot.png"
    ]
+  },
+  {
+   "short": "v3_bgoldi_inkey",
+   "date": "2027-01-03",
+   "status": "scheduled",
+   "layout": "E",
+   "variant": "E5",
+   "assets": [
+    "products/drunkelephant-bgoldi/packshot.png",
+    "products/inkey-niacinamide/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_lancome_loreal_family",
+   "date": "2027-01-04",
+   "status": "scheduled",
+   "layout": "J",
+   "variant": "J1",
+   "assets": [
+    "products/lancome-genifique-serum-3p4/packshot.png",
+    "products/loreal-revitalift-ha-serum/packshot.png"
+   ]
   }
  ]
 }
