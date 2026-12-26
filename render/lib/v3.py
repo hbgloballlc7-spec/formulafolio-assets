@@ -288,6 +288,8 @@ def layout_A(spec, tl):
         from v3_a5 import layout_A5; return layout_A5(spec, tl, globals())
     if spec.get('variant') == 'A6':                  # Dec 24: 'water line' (kit/lib/v3_a6.py)
         from v3_a6 import layout_A6; return layout_A6(spec, tl, globals())
+    if spec.get('variant') == 'A7':                  # Dec 26: 'flip the jars' (A1 grammar rebuilt, kit/lib/v3_a7.py)
+        from v3_a7 import layout_A7; return layout_A7(spec, tl, globals())
     L, R = spec['left'], spec['right']; S = tl.s; end = tl.end
     # SFX plan
     tl.fx(0.0, 'slam', 0.9); tl.fx(0.35, 'pop', 0.7); _tn = tl.word(r'^nivea', 0.3, 1.3, before=S(1)); tl.fx(_tn, 'slam', 0.8); tl.fx(_tn + 0.9, 'pop', 0.8)
@@ -657,6 +659,8 @@ def layout_B(spec, tl):
     if spec.get('variant') == 'B5': return layout_B5(spec, tl)
     if spec.get('variant') == 'B6':                  # Dec 21: 'label receipt' (kit/lib/v3_b6.py)
         from v3_b6 import layout_B6; return layout_B6(spec, tl, globals())
+    if spec.get('variant') == 'B7':                  # Dec 26: B1 receipt grammar at the 14-item gate (kit/lib/v3_b7.py)
+        from v3_b7 import layout_B7; return layout_B7(spec, tl, globals())
     S = tl.s; end = tl.end; hero = spec['hero']; side = spec.get('side'); cs = spec['cold_side']
     items = []
     for it in spec['lines']:

@@ -1,0 +1,24 @@
+{
+ "slug": "boj-revive-serum",
+ "url": "https://beautyofjoseon.com/products/revive-serum-ginseng-snail-mucin",
+ "retailer": "Beauty of Joseon (brand site)",
+ "captured": "2026-12-26",
+ "title": "Beauty of Joseon Revive Serum: Ginseng + Snail Mucin 1.01 fl oz (30 ml)",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/03_0916__30ml.jpg (brand studio photo, 2000x2000, cream)",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: beautyofjoseon.com, captured Dec 26 2026",
+ "price": "$17",
+ "size": "1.01 fl oz (30 ml)",
+ "price_source": "beautyofjoseon.com product page + Shopify .js: 30 ml $17.00 (compare-at $17.00, i.e. regular), Add to Cart; page badge 'Fragrance-Free'",
+ "price_checked": "2026-12-26",
+ "card": true,
+ "trim": [
+  0.31,
+  0.36,
+  0.31,
+  0.09
+ ]
+}

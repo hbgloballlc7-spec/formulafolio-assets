@@ -1150,3 +1150,34 @@ Separate `claude -p` reviewer run per render (directive 2026-12-03 §4). Checkli
 - fix: 6 s frame: chips 11-13 are still grey outlines while '13 INGREDIENTS' is already up. It's true, but a screenshot looks half-loaded. Have all 13 chips finish their fade before the count shows, as the facts describe.
 - fix: Hook: the frame 0 plaque says L'ORÉAL while the caption and 2 s title say L'ORÉAL PARIS. Use 'L'ORÉAL PARIS' on the plaque, in smaller type if needed, so viewers don't read it as the parent group. The parent-group idea is the whole tension of this video.
 - fix: 20 s per-ounce frame: put a small '/OZ' on the bar values $64.71 and $35.99 (the end card already does this), so a screenshot can't be read as a price change.
+
+## 2026-12-26 06:30 CT · v3_sulwhasoo_boj_receipt · layout B (prev layout J (v3_lancome_loreal_family, 2027-01-04)) · **14/14 PASS**
+- File: `v3_sulwhasoo_boj_receipt.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1 13:1 14:1
+- fix: 12 s frame: the 'FIRST GINSENG LINE' header sits right above the 'No. 16 FRAGRANCE' chip, so a screenshot can read as 'the first ginseng line is No. 16'. Put the header next to 'No. 17 GINSENG' or relabel the chip 'AFTER No. 16 FRAGRANCE'.
+- fix: The '7.6x PER ML' stamp mid-video shows for only about 0.25 s (16.00 s). Hold it at least 1 s so the shock multiple lands before the end card.
+- fix: The end card is fully static from 20.75 to 24.25 s (the 22 s and 24 s frames are identical). Add a small change around 22.5 s, such as the '7.6x PER ML' line or the cheat-sheet line appearing after the rest, so the screen changes at least every 1.5 s.
+- fix: At 18 s the Sulwhasoo ginseng row has no 'OF 60 LINES' while the Beauty of Joseon row shows 'OF 28 LINES'. Show 'OF 60 LINES' there too so both lists are labelled the same way.
+- fix: In the 0.3 s frame the '$17' price pill covers the Beauty of Joseon label's English text. Move the pill down or right so the 'Revive Serum Ginseng' text on the label stays readable.
+
+## 2026-12-26 06:36 CT · v3_sulwhasoo_boj_receipt · layout B (prev layout J (v3_lancome_loreal_family, 2027-01-04)) · **14/14 PASS**
+- File: `v3_sulwhasoo_boj_receipt.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1 13:1 14:1
+- fix: 13 passes, but only just. In the receipt section (6–16 s) each product is a small photo card at the right edge, about 280 px wide, while the receipt fills the frame. Make those cards at least 380–420 px wide so the bottles stay the star while each receipt prints.
+- fix: The '+ RETINOL No. 40' row is only on screen from 18.5 to 19.0 s, so most screenshots of the ginseng-lines frame leave it out. Bring it in with the five Sulwhasoo ginseng lines at 16.25 s so the fairness point can't be missed.
+- fix: From 8.25 s to 9.75 s the receipt waits on the collapsed '02–09' row, a 1.5 s gap with no new row. Bring in the '11–15' row about 0.5 s sooner (or pulse the '10 NIACINAMIDE' highlight) so the beat stays well under 1.5 s.
+- fix: The 0.3 s tension line 'THEN GINSENG.' is set at 96 px, the minimum. Raising the headline to 104 px for both lines would give item 11 some room to spare.
+
+## 2026-12-26 06:44 CT · v3_kiehls_cetaphil · layout A (prev layout J (v3_lancome_loreal_family, 2027-01-04)) · **13/14 BLOCK**
+- File: `v3_kiehls_cetaphil.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1 13:1 14:0
+- #14: Frame 0 (and the cover) reads '19.8x THE PRICE' right next to the pills 'KIEHL'S $39' and 'CETAPHIL $18.49'. $39 / $18.49 is 2.1x, so a screenshot of that frame makes a false claim. 19.8x is only true per ounce ($22.94 vs $1.16), and frame 0 doesn't say 'per oz' or show the sizes. The same headline stays on screen from 0.0 to 24.5 s, so the contradiction lasts until 'PER OZ' appears at 7.25 s. Every other sampled number checks out: per-oz math, 7 of 16 lit tiles (1, 2, 9, 10, 11, 13, 16), No. 4 / No. 6 / No. 7 positions, and the 35 vs 16 line counts.
+- fix: Make the frame-0 claim true on its own: change '19.8x THE PRICE' to '19.8x THE PRICE PER OZ' (or '19.8x PER OUNCE'), keeping it at 96 px or larger. Or add the sizes to the pills ('KIEHL'S $39 · 1.7 OZ' / 'CETAPHIL $18.49 · 16 OZ') so the multiple can be checked in the same frame. Update the cover and the last-0.5 s loop frame the same way.
+- fix: End card: 'Free per-ml cheat sheet' clashes with every number on screen being per oz. Either say 'per-oz cheat sheet' or add ml ($0.78/ml vs $0.04/ml) so the units match.
+- fix: Optional, to firm up item 6: the 13.0–15.25 s '7 OF 16' hold and the 7.25–9.75 s bars hold rely on the caption changing. Add one small visual beat in each, such as a ring pulse on the lit tiles, or the Cetaphil bar flashing as '$1.16/OZ' is spoken.
+- fix: Optional: on the 16 s frame, 'FROM LINE 10 ?' shows a placeholder. Land '5 PLANT OILS' on the same beat as the word so a screenshot doesn't show an unresolved '?' next to a resolved row.
+
+## 2026-12-26 06:49 CT · v3_kiehls_cetaphil · layout A (prev layout J (v3_lancome_loreal_family, 2027-01-04)) · **14/14 PASS**
+- File: `v3_kiehls_cetaphil.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1 13:1 14:1
+- fix: 4.0 s: the '1.7 OZ' sticker is caught mid-fade in dark brown and is nearly invisible against the background. Shorten the fade to 0.2 s or more, or bring it in already at full contrast, so a screenshot at that moment is readable.
+- fix: 6.0-9.75 s (per-oz bars): the Cetaphil thumbnail is about 160 px wide, under 180 px. Only the Kiehl's jar clears the bar. Make both packshots at least 220 px wide so neither product shrinks to an icon.
+- fix: 13.0-15.25 s ('7 OF 16' card): after the tiles land, only the caption changes for about 2.4 s. Add a small motion beat around 14.2 s, such as the 7 lit tiles pulsing in order or a slight push-in on the Kiehl's jar, so the frame changes within 1.5 s.
+- fix: End card (21.75-24.0 s): '35 LINES' is never spoken or set up earlier. Show it briefly in the 'FLIP TO THE LISTS' beat, for example as small line-count pills under each product, so viewers see where the number comes from.
+- fix: End card: the Kiehl's and Cetaphil thumbnails are about 300 px. Make them bigger, around 360-400 px, so the saved frame still looks product-first.

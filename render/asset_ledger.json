@@ -395,6 +395,28 @@
     "products/lancome-genifique-serum-3p4/packshot.png",
     "products/loreal-revitalift-ha-serum/packshot.png"
    ]
+  },
+  {
+   "short": "v3_sulwhasoo_boj_receipt",
+   "date": "2027-01-06",
+   "status": "scheduled",
+   "layout": "B",
+   "variant": "B7",
+   "assets": [
+    "products/boj-revive-serum/packshot.png",
+    "products/sulwhasoo-cgr-serum/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_kiehls_cetaphil",
+   "date": "2027-01-05",
+   "status": "scheduled",
+   "layout": "A",
+   "variant": "A7",
+   "assets": [
+    "products/cetaphil-moistlotion-16/packshot.png",
+    "products/kiehls-ultrafacial-cream/packshot.png"
+   ]
   }
  ]
 }
