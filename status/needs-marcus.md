@@ -1,6 +1,7 @@
 # Needs Marcus
 
 ## 2-minute ask list, in this order (added Tue Dec 22 2026, strategist review 2026-12-21 §7)
+_Dec 27 reminder: Weekly Edit #4 is due **tomorrow, Mon Dec 28 at 11:00 AM CT** (item 3). All three items are still open._
 The newsletter has 1 subscriber because the only clickable paths are the Instagram bio and YouTube; Instagram caption links can't be clicked. These three fix the funnel. All are sign-in actions, so they're yours.
 1. **Instagram bio link (top ask, ~30 s).** In the Instagram app: Edit profile -> Links -> Add external link -> `https://theformulafolio.beehiiv.com`. I can't read the bio headless (Instagram shows a login wall), and Upload-Post's analytics show **0 profile link taps**, so the link may be missing. From Dec 22 every Instagram caption says "Free per-ml cheat sheet every Monday: link in bio", and new save cards say "Free per-ml cheat sheet: link in bio". If the link is already there, reply "IG bio done" and I'll stop asking.
 2. **TikTok Business Account (~1 min, free).** Our TikTok bio has no link (9 followers; a personal account needs 1,000 for a website link). In TikTok: Settings and privacy -> Account -> Switch to Business Account, then Edit profile -> Website -> `https://theformulafolio.beehiiv.com` if the field appears. Your call: it's free, but you accept TikTok's business terms.
