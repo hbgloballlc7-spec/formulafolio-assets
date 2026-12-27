@@ -1181,3 +1181,56 @@ Separate `claude -p` reviewer run per render (directive 2026-12-03 §4). Checkli
 - fix: 13.0-15.25 s ('7 OF 16' card): after the tiles land, only the caption changes for about 2.4 s. Add a small motion beat around 14.2 s, such as the 7 lit tiles pulsing in order or a slight push-in on the Kiehl's jar, so the frame changes within 1.5 s.
 - fix: End card (21.75-24.0 s): '35 LINES' is never spoken or set up earlier. Show it briefly in the 'FLIP TO THE LISTS' beat, for example as small line-count pills under each product, so viewers see where the number comes from.
 - fix: End card: the Kiehl's and Cetaphil thumbnails are about 300 px. Make them bigger, around 360-400 px, so the saved frame still looks product-first.
+
+## 2026-12-27 06:26 CT · v3_vitc_tier2 · layout E (prev layout B (v3_sulwhasoo_boj_receipt, 2027-01-06)) · **12/14 BLOCK**
+- File: `v3_vitc_tier2.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:0 7:1 8:1 9:1 10:1 11:1 12:1 13:0 14:1
+- #6: The 20.0 s and 22.0 s frames look the same. The audit agrees: after 'VITAMIN C, PER OZ' lands at 19.50 s, nothing new is drawn until the loop cut at about 22.0 s. That is about 2.5 s of frozen end card, more than the 1.5 s limit. Every frame from 0.3 s to 20 s changes properly.
+- #13: In the 20.0 s and 22.0 s frames (the save card) the only packshots are the 2x2 grid thumbnails. Measured against the frame width, the largest (The Ordinary) is about 160-165 px wide, and La Roche-Posay, Kiehl's and SkinCeuticals are about 120-150 px. No packshot reaches 180 px, so the product is not the star in the last 2.5 s, which is the frame people save.
+- fix: Rebuild the save card so the products stay the star. Make each 2x2 cell's packshot at least 200 px wide by stacking the price and % to the side in tighter type (still at least 64 px glyph). Or keep the SkinCeuticals and The Ordinary hero packshots at 300 px or wider above a smaller grid.
+- fix: Break up the frozen end card. Either cut the static hold to about 1.5 s (end the card about 1 s earlier and start the loop return then), or add timed changes: light the $8.10/23% cell at about 20.0 s, the $185/10% cell at about 21.0 s, and a '22.8x' stamp at about 21.5 s. Then no gap runs longer than 1.5 s.
+- fix: At 16 s, change the header 'PHLORETIN CF ADDS' to 'PHLORETIN CF: 10% C, PLUS' or move the 10% VITAMIN C chip out from under 'ADDS'. Right now a screenshot reads as if the 10% vitamin C were an add-on, when the script only says it adds phloretin and ferulic acid.
+- fix: At 16 s the 0.5% FERULIC chip shows faintly before it is spoken. Hide it until 16.0 s instead of ghosting it, so the reveal reads as a change and not a placeholder.
+
+## 2026-12-27 06:30 CT · v3_elemis_byoma_tags · layout F (prev layout B (v3_sulwhasoo_boj_receipt, 2027-01-06)) · **12/14 BLOCK**
+- File: `v3_elemis_byoma_tags.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:0 8:1 9:1 10:0 11:1 12:1 13:1 14:1
+- #7: machine audit: 2 text row(s) under 64 px glyph; The machine audit flags 2 rows as UNDER: 'LIST LENGTH' (glyph 58 px, 8.75-11.50 s) and the small 'FRAGRANCE' row label (glyph 60 px, 9.50-11.50 s). Both are below the 64 px minimum.
+- #10: The craft has visible flaws an editor would notice. In the cover and 0.3 s/24 s frames, the white 'INGREDIENTS.' headline runs over the top of the BYOMA bottle, so the letters collide with the product. At 12.0 s the clue card is completely empty, a dead frame. At 20.0 s the 'Free per-ml cheat' line is ghosted and overlaps the '10x PER ML' pill, and 'CAN'T SHOW?' is half-faded. The F3 tags concept is strong, but these collisions make it look unfinished rather than luxury-editorial.
+- fix: Raise 'LIST LENGTH' and the small 'FRAGRANCE' row label to at least 88 px font (glyph ≥ 64 px), or drop the small row labels and use the 124 px 'FRAGRANCE' header as the only label.
+- fix: Move the BYOMA bottle down or right (or shrink the headline block) on the hook/cover layout so 'SAME FIRST 3 INGREDIENTS.' has clear space and no letters overlap the bottle cap.
+- fix: Fill the clue-3 card the moment it appears at 11.75 s: show the 'COLLAGEN' row at once instead of an empty white card until 12.75 s.
+- fix: On the end card, start 'Free per-ml cheat / sheet: link in bio' after the '10x PER ML' pill has settled and place it below the pill with a gap, so the two never overlap or appear ghosted. Have the 'WORTH IT…CAN'T SHOW?' question fully opaque by 20.0 s.
+- fix: Make sure the '42 / 23' list-length counts match the cited elemis.com and Ulta lists, and say them in the narration or the description, since the script doesn't mention them.
+
+## 2026-12-27 06:33 CT · v3_vitc_tier2 · layout E (prev layout B (v3_sulwhasoo_boj_receipt, 2027-01-06)) · **14/14 PASS**
+- File: `v3_vitc_tier2.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1 13:1 14:1
+- #13: Passes, but only just on the end card (18.5-22 s). The biggest packshot in the 2x2 grid, The Ordinary tube, is about 190-200 px wide at full size. The Kiehl's and SkinCeuticals thumbnails are under 180 px. Every other sampled frame has a hero packshot well over 180 px.
+- #12: Passes: the 14 s frame shows 'THE $185 ONE / STATES THE LEAST C' (132 px font) over the four products in stated-% order. It reverses the price ladder. It is not just another row being added.
+- #14: Every number checked against the facts: 185 / 8.10 = 22.84x; 79 / 1.7 = 46.47; 46.99 - 46.47 = 0.52; the stated % values are 23, 12, 12.5 and 10; the SkinCeuticals label reads 2% phloretin, 10% L-ascorbic acid and 0.5% ferulic acid. Tier rows only show products that have already landed (MID is empty at 8 s while La Roche-Posay is still in its act). No frame shows a false number at that instant.
+- #6: Each 2 s sample changes composition or content: punch-in, stamp, both-products card, a new act per brand, the tie beat, the reversal row, ingredient chips, the question card, then the end card. The 20 s and 22 s frames are the same, but that is the end-card hold item 9 requires.
+- fix: End card: make the four packshots bigger (e.g., cells with the bottle on top and $/oz + % below) so every product is clearly over 180 px wide. Right now only The Ordinary tube clears the bar, and only just.
+- fix: 8 s frame: La Roche-Posay's act leaves the MID row empty while the BUDGET thumbnail is lit. Consider ghosting the empty row more strongly (or cutting the tier panel during the packshot act) so the frame looks less like a half-filled list in a screenshot.
+- fix: Caption chunk '22.8x The Ordinary,' reads oddly when frozen on its own. Group it as 'costs 22.8x / The Ordinary, per ounce.' so each caption makes sense by itself.
+- fix: 14 s frame: the 12% and 12.5% pills sit offset from the bottles they belong to (12.5% reads as under Kiehl's/LRP ambiguously). Put each pill directly under its own bottle so the stated-% order is clear at a glance.
+
+## 2026-12-27 06:38 CT · v3_elemis_byoma_tags · layout F (prev layout E (v3_vitc_tier2, 2027-01-07)) · **13/14 BLOCK**
+- File: `v3_elemis_byoma_tags.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:0 7:1 8:1 9:1 10:1 11:1 12:1 13:1 14:1
+- #6: The 2.0 s and 4.0 s frames look the same: same two '$ ?' tags, same '$150 = ?' pill, same packshot positions. The audit confirms nothing new is drawn from 2.00 s until the cut to Clue 1 at about 4.75 s. Only the burned caption changes. That leaves about 2.75 s with no visual change, which is over the 1.5 s limit. (The 3.75 s end-card hold is excused because item 9 requires it.)
+- fix: Add a visual beat at about 3.2 s, inside the 2.0–4.75 s window. Options: swing the '$150 = ?' pill from the ELEMIS tag to the BYOMA tag (to show the tension), or push in on the ELEMIS front label, then the BYOMA front label, timed to 'the same 3 ingredients'. Either one keeps the gap under 1.5 s.
+- fix: Another option: drop three small numbered chips (1·2·3) onto the stake at about 3.25 s as the narration says 'three ingredients'. This previews Clue 1 and breaks up the static hold.
+- fix: Optional, to make item 12 safer: on the 14 s Clue 3 card, add a stamp of at least 96 px, such as 'PRO-COLLAGEN → LINE 34 OF 42', so the beat reads as a turn and not as a two-row table filling in. It would also help to show the per-ml figures ($3.00 / $0.30) on the end card next to '10x PER ML', so a screenshot of the save frame carries the number itself.
+
+## 2026-12-27 06:45 CT · v3_elemis_byoma_tags · layout F (prev layout E (v3_vitc_tier2, 2027-01-07)) · **12/14 BLOCK**
+- File: `v3_elemis_byoma_tags.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:0 7:1 8:1 9:1 10:1 11:1 12:0 13:1 14:1
+- #6: The 20.0 s and 22.0 s frames are the same. The audit shows every end-card element arriving at 19.75 s and staying put until 23.50 s, so nothing changes for about 3.75 s. That is more than twice the 1.5 s limit and more than the 1.5 s hold item 9 asks for.
+- #12: The turn between 8 s and 16 s is only cells filling in the clue table: 'No. 16 / NONE', then 'No. 34', then 'No. 7'. That is a list building row by row, which the checklist rules out. No single beat at 96 px or larger says why it matters, for example that the $150 cream named 'Pro-Collagen' has collagen only at line 34. The viewer sees a quiz cell, not a reversal.
+- fix: End card: keep the full card for about 1.5 s (19.75-21.25 s). Then add a new beat. Either push in on the two packshots while '$3.00 / ML vs $0.30 / ML' slams in, or pop the 'WORTH IT…?' question in by itself. Or cut the hold to about 2 s and loop straight back to the open, so no 2 s window is static.
+- fix: Add a turn stamp of at least 96 px around 13.5-15 s, after 'No. 34' lands. For example, a red stamp over the ELEMIS jar reading 'PRO-COLLAGEN → COLLAGEN AT LINE 34 OF 42' (or 'NAME ON FRONT, LINE 34 ON BACK'). Pair it with a narration line that sharpens the stake. Keep it true: use the list lengths already on screen (42/23).
+- fix: Optional: during clue 1 (5-8 s), the 'LINES 1, 2, 3' panel greys out GLYCERIN and TRIGLYCERIDE while WATER is highlighted. Give each row its own short camera move or product-label highlight so the clue frames differ in composition, not just in which table cell is lit.
+
+## 2026-12-27 06:51 CT · v3_elemis_byoma_tags · layout F (prev layout E (v3_vitc_tier2, 2027-01-07)) · **14/14 PASS**
+- File: `v3_elemis_byoma_tags.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1 13:1 14:1
+- fix: On the 20-23.5 s end card, 'sheet: link in bio' almost touches the 'Prices:' footer line. Raise the CTA block by about 40-60 px or tighten the card's line spacing so the two have clear space between them.
+- fix: In the 6-14 s clue section, the BYOMA bottle is only about 175 px wide (the ELEMIS jar carries item 13). Scale both packshots up about 15% so BYOMA stays a co-star and does not shrink to a thumbnail.
+- fix: The open shows only one price ('ONE IS $150.'). To make the stake stronger at 0.3 s, show both tags as '$150' and '$ ?' over the two products and keep the tension line as it is.
+- fix: The 12 s frame shows COLLAGEN and CERAMIDE in grey with no values for about 1 s, so it is the weakest beat. Bring in the 'LINE 34 OF 42' stamp about 0.5 s earlier so the mid-video turn lands closer to the clue title.
+- fix: The 24 s loop frame repeats the open with a single '$ ?' tag. Make sure the loop point is the 0.3 s state so a rewatch starts on the full hook.
