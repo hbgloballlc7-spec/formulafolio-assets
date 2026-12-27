@@ -1,0 +1,25 @@
+{
+ "slug": "elemis-procollagen-marine",
+ "url": "https://elemis.com/us/product/pro-collagen-marine-cream?size=50ml",
+ "retailer": "ELEMIS",
+ "captured": "2026-12-27",
+ "title": "Pro-Collagen Marine Cream",
+ "price_text": "$150.00",
+ "files": {
+  "listing": "listing.png",
+  "ingredients_txt": "ingredients.txt",
+  "packshot": "packshot.png",
+  "packshot_src": "https://assets.elemis.com/image/upload/w_2000,c_fill,q_100,f_png/assets/asset/b7b08ceb-15d8-4e46-b237-9a958d24eeac/00397_Pro-Collagen-Marine-Cream_50ml_LID-ON_ROW.png",
+  "packshot_px": [
+   2000,
+   2000
+  ]
+ },
+ "credit": "Product image: ELEMIS, captured Dec 27 2026",
+ "price": "$150",
+ "size": "50 ml / 1.7 fl oz",
+ "alpha_cut": 200,
+ "price_source": "elemis.com/us product page, Standard 50ml: $150.00 one-time purchase (subscribe $135 not used); 6 sizes (15/30/50/100 ml); Add to bag live, in stock. JSON-LD image = 00397 LID-ON ROW studio PNG.",
+ "price_checked": "2026-12-27",
+ "ingredients_source": "elemis.com/us product page 'IngredientsInci', 42 entries: Aqua/Water/Eau 1, Glycerin 2, Caprylic/Capric Triglyceride 3, Fragrance (Parfum) 16, Shea Butter 18, Chlorella Vulgaris Extract 21, Padina Pavonica Thallus Extract 26, Porphyridium Cruentum Extract 31, Collagen Amino Acids 34, Citric Acid 42. No ceramide, no niacinamide. Dec 27 2026."
+}

@@ -2315,6 +2315,8 @@ def layout_E(spec, tl):
     if spec.get('variant') == 'E4': return layout_E4(spec, tl)
     if spec.get('variant') == 'E5':                  # Dec 25: 'percent pour' (kit/lib/v3_e5.py)
         from v3_e5 import layout_E5; return layout_E5(spec, tl, globals())
+    if spec.get('variant') == 'E6':                  # Dec 27: 'tier ladder' (E1 grammar rebuilt, kit/lib/v3_e6.py)
+        from v3_e6 import layout_E6; return layout_E6(spec, tl, globals())
     S = tl.s; end = tl.end; items = []
     for it in spec['items']:
         at = tl.word(it['word'], S(it['s'])) if it.get('word') else S(it['s']) + it.get('dt', 0.05)
@@ -2592,6 +2594,8 @@ def layout_F(spec, tl):
           perml {s, word, mult}, q_s, question, credit."""
     if spec.get('variant') == 'F2':                  # Dec 23: 'the lineup' (kit/lib/v3_f2.py)
         from v3_f2 import layout_F2; return layout_F2(spec, tl, globals())
+    if spec.get('variant') == 'F3':                  # Dec 27: 'hang tags' (kit/lib/v3_f3.py)
+        from v3_f3 import layout_F3; return layout_F3(spec, tl, globals())
     S = tl.s; end = tl.end; t_q = S(spec['q_s']); cl = spec['clues']
     COLS = {'OX': OX, 'TEAL': TEAL, 'INK': INK, 'AMBER_D': AMBER_D}
     L, R = [dict(pr, col=COLS[pr.get('col', 'INK')]) for pr in spec['prods']]

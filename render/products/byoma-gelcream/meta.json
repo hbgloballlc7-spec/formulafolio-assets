@@ -1,0 +1,25 @@
+{
+ "slug": "byoma-gelcream",
+ "url": "https://www.ulta.com/p/moisturizing-gel-cream-pimprod2034790",
+ "retailer": "Ulta",
+ "captured": "2026-12-27",
+ "title": "BYOMA - Moisturizing Gel Cream | Ulta Beauty",
+ "price_text": "$35",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2601332?w=2000&h=2000&fmt=png",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients": "ingredients.png",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Ulta, captured Dec 27 2026",
+ "price": "$14.99",
+ "size": "50 ml / 1.69 fl oz",
+ "price_source": "byoma.com (Shopify .js) Moisturising Gel Cream $14.99, available; bottle and byoma.com page: 50ml / 1.69 fl oz. Ulta page sku 2601332 lists it at $15.99 / 1.6 oz (not used: brand price is first-party). In stock both.",
+ "price_checked": "2026-12-27",
+ "ingredients_source": "Ulta product page 'Ingredients' block (ordered list), 23 entries: Aqua 1, Glycerin 2, Caprylic/Capric Triglyceride 3, Niacinamide 6, Ceramide NP 7, Cholesterol 8, Phytosphingosine 9, Camellia Sinensis Leaf Extract 10, Panthenol 16, Caprylhydroxamic Acid 23. No fragrance, no collagen. byoma.com only shows the INCI grouped by function (same names, not in list order). Dec 27 2026."
+}

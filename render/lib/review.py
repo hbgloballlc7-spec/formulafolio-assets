@@ -13,7 +13,7 @@ REPO = os.path.dirname(KIT)
 REVIEWS = os.path.join(REPO, 'status', 'reviews.md')
 CLAUDE = os.environ.get('CLAUDE_BIN', '/home/hb/.local/bin/claude')
 
-CHECKLIST = """1. A real recognizable product is in the first frame, filling at least a third of it, with its label readable; when brands are compared, every compared brand's product or name is legible in that first frame.
+CHECKLIST = """1. A real recognizable product is in the first frame, the products together filling at least 40% of it (raised Dec 27 from 1/3), with its label readable and no text or sticker crossing a product's label; when brands are compared, every compared brand's product or name is legible in that first frame.
 2. Brand names appear in the first frame and the first spoken words.
 3. No stock-looking imagery.
 4. Layout differs from the previous post.
@@ -24,7 +24,7 @@ CHECKLIST = """1. A real recognizable product is in the first frame, filling at 
 9. A clear payoff that lands on a concrete number (price per ml, a %, a count) and a question at the end, on a save-worthy end card (the products + the number) held at least 1.5 s.
 10. Would a beauty editor share this?
 11. The first 0-2 s state a concrete stake (a number + tension, e.g. "$21 pad. $37 liquid. One has 4x the acid.") that the ending resolves, and the 0.3 s frame already shows that stake on screen (both prices or the key number, plus the tension line, in type at least 96 px). A title-only or label-only open ("BRAND vs BRAND"), or a stake that only appears after the first second, fails.
-12. Mid-video turn: in a frame between 8 s and 16 s, one beat reverses or sharpens the stake (a shock multiple, a missing ingredient, a crossed-out claim) in type at least 96 px tall. A list building up row by row does not count.
+12. Mid-video turn: in a frame between 8 s and 16 s, one beat reverses or sharpens the stake (a shock multiple, a missing ingredient, a crossed-out claim) in type at least 96 px tall, held at least 1 s. Since Dec 27 the turn must add a fact NOT already shown in the 0-2 s hook (a new number, line number or missing ingredient); repeating the hook's number or restating it in other words fails. A list building up row by row does not count.
 13. Product stays the star: EVERY sampled frame shows at least one real product packshot (the actual bottle/jar/tube photo, not an icon, box or text card) at least 180 px wide on the 1080x1920 frame (about 1/6 of the frame width; on the contact sheet compare with the frame width), and in the 0.3 s frame the products fill at least 1/3 of the frame. Corner thumbnails under 180 px for several seconds, or a body section of text-only frames, fail.
 14. Every frame is true: no sampled frame shows a number, count, label or claim that is false at that instant. A counter mid-count, a running total, a partial list labelled as the whole ("WHOLE LABEL 5 LINES" when the label has 12), "0" before a value lands, or a stamp that contradicts the facts all fail. A screenshot of any frame must be true on its own; check every number on every frame against the script and the facts."""
 

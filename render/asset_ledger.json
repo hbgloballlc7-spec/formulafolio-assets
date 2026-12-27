@@ -417,6 +417,30 @@
     "products/cetaphil-moistlotion-16/packshot.png",
     "products/kiehls-ultrafacial-cream/packshot.png"
    ]
+  },
+  {
+   "short": "v3_vitc_tier2",
+   "date": "2027-01-07",
+   "status": "scheduled",
+   "layout": "E",
+   "variant": "E6",
+   "assets": [
+    "products/kiehls-powerfulstrength/packshot.png",
+    "products/larocheposay-vitc12/packshot.png",
+    "products/skinceuticals-phloretincf/packshot.png",
+    "products/theordinary-vitc23/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_elemis_byoma_tags",
+   "date": "2027-01-08",
+   "status": "scheduled",
+   "layout": "F",
+   "variant": "F3",
+   "assets": [
+    "products/byoma-gelcream/packshot.png",
+    "products/elemis-procollagen-marine/packshot.png"
+   ]
   }
  ]
 }
