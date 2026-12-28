@@ -80,3 +80,11 @@ ingredient, then the products. Rotate these new hook formats into the mix:
 - R5 "Goal match": same ingredient, 3 different skin goals → a different bottle wins each.
 Hook text must name the result in ≤ 5 words in the first second ("Want these to fade?").
 Track R-format hooks separately in status/scorecard.md (3s hold, % viewed, saves/100).
+
+## 9. Price verification gate (Dec 28)
+A captured price_text was wrong (Dermstore "$150" = free-shipping threshold, real price $53).
+Before any price appears on screen: confirm it on a 2nd retailer page (Sephora/Ulta/brand site)
+the same day, store size + price-per-mL in meta.json with "price_verified", and compare per mL
+when sizes differ. Mismatch or unverified = no price on screen. Reviewer #23.
+Verified Dec 28: Paula's Choice 10% Niacinamide Booster $53 / 20 mL ($2.65/mL);
+The Ordinary Niacinamide 10% + Zinc 1% from $6 / 30 mL ($0.20/mL) — about 13x per mL.

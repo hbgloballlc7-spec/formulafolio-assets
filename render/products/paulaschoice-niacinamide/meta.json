@@ -4,7 +4,7 @@
  "retailer": "Dermstore",
  "captured": "2026-12-05",
  "title": "Paula's Choice 10% Niacinamide Booster (0.67 oz.) | Dermstore",
- "price_text": "$150",
+ "price_text": "$53.00",
  "files": {
   "listing": "listing.png",
   "packshot": "packshot.png",
@@ -18,8 +18,10 @@
  },
  "credit": "Product image: Dermstore, captured Dec 5 2026",
  "price": "$53",
- "size": "20 ml",
+ "size": "0.67 oz / 20 mL",
  "price_source": "dermstore.com (this page)",
  "price_checked": "2026-12-05",
- "card": true
+ "card": true,
+ "price_verified": "Sephora, verified Dec 28 2026",
+ "price_note": "Earlier captured price was wrong (retailer shipping-threshold text). Fixed Dec 28."
 }
