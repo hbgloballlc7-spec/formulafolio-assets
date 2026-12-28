@@ -1,4 +1,4 @@
-# Shorts scorecard - Sun Dec 27 2026 20:02 CST
+# Shorts scorecard - Sun Dec 27 2026 21:02 CST
 
 Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs swiped away" is not in the API: read it in YouTube Studio > Content > Shorts.
 
@@ -6,10 +6,10 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 |---|---|---|---|---|---|---|---|---|---|
 | Dec 27 | v3-v3_magiccream_elf | instagram | 2 | 100% | 7% | 0 | 0 | n/a | n/a |
 | Dec 27 | v3-v3_magiccream_elf | youtube | 1 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 27 | v3-v3_magiccream_elf | tiktok | 152 | n/a | 24% | 0 | 0 | 0 | below |
+| Dec 27 | v3-v3_magiccream_elf | tiktok | 165 | n/a | 23% | 0 | 0 | 0 | below |
 | Dec 26 | v3-v3_eighthour_vaseline | instagram | 19 | 78% | 20% | 0 | 0 | n/a | n/a |
 | Dec 26 | v3-v3_eighthour_vaseline | youtube | 4 | n/a | n/a | n/a | 0 | n/a | n/a |
-| Dec 26 | v3-v3_eighthour_vaseline | tiktok | 455 | n/a | 24% | 0 | 3 | 1 | below |
+| Dec 26 | v3-v3_eighthour_vaseline | tiktok | 463 | n/a | 24% | 0 | 3 | 1 | below |
 | Dec 25 | v3-v3_tatcha_cerave | instagram | 11 | 80% | 12% | 0 | 0 | n/a | n/a |
 | Dec 25 | v3-v3_tatcha_cerave | youtube | 21 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 25 | v3-v3_tatcha_cerave | tiktok | 75 | n/a | 11% | 0 | 0 | 0 | below |
@@ -29,11 +29,11 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 | Dec 20 | v3-v3_skii_cosrx | tiktok | 95 | n/a | 17% | 0 | 0 | 0 | below |
 | Dec 20 | v3-v3_skii_cosrx | youtube | 14 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 19 | v3-v3_b5_label | instagram | 143 | 78% | 35% | 0 | 3 | n/a | below |
-| Dec 19 | v3-v3_b5_label | youtube | 25 | n/a | n/a | n/a | n/a | n/a | n/a |
-| Dec 19 | v3-v3_b5_label | tiktok | 255 | n/a | 21% | 0 | n/a | n/a | below |
+| Dec 19 | v3-v3_b5_label | youtube | 25 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 19 | v3-v3_b5_label | tiktok | 255 | n/a | 21% | 0 | 3 | 0 | below |
 | Dec 18 | v3-v3_marula_receipt | instagram | 7 | 25% | 84% | 0 | 0 | n/a | n/a |
-| Dec 18 | v3-v3_marula_receipt | youtube | 7 | n/a | n/a | n/a | n/a | n/a | n/a |
-| Dec 18 | v3-v3_marula_receipt | tiktok | 97 | n/a | 19% | 0 | n/a | n/a | below |
+| Dec 18 | v3-v3_marula_receipt | youtube | 7 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 18 | v3-v3_marula_receipt | tiktok | 97 | n/a | 19% | 0 | 1 | 2 | below |
 | Dec 17 | v3-v3_shade_ladder | instagram | 31 | 70% | 18% | 0 | 1 | n/a | below |
 | Dec 17 | v3-v3_shade_ladder | youtube | 5 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 17 | v3-v3_shade_ladder | tiktok | 94 | n/a | 12% | 0 | 0 | 0 | below |
@@ -49,7 +49,7 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 | Dec 12 | v3-v3_lip_ladder | youtube | 5 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 12 | v3-v3_lip_ladder | instagram | 22 | 68% | 23% | 0 | 0 | n/a | below |
 | Dec 12 | v3-v3_lip_ladder | tiktok | 123 | n/a | 10% | 0 | 0 | 0 | below |
-| Dec 11 | v3-v3_zeropore_fineprint | youtube | 49 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 11 | v3-v3_zeropore_fineprint | youtube | 51 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 11 | v3-v3_zeropore_fineprint | instagram | 17 | 73% | 26% | 0 | 0 | n/a | n/a |
 | Dec 11 | v3-v3_zeropore_fineprint | tiktok | 159 | n/a | 26% | 0 | 1 | 0 | below |
 | Dec 10 | v3-v3_niacinamide_xray | youtube | 26 | n/a | n/a | n/a | 0 | n/a | n/a |
@@ -67,9 +67,9 @@ Bar this month: swipe-away < 50% and average viewed > 60%. YouTube's "viewed vs 
 | Dec 06 | v3-v3_hypoallergenic | youtube | 2 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 06 | v3-v3_hypoallergenic | instagram | 5 | 50% | 14% | 0 | 0 | n/a | n/a |
 | Dec 06 | v3-v3_hypoallergenic | tiktok | 105 | n/a | 14% | 0 | 0 | 1 | below |
-| Dec 05 | v3-v3_protini_ordinary | youtube | 5 | n/a | n/a | n/a | n/a | n/a | n/a |
-| Dec 05 | v3-v3_protini_ordinary | instagram | 9 | n/a | 20% | 0 | n/a | n/a | n/a |
-| Dec 05 | v3-v3_protini_ordinary | tiktok | 107 | n/a | 19% | 0 | n/a | n/a | below |
+| Dec 05 | v3-v3_protini_ordinary | youtube | 5 | n/a | n/a | n/a | 0 | n/a | n/a |
+| Dec 05 | v3-v3_protini_ordinary | instagram | 9 | 67% | 20% | 0 | 0 | n/a | n/a |
+| Dec 05 | v3-v3_protini_ordinary | tiktok | 107 | n/a | 19% | 0 | 0 | 0 | below |
 | Dec 04 | v3-v3_bader_receipt | youtube | 21 | n/a | n/a | n/a | 0 | n/a | n/a |
 | Dec 04 | v3-v3_bader_receipt | tiktok | 146 | n/a | 46% | 1 | 1 | 0 | below |
 | Dec 04 | v3-v3_bader_receipt | instagram | 4 | 75% | 16% | 0 | 0 | n/a | n/a |
