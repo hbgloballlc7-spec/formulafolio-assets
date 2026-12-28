@@ -1,0 +1,53 @@
+# V4b — Real-photo aesthetic (supersedes V4 section on visuals) — Dec 28 2026
+
+Marcus reviewed the V4 storyboard: concepts GOOD, aesthetics REJECTED ("absolute trash").
+Flat dark panels and hand-drawn diagrams are out. Keep every V4 content rule (S1–S6 formats,
+evidence grades, citations, "Best formula" vs "Best value", no cheap-option bias, reviewer gate).
+Replace the LOOK with the rules below. These override V4 sections on aesthetic/visuals.
+
+## 1. Real photography is the core (non-negotiable)
+- Every scene is built on a REAL photo, full-bleed 1080x1920. No flat colour backgrounds, no
+  drawn-only scenes. Real stock photography is what viewers identify with — it is part of why
+  La Mer vs Nivea pt 2 hit.
+- Sources: licensed free stock only — Pexels API, Unsplash (images.unsplash.com), Pixabay.
+  Log every photo URL + photographer in status/photo-credits.md. Never scrape Getty/Shutterstock.
+- Shot types to rotate through (at least 3 different per Short):
+  1. Real faces — natural skin, all ages 25–65, all skin tones; close crops (cheek, jaw, eye area).
+  2. Macro skin texture — pores, fine lines, dark spots, redness, dewy vs dry skin.
+  3. Hands applying product — dropper, cream on fingertips, pump.
+  4. Product packshots — the REAL product (brand site / retailer image), clean background cut-out.
+  5. Lifestyle — bathroom shelf, vanity, morning light, texture swatches on glass/skin.
+- Faces: real stock photos only. Never AI-generated faces. Never a real celebrity/public figure.
+  Never imply the person in the photo used the product or got a result (no fake before/after).
+  Before/after style comparisons must be labelled "illustration" or use published study images
+  with citation.
+- Never repeat a photo within 14 days (track in status/asset-log).
+
+## 2. The science goes ON the photo
+- Instead of a drawn skin cross-section, annotate the real macro skin photo: thin cream lines,
+  small labelled callouts ("barrier", "pigment transfer"), a soft highlight circle that follows
+  the area, a subtle depth "slice" overlay on the real photo if showing layers.
+- Molecule: small, elegant line overlay in a corner card — accent, never the hero.
+- Evidence grade chips (A/B/C), cite chips, dose gauge: frosted-glass cards (semi-transparent
+  dark or cream with 24–40 px blur behind) floating over the photo, not solid panels.
+
+## 3. Look & motion
+- Editorial luxury magazine: Bodoni/Didot display serif for headlines, Inter for data, large
+  (headline ≥ 84 px, data ≥ 56 px), generous margins, soft vignette/gradient only at the text edge
+  for legibility.
+- Colour grade photos warm and consistent (slight cream lift in shadows). Teal #0F4C5C and amber
+  only as accent lines/chips.
+- Motion: slow Ken Burns push/pan on every photo (3–6%), new photo or reveal every 1.5–2.5 s,
+  match-cut transitions (zoom into skin → next photo), product drops in with soft shadow.
+- First frame = real face or real skin close-up + the hook text + real product. Must stop a scroll.
+
+## 4. Reviewer additions
+- #19 Every scene has a real photo as its base (no flat/drawn-only scene).
+- #20 At least one real face or real skin close-up in the first 2 s.
+- #21 Photo licence logged; no AI faces; no implied results.
+Any fail = rebuild before posting.
+
+## 5. Immediate action
+- Discard any V4 sample built with flat/dark drawn panels.
+- Rebuild the 3 samples (S1 niacinamide, S2 Protini label translator, S6 niacinamide myth) in
+  V4b and save to previews/v4b/ with 3 stills each (0 s, mid, verdict).
