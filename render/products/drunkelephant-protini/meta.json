@@ -15,8 +15,10 @@
  },
  "credit": "Product image: Drunk Elephant, captured Dec 3 2026",
  "price": "$72",
- "size": "50 ml",
+ "size": "50 ml / 1.69 fl oz",
  "price_source": "drunkelephant.com (this page)",
  "price_checked": "2026-12-03",
- "alpha_cut": 200
+ "alpha_cut": 200,
+ "price_per_ml": "$1.44",
+ "price_verified": "Ulta $72.00 (SKU 2588434, size label \"1.6 oz\"), verified Dec 28 2026; drunkelephant.com $72 / 50 ml"
 }

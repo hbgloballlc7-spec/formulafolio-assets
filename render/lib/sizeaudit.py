@@ -51,7 +51,8 @@ def audit(key):
         d = seen.setdefault(k, {})
         d[state['t']] = min(d.get(state['t'], 9e9), k[2] * scale)
 
-    _text, _foot, _draw = v3.text, v3.footer, ImageDraw.ImageDraw.text
+    labels = {}                                 # V4b §10 brand plates: (string, font px) -> kind
+    _text, _foot, _draw, _lab = v3.text, v3.footer, ImageDraw.ImageDraw.text, v3.tile_label
 
     def text(im, s, cx, cy, size, color=v3.INK, font='bod:700-normal', a=1.0, scale=1.0, *r, **kw):
         if a > 0.01 and s:
@@ -66,13 +67,19 @@ def audit(key):
         try: return _foot(*a, **k)
         finally: state['foot'] = False
 
+    def tile_label(im, s, cx, cy, size, color=v3.INK, font='sans:Bold', a=1.0):
+        if a > 0.01 and s: labels[(str(s)[:40], size)] = 'brand' if font == 'sans:Bold' else 'product'
+        state['foot'] = True
+        try: return _lab(im, s, cx, cy, size, color, font, a)
+        finally: state['foot'] = False
+
     def draw_text(self, xy, s, *a, **k):
         if not state['intext']:
             f = k.get('font') or (a[1] if len(a) > 1 else None)
             if f is not None and hasattr(f, 'getbbox'): note(s, f)
         return _draw(self, xy, s, *a, **k)
 
-    v3.text, v3.footer, ImageDraw.ImageDraw.text = text, footer, draw_text
+    v3.text, v3.footer, ImageDraw.ImageDraw.text, v3.tile_label = text, footer, draw_text, tile_label
     for mod in list(sys.modules.values()):      # variant modules (v3_a5, v3_b6, ...) hold their own references
         if mod is not None and getattr(mod, '__name__', '').startswith('v3_'):
             if getattr(mod, 'text', None) is _text: mod.text = text
@@ -83,7 +90,7 @@ def audit(key):
         while t < end:
             state['t'] = round(t, 2); f(t); t += STEP
     finally:
-        v3.text, v3.footer, ImageDraw.ImageDraw.text = _text, _foot, _draw
+        v3.text, v3.footer, ImageDraw.ImageDraw.text, v3.tile_label = _text, _foot, _draw, _lab
     rows = []
     for (s, size, cap1), d in seen.items():
         ts = sorted(d)
@@ -95,7 +102,7 @@ def audit(key):
         rows.append({'s': s, 'size': size, 'cap': round(min(cap1, held)), 't0': ts[0], 't1': ts[-1]})
     rows.sort(key=lambda r: (r['cap'], r['t0']))
     cs = spec.get('cap_size', 80)
-    return rows, {'ass_size': cs, 'em': caption_cap(cs)[0], 'cap': caption_cap(cs)[1]}, end
+    return rows, {'ass_size': cs, 'em': caption_cap(cs)[0], 'cap': caption_cap(cs)[1], 'labels': labels}, end
 
 
 def table(rows, cap, min_cap=MIN_CAP):
@@ -106,6 +113,14 @@ def table(rows, cap, min_cap=MIN_CAP):
            f"{len(rows)} drawn strings; {len(under)} under {min_cap} px glyph.", "glyph | font px | seen | text"]
     for r in rows:
         out.append(f"{r['cap']:>3} | {r['size']:>3} | {r['t0']:.2f}-{r['t1']:.2f}s | {r['s']!r}" + ('  <-- UNDER' if r['cap'] < min_cap else ''))
+    lab = cap.get('labels') or {}
+    if lab:     # V4b §10 (directive 2026-12-28-v4b): brand plates under packshot tiles follow their own size rule
+        bad = [(s, z) for (s, z), k in lab.items() if (k == 'brand' and (z < 44 or s != s.upper())) or (k == 'product' and z > 30)]
+        out.append(f"V4b §10 brand plates under packshots ({len(lab)} strings; rule: BRAND Inter Bold caps >= 44 px font, >= 60 on hero/verdict "
+                   f"tiles; product name <= 30 px). These are exempt from the 64 px glyph floor above; {len(bad)} break the §10 rule.")
+        for (s, z), k in sorted(lab.items(), key=lambda kv: -kv[0][1]):
+            out.append(f"  {k:7} | {z:>3} px font | {s!r}" + ('  <-- BREAKS §10' if (s, z) in bad else ''))
+        under = under + [{'s': s} for s, z in bad]
     return '\n'.join(out), len(under)
 
 

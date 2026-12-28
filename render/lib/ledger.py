@@ -35,7 +35,15 @@ def assets_of(spec):
             for v in x: walk(v)
     walk(spec)
     for c in spec.get('clips', []): out.add(f"clips/{c}.mp4")
+    for pid in (spec.get('photos') or {}).values(): out.add(f"photos/pexels-{pid}")     # V4b: real stock photos (14-day rule)
     return sorted(out)
+
+
+def faces_of(spec): return sorted(set(spec.get('faces') or []))          # V4b §12: one id per real person (30-day rule)
+
+
+def hero_of(spec):
+    h = (spec.get('photos') or {}).get('hook'); return f"photos/pexels-{h}" if h else None   # V4b §11: opening photo (30 days)
 
 
 def variant_of(spec): return spec.get('variant') or (spec['layout'] + '1')
@@ -48,6 +56,12 @@ def conflicts(spec, day, key=None):
         if e.get('short') == key or e.get('status') not in ('scheduled', 'posted'): continue
         if abs((datetime.date.fromisoformat(e['date']) - day).days) >= WINDOW: continue
         for a in mine & set(e['assets']): out.append(f"{a} also in {e['short']} ({e['date']})")
+    for e in d['entries']:                      # V4b: faces and the hero photo never repeat across Shorts within 30 days
+        if e.get('short') == key or e.get('status') not in ('scheduled', 'posted'): continue
+        if abs((datetime.date.fromisoformat(e['date']) - day).days) >= 30: continue
+        for f in set(faces_of(spec)) & set(e.get('faces') or []): out.append(f"face {f} also in {e['short']} ({e['date']}, 30-day rule)")
+        h = hero_of(spec)
+        if h and h in (e.get('assets') or []): out.append(f"hero photo {h} also in {e['short']} ({e['date']}, 30-day rule)")
         if e.get('variant') == var: out.append(f"layout variant {var} also in {e['short']} ({e['date']})")
     return out
 
@@ -56,7 +70,7 @@ def add(spec, day, status, key=None):
     d = load(); key = key or spec.get('key')
     d['entries'] = [e for e in d['entries'] if e.get('short') != key]
     d['entries'].append({'short': key, 'date': day, 'status': status, 'layout': spec['layout'],
-                         'variant': variant_of(spec), 'assets': assets_of(spec)})
+                         'variant': variant_of(spec), 'assets': assets_of(spec), **({'faces': faces_of(spec)} if spec.get('faces') else {})})
     save(d)
 
 

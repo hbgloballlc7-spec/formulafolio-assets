@@ -463,6 +463,68 @@
     "products/tatcha-watercream/packshot.png",
     "products/theordinary-nmfbetaglucan/packshot.png"
    ]
+  },
+  {
+   "short": "v4b_r1_niacinamide",
+   "date": "2027-01-11",
+   "status": "preview",
+   "layout": "R1",
+   "variant": "R1-1",
+   "assets": [
+    "photos/pexels-10221838",
+    "photos/pexels-10574056",
+    "photos/pexels-3762879",
+    "photos/pexels-4046567",
+    "photos/pexels-6417957",
+    "photos/pexels-9253763",
+    "products/cerave-pmlotion/packshot.png",
+    "products/paulaschoice-niacinamide/packshot.png",
+    "products/theordinary-niacinamide/packshot.png"
+   ],
+   "faces": [
+    "pexels-ronlach-9253763"
+   ]
+  },
+  {
+   "short": "v4b_s2_protini",
+   "date": "2027-01-12",
+   "status": "preview",
+   "layout": "S2B",
+   "variant": "S2B-1",
+   "assets": [
+    "photos/pexels-4612149",
+    "photos/pexels-5709637",
+    "photos/pexels-6689395",
+    "photos/pexels-7544829",
+    "photos/pexels-7780352",
+    "photos/pexels-9475732",
+    "products/drunkelephant-protini/packshot.png"
+   ],
+   "faces": [
+    "pexels-gretahoffman-9475732",
+    "pexels-samlion-5709637",
+    "pexels-shvets-7544829"
+   ]
+  },
+  {
+   "short": "v4b_s6_niacin_myth",
+   "date": "2027-01-13",
+   "status": "preview",
+   "layout": "S6B",
+   "variant": "S6B-1",
+   "assets": [
+    "photos/pexels-3064717",
+    "photos/pexels-34302340",
+    "photos/pexels-4046570",
+    "photos/pexels-7479518",
+    "products/naturium-niacinamide12/packshot.png",
+    "products/paulaschoice-niacinamide20/packshot.png",
+    "products/theordinary-niacinamide5/packshot.png"
+   ],
+   "faces": [
+    "pexels-angelaroma-7479518",
+    "pexels-chermitimohamed-3064717"
+   ]
   }
  ]
 }

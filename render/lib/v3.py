@@ -259,6 +259,12 @@ def footer(im, credit, dark=False):
     text(im, "Education, not medical advice · AI narration (Deanne)", W / 2, H - 70, 32, col, 'sans:Regular')
 
 
+def tile_label(im, s, cx, cy, size, color=INK, font='sans:Bold', a=1.0):
+    """V4b §10 brand plate under a packshot tile: BRAND (Inter Bold caps, >= 44 px, >= 60 px on hero/verdict tiles) and the
+    product name (<= 30 px). The size audit checks these against the §10 rule instead of the 64 px glyph floor."""
+    return text(im, s, cx, cy, size, color, font, a)
+
+
 def brandbar(im, dark):
     """brand lives in the end card + footer; content frames stay clean (reviewer: small kicker text)"""
     return
@@ -3919,6 +3925,10 @@ LAYOUTS['H'] = layout_H      # Dec 20: 'gift tag'
 LAYOUTS['I'] = lambda spec, tl: __import__('v3_i').layout_I(spec, tl, globals())   # Dec 22: 'hype check' (kit/lib/v3_i.py)
 LAYOUTS['J'] = lambda spec, tl: __import__('v3_j').layout_J(spec, tl, globals())   # Dec 25: 'family tree' (kit/lib/v3_j.py)
 LAYOUTS['K'] = lambda spec, tl: __import__('v3_k').layout_K(spec, tl, globals())   # Dec 28: 'what $X buys' (kit/lib/v3_k.py)
+# V4b real-photo layouts (directive 2026-12-28-v4b): Pexels photo base + Ken Burns, frosted cards, packshot tiles (kit/lib/v4b.py)
+LAYOUTS['R1'] = lambda spec, tl: __import__('v3_r1').layout_R1(spec, tl, globals())     # R1 'Want this?' result-first (kit/lib/v3_r1.py)
+LAYOUTS['S2B'] = lambda spec, tl: __import__('v3_s2b').layout_S2B(spec, tl, globals())  # S2 label translator, V4b look (kit/lib/v3_s2b.py)
+LAYOUTS['S6B'] = lambda spec, tl: __import__('v3_s6b').layout_S6B(spec, tl, globals())  # S6 myth in 20 s, V4b look (kit/lib/v3_s6b.py)
 
 
 # ------------------------------------------------------------------ narration timing + captions
@@ -4030,7 +4040,10 @@ def render(spec, voice, out, tail=1.4, words=None):
     tl = TL(S, words, end)
     f = LAYOUTS[spec['layout']](spec, tl)
     with open(f'{work}/cap.ass', 'w') as fh:
-        fh.write(CAP.replace('Inter Display,80,', f"Inter Display,{spec.get('cap_size', 80)},") + ''.join(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{x}\n" for a, b, x in (script_cues(spec['caps'], S, dur) if spec.get('caps') else cues(words))
+        cap = CAP.replace('Inter Display,80,', f"Inter Display,{spec.get('cap_size', 80)},")
+        if spec.get('cap_margin'): cap = cap.replace(',60,60,300,1', f",60,60,{spec['cap_margin']},1")       # V4b: lower caption band
+        if spec.get('cap_back'): cap = cap.replace('&H00151311,&H00151311,-1', f"&H{spec['cap_back']}151311,&H{spec['cap_back']}151311,-1")   # V4b: see-through box
+        fh.write(cap + ''.join(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{x}\n" for a, b, x in (script_cues(spec['caps'], S, dur) if spec.get('caps') else cues(words))
                          if not (spec.get('no_q_caption') and a >= S[-1] - 0.05)))
     sfx.mix(tl.ev, end, f'{work}/sfx.wav')
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",

@@ -1,0 +1,19 @@
+{
+ "slug": "naturium-niacinamide12",
+ "url": "https://www.ulta.com/p/niacinamide-serum-12-plus-zinc-2-pimprod2045637?sku=2627243",
+ "retailer": "Ulta",
+ "captured": "2026-12-28",
+ "title": "Naturium Niacinamide Serum 12% Plus Zinc 2%",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://media.ulta.com/i/ulta/2627243?w=2000&h=2000&fmt=png"
+ },
+ "credit": "Product image: Ulta, captured Dec 28 2026",
+ "price": "$16.99",
+ "size": "1.0 fl oz / 30 ml",
+ "price_source": "Ulta $16.99 / 1.0 oz (Replenish $16.14 not used), Dec 28 2026",
+ "price_checked": "2026-12-28",
+ "stated_pct": "12% (product name; Ulta: 'pure 12% niacinamide and 2% zinc PCA')",
+ "price_verified": null,
+ "price_note": "NOT verified Dec 28 2026: Target shows $13.59 / 1 fl oz vs Ulta $16.99; naturium.com rate-limited (429). No price on screen until a 2nd retailer matches (V4b §9)."
+}

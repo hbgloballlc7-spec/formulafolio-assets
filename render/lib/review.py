@@ -53,12 +53,51 @@ Reply with ONLY one JSON object, no prose before or after:
 {{"scores": {{"1": 0|1, ..., "14": 0|1}}, "total": N, "notes": {{"<item>": "<why, for every 0>"}},
  "fixes": ["<concrete change that would raise the score>", ...], "verdict": "pass" if total >= 13 and items 6, 7, 10, 11, 12, 13 and 14 are all 1, else "block"}}"""
 
+V4_EXTRA = """15. The viewer learns one specific, usable fact by 10 s (a dose, what the ingredient does, a label fact they can act on), stated plainly on screen, not just a price.
+16. At least one ORIGINAL animated science visual (skin cross-section, molecule, dose gauge, function-icon label map, evidence slider) appears, drawn in the channel's style (not stock, not an AI skin close-up). Required for formats S1-S3; for other formats score 1 if not applicable.
+17. Would someone SAVE this as a reference (a dose, a cheapest-that-works pick, a translated label they would come back to)? Required for S1, S2 and S4; for other formats score 1 if it is clearly worth saving or sharing.
+18. Claim <-> source: EVERY benefit, mechanism, dose, grade and product fact spoken or shown is supported by the source list below (the finding summaries are the evidence; you may spot-check up to 3 PubMed pages with WebFetch). Weak evidence must be labelled weak on screen; no 'treats/cures/reverses/heals'. Any unsupported or overstated line scores 0 (automatic block); name the line in notes."""
+
+V4_PROMPT_ADD = """This is a V4 "Skin Science" education Short (directive 2026-12-28), format {fmt}: {fmt_name}. Target length {length}.
+V4 adjustments to the checklist: for #13, original science scenes (cross-section, molecule, gauge, label map) may show the product
+smaller (>= 120 px wide) or not at all, but never for more than 2 consecutive sampled frames, and every other frame needs a >= 180 px
+packshot. For #9, the payoff may be a pick ("cheapest one that hits the dose: X, $Y"), a count or a verdict, and the end card's question
+may be the decode CTA ("Comment a product, we'll decode it").
+
+Sources (author, year, journal, PMID/URL, what it found, evidence grade):
+{sources}
+
+Claim map (each on-screen/spoken claim -> source ids):
+{claims}
+"""
+
+V4B_EXTRA = """19. Every scene has a REAL photo as its base (licensed stock photo full-bleed behind the cards): no flat colour background, no drawn-only scene.
+20. At least one real face or real skin close-up is visible in the first 2 s (the 0.3 s / 1 s frames).
+21. Photo licence logged (the review notes list each photo's Pexels id + photographer); no AI-generated faces; no celebrity; nothing implies the person in a photo used the product or got a result (no fake before/after).
+22. One definitive takeaway: a final cream 'YOUR TAKEAWAY' card states ONE usable shopping rule in <= 14 words plus a 'Save this' line, and a viewer could repeat it in one sentence after one watch.
+23. Every price shown on screen was verified on a second retailer the same day (the review notes list the verification); a price that did not verify is not shown.
+24. Brand names are readable on a phone at arm's length in EVERY frame that shows a product: each packshot carries its BRAND in bold caps on a white plate (V4b §10; the size audit's brand-plate section gives the font sizes).
+25. The photos match what the product targets (the concern in the review notes), there are at least 3 distinct real photos, and the hero/opening photo is not used in another Short within 30 days (machine ledger line below).
+26. No face (real person) appears in another Short within the last 30 days (machine ledger line below); reusing a face within this Short is fine."""
+
+V4B_OVERRIDES = {   # directive 2026-12-28-v4b overrides the V3 product-first look: the photo is the base, packshots sit on tiles
+    '1. ': "1. A real recognizable product (real packshot on a white studio tile) is in the first frame next to the real face/skin photo and the hook text; every compared brand's packshot is legible there, the packshots together are at least ~450 px tall, and no text or sticker crosses a product's label.",
+    '2. ': "2. Brand names appear in the first frame (on the packshots/labels) and are spoken within the first ~3 s (V4b result-first hooks open on the RESULT in <= 5 words, then name the brands).",
+    '3. ': "3. Photography looks editorial (warm, consistent grade, natural real skin, not cheesy posed stock or clip-art); real licensed stock photos are REQUIRED by directive V4b, so their use alone is not a fail.",
+}
+
+V4_FORMATS = {'S1': 'What it actually does (ingredient deep-dive)', 'S2': 'Label translator', 'S3': 'Does it actually do that? (claim court)',
+              'S4': '$50 routine vs $500 routine', 'S5': 'Comment -> we decode it', 'S6': 'Ingredient myths in 20 seconds'}
+V4_GATE = {'S1': ('15', '16', '17', '18'), 'S2': ('15', '16', '17', '18'), 'S3': ('15', '16', '18'), 'S4': ('15', '17', '18'),
+           'S5': ('15', '18'), 'S6': ('15', '18')}
+
 NAMES = {'A': 'VS Duel', 'B': 'Receipt', 'C': 'Ingredient X-ray', 'D': 'Fine-print zoom', 'E': 'Tier list', 'F': 'Price Guess', 'G': 'Front vs Back', 'H': 'Gift Tag', 'I': 'Hype Check', 'J': 'Family Tree', 'K': 'What $X Buys'}
 GATE = ('6', '7', '10', '11', '12', '13', '14')
 MIN_CAP = 64
 
 
 def run(key, video, spec, sheet, prev, ledger, extra=None, timeout=900, sizes=None):
+    if spec.get('v4'): return run_v4(key, video, spec, sheet, prev, ledger, extra, max(timeout, 1500), sizes)
     """sizes = (audit text, number of rows under the glyph floor) from sizeaudit.table, or None (= #7 fails)"""
     sz = (sizes[0] if sizes else "Machine text-size audit: MISSING (no measurement), so item 7 scores 0.")
     script = '\n'.join(f"{i + 1}. {s}" for i, s in enumerate(spec['sents']))
@@ -89,6 +128,53 @@ def run(key, video, spec, sheet, prev, ledger, extra=None, timeout=900, sizes=No
     # frame), #14 (every frame true) must all pass
     res['max'] = 14
     res['verdict'] = 'pass' if res['total'] >= 13 and all(res['scores'].get(k) == 1 for k in GATE) else 'block'
+    return res
+
+
+def run_v4(key, video, spec, sheet, prev, ledger, extra, timeout, sizes):
+    """V4 'Skin Science' review (directive 2026-12-28 §4-§5): checklist 1-14 + #15-#17 + #18 claim <-> source.
+    Pass = total >= 17/18 and #6, #7, #10-#14 plus the format's V4 items all met; #18 is an automatic block."""
+    fmt = spec['v4']; vb = bool(spec.get('v4b')); n = 26 if vb else 18
+    sz = (sizes[0] if sizes else "Machine text-size audit: MISSING (no measurement), so item 7 scores 0.")
+    script = '\n'.join(f"{i + 1}. {s}" for i, s in enumerate(spec['sents']))
+    src = '\n'.join(f"[{s['id']}] {s['cite']} -- {s.get('finding', '')} (grade {s.get('grade', '-')})" for s in spec.get('sources', [])) or 'NONE LISTED'
+    clm = '\n'.join(f"- {c['line']} -> {', '.join(c.get('src', [])) or 'NO SOURCE'}" for c in spec.get('claims', [])) or 'NONE LISTED'
+    lo, hi = (15, 20) if fmt == 'S6' else (25, 35) if fmt == 'S3' else (30, 45)
+    chk = CHECKLIST.replace('{min_cap}', str(MIN_CAP)) + '\n' + V4_EXTRA
+    if vb:
+        lines = chk.split('\n')
+        lines = [next((v for k, v in V4B_OVERRIDES.items() if ln.startswith(k)), ln) for ln in lines]
+        chk = '\n'.join(lines).replace("16. At least one ORIGINAL animated science visual (skin cross-section, molecule, dose gauge, function-icon label map, evidence slider) appears, drawn in the channel's style (not stock, not an AI skin close-up).",
+                                        "16. At least one animated science visual appears ON the real photos (V4b): callout lines/highlight ring/depth slice annotating real skin, a frosted dose gauge, a molecule accent card, or a function-coloured label map.")
+        chk += '\n' + V4B_EXTRA
+    prompt = PROMPT.format(sheet=sheet, extra_frames=f"Extra frames: {', '.join(extra)}." if extra else '',
+                           layout=spec['layout'], layout_name=V4_FORMATS.get(fmt, ''), prev=prev, ledger=ledger, script=script,
+                           checklist=chk, sizes=sz, notes=spec.get('review_notes', 'none'))
+    prompt = prompt.replace('Narration script (the first', V4_PROMPT_ADD.format(fmt=fmt, fmt_name=V4_FORMATS.get(fmt, ''), length=f"{lo}-{hi} s",
+                                                                              sources=src, claims=clm) + '\nNarration script (the first')
+    gate = GATE + V4_GATE.get(fmt, ('15', '18')) + (('19', '20', '21', '22', '23', '24', '25', '26') if vb else ())
+    if vb: prompt = prompt.replace("You did not make this video.", "You did not make this video. This Short uses the V4b real-photo aesthetic (directive 2026-12-28-v4b): every scene is a licensed stock photo with frosted-glass cards and packshots on white tiles; judge it against that look.")
+    prompt = prompt.replace('"14": 0|1}', f'"{n}": 0|1}}').replace(
+        '"pass" if total >= 13 and items 6, 7, 10, 11, 12, 13 and 14 are all 1, else "block"',
+        f'"pass" if total >= {n - 1} and items {", ".join(gate)} are all 1, else "block"')
+    for attempt in (1, 2):
+        r = subprocess.run([CLAUDE, '-p', prompt + ('' if attempt == 1 else '\n\nYour previous reply was not valid JSON. '
+                            'Reply with valid JSON only; escape any double quote inside a string as \\" or use single quotes.'),
+                            '--allowedTools', 'Read', 'WebFetch', '--output-format', 'text'], capture_output=True, text=True, timeout=timeout, cwd='/tmp')
+        m = re.search(r'\{.*\}', r.stdout, re.S)
+        try:
+            if not m: raise ValueError(f"reviewer gave no JSON: {r.stdout[-400:]} {r.stderr[-400:]}")
+            res = json.loads(m.group(0)); break
+        except ValueError as e:
+            if attempt == 2: raise RuntimeError(str(e))
+    res['scores'] = {k: int(v) for k, v in res['scores'].items() if str(k).isdigit() and 1 <= int(k) <= n}
+    if len(res['scores']) != n: raise RuntimeError(f"reviewer scored {len(res['scores'])} items, want {n}")
+    if not sizes or sizes[1]:
+        res['scores']['7'] = 0
+        res.setdefault('notes', {})['7'] = (f"machine audit: {sizes[1]} text row(s) under {MIN_CAP} px glyph" if sizes
+                                            else "machine audit missing") + ('; ' + res['notes']['7'] if res.get('notes', {}).get('7') else '')
+    res['total'] = sum(res['scores'].values()); res['max'] = n; res['v4'] = fmt + ('/V4b' if vb else '')
+    res['verdict'] = 'pass' if res['total'] >= n - 1 and all(res['scores'].get(k) == 1 for k in gate) else 'block'
     return res
 
 
