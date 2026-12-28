@@ -1,0 +1,30 @@
+# V4b queue (directive 2026-12-28-v4b-go)
+
+_Status Dec 28 2026, 10:30 CT: §1 is done. The old queue is cleared. §2 (rebuild in V4b) has not started, so there are **no V4b Shorts scheduled yet** and every slot is skipped until a V4b Short passes review._
+
+## Cancelled V3 items (never published)
+
+Upload-Post server-side schedule: empty (0 posts), nothing to cancel there. Local bot queue: auto-post paused, 14 Shorts / 42 slots cancelled. Media is in `/srv/folio/archive/v3-unposted/<key>/`.
+
+| Day | Key | Format | Title | YouTube | TikTok | Instagram |
+|---|---|---|---|---|---|---|
+| Mon Dec 28 | v3_lala_cerave | v3:C (ceramide ladder) | $68 vs $19.99 cream: the same 3 ceramides | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+| Tue Dec 29 | v3_hype_check | v3:I (hype check) | This ceramide cream's list names 0 ceramides | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+| Wed Dec 30 | v3_bader_vanicream_guess | v3:F (price guess) | The $315 cream lists 0 ceramides; $18.99 lists 5 | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+| Thu Dec 31 | v3_sturm_hydroboost | v3:C (index card (C4 label-barcode part 2)) | $325 serum's 8 ingredients: 4 in a $29.99 one | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+| Fri Jan 01 | v3_lamer_olay_water | v3:A (water line (La Mer lane, Jan reset)) | La Mer lists water 25th. Olay lists it first. | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+| Sat Jan 02 | v3_collagen_gauge | v3:D (depth gauge (fine-print family; collagen-hunt revival, claim open)) | Collagen masks: collagen is line 24 and 25 | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+| Sun Jan 03 | v3_bgoldi_inkey | v3:E (percent pour (stated % vs price, icon vs drugstore)) | The $13 serum states double the niacinamide | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+| Mon Jan 04 | v3_lancome_loreal_family | v3:J (family tree (same parent company, icon vs drugstore, Jan reset 40+)) | Lancôme vs L'Oréal serum: 8 shared ingredients | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+| Tue Jan 05 | v3_kiehls_cetaphil | v3:A (price_duel (La Mer pt 2 grammar, A1 rebuilt as A7 'flip the jars')) | Kiehl's is 19.8x Cetaphil per oz. Same first 2. | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+| Wed Jan 06 | v3_sulwhasoo_boj_receipt | v3:B (receipt) | The $215 serum lists fragrance before ginseng | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+| Thu Jan 07 | v3_vitc_tier2 | v3:E (tier ladder (E1 vitamin C tier grammar rebuilt as E6)) | SkinCeuticals is 22.8x The Ordinary per ounce | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+| Fri Jan 08 | v3_elemis_byoma_tags | v3:F (price guess) | $150 cream, $14.99 gel: same first 3 ingredients | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+| Sat Jan 09 | v3_tatcha_ordinary_buys | v3:K (what_x_buys (new layout K, Dec 28 2026)) | $74 buys 1 Tatcha jar or 5 Ordinary tubes | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+| Sun Jan 10 | v3_rodial_medicube_dna | v3:A (price_duel (A grammar, new variant A8 'double strand': DNA-ladder ingredient lists)) | Rodial is 7.4x medicube per ml. DNA: line 9 vs 8 | 12:15 cancelled | 12:15 cancelled | 18:30 cancelled |
+
+Already published V3/older posts were left live; none were deleted.
+
+## Still open
+- §2-§5: rebuild the best topics in V4b, gates 1-24, first V4b post targeted for the Dec 29 morning slot after the 3 samples pass. Resume auto-post (`/resume`) only once V4b items are released.
+- kit-repo `render/asset_ledger.json` still lists these 14 as "scheduled". I didn't edit it because another task is working in kit-repo; update it when that task is done.
