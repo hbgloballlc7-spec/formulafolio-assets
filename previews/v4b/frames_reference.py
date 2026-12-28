@@ -139,7 +139,7 @@ brand(d)
 im.save('f1.jpg', quality=92)
 
 # ---------- Frame 2: where it works (annotated real skin) ----------
-im = shade(cover(P + 'freckles2.jpg', 0.36, 0.52, 1.9), top=0.6, bottom=0.55)
+im = shade(cover(P + 'freckles.jpg', 0.38, 0.55, 1.9), top=0.6, bottom=0.55)
 d = ImageDraw.Draw(im)
 text(d, (80, 120), 'WHAT IT ACTUALLY DOES', inter(30, 'SemiBold'), fill=AMBER)
 text(d, (80, 175), 'It works right here.', f(BOD, 92))
