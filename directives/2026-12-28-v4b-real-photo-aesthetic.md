@@ -88,3 +88,12 @@ the same day, store size + price-per-mL in meta.json with "price_verified", and 
 when sizes differ. Mismatch or unverified = no price on screen. Reviewer #23.
 Verified Dec 28: Paula's Choice 10% Niacinamide Booster $53 / 20 mL ($2.65/mL);
 The Ordinary Niacinamide 10% + Zinc 1% from $6 / 30 mL ($0.20/mL) — about 13x per mL.
+
+## 10. Brand clarity (Marcus, Dec 28 10:25)
+Viewers must know instantly which brands are being compared.
+- Every frame showing a product: BRAND NAME in Inter Bold ALL CAPS, ≥ 44 px (≥ 60 px on verdict
+  cards), product name underneath in ≤ 30 px. Never product name alone.
+- Hero packshots ≥ 35% of frame width (≈ 380–420 px tall) on hook and verdict frames; ≥ 220 px
+  on supporting frames. White studio tiles, real bottle labels legible.
+- Hook frame shows both brands side by side with "VS". Reference: updated previews/v4b/f1–f4.jpg.
+- Reviewer #24: brand names readable on a phone at arm's length in every product frame.
