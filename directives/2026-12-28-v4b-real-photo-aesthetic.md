@@ -122,13 +122,14 @@ Visuals carry the channel. Never run the same picture across videos.
 - Reviewer #25: photos match the product's target concern; hero image not used in last 30 days;
   ≥ 3 distinct real photos per Short.
 
-## 12. FACES never repeat (Marcus, Dec 28 10:30 — he means faces specifically)
-- Within one Short: every scene with a face uses a DIFFERENT person. No same face twice in a video
-  (no "zoom into the same woman" for the next scene — use another person's skin for it).
-- Across Shorts: the same person (same model, even a different photo of her/him) is not used
-  again for 30 days. Same-model sets (e.g. freckles2 / freckles_acne) count as one face.
-- Record a face_id per photo in render/asset_ledger.json; block reuse automatically.
-- Grow the face library continuously (≥ 40 distinct people across ages 25–65+, all skin tones,
+## 12. FACES never repeat ACROSS videos (Marcus, Dec 28 10:30–10:31 — clarified)
+- Within one Short: reusing the same face across scenes is FINE (e.g. a hook face, then a zoom on
+  the same skin). Variety inside a video is optional, not required.
+- Across Shorts: each new video uses NEW faces/photos. The same person (same model, even a
+  different photo of her/him) is not used again for 30 days. Same-model sets (e.g. freckles2 /
+  freckles_acne) count as one face. Never recycle the same stock photos video after video.
+- Record a face_id per photo in render/asset_ledger.json; block cross-video reuse automatically.
+- Grow the face library continuously (>= 40 distinct people across ages 25-65+, all skin tones,
   men and women) so variety never runs dry.
-- Reviewer #26: no repeated face within the Short or within 30 days. Fail = swap photos.
-Reference updated: previews/v4b/f2.jpg now uses a different person than f1.
+- Reviewer #26: no face used in another Short within the last 30 days. Fail = swap photos.
+Reference: previews/v4b/f1-f4.jpg (approved look).
