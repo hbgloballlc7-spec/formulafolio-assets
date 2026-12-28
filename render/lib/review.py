@@ -53,7 +53,7 @@ Reply with ONLY one JSON object, no prose before or after:
 {{"scores": {{"1": 0|1, ..., "14": 0|1}}, "total": N, "notes": {{"<item>": "<why, for every 0>"}},
  "fixes": ["<concrete change that would raise the score>", ...], "verdict": "pass" if total >= 13 and items 6, 7, 10, 11, 12, 13 and 14 are all 1, else "block"}}"""
 
-NAMES = {'A': 'VS Duel', 'B': 'Receipt', 'C': 'Ingredient X-ray', 'D': 'Fine-print zoom', 'E': 'Tier list', 'F': 'Price Guess', 'G': 'Front vs Back', 'H': 'Gift Tag', 'I': 'Hype Check'}
+NAMES = {'A': 'VS Duel', 'B': 'Receipt', 'C': 'Ingredient X-ray', 'D': 'Fine-print zoom', 'E': 'Tier list', 'F': 'Price Guess', 'G': 'Front vs Back', 'H': 'Gift Tag', 'I': 'Hype Check', 'J': 'Family Tree', 'K': 'What $X Buys'}
 GATE = ('6', '7', '10', '11', '12', '13', '14')
 MIN_CAP = 64
 

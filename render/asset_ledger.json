@@ -441,6 +441,28 @@
     "products/byoma-gelcream/packshot.png",
     "products/elemis-procollagen-marine/packshot.png"
    ]
+  },
+  {
+   "short": "v3_rodial_medicube_dna",
+   "date": "2027-01-10",
+   "status": "scheduled",
+   "layout": "A",
+   "variant": "A8",
+   "assets": [
+    "products/medicube-pdrnserum-salmon/packshot.png",
+    "products/rodial-salmondna-wateroil/packshot.png"
+   ]
+  },
+  {
+   "short": "v3_tatcha_ordinary_buys",
+   "date": "2027-01-09",
+   "status": "scheduled",
+   "layout": "K",
+   "variant": "K1",
+   "assets": [
+    "products/tatcha-watercream/packshot.png",
+    "products/theordinary-nmfbetaglucan/packshot.png"
+   ]
   }
  ]
 }

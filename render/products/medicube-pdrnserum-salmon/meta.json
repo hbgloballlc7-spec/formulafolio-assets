@@ -1,0 +1,20 @@
+{
+ "slug": "medicube-pdrnserum-salmon",
+ "url": "https://medicube.us/products/rose-pdrn-pink-peptide-serum",
+ "retailer": "medicube.us",
+ "captured": "2026-12-28",
+ "title": "medicube PDRN Pink Peptide Serum (Salmon DNA PDRN variant)",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/PDRN_00_0623793f-64b8-47be-b16c-85d4875bfe30.jpg",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: medicube, captured Dec 28 2026",
+ "price": "$26",
+ "size": "30 ml / 1.01 fl oz",
+ "price_source": "medicube.us product .js, Salmon DNA PDRN variant: compare-at (regular) $26.00, current sale $24.00, available (Dec 28 2026). Ulta lists the (Rose/vegan INCI) serum at $21.",
+ "price_checked": "2026-12-28",
+ "card": true,
+ "ingredients_source": "medicube.us 'Salmon DNA PDRN' ingredient list (40 entries): Sodium DNA No. 8; Niacinamide No. 6; Fragrance No. 20; peptides 34-38 (5). The Rose PDRN (vegan) variant lists Sodium DNA at No. 30.",
+ "claims": "Bottle front: 'PDRN(Sodium DNA) 1%', '5 Types Peptide Complex', '30 ml / 1.01 fl. oz.'"
+}

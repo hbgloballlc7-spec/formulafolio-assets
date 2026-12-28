@@ -1,0 +1,20 @@
+{
+ "slug": "rodial-salmondna-wateroil",
+ "url": "https://us.rodial.com/products/salmon-dna-water-oil",
+ "retailer": "Rodial (price, INCI) + Bluemercury (studio image, price)",
+ "captured": "2026-12-28",
+ "title": "Rodial Salmon DNA Water Oil",
+ "files": {
+  "packshot": "packshot.png",
+  "packshot_src": "https://bluemercury.com/cdn/shop/files/global_images-5061035324689-1.jpg",
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Bluemercury, captured Dec 28 2026",
+ "price": "$115",
+ "size": "18 ml / 0.61 fl oz",
+ "price_source": "us.rodial.com product .js: 18ml $115.00 available, 30ml $195.00 available; bluemercury.com page $115 (0.61 fl oz), Add to Bag (Dec 28 2026)",
+ "price_checked": "2026-12-28",
+ "card": true,
+ "ingredients_source": "us.rodial.com page ingredient list (36 entries): Sodium DNA No. 9; Oligopeptide-1 No. 10; Parfum No. 36; plant oils at 1, 6, 8, 11, 12, 13, 15, 16, 17.",
+ "claims": "Bottle front: 'SALMON DNA water oil POLYNUCLEOTIDES & NAD+'; no percentage printed."
+}

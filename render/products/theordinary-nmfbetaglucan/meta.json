@@ -1,0 +1,31 @@
+{
+ "slug": "theordinary-nmfbetaglucan",
+ "url": "https://theordinary.com/en-us/natural-moisturizing-factors-beta-glucan-moisturizer-100612.html",
+ "retailer": "The Ordinary",
+ "captured": "2026-12-28",
+ "title": "Natural Moisturizing Factors + Beta Glucan | The Ordinary",
+ "price_text": "$25",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://theordinary.com/dw/image/v2/BFKJ_PRD/on/demandware.static/-/Sites-deciem-master/default/dwd8d41f86/Images/products/The%20Ordinary/rdn-natural-moisturizing-factors-beta-glucan-100ml.png?sw=2000&sh=2000&sm=fit",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: The Ordinary, captured Dec 28 2026",
+ "price": "$13.50",
+ "size": "100 ml",
+ "price_source": "theordinary.com Product-Variation JSON: 100 ml $13.50, 30 ml $6.50, available; JSON-LD InStock",
+ "price_checked": "2026-12-28",
+ "alpha_cut": 200,
+ "ingredients_source": "theordinary.com product page (40 entries): Aqua 1, Propanediol 3, Beta-glucan 5, amino acids 6-13, Urea 24, Sodium hyaluronate 26, Glycerin 29; Dec 28 2026",
+ "trim": [
+  0,
+  0,
+  0.371,
+  0
+ ]
+}

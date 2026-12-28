@@ -1,0 +1,25 @@
+{
+ "slug": "tatcha-watercream",
+ "url": "https://www.tatcha.com/products/the-water-cream-lightweight-moisturizer",
+ "retailer": "Tatcha",
+ "captured": "2026-12-28",
+ "title": "The Water Cream Lightweight Pore-Refining Moisturizer | Tatcha",
+ "price_text": "$93.00",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://cdn.shopify.com/s/files/1/0949/3328/7221/files/TheWaterCream-pdp-Aug26-Omi-FullSize-MainImage-1200x1200.jpg?v=1788786247",
+  "packshot_px": [
+   1200,
+   1200
+  ],
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Tatcha, captured Dec 28 2026",
+ "price": "$74",
+ "size": "1.7 fl oz / 50 ml",
+ "price_source": "tatcha.com Shopify JSON (the-water-cream-lightweight-moisturizer.js): 50 ml | 1.7 fl oz $74, no compare-at, available (75 ml $93, 50 ml refill $68, 15 ml $25)",
+ "price_checked": "2026-12-28",
+ "ingredients_source": "tatcha.com 'See Full Ingredients' (35 entries): Aqua/water 1, Saccharomyces/rice ferment filtrate 2, Propanediol 4, Glycerin 5, Camellia sinensis leaf extract 8, Cladosiphon okamuranus extract 9, Gold 11, Sodium hyaluronate 16, Parfum/fragrance 29; Dec 28 2026",
+ "cut_note": "packshot.png = tatcha.com studio JPG (1200 px) with its flat #f1f1f3 background keyed out by color distance (tools-tmp/jan9), Dec 28"
+}
