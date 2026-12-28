@@ -97,3 +97,27 @@ Viewers must know instantly which brands are being compared.
   on supporting frames. White studio tiles, real bottle labels legible.
 - Hook frame shows both brands side by side with "VS". Reference: updated previews/v4b/f1–f4.jpg.
 - Reviewer #24: brand names readable on a phone at arm's length in every product frame.
+
+## 11. Visual variety — match the photo to what the product corrects (Marcus, Dec 28 10:29)
+Visuals carry the channel. Never run the same picture across videos.
+- Pick photos by CONCERN, not by "a pretty face". Build/extend render/photos/ by concern, with
+  ≥ 8 licensed real photos per concern (Pexels/Unsplash/Pixabay, free licence, logged):
+  dark spots/hyperpigmentation · redness/sensitivity · acne/breakouts · enlarged pores/oil ·
+  fine lines/wrinkles (forehead, crow's feet, smile lines) · crepey under-eye/dark circles ·
+  dryness/flaking/barrier damage · dullness/uneven texture · sagging/loss of firmness ·
+  sun damage · neck/décolleté (no chest/shoulder nudity-risk crops) · lips · hands.
+  Also "result" shots per concern (even tone, dewy/glass skin, smooth texture, plump hydrated).
+- Each product's video uses the photos for the concern THAT product targets (retinol → lines &
+  texture; vitamin C → dullness & spots; ceramides → dryness/barrier; azelaic → redness & bumps;
+  SPF → sun damage). Two products doing different jobs = two different illustration sets.
+- Show the mechanism differently per ingredient: e.g. retinoid = cell-turnover layers sliding on
+  a real skin macro; vitamin C = light/brightness sweep across dull→bright crop; peptides = firmness
+  grid tightening over a jawline photo; ceramides = "brick wall" overlay sealing over dry skin;
+  acids = texture smoothing wipe; SPF = UV ray deflection overlay. Rotate overlay styles.
+- Rotate ages 25–65+, all skin tones, men and women, across the week.
+- No repeats: a hero/opening photo never reused within 30 days; any photo not within 14 days;
+  track in render/asset_ledger.json and block reuse automatically.
+- Weekly innovation: each Monday add ≥ 1 new visual treatment (new overlay, transition, split-
+  screen, macro zoom, texture swatch, real-time "drop on skin" shot) and log it in status/v3.md.
+- Reviewer #25: photos match the product's target concern; hero image not used in last 30 days;
+  ≥ 3 distinct real photos per Short.
