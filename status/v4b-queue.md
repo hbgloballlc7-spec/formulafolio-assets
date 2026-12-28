@@ -1,5 +1,19 @@
 # V4b queue (directive 2026-12-28-v4b-go)
 
+## Release order: Marcus, Dec 28 15:24 CT (overrides v4b-go §6; also in /srv/folio/app/V4B_RELEASE_NOTE.md)
+
+| Day (CT) | Short | Title | YouTube | TikTok | Instagram |
+|---|---|---|---|---|---|
+| **Mon Dec 28 (posted ~15:30)** | v4b_r1_niacinamide (R1, 26/26) | Want these to fade? Paula's Choice vs The Ordinary niacinamide | quota fail; re-send 02:20 Dec 29 (one-shot cron) | [live](https://www.tiktok.com/@theformulafolio/video/7724469663400267038) | [Reel](https://www.instagram.com/reel/Dhgd-Y6Tm2g/) + [carousel](https://www.instagram.com/p/DhgeGvHDCg3/) |
+| Tue Dec 29 | v4b_s2_protini (S2B, 26/26) | Protini label translator | 12:15 | 12:15 | 18:30 |
+| Wed Dec 30 | next NEW V4b topic (not niacinamide) | rebuild task fills it | 12:15 | 12:15 | 18:30 |
+| Thu Dec 31 - Fri Jan 1 | new V4b topics, no niacinamide | | | | |
+| Sat Jan 2 or later | v4b_s6_niacin_myth (S6B, 26/26) | 20% isn't proven better than 5% | 12:15 | 12:15 | 18:30 |
+
+- Same ingredient at most once per 5 days: niacinamide aired Dec 28, so the myth Short goes no earlier than Sat Jan 2. R1 gave up its Fri Jan 8 slots, so Jan 8 is free.
+- Asset ledger (kit-repo working copy): R1 is now `posted` 2026-12-28. Protini and the myth still check clean.
+- **Blocker before Dec 29 12:15:** `v3-v4b_s2_protini` (and the myth) have an empty DB `fact`, so `bot.final_text` will HOLD them ("no original on-screen number"). Set `fact` on each V4b row before its slot.
+
 _Status Dec 28 2026, 10:30 CT: §1 is done. The old queue is cleared. §2 (rebuild in V4b) has not started, so there are **no V4b Shorts scheduled yet** and every slot is skipped until a V4b Short passes review._
 
 ## Cancelled V3 items (never published)

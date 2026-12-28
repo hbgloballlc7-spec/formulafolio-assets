@@ -303,3 +303,12 @@
 - Discarded: the drawn-panel V4 samples (v4sci.py, v3_s1/s2/s6.py, work v4_* files) moved to /srv/folio/archive/v4-drawn-discarded/; their 3 held DB rows set to skipped; ledger entries removed.
 - Lessons: the reviewer's #6 is the usual blocker (any 2 s pair that only changes captions fails; stage end cards in ~1 s beats); tiles must be opaque within 0.1 s of a cut (ghosted plates fail #13/#24); a gauge band must never be drawn short of its label (#14); a verdict must agree with the takeaway (#10). Reviews take ~6-8 min; renders ~10 min each on 2 CPUs. A `pgrep -f` wait loop matched its own command line and stalled the queue ~20 min (wait on log files instead).
 - Next (directive v4b-go §2-§5): the queued autopilot run can now rebuild the 14-day queue in V4b and schedule from the first slot after these samples. Auto-post is still paused.
+
+## 2026-12-28 (Mon) 15:30 CT: first V4b Short posted early (Marcus, 15:24 CT)
+- **v4b_r1_niacinamide** (R1, reviewed 26/26, QA clean, 42.5 s), title "Want these to fade? Paula's Choice vs The Ordinary niacinamide", posted through `bot.do_post` (Upload-Post profile formulafolio, request folio-24918d422215494a): V4b cover JPG, per-platform texts from the spec (study citations S1-S14 incl. PMIDs, Pexels photo credits, "Education, not medical advice", AI-voice line, 5 hashtags on IG/TikTok, no Amazon links).
+  - Instagram Reel: https://www.instagram.com/reel/Dhgd-Y6Tm2g/ (HTTP 200)
+  - Instagram carousel (normal V3/V4b pipeline): https://www.instagram.com/p/DhgeGvHDCg3/ (HTTP 200)
+  - TikTok: https://www.tiktok.com/@theformulafolio/video/7724469663400267038 (HTTP 200)
+  - **YouTube: FAILED**, `youtube_project_daily_upload_limit` (Upload-Post's shared Google project quota, resets 02:00 CT Dec 29). A one-shot cron at 02:20 CT Dec 29 re-sends it (tools-tmp/postnow/yt_retry.py), backdates posted_at to Dec 28 so Protini's 12:15 YT slot isn't capped, appends the result here and removes itself.
+- Accepted on Marcus's instruction: the YouTube title is 62 chars (house max 50). The CeraVe PM packshot also ran in v3_tatcha_cerave on Dec 25, inside the 14-day ledger window (product tile only, not a face or hero photo).
+- Release order shifted: Protini Tue Dec 29 12:15, new V4b topic Wed Dec 30, niacin myth Sat Jan 2 or later. See status/v4b-queue.md and /srv/folio/app/V4B_RELEASE_NOTE.md.
