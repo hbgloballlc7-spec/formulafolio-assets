@@ -51,3 +51,32 @@ Any fail = rebuild before posting.
 - Discard any V4 sample built with flat/dark drawn panels.
 - Rebuild the 3 samples (S1 niacinamide, S2 Protini label translator, S6 niacinamide myth) in
   V4b and save to previews/v4b/ with 3 stills each (0 s, mid, verdict).
+
+## 6. Reference frames (approved direction)
+previews/v4b/f1–f4.jpg (+ frames_reference.py): real face photo with result circle, real macro
+skin annotated with callouts, frosted-glass evidence + dose cards over a real photo, verdict
+cards with real packshots on white studio tiles, cream takeaway card. Match this quality or better;
+add motion (Ken Burns, callout lines drawing on, packshots dropping in, chips popping).
+Packshots: place on rounded white studio tiles (do NOT flood-fill cut out — it erases white bottles).
+
+## 7. Every video = one definitive takeaway (Marcus, Dec 28)
+- Each Short teaches ONE clear, usable fact the viewer definitively learns, stated on screen in a
+  final cream "YOUR TAKEAWAY" card (≤ 14 words) + "Save this" line. It must be a rule they can
+  apply while shopping (e.g. "Past 5%, more niacinamide isn't proven better.").
+- Education first, buying decision second: the takeaway explains WHY, the verdict says WHICH.
+- Reviewer #22: a viewer can repeat the takeaway in one sentence after one watch. Fail = rewrite.
+
+## 8. Result-first ("reverse-engineered") formats (Marcus, Dec 28)
+Open on the RESULT the viewer wants, on a real face/skin photo, then work backwards to the
+ingredient, then the products. Rotate these new hook formats into the mix:
+- R1 "Want this?" — real photo of the goal/problem (dark spots, glass skin, crepey eyes, big
+  pores) circled → "here's the ingredient that does it" → products ranked for that goal.
+- R2 "Your skin's goal → your bottle": viewer picks a goal on screen (3 options, each a real skin
+  photo) → split-screen answer per goal (save-bait).
+- R3 "Reverse the routine": a real glowing-skin photo → "to get here you need 3 things" →
+  ingredient per step → best formula / best value bottle per step.
+- R4 "Why it's not working": real frustrated-skin photo → the 3 reasons (wrong %, wrong form,
+  wrong pairing) → which product fixes each.
+- R5 "Goal match": same ingredient, 3 different skin goals → a different bottle wins each.
+Hook text must name the result in ≤ 5 words in the first second ("Want these to fade?").
+Track R-format hooks separately in status/scorecard.md (3s hold, % viewed, saves/100).
