@@ -312,3 +312,5 @@
   - **YouTube: FAILED**, `youtube_project_daily_upload_limit` (Upload-Post's shared Google project quota, resets 02:00 CT Dec 29). A one-shot cron at 02:20 CT Dec 29 re-sends it (tools-tmp/postnow/yt_retry.py), backdates posted_at to Dec 28 so Protini's 12:15 YT slot isn't capped, appends the result here and removes itself.
 - Accepted on Marcus's instruction: the YouTube title is 62 chars (house max 50). The CeraVe PM packshot also ran in v3_tatcha_cerave on Dec 25, inside the 14-day ledger window (product tile only, not a face or hero photo).
 - Release order shifted: Protini Tue Dec 29 12:15, new V4b topic Wed Dec 30, niacin myth Sat Jan 2 or later. See status/v4b-queue.md and /srv/folio/app/V4B_RELEASE_NOTE.md.
+
+- 2026-12-29 02:24 CT: R1 niacinamide YouTube re-send after quota reset: POSTED https://www.youtube.com/watch?v=46KyM999rDQ (posted_at backdated to Dec 28 so Protini's Dec 29 12:15 slot keeps its cap)
