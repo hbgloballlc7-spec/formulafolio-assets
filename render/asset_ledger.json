@@ -564,6 +564,26 @@
     "pexels-angelaroma-7479518",
     "pexels-chermitimohamed-3064717"
    ]
+  },
+  {
+   "short": "v4b_s6_ha_myth",
+   "date": "2027-01-03",
+   "status": "scheduled",
+   "layout": "S6C",
+   "variant": "S6C-3",
+   "assets": [
+    "photos/pexels-12617768",
+    "photos/pexels-14920145",
+    "photos/pexels-26606930",
+    "photos/pexels-8624599",
+    "products/loreal-revitalift-ha-serum/packshot.png",
+    "products/theordinary-ha2b5/packshot.png"
+   ],
+   "faces": [
+    "pexels-luizhenriquemendes-26606930",
+    "pexels-normanmilwood-12617768",
+    "pexels-ronlach-8624599"
+   ]
   }
  ]
 }

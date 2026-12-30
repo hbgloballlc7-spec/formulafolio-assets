@@ -82,6 +82,7 @@ def layout_S6C(spec, tl, G):
     s4 = max(s4, end - 2.95)
     t_tag = W_(r"test", 0.9, 1.3, before=s1)
     t_b = W_(r"or[eé]al", s1 + 1.2, s1 + 1.7, before=s2) + 0.08
+    tl.cap_at[B['brand'].split()[0] + ','] = t_b          # #14 (rescue 2026-12-30 §2.1): the caption switches with the card
     t_gram = W_(r"gram|^1$|^one", s2 + 0.5, s2 + 0.9, before=s3)
     t_lit = W_(r"liter|litre", t_gram + 0.4, t_gram + 0.9, before=s3)
     t_skin = W_(r"skin", t_lit + 0.6, t_lit + 1.3, before=s3) - 0.1
@@ -108,6 +109,7 @@ def layout_S6C(spec, tl, G):
 
     def mid(j):
         a, b = bounds[j], bounds[j + 1]
+        if str(j) in spec.get('mid_at', {}): return a + spec['mid_at'][str(j)]   # per-composition push time (motion fix)
         return a + (b - a) * 0.5 - 0.1 if b - a > 1.0 else None
 
     def comp(t):
@@ -188,8 +190,9 @@ def layout_S6C(spec, tl, G):
                 for k, ln in enumerate(PF['lines']):
                     text(im, ln, 100, 320 + k * 106, 104 if k == 0 else 96, AMBER if k == 0 else WHITE, 'bod:700-normal' if k == 0 else 'sans:SemiBold', 1, 1, 'l')
                 for k, ln in enumerate(PF['payoff']):
-                    text(im, ln, 100, 650 + k * 100, 96, GOLD, 'sans:Bold', P(t, a + 0.45, 0.15), 1, 'l')
-                tiles(im, t, 1175, 1175, 520, 520, 285, 795, 390, 390)
+                    text(im, ln, 100, 650 + k * 100, 96, GOLD, 'sans:Bold', P(t, a + spec.get('payoff_at', 0.45), 0.15), 1, 'l')
+                if t < a + spec.get('swap8', 99): tiles(im, t, 1175, 1175, 520, 520, 285, 795, 390, 390)
+                else: tiles(im, t, 1150, 1210, 580, 460, 795, 285, 420, 360)    # re-stage: the pair swaps sides (#27)
             elif j == 9:
                 K.glass(im, (50, 110, 1030, 900), 'cream', 1, 44)
                 text(im, PF['big'], 540, 290, 230, TEAL, 'bod:700-normal', 1, 0.9 + 0.1 * back(P(t, a, 0.25)))
@@ -210,18 +213,23 @@ def layout_S6C(spec, tl, G):
                 tiles(im, t, 1060, 1060, 680, 680, 285, 795, 460, 460)
         else:                                              # ---- YOUR TAKEAWAY (<= 3 s), two stagings
             s4a = bounds[11]
-            K.glass(im, (40, 100, 1040, 955), 'cream', 1, 44)
+            subs = spec['take_sub'] if isinstance(spec['take_sub'], list) else [spec['take_sub']]
+            ex = 92 * (len(subs) - 1)                      # a 2-line evidence label grows the card (rescue 2026-12-30 §2.1)
+            K.glass(im, (40, 100, 1040, 955 + ex), 'cream', 1, 44)
             text(im, "YOUR TAKEAWAY", 90, 180, 92, TEAL, 'sans:Bold', 1, 1, 'l')
             for k, ln in enumerate(spec['takeaway']):
                 text(im, ln, 90, 300 + k * 104, 96, INK, 'bod:700-normal', 1, 1, 'l')
-            text(im, spec['take_sub'], 90, 600, 92, TEAL, 'sans:Bold', 1, 1, 'l')
-            text(im, "Save this.", 90, 697, 92, AMBER_D, 'sans:SemiBold', P(t, s4a + 0.3, 0.12), 1, 'l')
-            text(im, "Comment a product,", 90, 793, 92, INK, 'sans:SemiBold', P(t, s4a + 0.3, 0.12), 1, 'l')
-            text(im, "we'll decode it.", 90, 887, 92, INK, 'sans:SemiBold', P(t, s4a + 0.3, 0.12), 1, 'l')
-            if j == 11: tiles(im, t, 1255, 1255, 420, 420, 285, 795, 360, 360)
+            for k, ln in enumerate(subs):
+                text(im, ln, 90, 600 + 92 * k, spec.get('take_sub_size', 92), TEAL, 'sans:Bold', 1, 1, 'l')
+            if spec.get('take_chip'): K.chip(im, spec['take_chip'], 950, 600 + ex, 100, t, s4a)   # evidence grade on the save card
+            text(im, "Save this.", 90, 697 + ex, 92, AMBER_D, 'sans:SemiBold', P(t, s4a + 0.3, 0.12), 1, 'l')
+            text(im, "Comment a product,", 90, 793 + ex, 92, INK, 'sans:SemiBold', P(t, s4a + 0.3, 0.12), 1, 'l')
+            text(im, "we'll decode it.", 90, 887 + ex, 92, INK, 'sans:SemiBold', P(t, s4a + 0.3, 0.12), 1, 'l')
+            dy = ex * 0.55
+            if j == 11: tiles(im, t, 1255 + dy, 1255 + dy, 420, 420, 285, 795, 360, 360)
             else:
-                K.tile(im, A, 330, 1250, 460, t, -9, bsize=48, wmin=380, pmax=360, pad=0.05)
-                K.tile(im, B, 800, 1270, 400, t, -9, bsize=44, wmin=320, pmax=300, pad=0.05)
+                K.tile(im, A, 330, 1250 + dy, 460 - ex * 0.15, t, -9, bsize=48, wmin=380, pmax=360, pad=0.05)
+                K.tile(im, B, 800, 1270 + dy, 400, t, -9, bsize=44, wmin=320, pmax=300, pad=0.05)
         K.credit_footer(im, spec['credit'])
         return K.grain(im, t)
     return f

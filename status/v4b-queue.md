@@ -1,5 +1,19 @@
 # V4b queue (directive 2026-12-28-v4b-go)
 
+## Queue as of Wed Dec 30 2026, 12:45 CT (gate fix 2026-12-30: machine #27, rounds 2+ re-check failed items + non-negotiables, max 2 rounds; pass = non-negotiables + >= 26/28)
+
+| Day (CT) | Short | Status |
+|---|---|---|
+| Wed Dec 30 | none | skipped (no Short passed in time) |
+| Thu Dec 31 | v4b_s6_vitc_myth (S6E) | rescue in progress (moved up from Jan 1, see note) |
+| Fri Jan 1 | v4b_s3_glp1 (S3C) | rescue pending (moved up from Jan 3, see note) |
+| **Sat Jan 2** | **v4b_s6_niacin_myth (S6B)** | **28/28 r4**, released YT 12:15, TikTok 12:15, IG 18:30 (unchanged) |
+| **Sun Jan 3** | **v4b_s6_ha_myth (S6C)** | **28/28 rescue round 2**, 17.5 s, QA clean; released YT 12:15, TikTok 12:15 (backfill), IG 18:30 |
+| Mon Jan 4 | v4b_dv_lamer_olay (DV, La Mer pt 4) | rescue pending |
+| Tue Jan 5 + | open | fresh S6 myths (SPF 100 vs 50, retinol vs retinal) under the new gate |
+
+**Why the HA myth is not on Thu Dec 31:** the asset ledger blocks it until Jan 2. Its The Ordinary HA 2% + B5 packshot ran in `v3_b5_label` (posted Dec 19), and the 14-day rule (#5) holds it until Jan 2. `release` refuses ledger conflicts. So the order was reshuffled to fill the open days: vitamin C myth Thu Dec 31, GLP-1 Fri Jan 1, niacin Sat Jan 2 (unchanged), HA Sun Jan 3, La Mer Mon Jan 4. No two consecutive days share a layout.
+
 ## Queue as of Wed Dec 30 2026, 09:10 CT (28/28 gate, strategist review 2026-12-28 §2: max 4 rounds, then drop + skip)
 
 | Day (CT) | Short | Status |

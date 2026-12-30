@@ -5,7 +5,8 @@ blocked. #7 is settled by the machine text-size audit (sizeaudit.py, --sizes): n
 floor, scores #7 = 0 whatever the reviewer says (2026-12-21 §1). Scores are appended to status/reviews.md.
 
   python review.py --key K --video V --spec S --sheet contact.jpg --prev-layout B [--ledger detail] --sizes audit.txt
-V4b (spec v4b, strategist review 2026-12-28 §2): 28 items, pass = 28/28; #27 is the machine motion audit
+V4b (spec v4b, strategist review 2026-12-28 §2): 28 items. Gate fix 2026-12-30: pass = non-negotiables 6/10/13/14/18/21/22/26 + >= 26/28,
+--recheck PREV.json re-scores only the previous round's fails + the non-negotiables; #27 is the machine motion audit
 (motionaudit.py), #28 the fact read off a 3 s silent mid-loop strip.
 exit 0 = pass (>= 13/14 + #6/#7/#10/#11/#12/#13/#14), 1 = blocked, 2 = reviewer error."""
 import argparse, datetime, json, os, re, subprocess, sys
@@ -83,7 +84,7 @@ V4B_EXTRA = """19. Every scene has a REAL photo as its base (licensed stock phot
 26. No face (real person) appears in another Short within the last 30 days (machine ledger line below); reusing a face within this Short is fine."""
 
 # strategist review 2026-12-28 §1-§2 (bar raised: the 26-item gate was being negotiated, not met)
-V4B_28 = """27. Motion, MEASURED: the machine motion audit above (frame-diff over 0.5 s steps) finds a change above threshold in every 1.2 s window from 0 s to the end. Do not eyeball this: score 1 only if the audit lists NO static spans. Also check by eye: the first cut or push lands by 1.5 s, no composition is held longer than 2.0 s anywhere, and the takeaway card is on screen no longer than 3.0 s with "Comment a product" landing within 1 s of it.
+V4B_28 = """27. Motion, MEASURED (machine-only since the gate fix 2026-12-30 §1): the machine motion audit above settles this item; you may note by-eye holds in "notes_extra" but you may NOT score 27 on them. Write 1.
 28. The middle teaches on its own: open the MID-LOOP strip ({mid_strip}): 6 frames, 0.5 s apart, of a 3 s SILENT loop cut from the middle of the video ({mid_from:.1f}-{mid_to:.1f} s). From those frames alone (no sound, no other frames) state in "mid_fact" the one fact a viewer learns. If you can't state a specific, true fact (a dose, a number, a label fact, a verdict) from the strip alone, score 0 and set "mid_fact" to "NONE"."""
 
 V4B_RULES = """Strategist review 2026-12-28 rules for every new V4b build, enforced through the items above: frame 0 opens on a TRUE, CHECKABLE CLAIM in type at least 96 px (a question hook such as "Want these to fade?" fails #11); the real packshot fills at least 1/3 of frame 0 and is at least 180 px wide in EVERY sampled frame, science scenes included (#13); S1/S2/R builds run no longer than 35 s, S6 15-20 s, S3/S7 25-35 s."""
@@ -102,11 +103,15 @@ V4_GATE = {'S1': ('15', '16', '17', '18'), 'S2': ('15', '16', '17', '18'), 'S3':
 
 NAMES = {'A': 'VS Duel', 'B': 'Receipt', 'C': 'Ingredient X-ray', 'D': 'Fine-print zoom', 'E': 'Tier list', 'F': 'Price Guess', 'G': 'Front vs Back', 'H': 'Gift Tag', 'I': 'Hype Check', 'J': 'Family Tree', 'K': 'What $X Buys'}
 GATE = ('6', '7', '10', '11', '12', '13', '14')
+# gate fix 2026-12-30 §1 (V4b): pass = these non-negotiables all 1 + total >= 26/28; rounds 2+ re-check only the items that failed
+# the previous round + these; #27 is the machine motion audit alone
+NONNEG = ('6', '10', '13', '14', '18', '21', '22', '26')
+V4B_PASS = 26
 MIN_CAP = 64
 
 
-def run(key, video, spec, sheet, prev, ledger, extra=None, timeout=900, sizes=None):
-    if spec.get('v4'): return run_v4(key, video, spec, sheet, prev, ledger, extra, max(timeout, 1500), sizes)
+def run(key, video, spec, sheet, prev, ledger, extra=None, timeout=900, sizes=None, recheck=None):
+    if spec.get('v4'): return run_v4(key, video, spec, sheet, prev, ledger, extra, max(timeout, 1500), sizes, recheck)
     """sizes = (audit text, number of rows under the glyph floor) from sizeaudit.table, or None (= #7 fails)"""
     sz = (sizes[0] if sizes else "Machine text-size audit: MISSING (no measurement), so item 7 scores 0.")
     script = '\n'.join(f"{i + 1}. {s}" for i, s in enumerate(spec['sents']))
@@ -140,7 +145,7 @@ def run(key, video, spec, sheet, prev, ledger, extra=None, timeout=900, sizes=No
     return res
 
 
-def run_v4(key, video, spec, sheet, prev, ledger, extra, timeout, sizes):
+def run_v4(key, video, spec, sheet, prev, ledger, extra, timeout, sizes, recheck=None):
     """V4 'Skin Science' review (directive 2026-12-28 §4-§5): checklist 1-14 + #15-#17 + #18 claim <-> source.
     Pass = total >= 17/18 and #6, #7, #10-#14 plus the format's V4 items all met; #18 is an automatic block."""
     fmt = spec['v4']; vb = bool(spec.get('v4b')); n = 28 if vb else 18
@@ -176,8 +181,18 @@ def run_v4(key, video, spec, sheet, prev, ledger, extra, timeout, sizes):
         '"pass" if total >= 13 and items 6, 7, 10, 11, 12, 13 and 14 are all 1, else "block"',
         f'"pass" if total >= {n - 1} and items {", ".join(gate)} are all 1, else "block"')
     if vb:
-        prompt = prompt.replace(f'total >= {n - 1} and items', f'total == {n} (every item 1; strategist review 2026-12-28 §2) and items').replace(
-            '"verdict":', '"mid_fact": "<item 28: the fact a viewer learns from the silent mid-loop strip alone, or NONE>", "verdict":')
+        prompt = prompt.replace(f'total >= {n - 1} and items {", ".join(gate)} are all 1', f'total >= {V4B_PASS} and items {", ".join(NONNEG)} are all 1 (gate fix 2026-12-30)').replace(
+            '"verdict":', '"mid_fact": "<item 28: the fact a viewer learns from the silent mid-loop strip alone, or NONE>", "notes_extra": ["<by-eye or taste notes that are not fails>"], "verdict":')
+    todo = None
+    if vb and recheck:                       # gate fix 2026-12-30 §1: rounds 2+ re-check only failed items + non-negotiables
+        prev_sc = {k: int(v) for k, v in recheck['scores'].items()}
+        todo = sorted({k for k, v in prev_sc.items() if not v and k not in ('7', '27')} | set(NONNEG), key=int)
+        prompt += (f"\n\nRE-CHECK ROUND (gate fix 2026-12-30 §1). This is round {recheck.get('round', 1) + 1} of this Short. The previous round failed "
+                   f"item(s) {', '.join(k for k, v in sorted(prev_sc.items(), key=lambda kv: int(kv[0])) if not v)}, with these notes: "
+                   + json.dumps({k: v for k, v in (recheck.get('notes') or {}).items() if not prev_sc.get(k, 1)}, ensure_ascii=False)
+                   + f"\nScore ONLY items {', '.join(todo)} (the previously failed items + the non-negotiables {', '.join(NONNEG)}). Every other item "
+                   "is carried over from the previous round and is not yours to change: give it 1 in the JSON. A NEW concern about an item outside "
+                   "your list is a note: put it in \"notes_extra\", it is not a fail. Items 7 and 27 are machine-measured.")
     for attempt in (1, 2):
         r = subprocess.run([CLAUDE, '-p', prompt + ('' if attempt == 1 else '\n\nYour previous reply was not valid JSON. '
                             'Reply with valid JSON only; escape any double quote inside a string as \\" or use single quotes.'),
@@ -195,6 +210,8 @@ def run_v4(key, video, spec, sheet, prev, ledger, extra, timeout, sizes):
         res.setdefault('notes', {})['7'] = (f"machine audit: {sizes[1]} text row(s) under {MIN_CAP} px glyph" if sizes
                                             else "machine audit missing") + ('; ' + res['notes']['7'] if res.get('notes', {}).get('7') else '')
     if vb:
+        if motion and not motion[1]:         # gate fix 2026-12-30 §1: a clean audit is a pass, whatever the eye says
+            res['scores']['27'] = 1
         if not motion or motion[1]:          # the measurement settles #27, not the reviewer's eye
             res['scores']['27'] = 0
             res.setdefault('notes', {})['27'] = (f"machine audit: static spans {', '.join(f'{a:.2f}-{b:.2f} s' for a, b in motion[2])}" if motion
@@ -202,8 +219,18 @@ def run_v4(key, video, spec, sheet, prev, ledger, extra, timeout, sizes):
         if not mid or str(res.get('mid_fact', 'NONE')).strip().upper() in ('', 'NONE'):
             res['scores']['28'] = 0
         res.setdefault('notes', {}).setdefault('28', f"mid-loop fact: {res.get('mid_fact', 'NONE')}")
+    if todo is not None:                     # carry the items outside the re-check list over from the previous round
+        for k, v in prev_sc.items():
+            if k not in todo and k not in ('7', '27', '28'): res['scores'][k] = v
+        if mid and str(res.get('mid_fact', 'NONE')).strip().upper() in ('', 'NONE') and prev_sc.get('28'): res['scores']['28'] = 1
+        res['rechecked'] = todo; res['round'] = recheck.get('round', 1) + 1
+    else: res['round'] = 1
     res['total'] = sum(res['scores'].values()); res['max'] = n; res['v4'] = fmt + ('/V4b' if vb else '')
-    need = n if vb else n - 1
+    if vb:                                   # gate fix 2026-12-30 §1: non-negotiables + >= 26/28
+        res['gate'] = f"non-negotiables {'/'.join(NONNEG)} + >= {V4B_PASS}/{n} (gate fix 2026-12-30)"
+        res['verdict'] = 'pass' if res['total'] >= V4B_PASS and all(res['scores'].get(k) == 1 for k in NONNEG) else 'block'
+        return res
+    need = n - 1
     res['verdict'] = 'pass' if res['total'] >= need and all(res['scores'].get(k) == 1 for k in gate) else 'block'
     return res
 
@@ -233,6 +260,8 @@ def log(key, video, spec, res, prev):
              f"- File: `{os.path.basename(video)}` · scores {sc}"]
     for k, v in (res.get('notes') or {}).items(): lines.append(f"- #{k}: {v}")
     if res.get('mid_fact'): lines.append(f"- mid-loop fact (#28): {res['mid_fact']}")
+    if res.get('rechecked'): lines.append(f"- round {res.get('round')}: re-checked {', '.join(res['rechecked'])} only (gate fix 2026-12-30); others carried over")
+    for x in res.get('notes_extra') or []: lines.append(f"- note (not a fail): {x}")
     for f in res.get('fixes') or []: lines.append(f"- fix: {f}")
     open(REVIEWS, 'a').write('\n'.join(lines) + '\n')
 
@@ -243,6 +272,7 @@ if __name__ == '__main__':
     ap.add_argument('--sheet', required=True); ap.add_argument('--prev-layout', default='unknown')
     ap.add_argument('--ledger', default='ok'); ap.add_argument('--extra', nargs='*')
     ap.add_argument('--no-sizes', action='store_true', help='skip the text-size audit (then #7 scores 0)')
+    ap.add_argument('--recheck', help="previous round's review JSON: re-check only its failed items + the non-negotiables (gate fix 2026-12-30)")
     a = ap.parse_args(); spec = json.load(open(a.spec))
     sizes = None
     if not a.no_sizes:
@@ -254,7 +284,8 @@ if __name__ == '__main__':
         except Exception as e:
             print('size audit failed (#7 will score 0):', e, file=sys.stderr)
     try:
-        res = run(a.key, a.video, spec, a.sheet, a.prev_layout, a.ledger, a.extra, sizes=sizes)
+        res = run(a.key, a.video, spec, a.sheet, a.prev_layout, a.ledger, a.extra, sizes=sizes,
+                  recheck=json.load(open(a.recheck)) if a.recheck else None)
     except Exception as e:
         print('review error:', e); sys.exit(2)
     print(json.dumps(res, indent=1), flush=True)

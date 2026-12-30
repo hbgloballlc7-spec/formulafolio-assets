@@ -2122,3 +2122,18 @@ Separate `claude -p` reviewer run per render (directive 2026-12-03 §4). Checkli
 - fix: At 12 s the card describes the 0.1% Pavicic trial while the caption says 'One trial found hydration…' about the +15% lotion trial. Make the card and the narration name the same trial, or split them into two clear beats.
 - fix: Takeaway: tie '+15%' to its unit ('Small trial: +15% hydration') so the number on the save card stands alone.
 - fix: At 14 s, 'Hydration: yes.' sits over the older-woman proof photo beside the products. Add a small 'stock photo' cue, or move the line onto the card area, so it doesn't read as her result.
+
+## 2026-12-30 12:04 CT · v4b_s6_ha_myth · layout S6C (prev layout S6B (v4b_s6_niacin_myth, 2027-01-02)) · **28/28 PASS**
+- File: `v4b_s6_ha_myth.mp4` · scores 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1 13:1 14:1 15:1 16:1 17:1 18:1 19:1 20:1 21:1 22:1 23:1 24:1 25:1 26:1 27:1 28:1
+- #28: mid-loop fact: HA's '1000x its weight' is a chemistry figure measured in water; for skin, no study was found that measured 1000x (graded C).
+- mid-loop fact (#28): HA's '1000x its weight' is a chemistry figure measured in water; for skin, no study was found that measured 1000x (graded C).
+- round 2: re-checked 6, 10, 13, 14, 18, 21, 22, 26 only (gate fix 2026-12-30); others carried over
+- note (not a fail): Round-1 #14 is fixed. At 4.0 s the card reads 'Stated HA on the label: 1.5% / L'Oréal Paris' and the caption reads 'L'Oréal,'. Card and caption now match, and nothing on screen ties 2% to L'Oréal.
+- note (not a fail): I checked every other sampled frame against the facts: 2.0 s 'NOT A SKIN RESULT', 6 s '1 g holds ~1 liter' (C), 8 s '= 1000x its weight, chemistry, in water', 10 s 'In skin: no study found', 12 s '56 vs 49', 4 wk, ages 60-80, grade B, 14 s 'Hydration: yes', 16 s 'Evidence: 1 small trial (+15%)' with chip B. Each is true on its own and matches S1, S3, S4 and S5.
+- note (not a fail): #18: the weak evidence is labelled on screen ('1 small trial', grade B; the lab figure is graded C). There is no treats/cures wording. 'Buy HA to hydrate' and 'Hydration: yes' rest on S3, with S2 as background. That is acceptable at grade B because the card states the evidence is one small trial.
+- note (not a fail): #13: every sampled frame has a packshot tile well above 180 px wide. The smallest are the 4.0 s Ordinary tile and the 16 s tiles, at roughly 300+ px of tile.
+- note (not a fail): #21: photos 26606930 (Luiz Henrique Mendes), 12617768 (Norman Milwood), 14920145 (Iryna Varanovich) and 8624599 (Ron Lach) are all licensed Pexels stock. No AI faces and no before/after; nothing implies the models used the products.
+- note (not a fail): Taste: the 'glass of water' backdrop at 6-10 s is busy behind the frosted cards, with the stock bottle's printed label text showing through ('Hyaluronic Acid 2%'). It reads as texture, not as a competing claim.
+- fix: End card (14.75-17.5 s): the packshot tiles slide up over the bottom of the takeaway card and cut off 'we'll decode it.' Move the tiles down or shrink the card so the CTA line is fully visible.
+- fix: End card (16 s): the burned caption 'The 1000x / is chemistry.' sits on The Ordinary's brand plate and covers 'ORDINARY' and the product name. Raise the caption above the tiles or drop the tiles below the caption band for that line.
+- fix: 4.0 s: The Ordinary's tile is shrunk to about 100 px of bottle on the sheet while L'Oréal is the hero. Fine for #13, but keep The Ordinary's 2% visible on a small chip so the comparison still reads in a screenshot.

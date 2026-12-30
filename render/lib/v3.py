@@ -275,6 +275,7 @@ class TL:
     """sentence starts S, word times, voice end; SFX events collected while building"""
     def __init__(self, S, words, end):
         self.S, self.words, self.end = S, words, end; self.ev = []
+        self.cap_at = {}        # caption chunk text -> start time: a layout pins a caption switch to its card cut (#14, Dec 30)
 
     def s(self, i): return self.S[i] if i < len(self.S) else self.end
 
@@ -3991,6 +3992,17 @@ def sentence_starts(words, sents, voice=None):
 KEEP = []
 
 
+def pin_cues(cues_, cap_at):
+    """move the start of each caption chunk named in cap_at (and the previous chunk's end) to the pinned time, so a
+    caption switches on the same frame as the card it belongs to (gate-fix rescue 2026-12-30 §2.1)"""
+    for i, c in enumerate(cues_):
+        t = cap_at.get(c[2].replace('\u00a0', ' '))
+        if t is None: continue
+        c[0] = t
+        if i: cues_[i - 1][1] = t
+    return cues_
+
+
 def script_cues(caps, S, end_voice, maxlen=16):
     """captions straight from the script's display text (exact spelling, $ and digits), chunked, timed by
     character share inside each sentence"""
@@ -4038,7 +4050,7 @@ def cues(words):
 def ts(t): return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
-def render(spec, voice, out, tail=1.4, words=None):
+def render(spec, voice, out, tail=1.4, words=None, ranges=None):
     dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', voice]).decode())
     work = out + '.work'; os.makedirs(work, exist_ok=True)
     if words is None:
@@ -4054,13 +4066,23 @@ def render(spec, voice, out, tail=1.4, words=None):
         cap = CAP.replace('Inter Display,80,', f"Inter Display,{spec.get('cap_size', 80)},")
         if spec.get('cap_margin'): cap = cap.replace(',60,60,300,1', f",60,60,{spec['cap_margin']},1")       # V4b: lower caption band
         if spec.get('cap_back'): cap = cap.replace('&H00151311,&H00151311,-1', f"&H{spec['cap_back']}151311,&H{spec['cap_back']}151311,-1")   # V4b: see-through box
-        fh.write(cap + ''.join(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{x}\n" for a, b, x in (script_cues(spec['caps'], S, dur) if spec.get('caps') else cues(words))
+        fh.write(cap + ''.join(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{x}\n" for a, b, x in pin_cues(script_cues(spec['caps'], S, dur) if spec.get('caps') else cues(words), tl.cap_at)
                          if not (spec.get('no_q_caption') and a >= S[-1] - 0.05)))
     sfx.mix(tl.ev, end, f'{work}/sfx.wav')
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", f"{work}/v.mp4"], stdin=subprocess.PIPE)
+    keep = None
+    if ranges and os.path.exists(f'{work}/v.mp4'):    # partial re-render (lean pipeline 2026-12-30 §1): frames outside `ranges`
+        os.replace(f'{work}/v.mp4', f'{work}/v_prev.mp4')   # come from the previous raw render, only the listed scenes are redrawn
+        keep = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', f'{work}/v_prev.mp4', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    n_new = 0
     for i in range(round(end * FPS)):
-        p.stdin.write(f(i / FPS).convert('RGB').tobytes())
+        t = i / FPS
+        old = keep.stdout.read(W * H * 3) if keep else b''
+        if keep and len(old) == W * H * 3 and not any(a <= t < b for a, b in ranges):
+            p.stdin.write(old); continue
+        p.stdin.write(f(t).convert('RGB').tobytes()); n_new += 1
+    if keep: keep.stdout.close(); keep.wait(); print(f'partial render: {n_new} of {round(end * FPS)} frames redrawn', file=sys.stderr)
     p.stdin.close(); assert p.wait() == 0
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{work}/v.mp4', '-i', voice, '-i', f'{work}/sfx.wav', '-filter_complex',
                     f"[1:a]apad=pad_dur={tail}[v1];[v1][2:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11" + (f",volume={spec['post_gain']}dB,alimiter=limit=0.84" if spec.get('post_gain') else "") + "[a];"
@@ -4091,6 +4113,7 @@ if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument('--spec', required=True); ap.add_argument('--voice', required=True); ap.add_argument('--out', required=True)
+    ap.add_argument('--range', help='comma list a-b (s): redraw only these spans, reuse the rest of the previous raw render')
     ap.add_argument('--sheet'); ap.add_argument('--frames', help='comma list of seconds: write stills only (no video)')
     a = ap.parse_args(); spec = json.load(open(a.spec))
     if a.frames:
@@ -4103,5 +4126,6 @@ if __name__ == '__main__':
         f = LAYOUTS[spec['layout']](spec, TL(S, words, dur + 1.6))
         for x in a.frames.split(','): f(float(x)).convert('RGB').save(f"{work}/still_{float(x):05.1f}.jpg", quality=85)
         sys.exit()
-    print(render(spec, a.voice, a.out))
+    rg = [tuple(float(x) for x in r.split('-')) for r in a.range.split(',')] if a.range else None
+    print(render(spec, a.voice, a.out, ranges=rg))
     if a.sheet: print(contact_sheet(a.out, a.sheet))

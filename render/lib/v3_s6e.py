@@ -141,7 +141,7 @@ def layout_S6E(spec, tl, G):
         lng = min(b, end) - a > 1.05 and t > mid           # long comps get a mid beat: photo push + tiles step up
         z = 1.0 + 0.08 * inout((t - mid) / 0.2) if lng else 1.0
         SC[0] = 1.0 + 0.07 * inout((t - mid) / 0.2) if lng else 1.0
-        if nm == 'K2':                                     # end card: a beat at +0.4 s (chip + packshot step + photo push), then mid
+        if nm == 'K2' and not spec.get('end_picks'):     # end card: a beat at +0.4 s (chip + packshot step + photo push), then mid
             e = inout((t - a - 0.4) / 0.2) if t > a + 0.4 else 0.0
             z = z * (1.0 + 0.10 * e); SC[0] = SC[0] * (1.0 + 0.10 * e)
         im = K.base(shots[j], u, t, top=spec.get('hook_top', 640) if nm[0] == 'H' else 640, bot=560, extra=z,
@@ -216,6 +216,30 @@ def layout_S6E(spec, tl, G):
                 text(im, "none found", 540, 1140, 124, GOLD, 'bod:700-normal', 1)
                 if t > mid: text(im, "Human trials: 5–15%", 540, 1290, 92, (224, 214, 198), 'sans:SemiBold', 1)
                 for q, (k, x) in enumerate((('a', 180), ('b', 540), ('c', 895))): tile(k, {'a': 172, 'b': 518, 'c': 862}[k], 520 + {'a': 0, 'b': -24, 'c': 22}[k], 560, 320 if k != 'b' else 300, 1.0, 48, True)
+        elif nm == 'K1' and spec.get('end_picks'):       # ---- YOUR TAKEAWAY, rescue 2026-12-30 §2.2: <= 2 lines + lab label + Save/Comment
+            ts_ = spec.get('take_size', 96)
+            K.glass(im, (40, 120, 1040, 925), 'cream', 1.0, 44)
+            text(im, "YOUR TAKEAWAY", 90, 205, 92, TEAL, 'sans:Bold', 1, 1, 'l')
+            for q, ln in enumerate(spec['takeaway']): text(im, ln, 90, 320 + q * 108, ts_, INK, 'bod:700-normal', 1, 1, 'l')
+            y = 320 + len(spec['takeaway']) * 108
+            text(im, spec['take_sub'], 90, y + 2, 92, TEAL, 'sans:Bold', 1, 1, 'l')
+            if spec.get('take_chip'): K.chip(im, spec['take_chip'], 960, y + 2, 100, t, a)
+            text(im, "Save this.", 90, y + 102, 92, AMBER_D, 'sans:SemiBold', 1, 1, 'l')
+            text(im, "Comment a product,", 90, y + 198, 92, INK, 'sans:SemiBold', 1, 1, 'l')
+            text(im, "we'll decode it.", 90, y + 290, 92, INK, 'sans:SemiBold', 1, 1, 'l')
+            tile('c', 300, 1240, 560, 440, 1.0, 54); tile('a', 790, 1250, 520, 420, 1.0, 50)
+        elif nm == 'K2' and spec.get('end_picks'):       # ---- end card: best formula, then best value (two stagings)
+            half = a + (min(b, end) - a) / 2; pk = spec['end_picks'][0 if t < half else 1]
+            K.glass(im, (40, 110, 1040, 120 + 100 * (len(pk['lines']) + 2) + 40), 'cream', 1.0, 44)
+            text(im, pk['title'], 540, 195, 92, TEAL, 'sans:Bold', 1)
+            for q, (ln, col) in enumerate(pk['lines']):
+                text(im, ln, 540, 305 + q * 100, 104 if q == 0 else 92, {'ink': INK, 'ox': OX, 'teal': TEAL, 'amber': AMBER_D}[col],
+                     'bod:700-normal' if q == 0 else 'sans:SemiBold', 1)
+            if pk.get('chip'): K.chip(im, pk['chip'], 960, 195, 100, t, a)
+            cy = 120 + 100 * (len(pk['lines']) + 2) + 40 + 330
+            tile(pk['key'], 330, cy, 600, 480, 1.0, 60)
+            K.pill(im, pk['pill'], 800, cy - 90, 96, TEAL, WHITE, 1, 'bod:700-normal', 0.32)
+            K.pill(im, PR[pk['key']]['price'], 800, cy + 90, 104, AMBER_D, WHITE, 1, 'bod:700-normal', 0.32)
         elif nm == 'K1':                                   # ---- YOUR TAKEAWAY (part 1 of <= 3 s)
             K.glass(im, (40, 120, 1040, 1110), 'cream', 1.0, 44)
             text(im, "YOUR TAKEAWAY", 90, 205, 92, TEAL, 'sans:Bold', 1, 1, 'l')
