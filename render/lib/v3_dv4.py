@@ -15,7 +15,7 @@ import v4b
 from v4b import Shot, P, ease, inout, clamp, back, W, H, TEAL, TEAL_L, AMBER, AMBER_D, CREAM, INK, WHITE, GRADE
 
 OX = (166, 50, 44)
-ROLE = {'seal': ((214, 150, 70), "SEALS"), 'pull': ((96, 186, 196), "+ WATER"), 'extract': ((190, 182, 170), "BROTH")}
+ROLE = {'seal': ((214, 150, 70), "SEALS"), 'pull': ((96, 186, 196), ""), 'extract': ((190, 182, 170), "BROTH")}
 ROW_Y, HT = 1110, 470
 
 
@@ -89,6 +89,10 @@ def layout_DV4(spec, tl, G):
 
     def row0(im, t):                       # frame-0 hero row (Dec 30 r: products >= 1/3 of frame 0): tall, tight tiles
         hot = nbeat(0, t) % 2
+        if spec.get('f0v2'):               # rescue 2026-12-30 §2.5: bigger jar tiles under a smaller hook card, pills on the tiles
+            ra = K.tile(im, A, 274, 905, 800, t, -9, scale=1.02 if hot else 0.99, wmax=520, pad=0.02)
+            rb = K.tile(im, B, 806, 905, 800, t, -9, scale=0.99 if hot else 1.02, wmax=520, pad=0.02)
+            return ra, rb
         K.tile(im, A, 274, 1010, 650, t, -9, scale=1.02 if hot else 0.99, wmax=515, pad=0.05)
         K.tile(im, B, 806, 1010, 650, t, -9, scale=0.99 if hot else 1.02, wmax=515, pad=0.05)
 
@@ -102,6 +106,16 @@ def layout_DV4(spec, tl, G):
         i, u = v4b.scenes_at(t, cuts)
         im = base(i, t); a, b = cuts[i]
         if i == 0:                                                     # ---- CLAIM + STAKE in frame 0
+            if spec.get('f0v2'):
+                card(im, 330)
+                text(im, f"{A.get('price', '')} jar, line 3:", 540, 180, 96, WHITE, 'bod:700-normal', 1.0)
+                text(im, "petroleum jelly.", 540, 282, 96, AMBER, 'bod:700-normal', 1.0)
+                ra, rb = row0(im, t)
+                if t < t_lm - 0.05:
+                    if A.get('price'): K.pill(im, A['price'], 274, ra[1] + 75, 104, AMBER_D, WHITE, 1.0, 'bod:700-normal', 0.35)
+                    K.pill(im, spec.get('b_tag', 'DRUGSTORE'), 795, rb[1] + 75, 92, TEAL, WHITE, 1.0, 'sans:Bold', 0.08)
+                else: K.pill(im, f"{A['brand'].upper()} vs {B['brand'].upper()}", 540, max(ra[3], rb[3]) + 70, 92, OX, WHITE, 1.0, 'sans:Bold', 0.4)
+                K.credit_footer(im, spec['credit']); return K.grain(im, t)
             card(im, 400)
             text(im, f"{A.get('price', '')} jar, line 3:", 540, 200, 112, WHITE, 'bod:700-normal', 1.0)
             text(im, "petroleum jelly.", 540, 325, 112, AMBER, 'bod:700-normal', 1.0)
@@ -119,7 +133,7 @@ def layout_DV4(spec, tl, G):
                 if k <= 0: continue
                 y = 310 + 115 * j; col, lab = ROLE[role]
                 text(im, f"{no}  {name}", 80, y, 92, WHITE, 'sans:SemiBold', k, 1, 'l')
-                if role != 'extract': text(im, lab, 1015, y, 92, col, 'sans:Bold', k, 1, 'r')
+                if role != 'extract' and lab: text(im, lab, 1015, y, 92, col, 'sans:Bold', k, 1, 'r')
             row(im, t)
         elif i == 2:                                                   # ---- petrolatum = petroleum jelly, barrier repair
             nr = 2 + (t >= t_sped - 0.1) + (t >= t_human - 0.1)

@@ -606,6 +606,24 @@
     "pexels-hannapad-8058674",
     "pexels-pirilsahin-29752560"
    ]
+  },
+  {
+   "short": "v4b_dv_lamer_olay",
+   "date": "2027-01-04",
+   "status": "scheduled",
+   "layout": "DV",
+   "variant": "DV-4",
+   "assets": [
+    "photos/pexels-6496465",
+    "photos/pexels-7780364",
+    "photos/pexels-8172871",
+    "photos/pexels-9774611",
+    "products/lamer-cremedelamer-2oz/packshot.png",
+    "products/olay-regenerist-msc/packshot.png"
+   ],
+   "faces": [
+    "pexels-kindelmedia-8172871"
+   ]
   }
  ]
 }

@@ -1,6 +1,6 @@
 # V4b queue (directive 2026-12-28-v4b-go)
 
-## Queue as of Wed Dec 30 2026, 13:00 CT (gate fix 2026-12-30: machine #27, rounds 2+ re-check failed items + non-negotiables, max 2 rounds; pass = non-negotiables + >= 26/28)
+## Queue as of Wed Dec 30 2026, 13:15 CT (gate fix 2026-12-30: machine #27, rounds 2+ re-check failed items + non-negotiables, max 2 rounds; pass = non-negotiables + >= 26/28)
 
 | Day (CT) | Short | Status |
 |---|---|---|
@@ -9,7 +9,7 @@
 | Fri Jan 1 | none | **SKIPPED**: v4b_s3_glp1 (S3C) passed review 28/28 at rescue round 2 but fails QA. NudeNet misreads the new hook photo (15026471) as nudity (0.51-0.63). A photo swap needs a 3rd review round, over the cap. Not released. |
 | **Sat Jan 2** | **v4b_s6_niacin_myth (S6B)** | **28/28 r4**, released YT 12:15, TikTok 12:15, IG 18:30 (unchanged) |
 | **Sun Jan 3** | **v4b_s6_ha_myth (S6C)** | **28/28 rescue round 2**, 17.5 s, QA clean; released YT 12:15, TikTok 12:15 (backfill), IG 18:30 |
-| Mon Jan 4 | v4b_dv_lamer_olay (DV, La Mer pt 4) | rescue pending |
+| **Mon Jan 4** | **v4b_dv_lamer_olay (DV-4, La Mer pt 4)** | **28/28 rescue round 2**, 33.5 s, QA clean; released YT 12:15, TikTok 12:15 (backfill), IG 18:30 |
 | Tue Jan 5 + | open | fresh S6 myths (SPF 100 vs 50, retinol vs retinal) under the new gate |
 
 **Why the HA myth is not on Thu Dec 31:** the asset ledger blocks it until Jan 2. Its The Ordinary HA 2% + B5 packshot ran in `v3_b5_label` (posted Dec 19), and the 14-day rule (#5) holds it until Jan 2. `release` refuses ledger conflicts. So the order was reshuffled to fill the open days: vitamin C myth Thu Dec 31, GLP-1 Fri Jan 1, niacin Sat Jan 2 (unchanged), HA Sun Jan 3, La Mer Mon Jan 4. No two consecutive days share a layout.
