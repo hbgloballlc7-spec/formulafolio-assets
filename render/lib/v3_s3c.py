@@ -216,7 +216,8 @@ def layout_S3C(spec, tl, G):
                     d.rounded_rectangle((432, y - 34, 468, y + 34), radius=8, fill=c + (int(255 * kk),))
                     lab = 'collagen' if j == LD['hero'] else 'scent' if j in LD['scent'] else 'other'
                     text(im, f"{j} {lab}", 488, y, 92, (150, 232, 236) if j == LD['hero'] else SCENT if j in LD['scent'] else (210, 204, 196), 'sans:Bold', kk, 1, 'l')
-                K.tile(im, B, 205, 1000, 660, t, -9, pad=0.04)
+                mB = inout(clamp((t - (tB + tC) / 2) / 0.25))         # rescue 2026-12-30 §2.4: tile steps mid-zoom (#27)
+                K.tile(im, B, 205, 1000 - 40 * mB, 660 + 100 * mB, t, -9, pad=0.04)
             else:                                                      # C: packshot hero + the line number
                 stamp(im, f"LINE {LD['hero']} OF {LD['total']}", 540, 240, t, tC, HERO, 104, -4)
                 K.tile(im, B, 540, 935, 680, t, -9, pad=0.04)
@@ -232,7 +233,8 @@ def layout_S3C(spec, tl, G):
             text(im, "Grade A", 270, 400, 104, WHITE, 'bod:700-normal', P(t, a - 0.05, 0.12), 1, 'l')
             for j, ln in enumerate(rows):
                 text(im, ln, 110, 540 + 115 * j, 92, (255, 236, 200) if j == 0 else WHITE, 'sans:Bold', P(t, tt[j], 0.15), 1, 'l')
-            K.tile(im, B, 300 + 480 * P(t, a + 1.9, 0.35), 1190, 520, t, a - 0.4)
+            g1 = inout(clamp((t - a - 0.95) / 0.25)); g3 = inout(clamp((t - a - 2.85) / 0.25))   # composition steps ~every 0.95 s
+            K.tile(im, B, 300 + 240 * g1 + 240 * P(t, a + 1.9, 0.35), 1190 + 25 * g3, 520 - 50 * g3, t, a - 0.4)
         elif i == 4:                                                   # ---- verdict: no study disclosed (fair to the brand)
             stamp(im, spec['verdict']['stamp'], 540, 230, t, t_no - 0.1, OX, 92, -5)
             rows = spec['verdict']['rows']; tt = [t_no - 0.1] + [t_no + 0.7 + 0.8 * j for j in range(len(rows) - 1)]
@@ -242,7 +244,8 @@ def layout_S3C(spec, tl, G):
                 text(im, ln, 85, 490 + 110 * j, max(92, fit(ln, 104, 900, 'bod:700-normal')) if j == 0 else 92, AMBER if j == 0 else WHITE,
                      'bod:700-normal' if j == 0 else 'sans:SemiBold', P(t, tt[j], 0.3), 1, 'l')
             mv = inout(clamp((t - a - 2.6) / 0.35))
-            K.tile(im, B, 540 - 250 * mv, 1168, 580, t, a - 0.3)
+            v1 = inout(clamp((t - a - 1.3) / 0.25))                   # verdict: tile steps up at +1.3 s, then slides at +2.6 s
+            K.tile(im, B, 540 + 120 * v1 - 370 * mv, 1168, 580, t, a - 0.3)
             K.pill(im, spec['verdict']['tag'], 760, 1200, 96, INK, WHITE, P(t, a + 3.0, 0.25), 'bod:700-normal', 0.35)
         else:                                                          # ---- YOUR TAKEAWAY (<= 3 s)
             ka = P(t, a - 0.1, 0.3)

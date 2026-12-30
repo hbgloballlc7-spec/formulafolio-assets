@@ -1,12 +1,12 @@
 # V4b queue (directive 2026-12-28-v4b-go)
 
-## Queue as of Wed Dec 30 2026, 13:40 CT (gate fix 2026-12-30: machine #27, rounds 2+ re-check failed items + non-negotiables, max 2 rounds; pass = non-negotiables + >= 26/28)
+## Queue as of Wed Dec 30 2026, 13:00 CT (gate fix 2026-12-30: machine #27, rounds 2+ re-check failed items + non-negotiables, max 2 rounds; pass = non-negotiables + >= 26/28)
 
 | Day (CT) | Short | Status |
 |---|---|---|
 | Wed Dec 30 | none | skipped (no Short passed in time) |
 | **Thu Dec 31** | **v4b_s6_vitc_myth (S6E)** | **28/28 rescue round 2**, 19.9 s, QA clean; released YT 12:15, TikTok 12:15 (backfill), IG 18:30 (moved up from Jan 1, see note) |
-| Fri Jan 1 | v4b_s3_glp1 (S3C) | rescue pending (moved up from Jan 3, see note) |
+| Fri Jan 1 | none | **SKIPPED**: v4b_s3_glp1 (S3C) passed review 28/28 at rescue round 2 but fails QA. NudeNet misreads the new hook photo (15026471) as nudity (0.51-0.63). A photo swap needs a 3rd review round, over the cap. Not released. |
 | **Sat Jan 2** | **v4b_s6_niacin_myth (S6B)** | **28/28 r4**, released YT 12:15, TikTok 12:15, IG 18:30 (unchanged) |
 | **Sun Jan 3** | **v4b_s6_ha_myth (S6C)** | **28/28 rescue round 2**, 17.5 s, QA clean; released YT 12:15, TikTok 12:15 (backfill), IG 18:30 |
 | Mon Jan 4 | v4b_dv_lamer_olay (DV, La Mer pt 4) | rescue pending |
