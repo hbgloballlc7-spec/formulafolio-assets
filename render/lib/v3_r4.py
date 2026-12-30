@@ -49,13 +49,13 @@ def layout_R4(spec, tl, G):
     t_week = W_(r"week", t_ord + 0.6, t_ord + 1.4, before=s8)
     s8c = W_(r"start", s8 + 0.5, s8 + 0.8) - 0.1                       # takeaway card from 'start low' (<= 3 s)
 
-    def sh(k, f, z, br=1.0): return Shot(ph[k], f, (f[0] + 0.02, f[1] - 0.01), z, z * 1.05, bright=br)
+    def sh(k, f, z, br=1.0, sat=None): return Shot(ph[k], f, (f[0] + 0.02, f[1] - 0.01), z, z * 1.05, bright=br, sat=sat)
     CR = [
         [sh('hook', (0.5, 0.36), 1.08, 1.15), sh('hook', (0.70, 0.30), 1.9, 1.15), sh('hook', (0.5, 0.62), 1.6, 1.15)],
         [sh('strength', (0.64, 0.42), 1.10, 1.25), sh('strength', (0.40, 0.55), 1.7, 1.25), sh('strength', (0.75, 0.35), 1.45, 1.25)],
         [sh('chain', (0.62, 0.45), 1.15, 1.25), sh('chain', (0.45, 0.40), 1.5, 1.25), sh('chain', (0.5, 0.30), 1.8, 1.25)],
         [sh('trial', (0.72, 0.30), 1.5, 1.12), sh('trial', (0.5, 0.45), 1.05, 1.12), sh('trial', (0.35, 0.60), 1.7, 1.12)],
-        [sh('time', (0.62, 0.30), 1.2), sh('time', (0.35, 0.55), 1.6), sh('time', (0.7, 0.7), 1.9)],
+        [sh('time', (0.62, 0.30), 1.2, 1.06, 0.62), sh('time', (0.35, 0.55), 1.6, 1.06, 0.62), sh('time', (0.7, 0.7), 1.9, 1.06, 0.62)],
         [sh('new', (0.78, 0.43), 1.7), sh('new', (0.6, 0.5), 1.25), sh('new', (0.85, 0.35), 2.1)],
         [sh('used', (0.40, 0.45), 1.4, 1.25), sh('used', (0.62, 0.38), 1.9, 1.25), sh('used', (0.5, 0.6), 1.15, 1.25)],
         [sh('takeaway', (0.5, 0.40), 1.05, 1.15), sh('takeaway', (0.6, 0.55), 1.5, 1.15)]]
@@ -63,13 +63,15 @@ def layout_R4(spec, tl, G):
     # composition switch (A -> B) per scene
     SW = [min(2.0, s1 + 0.2), t_ord2 - 0.15, t_chem - 0.2, t_not - 0.15, t_irr - 0.15, t_step - 0.15, t_week - 0.4, s8c + 1.4]
     SW = [clamp(x, a + 1.2, max(a + 1.2, b - 1.0)) for x, (a, b) in zip(SW, cuts)]
-    EV = [[1.0, t_a, t_b], [t_001], [t_once], [t_005, t_smo], [t_12], [t_med], [t_ord], [s8c + 0.6, s8c + 2.2]]
+    SW2 = {2: clamp(W_(r"acid", s3 + 1.2, s3 + 1.6, before=s4) - 0.1, s3 + 1.3, SW[2] - 1.0),      # mechanism: hero + stamp
+           3: clamp(W_(r"retinal", s4 + 2.0, s4 + 2.4, before=s5) - 0.55, s4 + 1.4, SW[3] - 1.0)}   # trial: stamp card
+    EV = [[1.0, t_a, t_b], [t_001], [t_once, SW2[2]], [t_005, t_smo, SW2[3]], [t_12], [t_med], [t_ord], [s8c + 0.6, s8c + 2.2]]
     BEATS = [fill(EV[i] + [SW[i]], a, b) for i, (a, b) in enumerate(cuts)]
 
     for t in (s1, t_a, t_b, s2, t_001, t_ord2, s3, t_chem, s4, t_005, t_not, s5, t_12, t_irr, s6, t_med, t_step, s7, t_ord, t_week):
         tl.fx(t, 'tick', 0.6)
     for a, b in cuts[1:]: tl.fx(a - 0.12, 'whoosh', 0.7)
-    for x in SW: tl.fx(x, 'whoosh', 0.4)
+    for x in SW + list(SW2.values()): tl.fx(x, 'whoosh', 0.4)
     tl.fx(t_ord2, 'slam', 0.6); tl.fx(t_not, 'slam', 0.6); tl.fx(s8c + 0.1, 'ding', 0.6)
 
     def nbeat(i, t): return max(0, sum(1 for x in BEATS[i] if x <= t) - 1)
@@ -131,10 +133,11 @@ def layout_R4(spec, tl, G):
                 text(im, "20x the retinal %", 540, 1320, 104, AMBER, 'bod:700-normal', 1.0)
         elif i == 1:                                                   # ---- strengths: 0.01% -> 0.2% = 20x
             if not B_:
-                card(im, (40, 110, 1040, 480))
-                text(im, f"{A['brand'].upper()} STRENGTH 1", 540, 200, 92, TEAL_L, 'sans:Bold', 1.0)
+                card(im, (40, 110, 1040, 480 + 120 * (t >= t_001 - 0.1)))
+                text(im, f"{A['brand'].upper()}: 1 OF 6", 540, 200, 92, TEAL_L, 'sans:Bold', 1.0)
                 text(im, "0.01% retinal", 540, 345, 120, WHITE, 'bod:700-normal', 1.0)
-                row(im, t, 1)
+                text(im, "its lowest strength", 540, 490, 92, AMBER, 'sans:SemiBold', 1.0) if t >= t_001 - 0.1 else None
+                row(im, t, 1, cy=1060)
             else:
                 hero(im, t, B, 300, 880, 820)
                 card(im, (560, 300, 1040, 1300))
@@ -142,13 +145,21 @@ def layout_R4(spec, tl, G):
                 pill(im, "= 20x", 800, 900, 120, OX, 0.3)
                 text(im, "Medik8 1:", 800, 1080, 92, WHITE, 'sans:SemiBold', 1.0); text(im, "0.01%", 800, 1190, 92, WHITE, 'sans:SemiBold', 1.0)
         elif i == 2:                                                   # ---- mechanism ON the macro (illustration)
-            if not B_:
-                layers(im, 60, 1020, 450, 650, t, a)
-                pill(im, "ILLUSTRATION", 540, 550, 92, DARK, 0.3)
+            if not B_ and t < SW2[2]:
                 card(im, (40, 110, 1040, 430))
                 text(im, "Retinal: 1 step", 540, 200, 112, AMBER, 'bod:700-normal', 1.0)
                 text(im, "Retinol: 2 steps", 540, 335, 104, WHITE, 'bod:700-normal', 1.0)
-                row(im, t, 2, cy=1100)
+                layers(im, 60, 1020, 470, 760, t, a)
+                K.pill(im, "ILLUSTRATION", 790, 715, 64, DARK, WHITE, 1.0, 'sans:Bold', 0.3)
+                row(im, t, 2, cy=1150)
+            elif not B_:                                               # A2: Medik8 hero right + 1-step stamp left
+                hero(im, t, A, 790, 860, 820)
+                card(im, (40, 300, 540, 1300))
+                text(im, "1 STEP", 290, 470, 124, AMBER, 'bod:700-normal', 1.0)
+                text(im, "to retinoic", 290, 660, 92, WHITE, 'sans:SemiBold', 1.0)
+                text(im, "acid", 290, 770, 92, WHITE, 'sans:SemiBold', 1.0)
+                text(im, "Retinol: 2", 290, 960, 96, (214, 204, 190), 'bod:700-normal', 1.0 if t >= t_once - 0.1 else 0.0)
+                text(im, "chemistry", 290, 1170, 92, TEAL_L, 'sans:Bold', 1.0)
             else:
                 row_top(im, t, 2)
                 card(im, (40, 1040, 1040, 1430))
@@ -159,7 +170,14 @@ def layout_R4(spec, tl, G):
                     if j < 2: text(im, "→", x + 170, 1120, 92, WHITE, 'sans:Bold', 1.0)
                 pill(im, "NOT A TRIAL", 540, 1345, 92, OX, 0.3)
         elif i == 3:                                                   # ---- TURN: dose gauge, trial dose 0.05%
-            if not B_:
+            if not B_ and t >= SW2[3]:                                 # A2: packshots on top + trial stamp card
+                row_top(im, t, 3)
+                card(im, (40, 1050, 1040, 1430))
+                text(im, "0.05%", 90, 1130, 124, AMBER, 'bod:700-normal', 1.0, 1, 'l')
+                text(im, "18-week trial dose", 90, 1245, 92, TEAL_L, 'sans:Bold', 1.0, 1, 'l')
+                text(im, "wrinkles: smoother", 90, 1355, 92, WHITE, 'sans:SemiBold', P(t, t_smo - 0.1, 0.2), 1, 'l')
+                K.chip(im, 'B', 940, 1130, 92, t, -9)
+            elif not B_:
                 card(im, (40, 110, 1040, 520))
                 text(im, "THE TRIAL DOSE", 90, 180, 92, TEAL_L, 'sans:SemiBold', 1.0, 1, 'l')
                 K.chip(im, 'B', 975, 180, 92, t, -9)
@@ -169,12 +187,15 @@ def layout_R4(spec, tl, G):
                     text(im, lb, x, 445, 96 if hotd else 92, AMBER if hotd else WHITE, 'bod:700-normal', 1.0)
                 text(im, "×5", 390, 270, 92, (224, 214, 198), 'sans:Bold', 1.0); text(im, "×4", 690, 270, 92, (224, 214, 198), 'sans:Bold', 1.0)
                 row(im, t, 3)
-            else:
-                row_top(im, t, 3)
-                card(im, (40, 1050, 1040, 1430))
-                text(im, f"{B['brand']}: 4x", 540, 1125, 96, AMBER, 'bod:700-normal', 1.0)
-                text(im, "the trial dose", 540, 1225, 96, WHITE, 'bod:700-normal', 1.0)
-                pill(im, "NOT THESE BOTTLES", 540, 1350, 92, OX, 0.25) if t >= t_not - 0.1 else None
+            else:                                                      # B: The Ordinary hero left + 4x card right
+                hero(im, t, B, 300, 800, 740)
+                card(im, (560, 300, 1040, 1240))
+                text(im, "4x", 800, 480, 200, AMBER, 'bod:700-normal', 1.0)
+                text(im, "the trial", 800, 700, 96, WHITE, 'bod:700-normal', 1.0)
+                text(im, "dose", 800, 815, 96, WHITE, 'bod:700-normal', 1.0)
+                text(im, "Medik8 1:", 800, 990, 92, (214, 204, 190), 'sans:SemiBold', 1.0)
+                text(im, "1/5 of it", 800, 1100, 92, (214, 204, 190), 'sans:SemiBold', 1.0)
+                pill(im, "NOT THESE BOTTLES", 540, 1390, 92, OX, 0.25) if t >= t_not - 0.1 else None
         elif i == 4:                                                   # ---- 12+ weeks, then irritation on the skin
             if not B_:
                 card(im, (40, 110, 1040, 520), 'cream')

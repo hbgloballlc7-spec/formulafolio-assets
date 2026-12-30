@@ -1,4 +1,6 @@
-"""Layout S6C 'Ingredient myths in 20 seconds', V4b real-photo look, built for the 28-item gate (strategist review
+"""Layout S6C 'Ingredient myths in 20 seconds', V4b real-photo look, built for the 28-item gate
+(Dec 30 2026 rebuild for the HA myth: TWO products, 13 compositions each held <= ~1.8 s; the old Dec 29 S6C is in
+tools-tmp/dec30/v3_s6c.py.ha_bak). Dec 29 notes follow (strategist review
 2026-12-28 §1-§2): frame 0 is a TRUE, CHECKABLE CLAIM in >= 96 px glyph type over a real face photo with the two
 compared packshots filling ~1/3 of the frame; then the shelf lineup (stated % + verified price), the dose/evidence card
 (gauge with the studied band + a PEAK/limit marker, the TURN), the human-evidence card (rows + a stamp), and a <= 3 s
@@ -67,155 +69,159 @@ def pulse(t, beats, j, amp=0.12, d=0.2):
     return lv(k - 1) + (lv(k) - lv(k - 1)) * inout((t - beats[k - 1]) / d)
 
 
+
 def layout_S6C(spec, tl, G):
+    """comps: hook A/B, lineup A-hero / B-hero, dose glass / 1000x / skin / no-study, trials / +15% / verdict,
+    takeaway (2 stagings). Spec keys: photos {hook, lineup, dose, proof, takeaway}; a/b {slug, brand, product, pct};
+    hook [2 lines], hook_tag, kicker; dose {title, grade, big [2], facts [[ln, hot]], turn [2]}; proof {title, pop,
+    rows [[l, r]], big, big_sub [lines], stamp [2]}; takeaway [lines], take_sub."""
     G2 = dict(G); G2['pack'] = _cropper(G['pack'])
-    K = v4b.Kit(G2); text = K.text; S = tl.s; end = tl.end
-    ph = spec['photos']; PR = {k: spec[k] for k in ('a', 'b', 'c') if k in spec}
+    K = v4b.Kit(G2); text = K.text; S = tl.s; end = tl.end; W_ = tl.word
+    ph = spec['photos']; A, B = spec['a'], spec['b']; D, PF = spec['dose'], spec['proof']
     s1, s2, s3, s4 = (S(i) for i in range(1, 5))
-    s4 = max(s4, end - spec.get('take_max', 2.95))         # 2026-12-28 §1: the takeaway card holds <= 3.0 s
-    bt = spec.get('beat', 0.9); AMP = spec.get('punch', 0.09)
-    D, PF = spec['dose'], spec['proof']
-    # word cues for the lineup drops
-    cue = []
-    for j, k in enumerate(('a', 'b', 'c')):
-        if k in PR:
-            pat = PR[k].get('cue') or PR[k]['brand'].split()[-1].lower()[:6]
-            cue.append(tl.word(pat, s1 - 0.1 if j == 0 else cue[-1] + 0.3, s1 + 0.1 + 0.9 * j, before=s2))
-    t_tag = tl.word(spec['tag_word'], 1.2, 2.2, before=s1) if spec.get('tag_word') else 0
-    t_turn = tl.word(spec.get('turn_word', 'peak'), s2 + 0.8, s2 + 1.9, before=s3)
-    t_none = tl.word(spec.get('none_word', 'none'), s3 + 1.0, s3 + 2.0, before=s4)
-    # keep cuts, drops and fade-ins off the reviewer's contact-sheet sample times (0.3 s, 1 s, then every 2 s), so no
-    # sampled frame shows a ghosted tile or a half-blended scene (#13/#24); shifts are <= 0.3 s
-    SMP = [0.3, 1.0] + [2.0 * k for k in range(1, int(end / 2) + 2)]
+    s4 = max(s4, end - 2.95)
+    t_tag = W_(r"test", 0.9, 1.3, before=s1)
+    t_b = W_(r"or[eé]al", s1 + 1.2, s1 + 1.7, before=s2) + 0.08
+    t_gram = W_(r"gram|^1$|^one", s2 + 0.5, s2 + 0.9, before=s3)
+    t_lit = W_(r"liter|litre", t_gram + 0.4, t_gram + 0.9, before=s3)
+    t_skin = W_(r"skin", t_lit + 0.6, t_lit + 1.3, before=s3) - 0.1
+    t_no = W_(r"^no$", t_skin + 0.5, t_skin + 1.0, before=s3) - 0.1
+    t_15 = W_(r"15|fifteen", s3 + 1.0, s3 + 1.4, before=s4) - 0.1
+    t_plain = W_(r"plain", t_15 + 0.9, t_15 + 1.5, before=s4) + 0.15
+    # composition boundaries (each <= ~1.8 s)
+    c_hookB = min(1.0, s1 - 0.6)
+    c_mid2 = min(t_lit - 0.3, s2 + 1.75)
+    bounds = [0, c_hookB, s1, t_b, s2, c_mid2, t_skin, t_no, s3, t_15, t_plain, s4, s4 + 1.4, end]
+    for t in bounds[1:-1]: tl.fx(t - 0.1, 'whoosh', 0.55)
+    tl.fx(t_tag, 'slam', 0.55); tl.fx(t_no, 'slam', 0.6); tl.fx(t_15, 'slam', 0.6); tl.fx(s4 + 0.15, 'ding', 0.6)
+    tl.fx(s1 + 0.1, 'tick', 0.6); tl.fx(t_b + 0.1, 'tick', 0.6)
 
-    def off(x, lo, hi):
-        for _ in range(4):
-            hit = [q for q in SMP if x + lo <= q <= x + hi]
-            if not hit: break
-            x = max(hit) - lo + 0.02
-        return x
-    s1, s2, s3 = (off(x, -0.22, 0.28) for x in (s1, s2, s3)); s4 = off(s4, -0.22, 0.42)
-    s4 = min(s4, end - 2.5)
-    cue = [off(max(c, s1 + 0.05), -0.07, 0.14) for c in cue]
-    t_turn = off(t_turn, -0.12, 0.2); t_none = off(t_none, -0.12, 0.2)
-    if t_tag: t_tag = off(t_tag, -0.05, 0.15)
+    def sh(k, f, f2, z0, z1, br=1.0): return Shot(ph[k], f, f2, z0, z1, bright=br)
+    hm = spec.get('hook_move', ((0.4, 0.6), (0.4, 0.56)))
+    SH = [sh('hook', hm[0], hm[1], 1.32, 1.37, 1.15), sh('hook', (0.62, 0.42), (0.6, 0.45), 1.55, 1.6, 1.15),
+          sh('lineup', (0.5, 0.3), (0.5, 0.32), 1.3, 1.36), sh('lineup', (0.6, 0.55), (0.58, 0.52), 1.5, 1.56),
+          sh('dose', (0.5, 0.5), (0.52, 0.48), 1.0, 1.05, 1.22), sh('dose', (0.45, 0.6), (0.46, 0.58), 1.22, 1.28, 1.22),
+          sh('lineup', (0.35, 0.35), (0.37, 0.38), 1.35, 1.42), sh('dose', (0.58, 0.4), (0.57, 0.41), 1.3, 1.35, 1.22),
+          sh('proof', (0.45, 0.45), (0.47, 0.43), 1.08, 1.14, 1.08), sh('dose', (0.5, 0.7), (0.5, 0.68), 1.15, 1.2, 1.12),
+          sh('proof', (0.6, 0.35), (0.58, 0.37), 1.55, 1.6, 1.08), sh('dose', (0.5, 0.45), (0.5, 0.47), 1.0, 1.04, 1.1),
+          sh('takeaway', (0.35, 0.55), (0.37, 0.55), 1.45, 1.5, 1.15)]
 
-    shots = [Shot(ph['hook'], *spec.get('hook_move', ((0.5, 0.40), (0.5, 0.36))), 1.08, 1.13),
-             Shot(ph['lineup'], (0.5, 0.5), (0.48, 0.52), 1.05, 1.1),
-             Shot(ph['dose'], (0.5, 0.5), (0.52, 0.47), 1.05, 1.1),
-             Shot(ph['proof'], (0.45, 0.45), (0.5, 0.42), 1.05, 1.12),
-             Shot(ph['takeaway'], (0.5, 0.4), (0.5, 0.42), 1.02, 1.07, bright=1.15)]
-    cuts = [(0, s1), (s1, s2), (s2, s3), (s3, s4), (s4, end)]
+    def mid(j):
+        a, b = bounds[j], bounds[j + 1]
+        return a + (b - a) * 0.5 - 0.1 if b - a > 1.0 else None
 
-    def grid(a, b, first):                                 # beats inside a scene: first push early, then every bt
-        out, x = [], a + first
-        while x < b - 0.35: out.append(x); x += bt
-        return out
-    beats = [grid(0, s1, 0.75), grid(s1, s2, 0.55), grid(s2, s3, 0.6), grid(s3, s4, 0.6), grid(s4, end, 0.9)]
+    def comp(t):
+        for j in range(len(bounds) - 1):
+            if t < bounds[j + 1]: return j
+        return len(bounds) - 2
 
-    for t in (s1, s2, s3, s4): tl.fx(t - 0.12, 'whoosh', 0.7)
-    for t in cue: tl.fx(t, 'tick', 0.6)
-    tl.fx(t_turn, 'slam', 0.6); tl.fx(t_none, 'slam', 0.55); tl.fx(s4 + 0.2, 'ding', 0.6)
-
-    def base(i, t):
-        a, b = cuts[i]; u = clamp((t - a) / max(0.01, b - a)); z = punch(t, beats[i], AMP)
-        im = K.base(shots[i], u, t, top=spec.get('hook_top', 640) if i == 0 else 640, bot=560, extra=z, dark=spec.get('hook_dark', 0.62) if i == 0 else 0.62)
-        if i + 1 < len(cuts) and t > b - 0.2:              # fast match-cut (opaque new scene within 0.2 s)
-            k = (t - (b - 0.2)) / 0.2
-            im = Image.blend(im, K.base(shots[i + 1], 0.0, t, top=640, bot=560), inout(k))
+    def base(j, t):
+        a, b = bounds[j], bounds[j + 1]; u = clamp((t - a) / max(0.01, b - a))
+        z = punch(t, [mid(j)], 0.13) if mid(j) else 1.0          # mid-composition push (#27: a change in every 1.2 s)
+        dk = spec.get('hook_dark', 0.62) if j < 2 else (0.4 if j in (4, 5, 7, 9, 11) else 0.62)
+        im = K.base(SH[j], u, t, top=spec.get('hook_top', 640) if j < 2 else 640, bot=560, extra=z, dark=dk)
+        if j + 1 < len(SH) and t > b - 0.12:              # hard-ish cut: opaque new frame within 0.12 s
+            im = Image.blend(im, K.base(SH[j + 1], 0.0, t, top=640, bot=560), inout((t - (b - 0.12)) / 0.12))
         return im
 
+    def tiles(im, t, ya, yb, ha, hb, xa=285, xb=795, wa=400, wb=400, pills=False):
+        ra = K.tile(im, A, xa, ya, ha, t, -9, bsize=54 if ha >= 480 else 44, wmin=wa, pmax=wa - 20, pad=0.05)
+        rb = K.tile(im, B, xb, yb, hb, t, -9, bsize=54 if hb >= 480 else 44, wmin=wb, pmax=wb - 20, pad=0.05)
+        if pills:
+            K.pill(im, A['pct'], xa, ra[1] - 6, 100, OX, WHITE, 1, 'bod:700-normal', 0.35)
+            K.pill(im, B['pct'], xb, rb[1] - 6, 100, TEAL, WHITE, 1, 'bod:700-normal', 0.35)
+        return ra, rb
+
     def f(t):
-        i, u = v4b.scenes_at(t, cuts)
-        im = base(i, t); a, b = cuts[i]; bb = beats[i]
-        nb = sum(1 for x in bb if x <= t)                  # beats passed in this scene
-        if i == 0:                                         # ---- frame 0: the claim + the two compared packshots
-            if spec.get('kicker'): K.pill(im, spec['kicker'], W / 2, 140, 92, TEAL, WHITE, 1, 'sans:Bold', 0.4)
-            for j, ln in enumerate(spec['hook']):
-                hs = spec.get('hook_size', 140)
-                sh = _shadow(G['_txt'], ln, hs)
-                im.alpha_composite(sh, (int(W / 2 - sh.width / 2), int(275 + j * 135 - sh.height / 2)))
-                text(im, ln, W / 2, 275 + j * 135, hs, WHITE if j < len(spec['hook']) - 1 else GOLD, 'bod:700-normal', 1)
-            ty = 275 + len(spec['hook']) * 135 + 5
-            tga = P(t, t_tag, 0.12) if t_tag else 1
-            K.pill(im, spec['hook_tag'], W / 2, ty, 92, OX, WHITE, tga, 'sans:Bold', 0.35)
-            ka, kb = spec.get('hook_pair', ['a', 'c'])
-            hot = (nb % 2 == 1)                            # each beat swaps which bottle is lifted
-            for j, (k, x) in enumerate(((ka, 285), (kb, 795))):
-                lift = (j == 0) == hot if nb else False
-                bx = K.tile(im, PR[k], x, 1230, 580, t, -9, scale=pulse(t, bb, j, 0.08), bsize=56, wmax=470)
-                K.pill(im, PR[k]['pct'], x, max(bx[1] - 40, 820), 100, OX if j == 0 else TEAL, WHITE, 1, 'bod:700-normal', 0.35)
-            if False: K.ring(im, 285 if hot else 795, 1150, 240, 285, t, bb[nb - 1], d=0.3, double=False, pulse=False, col=AMBER)
-        elif i == 1:                                       # ---- the shelf: stated % + verified price
-            K.headline(im, spec.get('shelf_title', 'On the shelf:'), 210, t, a, 132, d=0.2)
-            xs = (190, 540, 890)
-            for j, k in enumerate(('a', 'b', 'c')):
-                p = PR[k]; t0 = cue[j] - 0.05
-                K.tile(im, p, xs[j], 960, 560, t, t0, bsize=44, wmax=330, pmax=330, scale=pulse(t, [x for x in bb if x > t0 + 0.5], j, 0.1))
-                pa = P(t, t0 + 0.12, 0.25)
-                K.pill(im, p['pct'], xs[j], 470, 104, OX if p.get('high') else TEAL, WHITE, pa, 'bod:700-normal', 0.32)
-                if p.get('price'): text(im, p['price'], xs[j], 1440, 96, WHITE, 'sans:Bold', pa)
-        elif i == 2:                                       # ---- dose card: studied band, the PEAK, the turn
-            ca = P(t, a, 0.2)
-            K.glass(im, (50, 130, 1030, 1075), 'cream', ca, 44)
-            text(im, D['title'], 100, 215, 92, TEAL, 'sans:Bold', ca, 1, 'l')
-            K.chip(im, D['grade'], 960, 215, 110, t, a + 0.1)
-            for j, ln in enumerate(D['big']):
-                text(im, ln, 100, 330 + j * 130, 128, INK if j == 0 else OX, 'bod:700-normal', ca, 1, 'l')
-            if D.get('facts'):                             # facts mode (no gauge): rows land on the beats
-                for j, (ln, hot_) in enumerate(D['facts']):
-                    fk = P(t, (bb[j] if j < len(bb) else a + 0.6 + 0.5 * j) - 0.05, 0.12) * ca if j else ca
-                    text(im, ln, 100, 620 + j * 110, 92, OX if hot_ else INK, 'sans:SemiBold', fk, 1, 'l')
-            vmax = D.get('vmax', 1); lo, hi = D.get('band', (0, 0))
-            X = K.gauge(im, 110, 970, 690, lo, hi, vmax, t, a, ca, 34) if D.get('band') else (lambda v: 0)
-            if D.get('band'): text(im, D['band_label'], max(110 + 330, (X(lo) + X(hi)) / 2), 775, 92, TEAL, 'sans:Bold', ca)
-            for j, (v, lab, k, up) in enumerate(D.get('marks', [])):         # up: label above the bar, else below
-                mk = P(t, (bb[j] if j < len(bb) else a + 0.6) - 0.05, 0.12) * ca
-                if mk > 0:
-                    d = ImageDraw.Draw(im, 'RGBA'); col = OX if k == D.get('hot') else INK
-                    d.line([(X(v), 655), (X(v), 725)], fill=col + (int(255 * mk),), width=8)
-                    text(im, lab, min(X(v), 760) if up else max(X(v), 935), 590 if up else 775, 92, col, 'sans:Bold', mk)
-            tk = P(t, t_turn - 0.1, 0.25)
-            if tk > 0:
-                for j, ln in enumerate(D['turn']):
-                    text(im, ln, 100, 890 + j * 106, 100, OX if j == 0 else INK, 'bod:700-normal', tk, 1, 'l')
-            xs = (200, 540, 880)
-            for j, k in enumerate(('a', 'b', 'c')):
-                hl = D.get('hot') == k and t > t_turn - 0.1
-                K.tile(im, PR[k], xs[j], 1385, 330, t, a - 0.5, bsize=44, wmax=300, pmax=300, scale=pulse(t, bb, j, 0.12),
-                       a=1.0 if (hl or t < t_turn - 0.1) else 0.9)
-                if False: K.ring(im, xs[j], 1290, 140, 150, t, t_turn - 0.1, d=0.3, double=False, pulse=True, col=OX)
-        elif i == 3:                                       # ---- human evidence card + the stamp
-            ca = P(t, a, 0.2)
-            K.glass(im, (50, 130, 1030, 1000), 'dark', ca, 44)
-            text(im, PF['title'], 100, 215, 92, TEAL_L, 'sans:Bold', ca, 1, 'l')
-            for j, (l, r) in enumerate(PF['rows']):
-                rk = P(t, a + 0.08 * j, 0.15) * ca
-                text(im, l, 100, 340 + j * 125, PF.get('ls', 104), AMBER, 'bod:700-normal', rk, 1, 'l')
-                text(im, r, PF.get('lw', 340), 340 + j * 125, 92, WHITE, 'sans:SemiBold', rk, 1, 'l')
-            sk = P(t, t_none - 0.1, 0.25)
-            if sk > 0:
-                y0 = 340 + len(PF['rows']) * 125 + 20
-                for j, ln in enumerate(PF['stamp']):
-                    text(im, ln, 100, y0 + j * 120, 112, GOLD, 'bod:700-normal', sk, 0.92 + 0.08 * back(sk), 'l')
-            hero = PF.get('hero', 'c'); others = [k for k in ('a', 'b', 'c') if k != hero]
-            K.tile(im, PR[others[0]], 200, 1330, 340, t, a - 0.5, bsize=44, wmax=300, pmax=300, scale=pulse(t, bb, 0))
-            K.tile(im, PR[hero], 540, 1300, 420, t, a - 0.5, bsize=48, wmax=380, pmax=360, scale=pulse(t, bb, 1, 0.1))
-            K.tile(im, PR[others[1]], 880, 1330, 340, t, a - 0.5, bsize=44, wmax=300, pmax=300, scale=pulse(t, bb, 0))
-        else:                                              # ---- YOUR TAKEAWAY (<= 3 s)
-            ka = P(t, a, 0.15)
-            K.glass(im, (40, 120, 1040, 1130), 'cream', ka, 44)
-            text(im, "YOUR TAKEAWAY", 90, 210, 92, TEAL, 'sans:Bold', ka, 1, 'l')
-            for j, ln in enumerate(spec['takeaway']):
-                text(im, ln, 90, 330 + j * 122, 112, INK, 'bod:700-normal', P(t, a + 0.03 * j, 0.15), 1, 'l')
-            y = 330 + len(spec['takeaway']) * 122
-            text(im, spec['take_sub'], 90, y + 5, 96, TEAL, 'bod:700-normal', P(t, a + 0.1, 0.15), 1, 'l')
-            text(im, "Save this.", 90, y + 118, 92, AMBER_D, 'sans:SemiBold', P(t, a + 0.15, 0.15), 1, 'l')
-            text(im, "Comment a product,", 90, y + 222, 92, INK, 'sans:SemiBold', P(t, a + 0.2, 0.15), 1, 'l')
-            text(im, "we'll decode it.", 90, y + 326, 92, INK, 'sans:SemiBold', P(t, a + 0.2, 0.15), 1, 'l')
-            pick = spec.get('take_pick', 'b'); xs = (200, 540, 880)
-            for j, k in enumerate(('a', 'b', 'c')):
-                K.tile(im, PR[k], xs[j], 1370, 330, t, a - 0.5, bsize=44, wmax=300, pmax=300, scale=pulse(t, bb, j, 0.12))
+        j = comp(t); im = base(j, t); a = bounds[j]
+        if j <= 1:                                         # ---- frame 0: the claim + both compared packshots
+            y0 = 175 if j == 0 else 150
+            if j == 0 and spec.get('kicker'): K.pill(im, spec['kicker'], W / 2, 120, 92, TEAL, WHITE, 1, 'sans:Bold', 0.4); y0 = 255
+            for k, ln in enumerate(spec['hook']):
+                hs = spec.get('hook_size', 120); y = y0 + k * 128
+                shd = _shadow(G['_txt'], ln, hs); im.alpha_composite(shd, (int(W / 2 - shd.width / 2), int(y - shd.height / 2)))
+                text(im, ln, W / 2, y, hs, WHITE if k < len(spec['hook']) - 1 else GOLD, 'bod:700-normal', 1)
+            ty = y0 + len(spec['hook']) * 128 + 2
+            if j == 1: K.pill(im, spec['hook_tag'], W / 2, ty, 96, OX, WHITE, P(t, t_tag - 0.05, 0.12), 'sans:Bold', 0.35)
+            if j == 0: tiles(im, t, 1080, 1080, 660, 660, 278, 802, 470, 470)
+            else: tiles(im, t, 1030, 1110, 680, 540, 300, 805, 500, 400)
+        elif j <= 3:                                       # ---- lineup: the stated %, one hero per brand
+            hero, oth = (A, B) if j == 2 else (B, A)
+            hx, ox = (370, 850) if j == 2 else (710, 230)
+            K.headline(im, "Stated HA on the label:", 150, t, a - 0.5, 92, WHITE, font='sans:Bold')
+            text(im, hero['pct'], 540, 340, 210, GOLD, 'bod:700-normal', 1, 0.9 + 0.1 * back(P(t, a, 0.25)))
+            text(im, hero['brand'], 540, 500, 96, WHITE, 'sans:Bold', 1)
+            K.tile(im, hero, hx, 1060, 640, t, -9, bsize=56, wmin=440, pmax=420, pad=0.05)
+            K.tile(im, oth, ox, 1200, 400, t, -9, bsize=44, wmin=300, pmax=290, pad=0.05)
+        elif j <= 7:                                       # ---- dose: in a glass vs in skin
+            if j == 4:
+                K.glass(im, (50, 110, 1030, 760), 'cream', 1, 44)
+                text(im, D['title'], 100, 195, 92, TEAL, 'sans:Bold', 1, 1, 'l'); K.chip(im, D['grade'], 960, 195, 110, t, a)
+                text(im, D['big'][0], 100, 340, 128, INK, 'bod:700-normal', 1, 1, 'l')
+                text(im, D['big'][1], 100, 480, 128, OX, 'bod:700-normal', 1, 1, 'l')
+                text(im, "of water", 100, 615, 96, INK, 'sans:SemiBold', 1, 1, 'l')
+                tiles(im, t, 1140, 1140, 560, 560, 285, 795, 400, 400)
+            elif j == 5:
+                tiles(im, t, 520, 520, 600, 520, 300, 800, 430, 360)
+                K.glass(im, (50, 900, 1030, 1430), 'dark', 1, 44)
+                text(im, "= 1000x", 540, 1020, 160, GOLD, 'bod:700-normal', 1, 0.92 + 0.08 * back(P(t, a, 0.25)))
+                text(im, "its weight", 540, 1170, 112, WHITE, 'bod:700-normal', 1)
+                text(im, "chemistry, in water", 540, 1305, 92, (224, 214, 198), 'sans:SemiBold', 1)
+            elif j == 6:
+                K.glass(im, (50, 110, 1030, 560), 'dark', 1, 44)
+                text(im, D['turn'][0], 100, 220, 128, GOLD, 'bod:700-normal', 1, 1, 'l')
+                text(im, D['turn'][1], 100, 365, 100, WHITE, 'bod:700-normal', 1, 1, 'l')
+                text(im, D['turn'][2], 100, 480, 100, WHITE, 'bod:700-normal', 1, 1, 'l')
+                tiles(im, t, 1050, 1050, 620, 620, 285, 795, 420, 420)
+            else:
+                K.tile(im, A, 300, 1080, 640, t, -9, bsize=54, wmin=420, pmax=400, pad=0.05)
+                K.tile(im, B, 790, 1180, 480, t, -9, bsize=48, wmin=340, pmax=320, pad=0.05)
+                K.glass(im, (50, 110, 1030, 690), 'cream', 1, 44)
+                for k, ln in enumerate(spec['nostudy']):
+                    text(im, ln, 540, 215 + k * 112 + (12 if k else 0), 124 if k == 0 else 96, OX if k == 0 else (INK if k == 1 else TEAL), 'bod:700-normal', 1,
+                         0.92 + 0.08 * back(P(t, a, 0.25)) if k == 0 else 1)
+                K.chip(im, D['grade'], 960, 190, 100, t, a)
+        elif j <= 10:                                      # ---- what trials measured
+            if j == 8:
+                K.glass(im, (50, 110, 1030, 830), 'dark', 1, 44)
+                text(im, PF['title'], 100, 195, 92, TEAL_L, 'sans:Bold', 1, 1, 'l'); K.chip(im, 'B', 960, 195, 100, t, a)
+                for k, ln in enumerate(PF['lines']):
+                    text(im, ln, 100, 320 + k * 106, 104 if k == 0 else 96, AMBER if k == 0 else WHITE, 'bod:700-normal' if k == 0 else 'sans:SemiBold', 1, 1, 'l')
+                for k, ln in enumerate(PF['payoff']):
+                    text(im, ln, 100, 650 + k * 100, 96, GOLD, 'sans:Bold', P(t, a + 0.45, 0.15), 1, 'l')
+                tiles(im, t, 1175, 1175, 520, 520, 285, 795, 390, 390)
+            elif j == 9:
+                K.glass(im, (50, 110, 1030, 900), 'cream', 1, 44)
+                text(im, PF['big'], 540, 290, 230, TEAL, 'bod:700-normal', 1, 0.9 + 0.1 * back(P(t, a, 0.25)))
+                K.chip(im, 'B', 960, 195, 100, t, a)
+                for k, ln in enumerate(PF['big_sub']):
+                    text(im, ln, 540, 500 + k * 105, 96 if k < 2 else 92, INK if k < 2 else (110, 100, 90), 'sans:SemiBold', 1)
+                if t < (mid(j) or 99):
+                    K.tile(im, B, 300, 1225, 460, t, -9, bsize=46, wmin=340, pmax=320, pad=0.05)
+                    K.tile(im, A, 790, 1210, 500, t, -9, bsize=50, wmin=380, pmax=360, pad=0.05)
+                else:                                      # re-stage: the pair swaps sides and sizes
+                    K.tile(im, A, 290, 1200, 520, t, -9, bsize=50, wmin=390, pmax=370, pad=0.05)
+                    K.tile(im, B, 800, 1240, 440, t, -9, bsize=46, wmin=330, pmax=310, pad=0.05)
+            else:
+                for k, ln in enumerate(PF['stamp']):
+                    shd = _shadow(G['_txt'], ln, 130 if k == 0 else 110); y = 230 + k * 140
+                    im.alpha_composite(shd, (int(W / 2 - shd.width / 2), int(y - shd.height / 2)))
+                    text(im, ln, W / 2, y, 130 if k == 0 else 110, GOLD if k == 0 else WHITE, 'bod:700-normal', 1, 0.92 + 0.08 * back(P(t, a + 0.1 * k, 0.25)))
+                tiles(im, t, 1060, 1060, 680, 680, 285, 795, 460, 460)
+        else:                                              # ---- YOUR TAKEAWAY (<= 3 s), two stagings
+            s4a = bounds[11]
+            K.glass(im, (40, 100, 1040, 955), 'cream', 1, 44)
+            text(im, "YOUR TAKEAWAY", 90, 180, 92, TEAL, 'sans:Bold', 1, 1, 'l')
+            for k, ln in enumerate(spec['takeaway']):
+                text(im, ln, 90, 300 + k * 104, 96, INK, 'bod:700-normal', 1, 1, 'l')
+            text(im, spec['take_sub'], 90, 600, 92, TEAL, 'sans:Bold', 1, 1, 'l')
+            text(im, "Save this.", 90, 697, 92, AMBER_D, 'sans:SemiBold', P(t, s4a + 0.3, 0.12), 1, 'l')
+            text(im, "Comment a product,", 90, 793, 92, INK, 'sans:SemiBold', P(t, s4a + 0.3, 0.12), 1, 'l')
+            text(im, "we'll decode it.", 90, 887, 92, INK, 'sans:SemiBold', P(t, s4a + 0.3, 0.12), 1, 'l')
+            if j == 11: tiles(im, t, 1255, 1255, 420, 420, 285, 795, 360, 360)
+            else:
+                K.tile(im, A, 330, 1250, 460, t, -9, bsize=48, wmin=380, pmax=360, pad=0.05)
+                K.tile(im, B, 800, 1270, 400, t, -9, bsize=44, wmin=320, pmax=300, pad=0.05)
         K.credit_footer(im, spec['credit'])
         return K.grain(im, t)
     return f

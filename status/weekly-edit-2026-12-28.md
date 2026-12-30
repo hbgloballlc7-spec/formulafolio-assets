@@ -1,3 +1,5 @@
+_SUPERSEDED Dec 30 2026 (strategist review 2026-12-28 §7): never sent. Retired as stale V3 per-ml content; replaced by status/weekly-edit-2027-01-04.md._
+
 # The Weekly Edit, issue #4: Mon Dec 28 2026, 11:00 AM CT
 
 _Option B (needs-marcus.md; the beehiiv Lite plan blocks API posting): paste everything below the line into beehiiv and schedule it for **Mon Dec 28, 11:00 AM CT** (email + web, byline "The Formula Folio"). **Send #3 (status/weekly-edit-2026-12-21.md) first** if it hasn't gone out. Drafted Thu Dec 24 by the autopilot. Every price below was re-checked on Dec 24 (regular prices only; sale, subscribe and promo-code prices aren't used). The Dec 28 cycle re-checks them again before 11:00. The cheat sheet is a list because tables don't paste. No Amazon links. Business address only._

@@ -500,26 +500,6 @@
    ]
   },
   {
-   "short": "v4b_s6_niacin_myth",
-   "date": "2027-01-02",
-   "status": "scheduled",
-   "layout": "S6B",
-   "variant": "S6B-1",
-   "assets": [
-    "photos/pexels-3064717",
-    "photos/pexels-34302340",
-    "photos/pexels-4046570",
-    "photos/pexels-7479518",
-    "products/naturium-niacinamide12/packshot.png",
-    "products/paulaschoice-niacinamide20/packshot.png",
-    "products/theordinary-niacinamide5/packshot.png"
-   ],
-   "faces": [
-    "pexels-angelaroma-7479518",
-    "pexels-chermitimohamed-3064717"
-   ]
-  },
-  {
    "short": "v4b_r1_niacinamide",
    "date": "2026-12-28",
    "status": "posted",
@@ -563,6 +543,26 @@
     "pexels-hannapad-8058674",
     "pexels-pirilsahin-29752560",
     "pexels-zeynepyilmaz-18688854"
+   ]
+  },
+  {
+   "short": "v4b_s6_niacin_myth",
+   "date": "2027-01-02",
+   "status": "scheduled",
+   "layout": "S6B",
+   "variant": "S6B-1",
+   "assets": [
+    "photos/pexels-3064717",
+    "photos/pexels-34302340",
+    "photos/pexels-4046570",
+    "photos/pexels-7479518",
+    "products/naturium-niacinamide12/packshot.png",
+    "products/paulaschoice-niacinamide20/packshot.png",
+    "products/theordinary-niacinamide5/packshot.png"
+   ],
+   "faces": [
+    "pexels-angelaroma-7479518",
+    "pexels-chermitimohamed-3064717"
    ]
   }
  ]

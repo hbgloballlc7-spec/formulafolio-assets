@@ -1,3 +1,5 @@
+_SUPERSEDED Dec 30 2026 (strategist review 2026-12-28 §7): never sent. Retired as stale V3 per-ml content; replaced by status/weekly-edit-2027-01-04.md._
+
 # The Weekly Edit, issue #3 (missed its Mon Dec 21 slot): send as soon as it's pasted
 
 _Option B (needs-marcus.md; the beehiiv Lite plan blocks API posting): paste everything below the line into beehiiv and **send it right away** (email + web, byline "The Formula Folio"); it missed Mon Dec 21. Send #3 before #4 (status/weekly-edit-2026-12-28.md, Mon Dec 28). Written Thu Dec 17; made paste-ready Tue Dec 22 by the autopilot. Re-checked Dec 22 (unchanged): La Mer jar sizes (Bluemercury), Aquaphor $10.49 (Ulta), both marula oils, rhode winter set $86. The Glow Recipe and Summer Fridays lines are from the Dec 17 check (regular prices, not sale prices); if you send after Dec 24, the autopilot re-checks them first. The cheat sheet is a list because tables don't paste. No Amazon links. Business address only._

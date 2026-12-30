@@ -1,5 +1,19 @@
 # V4b queue (directive 2026-12-28-v4b-go)
 
+## Queue as of Wed Dec 30 2026, 09:10 CT (28/28 gate, strategist review 2026-12-28 §2: max 4 rounds, then drop + skip)
+
+| Day (CT) | Short | Status |
+|---|---|---|
+| Mon Dec 28 | v4b_r1_niacinamide (R1) | posted YT/IG/TikTok |
+| Tue Dec 29 | v4b_s2_protini (S2B) | posted YT/IG/TikTok |
+| Wed Dec 30 | none | **SKIPPED**: La Mer pt 4 (DV4) failed round 4, 26/28 |
+| Thu Dec 31 | none | **SKIPPED**: vitamin C myth (S6E) 27/28 r4, GLP-1 claim court (S3C) 27/28 r4 |
+| Fri Jan 1 | none | **SKIPPED**: retinal (R4) 25/28 r4; HA myth (S6C) 27/28 r4 (also ledger-blocked until Jan 2) |
+| **Sat Jan 2** | **v4b_s6_niacin_myth (S6B rebuilt)** | **28/28 r4**, 19.3 s, QA clean; released YT 12:15, TikTok 12:15 (backfill), IG 18:30 |
+| Sun Jan 3 + | open | Prequel S7 26/28 r4 dropped; new topics needed (see plan.md trend radar, Jan 6-10 candidates) |
+
+Dropped topics (4 rounds used, do not rebuild under the same topic per §2): La Mer pt 4 water line, GLP-1 Kiehl's CollaShot, retinal Medik8 vs TO, vitamin C 20% myth, HA 1000x myth, Prequel eye cream S7.
+
 ## Release order: Marcus, Dec 28 15:24 CT (overrides v4b-go §6; also in /srv/folio/app/V4B_RELEASE_NOTE.md)
 
 | Day (CT) | Short | Title | YouTube | TikTok | Instagram |

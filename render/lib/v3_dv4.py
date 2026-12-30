@@ -87,6 +87,11 @@ def layout_DV4(spec, tl, G):
         K.tile(im, A, 290, cy, HT, t, -9, scale=1.07 if hot else 0.97, a=aa)
         K.tile(im, B, 790, cy, HT, t, -9, scale=0.97 if hot else 1.07, a=ab)
 
+    def row0(im, t):                       # frame-0 hero row (Dec 30 r: products >= 1/3 of frame 0): tall, tight tiles
+        hot = nbeat(0, t) % 2
+        K.tile(im, A, 274, 1010, 650, t, -9, scale=1.02 if hot else 0.99, wmax=515, pad=0.05)
+        K.tile(im, B, 806, 1010, 650, t, -9, scale=0.99 if hot else 1.02, wmax=515, pad=0.05)
+
     def pill_at(im, s, cx, cy, t, t0, bg, size=92):
         k = P(t, t0, 0.25)
         if k > 0: K.pill(im, s, cx, cy, int(size * (1 + 0.12 * math.sin(math.pi * clamp((t - t0) / 0.4))) if t - t0 < 0.4 else size), bg, WHITE, k, 'sans:Bold', 0.4)
@@ -100,10 +105,11 @@ def layout_DV4(spec, tl, G):
             card(im, 400)
             text(im, f"{A.get('price', '')} jar, line 3:", 540, 200, 112, WHITE, 'bod:700-normal', 1.0)
             text(im, "petroleum jelly.", 540, 325, 112, AMBER, 'bod:700-normal', 1.0)
-            row(im, t)
-            if A.get('price'): K.pill(im, A['price'], 265, 690, 104, AMBER_D, WHITE, 1.0, 'bod:700-normal', 0.35)
-            K.pill(im, spec.get('b_tag', 'DRUGSTORE'), 765, 690, 92, TEAL, WHITE, 1.0, 'sans:Bold', 0.2)
-            if t >= t_lm - 0.05: K.pill(im, f"{A['brand'].upper()} vs {B['brand'].upper()}", 540, 500, 92, OX, WHITE, 1.0, 'sans:Bold', 0.4)
+            row0(im, t)
+            if t < t_lm - 0.05:
+                if A.get('price'): K.pill(im, A['price'], 265, 515, 104, AMBER_D, WHITE, 1.0, 'bod:700-normal', 0.35)
+                K.pill(im, spec.get('b_tag', 'DRUGSTORE'), 765, 515, 92, TEAL, WHITE, 1.0, 'sans:Bold', 0.2)
+            else: K.pill(im, f"{A['brand'].upper()} vs {B['brand'].upper()}", 540, 515, 92, OX, WHITE, 1.0, 'sans:Bold', 0.4)
         elif i == 1:                                                   # ---- lines 1-4, header counts up with the rows
             n = sum(1 for x in t_rows if t >= x - 0.1)
             card(im, 290 + 115 * n)
@@ -128,7 +134,7 @@ def layout_DV4(spec, tl, G):
             card(im, 420 + 160 * (t >= t_one - 0.1) + 120 * (t >= t_one + 0.7), 'cream')
             text(im, "WATER IS LISTED", 90, 190, 92, TEAL, 'sans:Bold', 1.0, 1, 'l')
             k1 = P(t, t_25 - 0.1, 0.2); k2 = P(t, t_one - 0.1, 0.2)
-            text(im, f"{A['brand']}: line 25", 90, 340, 124, INK, 'bod:700-normal', 1.0 if t >= t_25 - 0.1 else 0.0, 1 + 0.06 * math.sin(math.pi * clamp((t - t_25) / 0.4)) if 0 < t - t_25 < 0.4 else 1, 'l')
+            text(im, f"{A['brand']}: line 25", 90, 340, 124, INK, 'bod:700-normal', 1.0 if t >= min(t_25 - 0.1, a + 0.1) else 0.0, 1 + 0.06 * math.sin(math.pi * clamp((t - t_25) / 0.4)) if 0 < t - t_25 < 0.4 else 1, 'l')
             text(im, f"{B['brand']}: line 1", 90, 500, 124, TEAL, 'bod:700-normal', 1.0 if t >= t_one - 0.1 else 0.0, 1, 'l')
             pill_at(im, "ORDER = AMOUNT", 540, 625, t, t_one + 0.8, OX)
             row(im, t)

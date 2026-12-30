@@ -51,8 +51,9 @@ def graded(pid):
 class Shot:
     """one photo + its Ken Burns move. focus = (fx, fy) centre fraction at the start, to = centre at the end;
     z0/z1 = zoom over the cover scale (1.0 = cover the frame). The move runs over [t0, t1] with cubic in-out."""
-    def __init__(self, pid, focus=(0.5, 0.5), to=None, z0=1.0, z1=1.05, flip=False, bright=1.0):
+    def __init__(self, pid, focus=(0.5, 0.5), to=None, z0=1.0, z1=1.05, flip=False, bright=1.0, sat=None):
         self.pid, self.f0, self.f1, self.z0, self.z1, self.flip, self.bright = pid, focus, to or focus, z0, z1, flip, bright
+        self.sat = sat                          # optional colour (saturation) factor, e.g. 0.7 to calm a red photo
 
     def frame(self, u, extra=1.0):
         src = graded(self.pid)
@@ -66,6 +67,9 @@ class Shot:
         if self.bright != 1.0:
             from PIL import ImageEnhance
             out = ImageEnhance.Contrast(ImageEnhance.Brightness(out).enhance(self.bright)).enhance(1.08)
+        if self.sat is not None:
+            from PIL import ImageEnhance
+            out = ImageEnhance.Color(out).enhance(self.sat)
         return out
 
     def point(self, u, px, py, extra=1.0):
@@ -153,11 +157,11 @@ class Kit:
             d.rounded_rectangle((x0, y0, x1 - 1, y1 - 1), radius=r, outline=col, width=2)
 
     @lru_cache(64)
-    def _tile(self, slug, h, pad=0.08, wmax=None):
+    def _tile(self, slug, h, pad=0.08, wmax=None, wmin=None):
         p = self.pack(slug)
         bb = p.split()[3].getbbox(); p = p.crop(bb)
         ih = int(h * (1 - 2 * pad)); iw = int(p.width * ih / p.height)
-        tw = max(int(iw + 2 * h * pad), int(h * 0.56))
+        tw = max(int(iw + 2 * h * pad), int(h * 0.56), wmin or 0)
         if wmax and tw > wmax:
             tw = wmax; iw = int(tw - 2 * h * pad); ih = int(p.height * iw / p.width)
         p = p.resize((iw, ih), Image.LANCZOS)
@@ -167,14 +171,14 @@ class Kit:
         tile.alpha_composite(p, ((tw - iw) // 2, (h - ih) // 2))
         return tile
 
-    def tile(self, im, slug, cx, cy, h, t=99, t0=-9, a=1.0, scale=1.0, wmax=None, drop=70, brand=None, product=None, bsize=None, pmax=None):
+    def tile(self, im, slug, cx, cy, h, t=99, t0=-9, a=1.0, scale=1.0, wmax=None, drop=70, brand=None, product=None, bsize=None, pmax=None, pad=0.08, wmin=None):
         """real packshot on a rounded white studio tile, dropping in with a soft shadow; with `brand`, a white plate under
         the tile carries BRAND (Inter Bold caps) + the product name (V4b §10)"""
         if isinstance(slug, dict):              # a spec product {slug, brand, product}: label it (§10)
             brand = brand or slug.get('brand'); product = product or slug.get('product'); slug = slug['slug']
         k = P(t, t0, 0.5); a = a * clamp((t - t0) / 0.1)       # opaque within 0.1 s: no ghosted plate on a sampled frame
         if a <= 0.01: return None
-        tl = self._tile(slug, int(h), wmax=wmax)
+        tl = self._tile(slug, int(h), pad, wmax=wmax, wmin=wmin)
         if brand:
             bs = bsize or (60 if h >= 400 else 46)
             f = self.G['sans'](bs, 'Bold'); lines = [brand.upper()]
