@@ -17,7 +17,10 @@
  },
  "credit": "Product image: Dermstore, captured Dec 3 2026",
  "price": "$185",
- "size": "30 ml",
+ "size": "1 fl oz / 30 ml",
  "price_source": "Dermstore listing (this page)",
- "price_checked": "2026-12-04"
+ "price_checked": "2026-12-28",
+ "per_ml": "$6.17/ml",
+ "price_verified": "Dermstore $185.00 (1 fl oz, one-time) + Bluemercury $185 (1 fl oz), both Dec 28 2026",
+ "formula_note": "Dermstore Dec 28 2026: \"New Patent-Pending Formula\", still 15% L-ascorbic acid, 1% alpha tocopherol, 0.5% ferulic acid; INCI adds carnosine and dandelion extract"
 }

@@ -26,7 +26,10 @@
  },
  "credit": "Product image: Paula's Choice, captured Dec 6 2026",
  "price": "$37",
- "size": "118 ml",
- "price_source": "paulaschoice.com (this page)",
- "price_checked": "2026-12-06"
+ "size": "118 ml (4 fl oz)",
+ "price_source": "paulaschoice.com Full 4 fl. oz. $37.00 one-time, Add to Bag, Dec 28 2026",
+ "price_checked": "2026-12-28",
+ "price_per_ml": "$0.31",
+ "price_verified": "Dermstore Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant (118ml) $37.00 one-time, in stock, verified Dec 28 2026",
+ "inci_v4b": "Water, Methylpropanediol, Butylene Glycol, Salicylic Acid, Polysorbate 20, Camellia Oleifera (green tea) leaf extract, Sodium Hydroxide, Tetrasodium EDTA (paulaschoice.com, Dec 28 2026)"
 }

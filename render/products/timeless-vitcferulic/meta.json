@@ -17,7 +17,10 @@
  },
  "credit": "Product image: Vitacost, captured Dec 4 2026",
  "price": "$27.95",
- "size": "1 fl oz (30 ml)",
+ "size": "1 fl oz / 30 ml",
  "price_source": "Vitacost listing (this page); same list price on timelessha.com",
- "price_checked": "2026-12-04"
+ "price_checked": "2026-12-28",
+ "per_ml": "$0.93/ml",
+ "price_verified": "timelessha.com $27.95 (1 oz) + Vitacost $27.95 (1 fl oz / 30 ml), both Dec 28 2026",
+ "inci_dec28": "Water, ethoxydiglycol, l-ascorbic acid, propylene glycol, alpha tocopherol, polysorbate 80, panthenol, ferulic acid, sodium hyaluronate, benzyl alcohol, dehydroacetic acid (Vitacost)"
 }

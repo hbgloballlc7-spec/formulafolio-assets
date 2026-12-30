@@ -5,6 +5,8 @@ blocked. #7 is settled by the machine text-size audit (sizeaudit.py, --sizes): n
 floor, scores #7 = 0 whatever the reviewer says (2026-12-21 §1). Scores are appended to status/reviews.md.
 
   python review.py --key K --video V --spec S --sheet contact.jpg --prev-layout B [--ledger detail] --sizes audit.txt
+V4b (spec v4b, strategist review 2026-12-28 §2): 28 items, pass = 28/28; #27 is the machine motion audit
+(motionaudit.py), #28 the fact read off a 3 s silent mid-loop strip.
 exit 0 = pass (>= 13/14 + #6/#7/#10/#11/#12/#13/#14), 1 = blocked, 2 = reviewer error."""
 import argparse, datetime, json, os, re, subprocess, sys
 
@@ -80,6 +82,12 @@ V4B_EXTRA = """19. Every scene has a REAL photo as its base (licensed stock phot
 25. The photos match what the product targets (the concern in the review notes), there are at least 3 distinct real photos, and the hero/opening photo is not used in another Short within 30 days (machine ledger line below).
 26. No face (real person) appears in another Short within the last 30 days (machine ledger line below); reusing a face within this Short is fine."""
 
+# strategist review 2026-12-28 §1-§2 (bar raised: the 26-item gate was being negotiated, not met)
+V4B_28 = """27. Motion, MEASURED: the machine motion audit above (frame-diff over 0.5 s steps) finds a change above threshold in every 1.2 s window from 0 s to the end. Do not eyeball this: score 1 only if the audit lists NO static spans. Also check by eye: the first cut or push lands by 1.5 s, no composition is held longer than 2.0 s anywhere, and the takeaway card is on screen no longer than 3.0 s with "Comment a product" landing within 1 s of it.
+28. The middle teaches on its own: open the MID-LOOP strip ({mid_strip}): 6 frames, 0.5 s apart, of a 3 s SILENT loop cut from the middle of the video ({mid_from:.1f}-{mid_to:.1f} s). From those frames alone (no sound, no other frames) state in "mid_fact" the one fact a viewer learns. If you can't state a specific, true fact (a dose, a number, a label fact, a verdict) from the strip alone, score 0 and set "mid_fact" to "NONE"."""
+
+V4B_RULES = """Strategist review 2026-12-28 rules for every new V4b build, enforced through the items above: frame 0 opens on a TRUE, CHECKABLE CLAIM in type at least 96 px (a question hook such as "Want these to fade?" fails #11); the real packshot fills at least 1/3 of frame 0 and is at least 180 px wide in EVERY sampled frame, science scenes included (#13); S1/S2/R builds run no longer than 35 s, S6 15-20 s, S3/S7 25-35 s."""
+
 V4B_OVERRIDES = {   # directive 2026-12-28-v4b overrides the V3 product-first look: the photo is the base, packshots sit on tiles
     '1. ': "1. A real recognizable product (real packshot on a white studio tile) is in the first frame next to the real face/skin photo and the hook text; every compared brand's packshot is legible there, the packshots together are at least ~450 px tall, and no text or sticker crosses a product's label.",
     '2. ': "2. Brand names appear in the first frame (on the packshots/labels) and are spoken within the first ~3 s (V4b result-first hooks open on the RESULT in <= 5 words, then name the brands).",
@@ -87,9 +95,10 @@ V4B_OVERRIDES = {   # directive 2026-12-28-v4b overrides the V3 product-first lo
 }
 
 V4_FORMATS = {'S1': 'What it actually does (ingredient deep-dive)', 'S2': 'Label translator', 'S3': 'Does it actually do that? (claim court)',
-              'S4': '$50 routine vs $500 routine', 'S5': 'Comment -> we decode it', 'S6': 'Ingredient myths in 20 seconds'}
+              'S4': '$50 routine vs $500 routine', 'S5': 'Comment -> we decode it', 'S6': 'Ingredient myths in 20 seconds',
+              'S7': 'Launch Decode, first 72 h (a brand-new launch decoded while search interest peaks)'}
 V4_GATE = {'S1': ('15', '16', '17', '18'), 'S2': ('15', '16', '17', '18'), 'S3': ('15', '16', '18'), 'S4': ('15', '17', '18'),
-           'S5': ('15', '18'), 'S6': ('15', '18')}
+           'S5': ('15', '18'), 'S6': ('15', '18'), 'S7': ('15', '17', '18')}
 
 NAMES = {'A': 'VS Duel', 'B': 'Receipt', 'C': 'Ingredient X-ray', 'D': 'Fine-print zoom', 'E': 'Tier list', 'F': 'Price Guess', 'G': 'Front vs Back', 'H': 'Gift Tag', 'I': 'Hype Check', 'J': 'Family Tree', 'K': 'What $X Buys'}
 GATE = ('6', '7', '10', '11', '12', '13', '14')
@@ -134,29 +143,41 @@ def run(key, video, spec, sheet, prev, ledger, extra=None, timeout=900, sizes=No
 def run_v4(key, video, spec, sheet, prev, ledger, extra, timeout, sizes):
     """V4 'Skin Science' review (directive 2026-12-28 §4-§5): checklist 1-14 + #15-#17 + #18 claim <-> source.
     Pass = total >= 17/18 and #6, #7, #10-#14 plus the format's V4 items all met; #18 is an automatic block."""
-    fmt = spec['v4']; vb = bool(spec.get('v4b')); n = 26 if vb else 18
+    fmt = spec['v4']; vb = bool(spec.get('v4b')); n = 28 if vb else 18
+    motion = mid = None
+    if vb:                                   # 2026-12-28 §2: #27 measured motion + #28 mid-loop fact
+        import motionaudit
+        try: motion = motionaudit.table(video)
+        except Exception as e: print('motion audit failed (#27 will score 0):', e, file=sys.stderr)
+        try: mid = mid_loop(key, video)
+        except Exception as e: print('mid loop export failed (#28 will score 0):', e, file=sys.stderr)
     sz = (sizes[0] if sizes else "Machine text-size audit: MISSING (no measurement), so item 7 scores 0.")
     script = '\n'.join(f"{i + 1}. {s}" for i, s in enumerate(spec['sents']))
     src = '\n'.join(f"[{s['id']}] {s['cite']} -- {s.get('finding', '')} (grade {s.get('grade', '-')})" for s in spec.get('sources', [])) or 'NONE LISTED'
     clm = '\n'.join(f"- {c['line']} -> {', '.join(c.get('src', [])) or 'NO SOURCE'}" for c in spec.get('claims', [])) or 'NONE LISTED'
-    lo, hi = (15, 20) if fmt == 'S6' else (25, 35) if fmt == 'S3' else (30, 45)
+    lo, hi = (15, 20) if fmt == 'S6' else (25, 35) if fmt in ('S3', 'S7') else (25, 35) if vb else (30, 45)
     chk = CHECKLIST.replace('{min_cap}', str(MIN_CAP)) + '\n' + V4_EXTRA
     if vb:
         lines = chk.split('\n')
         lines = [next((v for k, v in V4B_OVERRIDES.items() if ln.startswith(k)), ln) for ln in lines]
         chk = '\n'.join(lines).replace("16. At least one ORIGINAL animated science visual (skin cross-section, molecule, dose gauge, function-icon label map, evidence slider) appears, drawn in the channel's style (not stock, not an AI skin close-up).",
                                         "16. At least one animated science visual appears ON the real photos (V4b): callout lines/highlight ring/depth slice annotating real skin, a frosted dose gauge, a molecule accent card, or a function-coloured label map.")
-        chk += '\n' + V4B_EXTRA
+        chk += '\n' + V4B_EXTRA + '\n' + V4B_28.format(mid_strip=mid[0] if mid else 'MISSING (score 28 = 0)',
+                                                           mid_from=mid[1] if mid else 0, mid_to=mid[2] if mid else 0) + '\n' + V4B_RULES
+        sz = sz + '\n\n' + (motion[0] if motion else 'Machine motion audit (#27): MISSING, so item 27 scores 0.')
     prompt = PROMPT.format(sheet=sheet, extra_frames=f"Extra frames: {', '.join(extra)}." if extra else '',
                            layout=spec['layout'], layout_name=V4_FORMATS.get(fmt, ''), prev=prev, ledger=ledger, script=script,
                            checklist=chk, sizes=sz, notes=spec.get('review_notes', 'none'))
     prompt = prompt.replace('Narration script (the first', V4_PROMPT_ADD.format(fmt=fmt, fmt_name=V4_FORMATS.get(fmt, ''), length=f"{lo}-{hi} s",
                                                                               sources=src, claims=clm) + '\nNarration script (the first')
-    gate = GATE + V4_GATE.get(fmt, ('15', '18')) + (('19', '20', '21', '22', '23', '24', '25', '26') if vb else ())
+    gate = GATE + V4_GATE.get(fmt, ('15', '18')) + (('19', '20', '21', '22', '23', '24', '25', '26', '27', '28') if vb else ())
     if vb: prompt = prompt.replace("You did not make this video.", "You did not make this video. This Short uses the V4b real-photo aesthetic (directive 2026-12-28-v4b): every scene is a licensed stock photo with frosted-glass cards and packshots on white tiles; judge it against that look.")
     prompt = prompt.replace('"14": 0|1}', f'"{n}": 0|1}}').replace(
         '"pass" if total >= 13 and items 6, 7, 10, 11, 12, 13 and 14 are all 1, else "block"',
         f'"pass" if total >= {n - 1} and items {", ".join(gate)} are all 1, else "block"')
+    if vb:
+        prompt = prompt.replace(f'total >= {n - 1} and items', f'total == {n} (every item 1; strategist review 2026-12-28 §2) and items').replace(
+            '"verdict":', '"mid_fact": "<item 28: the fact a viewer learns from the silent mid-loop strip alone, or NONE>", "verdict":')
     for attempt in (1, 2):
         r = subprocess.run([CLAUDE, '-p', prompt + ('' if attempt == 1 else '\n\nYour previous reply was not valid JSON. '
                             'Reply with valid JSON only; escape any double quote inside a string as \\" or use single quotes.'),
@@ -173,9 +194,33 @@ def run_v4(key, video, spec, sheet, prev, ledger, extra, timeout, sizes):
         res['scores']['7'] = 0
         res.setdefault('notes', {})['7'] = (f"machine audit: {sizes[1]} text row(s) under {MIN_CAP} px glyph" if sizes
                                             else "machine audit missing") + ('; ' + res['notes']['7'] if res.get('notes', {}).get('7') else '')
+    if vb:
+        if not motion or motion[1]:          # the measurement settles #27, not the reviewer's eye
+            res['scores']['27'] = 0
+            res.setdefault('notes', {})['27'] = (f"machine audit: static spans {', '.join(f'{a:.2f}-{b:.2f} s' for a, b in motion[2])}" if motion
+                                                 else "machine motion audit missing") + ('; ' + res['notes']['27'] if res.get('notes', {}).get('27') else '')
+        if not mid or str(res.get('mid_fact', 'NONE')).strip().upper() in ('', 'NONE'):
+            res['scores']['28'] = 0
+        res.setdefault('notes', {}).setdefault('28', f"mid-loop fact: {res.get('mid_fact', 'NONE')}")
     res['total'] = sum(res['scores'].values()); res['max'] = n; res['v4'] = fmt + ('/V4b' if vb else '')
-    res['verdict'] = 'pass' if res['total'] >= n - 1 and all(res['scores'].get(k) == 1 for k in gate) else 'block'
+    need = n if vb else n - 1
+    res['verdict'] = 'pass' if res['total'] >= need and all(res['scores'].get(k) == 1 for k in gate) else 'block'
     return res
+
+
+def mid_loop(key, video):
+    """#28: a 3 s silent loop from the middle (centred on 50%, inside 40-60%) + a 6-frame strip for the reviewer"""
+    import motionaudit
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video],
+                               capture_output=True, text=True, check=True).stdout.strip())
+    a = max(0.0, dur * 0.5 - 1.5); b = a + 3.0
+    base = os.path.join('/srv/folio/work/v3', key)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{a:.2f}', '-t', '3', '-i', video, '-an', '-c:v', 'libx264', '-crf', '20',
+                    base + '.midloop.mp4'], check=True, timeout=300)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{a:.2f}', '-t', '3', '-i', video, '-vf',
+                    'fps=2,scale=360:640,tile=6x1:padding=8:color=white', '-frames:v', '1', '-q:v', '3', base + '.midstrip.jpg'],
+                   check=True, timeout=300)
+    return base + '.midstrip.jpg', a, b
 
 
 def log(key, video, spec, res, prev):
@@ -187,6 +232,7 @@ def log(key, video, spec, res, prev):
     lines = [f"\n## {now} · {key} · layout {spec['layout']} (prev {prev}) · **{res['total']}/{res.get('max', 12)} {res['verdict'].upper()}**",
              f"- File: `{os.path.basename(video)}` · scores {sc}"]
     for k, v in (res.get('notes') or {}).items(): lines.append(f"- #{k}: {v}")
+    if res.get('mid_fact'): lines.append(f"- mid-loop fact (#28): {res['mid_fact']}")
     for f in res.get('fixes') or []: lines.append(f"- fix: {f}")
     open(REVIEWS, 'a').write('\n'.join(lines) + '\n')
 

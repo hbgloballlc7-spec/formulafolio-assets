@@ -295,7 +295,7 @@
   {
    "short": "v3_lala_cerave",
    "date": "2026-12-28",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "C",
    "variant": "C6",
    "assets": [
@@ -303,7 +303,8 @@
     "products/cerave-moistcream/packshot.png",
     "products/drunkelephant-lalaretro-label/packshot.png",
     "products/drunkelephant-lalaretro/packshot.png"
-   ]
+   ],
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v3_magiccream_elf",
@@ -319,7 +320,7 @@
   {
    "short": "v3_hype_check",
    "date": "2026-12-29",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "I",
    "variant": "I1",
    "assets": [
@@ -328,100 +329,109 @@
     "products/inkey-ectoin/packshot.png",
     "products/medicube-zeropore-jar/packshot.png",
     "products/rhode-peptidelip-unscented/packshot.png"
-   ]
+   ],
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v3_bader_vanicream_guess",
    "date": "2026-12-30",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "F",
    "variant": "F2",
    "assets": [
     "products/augustinusbader-richcream-pump/packshot.png",
     "products/vanicream-dailyfacial/packshot.png"
-   ]
+   ],
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v3_sturm_hydroboost",
    "date": "2026-12-31",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "C",
    "variant": "C7",
    "assets": [
     "products/drsturm-hyaluronic/packshot.png",
     "products/neutrogena-hydroboost-serum/packshot.png"
-   ]
+   ],
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v3_lamer_olay_water",
    "date": "2027-01-01",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "A",
    "variant": "A6",
    "assets": [
     "products/lamer-cremedelamer-2oz/packshot.png",
     "products/olay-regenerist-msc/packshot.png"
-   ]
+   ],
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v3_collagen_gauge",
    "date": "2027-01-02",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "D",
    "variant": "D3",
    "assets": [
     "products/biodance-collagenrealdeepmask/packshot.png",
     "products/medicube-collagennightwrapping/packshot.png"
-   ]
+   ],
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v3_bgoldi_inkey",
    "date": "2027-01-03",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "E",
    "variant": "E5",
    "assets": [
     "products/drunkelephant-bgoldi/packshot.png",
     "products/inkey-niacinamide/packshot.png"
-   ]
+   ],
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v3_lancome_loreal_family",
    "date": "2027-01-04",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "J",
    "variant": "J1",
    "assets": [
     "products/lancome-genifique-serum-3p4/packshot.png",
     "products/loreal-revitalift-ha-serum/packshot.png"
-   ]
+   ],
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v3_sulwhasoo_boj_receipt",
    "date": "2027-01-06",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "B",
    "variant": "B7",
    "assets": [
     "products/boj-revive-serum/packshot.png",
     "products/sulwhasoo-cgr-serum/packshot.png"
-   ]
+   ],
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v3_kiehls_cetaphil",
    "date": "2027-01-05",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "A",
    "variant": "A7",
    "assets": [
     "products/cetaphil-moistlotion-16/packshot.png",
     "products/kiehls-ultrafacial-cream/packshot.png"
-   ]
+   ],
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v3_vitc_tier2",
    "date": "2027-01-07",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "E",
    "variant": "E6",
    "assets": [
@@ -429,66 +439,49 @@
     "products/larocheposay-vitc12/packshot.png",
     "products/skinceuticals-phloretincf/packshot.png",
     "products/theordinary-vitc23/packshot.png"
-   ]
+   ],
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v3_elemis_byoma_tags",
    "date": "2027-01-08",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "F",
    "variant": "F3",
    "assets": [
     "products/byoma-gelcream/packshot.png",
     "products/elemis-procollagen-marine/packshot.png"
-   ]
+   ],
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v3_rodial_medicube_dna",
    "date": "2027-01-10",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "A",
    "variant": "A8",
    "assets": [
     "products/medicube-pdrnserum-salmon/packshot.png",
     "products/rodial-salmondna-wateroil/packshot.png"
-   ]
+   ],
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v3_tatcha_ordinary_buys",
    "date": "2027-01-09",
-   "status": "scheduled",
+   "status": "removed",
    "layout": "K",
    "variant": "K1",
    "assets": [
     "products/tatcha-watercream/packshot.png",
     "products/theordinary-nmfbetaglucan/packshot.png"
-   ]
-  },
-  {
-   "short": "v4b_r1_niacinamide",
-   "date": "2027-01-11",
-   "status": "preview",
-   "layout": "R1",
-   "variant": "R1-1",
-   "assets": [
-    "photos/pexels-10221838",
-    "photos/pexels-10574056",
-    "photos/pexels-3762879",
-    "photos/pexels-4046567",
-    "photos/pexels-6417957",
-    "photos/pexels-9253763",
-    "products/cerave-pmlotion/packshot.png",
-    "products/paulaschoice-niacinamide/packshot.png",
-    "products/theordinary-niacinamide/packshot.png"
    ],
-   "faces": [
-    "pexels-ronlach-9253763"
-   ]
+   "note": "V4b GO §1: cancelled unposted, never published (Dec 28)"
   },
   {
    "short": "v4b_s2_protini",
-   "date": "2027-01-12",
-   "status": "preview",
+   "date": "2026-12-29",
+   "status": "scheduled",
    "layout": "S2B",
    "variant": "S2B-1",
    "assets": [
@@ -508,8 +501,8 @@
   },
   {
    "short": "v4b_s6_niacin_myth",
-   "date": "2027-01-13",
-   "status": "preview",
+   "date": "2027-01-02",
+   "status": "scheduled",
    "layout": "S6B",
    "variant": "S6B-1",
    "assets": [
@@ -524,6 +517,52 @@
    "faces": [
     "pexels-angelaroma-7479518",
     "pexels-chermitimohamed-3064717"
+   ]
+  },
+  {
+   "short": "v4b_r1_niacinamide",
+   "date": "2026-12-28",
+   "status": "posted",
+   "layout": "R1",
+   "variant": "R1-1",
+   "assets": [
+    "photos/pexels-10221838",
+    "photos/pexels-10574056",
+    "photos/pexels-3762879",
+    "photos/pexels-4046567",
+    "photos/pexels-6417957",
+    "photos/pexels-9253763",
+    "products/cerave-pmlotion/packshot.png",
+    "products/paulaschoice-niacinamide/packshot.png",
+    "products/theordinary-niacinamide/packshot.png"
+   ],
+   "faces": [
+    "pexels-ronlach-9253763"
+   ]
+  },
+  {
+   "short": "v4b_r1v_vitc",
+   "date": "2026-12-31",
+   "status": "pulled",
+   "layout": "R1V",
+   "variant": "R1-2",
+   "assets": [
+    "photos/pexels-13295348",
+    "photos/pexels-18688854",
+    "photos/pexels-29752560",
+    "photos/pexels-40557481",
+    "photos/pexels-7796460",
+    "photos/pexels-8054393",
+    "photos/pexels-8054405",
+    "photos/pexels-8058674",
+    "products/skinceuticals-ceferulic/packshot.png",
+    "products/timeless-vitcferulic/packshot.png"
+   ],
+   "faces": [
+    "pexels-busranuraydin-13295348",
+    "pexels-hannapad-8058674",
+    "pexels-pirilsahin-29752560",
+    "pexels-zeynepyilmaz-18688854"
    ]
   }
  ]

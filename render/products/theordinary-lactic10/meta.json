@@ -1,0 +1,22 @@
+{
+ "slug": "theordinary-lactic10",
+ "url": "https://theordinary.com/en-us/lactic-acid-10-ha-exfoliator-100426.html",
+ "retailer": "The Ordinary",
+ "captured": "2026-12-28",
+ "title": "Lactic Acid 10% + HA: High-Strength Exfoliator for Dry Skin",
+ "price_text": null,
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "https://theordinary.com/dw/image/v2/BFKJ_PRD/on/demandware.static/-/Sites-deciem-master/default/dwa3282a3d/Images/products/The%20Ordinary/rdn-lactic-acid-10pct-ha-30ml.png?sw=2000 (JSON-LD image; capture.py had grabbed a homepage banner)",
+  "packshot_px": [
+   1150,
+   920
+  ],
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: The Ordinary, captured Dec 28 2026",
+ "packshot_note": "brand studio PNG flattened on white (Dec 28 2026)",
+ "card": true,
+ "ingredients_source": "theordinary.com product page, Dec 28 2026"
+}

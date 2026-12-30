@@ -13,12 +13,14 @@
  "price_source": "theordinary.com Product-Variation JSON, 30 ml $9.90 (60 ml also sold)",
  "slug": "theordinary-ha2b5",
  "captured": "2026-12-13",
- "price_checked": "2026-12-13",
+ "price_checked": "2026-12-28",
  "card": true,
  "trim": [
   0.32,
   0.22,
   0.299,
   0
- ]
+ ],
+ "per_ml": "$0.33/ml",
+ "price_verified": "theordinary.com $9.90 (30 ml, Product-Variation JSON) + Ulta $9.90 (1.0 oz), Dec 28 2026"
 }

@@ -3929,6 +3929,16 @@ LAYOUTS['K'] = lambda spec, tl: __import__('v3_k').layout_K(spec, tl, globals())
 LAYOUTS['R1'] = lambda spec, tl: __import__('v3_r1').layout_R1(spec, tl, globals())     # R1 'Want this?' result-first (kit/lib/v3_r1.py)
 LAYOUTS['S2B'] = lambda spec, tl: __import__('v3_s2b').layout_S2B(spec, tl, globals())  # S2 label translator, V4b look (kit/lib/v3_s2b.py)
 LAYOUTS['S6B'] = lambda spec, tl: __import__('v3_s6b').layout_S6B(spec, tl, globals())  # S6 myth in 20 s, V4b look (kit/lib/v3_s6b.py)
+LAYOUTS['S6C'] = lambda spec, tl: __import__('v3_s6c').layout_S6C(spec, tl, globals())  # S6 myth, 28-item gate build (kit/lib/v3_s6c.py)
+LAYOUTS['R4'] = lambda spec, tl: __import__('v3_r4').layout_R4(spec, tl, globals())     # R4 'Why it's not working' (kit/lib/v3_r4.py)
+LAYOUTS['S3B'] = lambda spec, tl: __import__('v3_s3b').layout_S3B(spec, tl, globals())  # S3 claim court, V4b look (kit/lib/v3_s3b.py)
+LAYOUTS['R1C'] = lambda spec, tl: __import__('v3_r1c').layout_R1C(spec, tl, globals())  # R1-3 pores, texture-smoothing wipe (kit/lib/v3_r1c.py)
+LAYOUTS['R1V'] = lambda spec, tl: __import__('v3_r1v').layout_R1V(spec, tl, globals())  # R1-2 vitamin C, brightness sweep (kit/lib/v3_r1v.py)
+LAYOUTS['DV'] = lambda spec, tl: __import__('v3_dv').layout_DV(spec, tl, globals())     # V4b duel DV-1/2/3 (kit/lib/v3_dv.py)
+LAYOUTS['R2'] = lambda spec, tl: __import__('v3_r2').layout_R2(spec, tl, globals())     # R2 'Your goal -> your bottle' (kit/lib/v3_r2.py)
+LAYOUTS['R3'] = lambda spec, tl: __import__('v3_r3').layout_R3(spec, tl, globals())     # R3 'Reverse the routine' (kit/lib/v3_r3.py)
+LAYOUTS['S7'] = lambda spec, tl: __import__('v3_s7').layout_S7(spec, tl, globals())     # S7 'Launch Decode' (strategist review 2026-12-28 §4, kit/lib/v3_s7.py)
+LAYOUTS['S3C'] = lambda spec, tl: __import__('v3_s3c').layout_S3C(spec, tl, globals())   # S3 claim court, 45-65 / GLP-1 (kit/lib/v3_s3c.py)
 
 
 # ------------------------------------------------------------------ narration timing + captions

@@ -1,0 +1,21 @@
+{
+ "slug": "naturium-tranexamic5-label",
+ "url": "https://naturium.com/products/tranexamic-topical-acid-5",
+ "retailer": "Naturium",
+ "captured": "2026-12-28",
+ "title": "Tranexamic Topical Acid 5% | Serum for Dark Spots | Naturium",
+ "price_text": "$20",
+ "files": {
+  "listing": "listing.png",
+  "packshot": "packshot.png",
+  "packshot_src": "//naturium.com/cdn/shop/files/Naturium_Tranexamic_Acid_Front_CapOn_Bone_1.webp?v=1774294545&width=2400",
+  "packshot_px": [
+   2000,
+   2000
+  ],
+  "ingredients_txt": "ingredients.txt"
+ },
+ "credit": "Product image: Naturium, captured Dec 28 2026",
+ "packshot_note": "label crop of naturium-tranexamic5/packshot.png (rows 0.40-0.92 of the product), Dec 28 2026",
+ "card": true
+}
