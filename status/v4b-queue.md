@@ -1,11 +1,11 @@
 # V4b queue (directive 2026-12-28-v4b-go)
 
-## Queue as of Wed Dec 30 2026, 12:45 CT (gate fix 2026-12-30: machine #27, rounds 2+ re-check failed items + non-negotiables, max 2 rounds; pass = non-negotiables + >= 26/28)
+## Queue as of Wed Dec 30 2026, 13:40 CT (gate fix 2026-12-30: machine #27, rounds 2+ re-check failed items + non-negotiables, max 2 rounds; pass = non-negotiables + >= 26/28)
 
 | Day (CT) | Short | Status |
 |---|---|---|
 | Wed Dec 30 | none | skipped (no Short passed in time) |
-| Thu Dec 31 | v4b_s6_vitc_myth (S6E) | rescue in progress (moved up from Jan 1, see note) |
+| **Thu Dec 31** | **v4b_s6_vitc_myth (S6E)** | **28/28 rescue round 2**, 19.9 s, QA clean; released YT 12:15, TikTok 12:15 (backfill), IG 18:30 (moved up from Jan 1, see note) |
 | Fri Jan 1 | v4b_s3_glp1 (S3C) | rescue pending (moved up from Jan 3, see note) |
 | **Sat Jan 2** | **v4b_s6_niacin_myth (S6B)** | **28/28 r4**, released YT 12:15, TikTok 12:15, IG 18:30 (unchanged) |
 | **Sun Jan 3** | **v4b_s6_ha_myth (S6C)** | **28/28 rescue round 2**, 17.5 s, QA clean; released YT 12:15, TikTok 12:15 (backfill), IG 18:30 |

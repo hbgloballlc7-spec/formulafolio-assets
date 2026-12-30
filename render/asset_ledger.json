@@ -584,6 +584,28 @@
     "pexels-normanmilwood-12617768",
     "pexels-ronlach-8624599"
    ]
+  },
+  {
+   "short": "v4b_s6_vitc_myth",
+   "date": "2026-12-31",
+   "status": "scheduled",
+   "layout": "S6E",
+   "variant": "S6E-1",
+   "assets": [
+    "photos/pexels-13295348",
+    "photos/pexels-29752560",
+    "photos/pexels-40557481",
+    "photos/pexels-8054393",
+    "photos/pexels-8058674",
+    "products/skinceuticals-ceferulic/packshot.png",
+    "products/theordinary-vitc23/packshot.png",
+    "products/timeless-vitcferulic/packshot.png"
+   ],
+   "faces": [
+    "pexels-busranuraydin-13295348",
+    "pexels-hannapad-8058674",
+    "pexels-pirilsahin-29752560"
+   ]
   }
  ]
 }
