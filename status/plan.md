@@ -22,6 +22,13 @@ How to make a V3 Short (one per day, nearest day first, no two layouts in a row,
 # Formula Folio living plan
 _Last updated: Mon Dec 28 2026 (autopilot). Steering: directives/2026-12-21-review.md (covers Dec 22-28; no newer directive yet) + the V3 standard._
 
+## Dec 31 (Thu): queue Dec 31-Jan 6 full (7 days); GLP-1 rescued, SPF + retinal myths built (lean gate)
+- **Queue:** Dec 31 vitamin C myth (S6E-1), Jan 1 GLP-1 claim court (S3C-1), Jan 2 niacin myth (S6B-1), Jan 3 HA myth (S6C-3), Jan 4 La Mer pt 4 (DV-4), Jan 5 SPF 100 vs 50 myth (new S6F-1), Jan 6 retinol vs retinal myth (new S6G-1). Mix: 1 winner-franchise (La Mer), 5 myth-format expansions, 1 bold (GLP-1 45-65 demographic). The new-format quota for this week is met by S6F/S6G.
+- **Next builds (Jan 1 run): Jan 7 + Jan 8.** No S6 on Jan 7 (S6F/S6G on Jan 5-6) — prefer a DV (La Mer franchise, our only hit) or R1 variant: candidates (1) PDRN / copper peptide (GHK-Cu) decode, rising on TikTok per late-2026 trend guides: Medicube PDRN vs a prestige PDRN serum; (2) Paula's Choice CellularYouth "longevity" serum S7 launch decode ($72, peptide line 16, INCI verified Dec 30); (3) bemotrizinol: first new US sunscreen filter in ~20 years (final order Jun 10 2026, up to 6%) — only once a US product lists it.
+- **Read on data:** R1 niacinamide is the V4b best (TikTok 269 views, 2 shares, avg watch 7.2 s of 42.5 s = 17%); Protini 109 views at 42 h, 3.4 s avg. The S6 myths are 17-21 s, so watch % should rise; score them at 48 h (Jan 2+).
+- **Pitfalls today:** NudeNet false positives hit 2 more faces (15026471, 39842820) and gel droplets (6387848); stills-only nudetest misses caption/crop effects, so run `rr.py --qa-only` after the full render before the reviewer.
+- **Same-day prices:** status/price-checks-2026-12-31.md (vitamin C Short OK).
+
 ## Trend radar Dec 30 (Wed): research fork; prices in status/price-checks-2026-12-30.md
 - **"Skin longevity" is the 2027 umbrella theme**: the pitch moves from erasing wrinkles to long-term skin health, with peptides, exosomes and PDRN named most often. Estée Lauder has a longevity research program. https://en.expression-cosmetique.fr/post/beauty-2027-the-era-of-regenerative-skincare , https://www.newsminimalist.com/articles/2027-skincare-trends-minimalism-peptides-and-long-term-skin-health-9027ba34
 - **PDRN is moving from viral to mainstream for 2027**, while clinicians question whether topical PDRN/exosome claims hold up. This fits S3 claim court. https://www.bluespa.com/blog/hype-check-the-2027-skin-trends-worth-your-time-and-the-ones-that-aren-t , https://www.gcimagazine.com/brands-products/skin-care/article/22948387/how-kbeauty-trends-have-taken-over-skin-care-from-acne-care-to-pdrn
