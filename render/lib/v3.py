@@ -3932,6 +3932,7 @@ LAYOUTS['S2B'] = lambda spec, tl: __import__('v3_s2b').layout_S2B(spec, tl, glob
 LAYOUTS['S6B'] = lambda spec, tl: __import__('v3_s6b').layout_S6B(spec, tl, globals())  # S6 myth in 20 s, V4b look (kit/lib/v3_s6b.py)
 LAYOUTS['S6C'] = lambda spec, tl: __import__('v3_s6c').layout_S6C(spec, tl, globals())  # S6 myth, 28-item gate build (kit/lib/v3_s6c.py)
 LAYOUTS['S6E'] = lambda spec, tl: __import__('v3_s6e').layout_S6E(spec, tl, globals())  # S6 myth, vitamin C rebuild Dec 30 (kit/lib/v3_s6e.py)
+LAYOUTS['S6F'] = lambda spec, tl: __import__('v3_s6f').layout_S6F(spec, tl, globals())  # S6 myth, SPF 100 vs 50 (Dec 31 2026, kit/lib/v3_s6f.py)
 LAYOUTS['R4'] = lambda spec, tl: __import__('v3_r4').layout_R4(spec, tl, globals())     # R4 'Why it's not working' (kit/lib/v3_r4.py)
 LAYOUTS['S3B'] = lambda spec, tl: __import__('v3_s3b').layout_S3B(spec, tl, globals())  # S3 claim court, V4b look (kit/lib/v3_s3b.py)
 LAYOUTS['R1C'] = lambda spec, tl: __import__('v3_r1c').layout_R1C(spec, tl, globals())  # R1-3 pores, texture-smoothing wipe (kit/lib/v3_r1c.py)

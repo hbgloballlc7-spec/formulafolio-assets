@@ -644,6 +644,28 @@
     "pexels-cottonbro-7450279",
     "pexels-nazaraslan-29382977"
    ]
+  },
+  {
+   "short": "v4b_s6_spf_myth",
+   "date": "2027-01-05",
+   "status": "scheduled",
+   "layout": "S6F",
+   "variant": "S6F-1",
+   "assets": [
+    "photos/pexels-28117004",
+    "photos/pexels-36116891",
+    "photos/pexels-40447700",
+    "photos/pexels-7739246",
+    "photos/pexels-9496252",
+    "products/elf-suntouchable/packshot.png",
+    "products/larocheposay-anthelios100/packshot.png",
+    "products/supergoop-unseen50/packshot.png"
+   ],
+   "faces": [
+    "pexels-alefmorais-36116891",
+    "pexels-juanmartinlopez-7739246",
+    "pexels-tomshutkin-40447700"
+   ]
   }
  ]
 }

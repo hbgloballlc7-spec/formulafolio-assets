@@ -26,3 +26,8 @@ Licensed free stock only. Pexels License (free to use, no attribution required; 
 | 2026-12-31 | v4b_s3_glp1 | fine print (silver-haired woman, profile) | [7450279](https://www.pexels.com/photo/7450279/) | cottonbro studio | Woman with long gray hair (profile) | pexels-cottonbro-7450279 |
 | 2026-12-31 | v4b_s3_glp1 | turn (hands + dropper, no face) | [8140908](https://www.pexels.com/photo/8140908/) | Ron Lach | Hands with a dropper | - |
 | 2026-12-31 | v4b_s3_glp1 | verdict (man ~50) | [29382977](https://www.pexels.com/photo/29382977/) | Nazar Aslan | Portrait of a man | pexels-nazaraslan-29382977 |
+| 2026-12-31 | v4b_s6_spf_myth | hook + bridge (sunlit face) | [40447700](https://www.pexels.com/photo/40447700/) | Tom Shutkin | Sunlit portrait | pexels-tomshutkin-40447700 |
+| 2026-12-31 | v4b_s6_spf_myth | lineup (cream on skin, no face) | [28117004](https://www.pexels.com/photo/28117004/) | Ana Frontzek | Cream on skin | - |
+| 2026-12-31 | v4b_s6_spf_myth | lab cards (freckled skin, lower face) | [7739246](https://www.pexels.com/photo/7739246/) | Juan Martin Lopez | Freckled skin close-up | pexels-juanmartinlopez-7739246 |
+| 2026-12-31 | v4b_s6_spf_myth | real-life + trial cards (golden-hour portrait) | [36116891](https://www.pexels.com/photo/36116891/) | Alef Morais | Golden-hour portrait | pexels-alefmorais-36116891 |
+| 2026-12-31 | v4b_s6_spf_myth | takeaway + end card (cream swatch on a hand, no face) | [9496252](https://www.pexels.com/photo/9496252/) | MSKIN Pro | Cream swatch on hand | - |

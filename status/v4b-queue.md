@@ -1,5 +1,17 @@
 # V4b queue (directive 2026-12-28-v4b-go)
 
+## Queue as of Thu Dec 31 2026, 06:50 CT (lean pipeline + gate fix; pass = non-negotiables + >= 26/28, max 2 rounds)
+
+| Day (CT) | Short | Status |
+|---|---|---|
+| **Thu Dec 31** | v4b_s6_vitc_myth (S6E-1) | released (unchanged) |
+| **Fri Jan 1** | **v4b_s3_glp1 (S3C-1)** | **28/28 re-check** after the hook/takeaway face swap to cottonbro 7233276 (NudeNet clean; 15026471 and 39842820 both tripped it). Released YT 12:15, TikTok 12:15 (backfill), IG 18:30 |
+| **Sat Jan 2** | v4b_s6_niacin_myth (S6B-1) | released (unchanged) |
+| **Sun Jan 3** | v4b_s6_ha_myth (S6C-3) | released (unchanged) |
+| **Mon Jan 4** | v4b_dv_lamer_olay (DV-4) | released (unchanged) |
+| **Tue Jan 5** | **v4b_s6_spf_myth (new layout S6F-1)** | **27/28 round 1** (only #3 photo-grade consistency 0), 20.8 s, QA clean; released YT 12:15, TikTok 12:15 (backfill), IG 18:30. "SPF 100 isn't double SPF 50": La Roche-Posay Anthelios SPF 100 / Supergoop! Unseen 50 / e.l.f. Suntouchable 35, no prices (LRP differs Ulta vs Dermstore) |
+| Wed Jan 6 + | open | next: retinol vs retinal S6 myth (new face set; S6F-2 or a new variant) |
+
 ## Queue as of Wed Dec 30 2026, 13:15 CT (gate fix 2026-12-30: machine #27, rounds 2+ re-check failed items + non-negotiables, max 2 rounds; pass = non-negotiables + >= 26/28)
 
 | Day (CT) | Short | Status |
