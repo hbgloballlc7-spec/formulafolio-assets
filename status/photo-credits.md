@@ -22,3 +22,7 @@ Licensed free stock only. Pexels License (free to use, no attribution required; 
 | 2026-12-28 | v4b_s6_niacin_myth | dose gauge (skin macro) | [34302340](https://www.pexels.com/photo/34302340/) | Maria M. | Close-Up Texture of Human Skin in Natural Light | - |
 | 2026-12-28 | v4b_s6_niacin_myth | truth (skin macro) | [4046570](https://www.pexels.com/photo/4046570/) | kaboompics (Karola G) | Close-up View Of Human Skin | - |
 | 2026-12-28 | v4b_s6_niacin_myth | takeaway (freckled skin) | [3064717](https://www.pexels.com/photo/3064717/) | Chermiti Mohamed | Close-Up Photo of Woman's Face | pexels-chermitimohamed-3064717 |
+| 2026-12-31 | v4b_s3_glp1 | hook + glycerin + takeaway (woman ~60, profile) | [7233276](https://www.pexels.com/photo/7233276/) | cottonbro studio | Close-up of an elderly woman (profile) | pexels-cottonbro-7233276 |
+| 2026-12-31 | v4b_s3_glp1 | fine print (silver-haired woman, profile) | [7450279](https://www.pexels.com/photo/7450279/) | cottonbro studio | Woman with long gray hair (profile) | pexels-cottonbro-7450279 |
+| 2026-12-31 | v4b_s3_glp1 | turn (hands + dropper, no face) | [8140908](https://www.pexels.com/photo/8140908/) | Ron Lach | Hands with a dropper | - |
+| 2026-12-31 | v4b_s3_glp1 | verdict (man ~50) | [29382977](https://www.pexels.com/photo/29382977/) | Nazar Aslan | Portrait of a man | pexels-nazaraslan-29382977 |

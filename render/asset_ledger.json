@@ -624,6 +624,26 @@
    "faces": [
     "pexels-kindelmedia-8172871"
    ]
+  },
+  {
+   "short": "v4b_s3_glp1",
+   "date": "2027-01-01",
+   "status": "scheduled",
+   "layout": "S3C",
+   "variant": "S3C-1",
+   "assets": [
+    "photos/pexels-29382977",
+    "photos/pexels-7233276",
+    "photos/pexels-7450279",
+    "photos/pexels-8140908",
+    "products/kiehls-collashot-body/packshot.png",
+    "products/kiehls-collashot/packshot.png"
+   ],
+   "faces": [
+    "pexels-cottonbro-7233276",
+    "pexels-cottonbro-7450279",
+    "pexels-nazaraslan-29382977"
+   ]
   }
  ]
 }
