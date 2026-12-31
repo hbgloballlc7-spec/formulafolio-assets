@@ -666,6 +666,28 @@
     "pexels-juanmartinlopez-7739246",
     "pexels-tomshutkin-40447700"
    ]
+  },
+  {
+   "short": "v4b_s6_retinal_myth",
+   "date": "2027-01-06",
+   "status": "scheduled",
+   "layout": "S6G",
+   "variant": "S6G-1",
+   "assets": [
+    "photos/pexels-16157045",
+    "photos/pexels-16157046",
+    "photos/pexels-30229020",
+    "photos/pexels-4735942",
+    "photos/pexels-9667874",
+    "products/skinceuticals-retinol10/packshot.png",
+    "products/theordinary-retinal02-tilt/packshot.png",
+    "products/theordinary-retinol1/packshot.png"
+   ],
+   "faces": [
+    "pexels-kurochkin-9667874",
+    "pexels-polianapaliari-16157045",
+    "pexels-polianapaliari-16157046"
+   ]
   }
  ]
 }

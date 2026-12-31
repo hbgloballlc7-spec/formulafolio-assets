@@ -10,7 +10,8 @@
 | **Sun Jan 3** | v4b_s6_ha_myth (S6C-3) | released (unchanged) |
 | **Mon Jan 4** | v4b_dv_lamer_olay (DV-4) | released (unchanged) |
 | **Tue Jan 5** | **v4b_s6_spf_myth (new layout S6F-1)** | **27/28 round 1** (only #3 photo-grade consistency 0), 20.8 s, QA clean; released YT 12:15, TikTok 12:15 (backfill), IG 18:30. "SPF 100 isn't double SPF 50": La Roche-Posay Anthelios SPF 100 / Supergoop! Unseen 50 / e.l.f. Suntouchable 35, no prices (LRP differs Ulta vs Dermstore) |
-| Wed Jan 6 + | open | next: retinol vs retinal S6 myth (new face set; S6F-2 or a new variant) |
+| **Wed Jan 6** | **v4b_s6_retinal_myth (new layout S6G-1)** | **27/28 round 2** (r1 26/28 pass but QA held a NudeNet false positive on gel droplets in lineup photo 6387848; r2 re-check: #2 + #7 fixed, only #7 machine size note 0), 19.9 s, QA clean; released YT 12:15, TikTok 12:15 (backfill), IG 18:30. '0.2% retinal outranks 1% retinol, per The Ordinary': The Ordinary Retinol 1% / SkinCeuticals Retinol 1.0 / The Ordinary Retinal 0.2%; mechanism chain (retinol 2 steps, retinal 1); Kafi 2007 + Creidi 1998 each vs placebo, neither tested both; takeaway 'Compare the form, then the %'. No prices on screen. Post-review: end-card CTA moved 0.6 s earlier (tail only redrawn, QA re-run clean) |
+| Thu Jan 7 + | open | next fresh S6/DV topics under the lean gate |
 
 ## Queue as of Wed Dec 30 2026, 13:15 CT (gate fix 2026-12-30: machine #27, rounds 2+ re-check failed items + non-negotiables, max 2 rounds; pass = non-negotiables + >= 26/28)
 

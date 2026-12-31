@@ -31,3 +31,8 @@ Licensed free stock only. Pexels License (free to use, no attribution required; 
 | 2026-12-31 | v4b_s6_spf_myth | lab cards (freckled skin, lower face) | [7739246](https://www.pexels.com/photo/7739246/) | Juan Martin Lopez | Freckled skin close-up | pexels-juanmartinlopez-7739246 |
 | 2026-12-31 | v4b_s6_spf_myth | real-life + trial cards (golden-hour portrait) | [36116891](https://www.pexels.com/photo/36116891/) | Alef Morais | Golden-hour portrait | pexels-alefmorais-36116891 |
 | 2026-12-31 | v4b_s6_spf_myth | takeaway + end card (cream swatch on a hand, no face) | [9496252](https://www.pexels.com/photo/9496252/) | MSKIN Pro | Cream swatch on hand | - |
+| 2026-12-31 | v4b_s6_retinal_myth | hook + trial step (warm eye/cheek close-up) | [16157045](https://www.pexels.com/photo/16157045/) | Poliana Paliari | Close-up of Woman Face | pexels-polianapaliari-16157045 |
+| 2026-12-31 | v4b_s6_retinal_myth | molecules + head-to-head (same model, eye and nose) | [16157046](https://www.pexels.com/photo/16157046/) | Poliana Paliari | Close-up of Woman Nose and Eye | pexels-polianapaliari-16157046 |
+| 2026-12-31 | v4b_s6_retinal_myth | mechanism chain + trial card (eye-wrinkle macro) | [9667874](https://www.pexels.com/photo/9667874/) | Вениамин Курочкин (Veniamin Kurochkin) | Wrinkles Around the Eyes | pexels-kurochkin-9667874 |
+| 2026-12-31 | v4b_s6_retinal_myth | lineup + end card (dropper on a mirror, no person) | [30229020](https://www.pexels.com/photo/30229020/) | Ani Coloca | Clear Serum Dropper with Liquid Reflection | - |
+| 2026-12-31 | v4b_s6_retinal_myth | takeaway (hand with an unbranded glass tube) | [4735942](https://www.pexels.com/photo/4735942/) | Karolina Grabowska (kaboompics) | Person Holding Clear Glass Tube | - |
