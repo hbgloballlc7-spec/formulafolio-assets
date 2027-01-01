@@ -688,6 +688,21 @@
     "pexels-polianapaliari-16157045",
     "pexels-polianapaliari-16157046"
    ]
+  },
+  {
+   "short": "v4b_dv_rodial_medicube",
+   "date": "2027-01-07",
+   "status": "scheduled",
+   "layout": "DV",
+   "variant": "DV-5",
+   "assets": [
+    "photos/pexels-11946483",
+    "photos/pexels-18350885",
+    "photos/pexels-39463578",
+    "photos/pexels-4046564",
+    "products/medicube-pdrnserum-salmon/packshot.png",
+    "products/rodial-salmondna-wateroil/packshot.png"
+   ]
   }
  ]
 }

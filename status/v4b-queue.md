@@ -1,6 +1,6 @@
 # V4b queue (directive 2026-12-28-v4b-go)
 
-## Queue as of Thu Dec 31 2026, 06:50 CT (lean pipeline + gate fix; pass = non-negotiables + >= 26/28, max 2 rounds)
+## Queue as of Fri Jan 1 2027, 06:40 CT (Jan 7 added; rows above unchanged since Dec 31 06:50 CT) (lean pipeline + gate fix; pass = non-negotiables + >= 26/28, max 2 rounds)
 
 | Day (CT) | Short | Status |
 |---|---|---|
@@ -11,7 +11,8 @@
 | **Mon Jan 4** | v4b_dv_lamer_olay (DV-4) | released (unchanged) |
 | **Tue Jan 5** | **v4b_s6_spf_myth (new layout S6F-1)** | **27/28 round 1** (only #3 photo-grade consistency 0), 20.8 s, QA clean; released YT 12:15, TikTok 12:15 (backfill), IG 18:30. "SPF 100 isn't double SPF 50": La Roche-Posay Anthelios SPF 100 / Supergoop! Unseen 50 / e.l.f. Suntouchable 35, no prices (LRP differs Ulta vs Dermstore) |
 | **Wed Jan 6** | **v4b_s6_retinal_myth (new layout S6G-1)** | **27/28 round 2** (r1 26/28 pass but QA held a NudeNet false positive on gel droplets in lineup photo 6387848; r2 re-check: #2 + #7 fixed, only #7 machine size note 0), 19.9 s, QA clean; released YT 12:15, TikTok 12:15 (backfill), IG 18:30. '0.2% retinal outranks 1% retinol, per The Ordinary': The Ordinary Retinol 1% / SkinCeuticals Retinol 1.0 / The Ordinary Retinal 0.2%; mechanism chain (retinol 2 steps, retinal 1); Kafi 2007 + Creidi 1998 each vs placebo, neither tested both; takeaway 'Compare the form, then the %'. No prices on screen. Post-review: end-card CTA moved 0.6 s earlier (tail only redrawn, QA re-run clean) |
-| Thu Jan 7 + | open | next fresh S6/DV topics under the lean gate |
+| **Thu Jan 7** | **v4b_dv_rodial_medicube (new variant DV-5 'DNA decode')** | **28/28 round 2** (r1 27/28 pass, only #9: no number on the end card; r2 re-check after a partial redraw 19.2-20.6 s + 30.9 s-end: 'NO %' / 'PRINTS 1%' pills under the end-card tiles, research card never empty). 33.97 s, QA clean; released YT 12:15 (slot 396), TikTok 12:15 (398), IG 18:30 (397). 'Salmon DNA: line 9 vs line 8': Rodial Salmon DNA Water Oil vs medicube PDRN Pink Peptide Serum (Salmon DNA); turn = only medicube prints 1%, and at <= 1% list order is free (FDA); human trials are injections, topical salmon DNA tested in mice (grade C); fair verdict Rodial 9 plant oils / best for dry skin, best value medicube. **No prices on screen** (Bluemercury has Rodial at $79.97 sale vs $115 list today). Face-free photos (4 Pexels, no NudeNet hits) |
+| Fri Jan 8 + | open | next fresh topics under the lean gate |
 
 ## Queue as of Wed Dec 30 2026, 13:15 CT (gate fix 2026-12-30: machine #27, rounds 2+ re-check failed items + non-negotiables, max 2 rounds; pass = non-negotiables + >= 26/28)
 

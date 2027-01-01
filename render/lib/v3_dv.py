@@ -91,6 +91,8 @@ def layout_DV(spec, tl, G):
     if v == 'DV-3': return layout_DV3(spec, tl, G)
     if v == 'DV-4':                         # Dec 29 2026 'broth decode' (La Mer pt 4, 28-item gate): kit/lib/v3_dv4.py
         from v3_dv4 import layout_DV4; return layout_DV4(spec, tl, G)
+    if v == 'DV-5':                         # Jan 1 2027 'DNA decode' (Rodial vs medicube, 28-item gate): kit/lib/v3_dv5.py
+        from v3_dv5 import layout_DV5; return layout_DV5(spec, tl, G)
     return layout_DV1(spec, tl, G)
 
 
