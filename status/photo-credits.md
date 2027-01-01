@@ -40,3 +40,6 @@ Licensed free stock only. Pexels License (free to use, no attribution required; 
 | 2027-01-01 | v4b_dv_rodial_medicube | Rodial lines + fair verdict (liquid gold texture = the oil) | [39463578](https://www.pexels.com/photo/39463578/) | Rafael Minguet Delgado | Vivid Abstract Liquid Gold Texture Art | - |
 | 2027-01-01 | v4b_dv_rodial_medicube | medicube lines + takeaway (unbranded serum bottles by a sink, hand only) | [11946483](https://www.pexels.com/photo/11946483/) | Olga Volkovitskaia | A Person Getting the Serum Bottle on the Sink | - |
 | 2027-01-01 | v4b_dv_rodial_medicube | printed-dose turn (unbranded cream jar on marble) | [18350885](https://www.pexels.com/photo/18350885/) | Carlos Diaz | Box of Cream | - |
+| 2027-01-01 | v4b_s6_azelaic_myth | hook + fix card (brown skin macro, no face) | [7479540](https://www.pexels.com/photo/7479540/) | Angela Roma | Close-up Shot of Brown Human Skin | - |
+| 2027-01-01 | v4b_s6_azelaic_myth | lineup + trial cards + takeaway + end card (white cream swatch on peach) | [14816260](https://www.pexels.com/photo/14816260/) | Harriet B | White cream swatch | - |
+| 2027-01-01 | v4b_s6_azelaic_myth | dose ruler (cream texture macro) | [6496466](https://www.pexels.com/photo/6496466/) | Jana Kukebal | Cream texture | - |

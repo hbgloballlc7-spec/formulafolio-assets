@@ -703,6 +703,20 @@
     "products/medicube-pdrnserum-salmon/packshot.png",
     "products/rodial-salmondna-wateroil/packshot.png"
    ]
+  },
+  {
+   "short": "v4b_s6_azelaic_myth",
+   "date": "2027-01-08",
+   "status": "scheduled",
+   "layout": "S6H",
+   "variant": "S6H-1",
+   "assets": [
+    "photos/pexels-14816260",
+    "photos/pexels-6496466",
+    "photos/pexels-7479540",
+    "products/paulaschoice-azelaic/packshot.png",
+    "products/theordinary-azelaic/packshot.png"
+   ]
   }
  ]
 }
