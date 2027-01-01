@@ -20,7 +20,20 @@ How to make a V3 Short (one per day, nearest day first, no two layouts in a row,
 5. After the go/no-go: `python -m folio.v3 release <key>`, then `/resume` once the nearest days are released.
 
 # Formula Folio living plan
-_Last updated: Mon Dec 28 2026 (autopilot). Steering: directives/2026-12-21-review.md (covers Dec 22-28; no newer directive yet) + the V3 standard._
+_Last updated: Fri Jan 1 2027 (autopilot). Steering: directives/2026-12-21-review.md (covers Dec 22-28; no newer directive yet) + the V3 standard._
+
+## Jan 1 (Fri): queue Jan 1-8 full (8 days); Jan 7 PDRN duel (DV-5) + Jan 8 azelaic myth (new S6H) built, both 28/28 r2
+- **Queue:** Jan 1 GLP-1 (S3C), Jan 2 niacin myth (S6B), Jan 3 HA myth (S6C), Jan 4 La Mer pt 4 (DV-4), Jan 5 SPF myth (S6F), Jan 6 retinal myth (S6G), **Jan 7 Rodial Salmon DNA vs medicube PDRN (DV-5, 34.0 s, no prices on screen: Rodial on sale at Bluemercury $79.97 vs $115 list)**, **Jan 8 "10% azelaic isn't the trial dose" (S6H-1, 19.9 s; dose ruler + red ✕ / green ✓ beat = this week's format experiment; Thiboutot 2003 15% gel grade A, Katsambas 1989 / Baliña 1991 20% cream grade B)**. Both face-free (skin macros), NudeNet clean.
+- **Data (6 AM):** vitamin C myth (Dec 31, ~18 h): TikTok 96 / 12%, **IG 17 / 44% viewed (8.8 s avg of 19.9 s)**, our best IG watch % on a V4b. R1 niacinamide TikTok 277 / 17%, 2 shares. Protini final-ish: TikTok 109 / 8.5%. Followers TikTok 13, IG 5, YT 0 (flat). No new comments. Vitamin C myth's YouTube upload failed on Upload-Post's shared quota; re-sent 06:05 (https://www.youtube.com/watch?v=6Oz8V7xaljg), posted_at backdated to Dec 31.
+- **Read:** the 20 s S6 myths hold IG viewers far better than the 35-42 s R/S2 builds; TikTok openers still 8-17%. Score S6B/S6C at 48 h (Jan 4-5) before adding more S6 variants; if TikTok stays < 15%, test the "name your exact trait" hook (tryvolume Dec 31: ~39x) on the next S3.
+- **Next builds (Jan 2 run): Jan 9 + Jan 10.** No S6 on Jan 9 (S6H Jan 8), no DV back to back. Candidates (trend radar today):
+  1. **S3 claim court: Medicube NAD+ EGF Firming Serum ($20, TikTok Shop #1 skincare SKU Nov-Dec per Hubfluence)** vs Sungboon Editor EGF Glazing Toner: topical NAD+ human data is thin; EGF/sh-oligopeptide-1 line position. Verify INCI, sizes, live prices (Medicube also airs Jan 7: ledger packshot is a different product, but check brand-repeat spacing; push to Jan 10 if needed).
+  2. **Bemotrizinol, brand vs brand (Jan 10 earliest: SPF aired Jan 5):** Ultra Violette Unblock Screen ($40) vs Neutrogena Ultra Sheer SPF 70 (bemotrizinol since Sep 17 2026); the % on each Drug Facts panel vs the 6% cap (FDA final order Jun 10 2026).
+  3. **State bans took effect today:** CA AB 496 (+26 ingredients), WA formaldehyde releasers (DMDM hydantoin, diazolidinyl urea; sell-through to Dec 31 2027), OR enforcement delayed to Jun 30 2027. Needs real current labels that still list them (most brands reformulated): a label hunt first, build only if 2 named products qualify.
+  4. GHK-Cu: The Ordinary Multi-Peptide + Copper Peptides 1% vs a prestige copper serum (check the A4 peptide ledger).
+- **Newsletter:** Mon Jan 4 issue already drafted (weekly-edit-2027-01-04.md, still a paste ask). Draft the Jan 11 issue Thu Jan 7 (lead: best of S6 myths at 48 h).
+- **Sun Jan 3:** weekly.md + checklist re-check.
+- **Same-day prices:** none on screen today (GLP-1) or Jan 7-8; re-check Jan 2 niacin per-ml ($2.95/ml vs $0.14/ml) tomorrow morning.
 
 ## Dec 31 (Thu): queue Dec 31-Jan 6 full (7 days); GLP-1 rescued, SPF + retinal myths built (lean gate)
 - **Queue:** Dec 31 vitamin C myth (S6E-1), Jan 1 GLP-1 claim court (S3C-1), Jan 2 niacin myth (S6B-1), Jan 3 HA myth (S6C-3), Jan 4 La Mer pt 4 (DV-4), Jan 5 SPF 100 vs 50 myth (new S6F-1), Jan 6 retinol vs retinal myth (new S6G-1). Mix: 1 winner-franchise (La Mer), 5 myth-format expansions, 1 bold (GLP-1 45-65 demographic). The new-format quota for this week is met by S6F/S6G.
